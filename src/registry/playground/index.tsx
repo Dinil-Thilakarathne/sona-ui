@@ -84,6 +84,9 @@ import MorphSurface, {
   type MorphSurfaceOrigin,
   type MorphSurfaceReducedMotion,
 } from "@/registry/sonaui/morph-surface/morph-surface";
+import PhysicsScene, {
+  PhysicsBody,
+} from "@/registry/sonaui/physics-scene/physics-scene";
 import RadialCardMarquee from "@/registry/sonaui/radial-card-marquee/radial-card-marquee";
 import RippleButton, {
   RippleButtonText,
@@ -1589,10 +1592,22 @@ export const playgroundRegistry: Record<string, PlaygroundEntry> = {
     ],
     render: (v) => (
       <CodeBlock
-        code={`export function Greeting() {\n  return <h1>Hello, world!</h1>;\n}`}
-        language="tsx"
-        filename="greeting.tsx"
-        showLineNumbers={v.showLineNumbers as boolean}
+        files={[
+          {
+            id: "typescript",
+            label: "TypeScript",
+            language: "tsx",
+            code: `export function greet(name: string) {\n  return "Hello, " + name;\n}`,
+            showLineNumbers: v.showLineNumbers as boolean,
+          },
+          {
+            id: "javascript",
+            label: "JavaScript",
+            language: "jsx",
+            code: `export function greet(name) {\n  return "Hello, " + name;\n}`,
+            showLineNumbers: v.showLineNumbers as boolean,
+          },
+        ]}
       />
     ),
   },
@@ -1634,6 +1649,115 @@ export const playgroundRegistry: Record<string, PlaygroundEntry> = {
           Move your cursor across the card to reveal the spotlight.
         </p>
       </SpotlightCard>
+    ),
+  },
+  "physics-scene": {
+    controls: [
+      {
+        type: "slider",
+        prop: "gravityY",
+        label: "Gravity",
+        min: 0.1,
+        max: 1.4,
+        step: 0.05,
+        default: 0.72,
+      },
+      {
+        type: "slider",
+        prop: "restitution",
+        label: "Bounce",
+        min: 0,
+        max: 0.9,
+        step: 0.05,
+        default: 0.32,
+      },
+      {
+        type: "slider",
+        prop: "collisionForce",
+        label: "Impact force",
+        min: 0,
+        max: 1.75,
+        step: 0.05,
+        default: 1,
+      },
+      {
+        type: "slider",
+        prop: "friction",
+        label: "Friction",
+        min: 0,
+        max: 0.3,
+        step: 0.01,
+        default: 0.08,
+      },
+      {
+        type: "toggle",
+        prop: "paused",
+        label: "Pause physics",
+        default: false,
+      },
+    ],
+    render: (v) => (
+      <PhysicsScene
+        className="h-96 w-full"
+        collisionForce={v.collisionForce as number}
+        friction={v.friction as number}
+        gravity={{ x: 0, y: v.gravityY as number }}
+        paused={v.paused as boolean}
+        restitution={v.restitution as number}
+      >
+        <PhysicsBody
+          aria-hidden="true"
+          shape="circle"
+          size={110}
+          className="bg-contain bg-center bg-no-repeat"
+          style={{
+            backgroundImage:
+              "url('/assets/physics-scence/OSS%20Sticker%20Next%20Dark.svg')",
+          }}
+        />
+        <PhysicsBody
+          aria-hidden="true"
+          shape="circle"
+          size={114}
+          className="bg-contain bg-center bg-no-repeat"
+          style={{
+            backgroundImage:
+              "url('/assets/physics-scence/OSS%20Sticker%20Nitro.svg')",
+          }}
+        />
+        <PhysicsBody
+          aria-hidden="true"
+          shape="rectangle"
+          width={138}
+          height={100}
+          className="bg-contain bg-center bg-no-repeat"
+          style={{
+            backgroundImage:
+              "url('/assets/physics-scence/OSS%20Sticker%20Nuxt.svg')",
+          }}
+        />
+        <PhysicsBody
+          aria-hidden="true"
+          shape="rectangle"
+          width={93}
+          height={112}
+          className="bg-contain bg-center bg-no-repeat"
+          style={{
+            backgroundImage:
+              "url('/assets/physics-scence/OSS%20Sticker%20Svelte.svg')",
+          }}
+        />
+        <PhysicsBody
+          aria-hidden="true"
+          shape="polygon"
+          size={118}
+          className="bg-contain bg-center bg-no-repeat"
+          style={{
+            backgroundImage:
+              "url('/assets/physics-scence/OSS%20Sticker%20Turborepo.svg')",
+          }}
+        />
+      </PhysicsScene>
     ),
   },
   "magnetic-dock": {

@@ -724,6 +724,27 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "physics-scene",
+      "type": "registry:ui",
+      "title": "Physics Scene",
+      "description": "A bounded Matter.js scene where predefined React shape bodies fall, collide, and respond to direct dragging.",
+      "files": [
+        {
+          "path": "registry/sonaui/physics-scene/physics-scene.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/physics-scene/physics-scene.tsx"
+        }
+      ],
+      "dependencies": [
+        "matter-js",
+        "@types/matter-js"
+      ],
+      "registryDependencies": [
+        "@sona-ui/sona-utils"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "spotlight-card",
       "type": "registry:ui",
       "title": "Spotlight Card",
@@ -761,6 +782,7 @@
         "@icons-pack/react-simple-icons"
       ],
       "registryDependencies": [
+        "@sona-ui/animated-dropdown",
         "@sona-ui/sona-utils"
       ]
     },

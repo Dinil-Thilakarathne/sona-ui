@@ -678,8 +678,32 @@ export const componentProps: Record<string, PropMeta[]> = {
     {
       "name": "code",
       "type": "string",
-      "default": "required",
-      "description": "Source code to render."
+      "default": "\"\"",
+      "description": "Source code to render when files is not provided."
+    },
+    {
+      "name": "files",
+      "type": "CodeBlockFile[]",
+      "default": "undefined",
+      "description": "Optional files that add a header selector when more than one is provided."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": "undefined",
+      "description": "Controlled active file identifier."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": "first file",
+      "description": "Initially active file identifier when uncontrolled."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "default": "undefined",
+      "description": "Called when the active file changes."
     },
     {
       "name": "language",
@@ -1994,6 +2018,68 @@ export const componentProps: Record<string, PropMeta[]> = {
       "type": "string",
       "default": "—",
       "description": "Additional CSS classes for the stack container."
+    }
+  ],
+  "physics-scene": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": "required",
+      "description": "PhysicsBody elements that supply visual content and collision geometry."
+    },
+    {
+      "name": "gravity",
+      "type": "Point",
+      "default": "{ x: 0, y: 0.8 }",
+      "description": "The horizontal and vertical gravity applied to every dynamic body."
+    },
+    {
+      "name": "friction",
+      "type": "number",
+      "default": "0.08",
+      "description": "Default surface friction for bodies that do not set their own friction."
+    },
+    {
+      "name": "restitution",
+      "type": "number",
+      "default": "0.32",
+      "description": "Default collision bounce for bodies that do not set their own restitution."
+    },
+    {
+      "name": "collisionForce",
+      "type": "number",
+      "default": "1",
+      "description": "Multiplies velocity after a collision. Use 1 for natural Matter.js impact response."
+    },
+    {
+      "name": "paused",
+      "type": "boolean",
+      "default": "false",
+      "description": "Pauses the simulation without changing the bodies' current positions."
+    },
+    {
+      "name": "enableDrag",
+      "type": "boolean",
+      "default": "true",
+      "description": "Enables direct pointer dragging for non-interactive shape content."
+    },
+    {
+      "name": "allowRotation",
+      "type": "boolean",
+      "default": "true",
+      "description": "Allows bodies to rotate from collision and drag momentum."
+    },
+    {
+      "name": "resetKey",
+      "type": "React.Key",
+      "default": "undefined",
+      "description": "Recreates the scene when this value changes."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "default": "\"Physics scene\"",
+      "description": "Accessible label for the simulation region."
     }
   ],
   "radial-card-marquee": [

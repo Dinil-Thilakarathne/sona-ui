@@ -650,6 +650,27 @@
       ]
     },
     {
+      "name": "physics-scene",
+      "title": "Physics Scene",
+      "category": "components",
+      "status": "preview",
+      "summary": "A bounded Matter.js scene that gives predefined React shape bodies direct dragging, gravity, and collision behavior.",
+      "keywords": [
+        "physics",
+        "matter.js",
+        "drag",
+        "collision",
+        "shapes"
+      ],
+      "docs": "https://sonaui.com/docs/physics-scene",
+      "registryItem": "https://sonaui.com/r/physics-scene.json",
+      "detail": "https://sonaui.com/agent/components/physics-scene.json",
+      "dependencies": [
+        "matter-js",
+        "@types/matter-js"
+      ]
+    },
+    {
       "name": "hold-to-delete-button",
       "title": "Hold To Delete Button",
       "category": "components",

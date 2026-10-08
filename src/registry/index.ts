@@ -17,6 +17,7 @@ import code_block_code_block_demo from "@/registry/examples/code-block/code-bloc
 import code_block_code_block_diff from "@/registry/examples/code-block/code-block-diff";
 import code_block_code_block_highlight from "@/registry/examples/code-block/code-block-highlight";
 import code_block_code_block_focus from "@/registry/examples/code-block/code-block-focus";
+import code_block_code_block_multiple_files from "@/registry/examples/code-block/code-block-multiple-files";
 import magnetic_button_magnetic_button_demo from "@/registry/examples/magnetic-button/magnetic-button-demo";
 import magnetic_dock_magnetic_dock_demo from "@/registry/examples/magnetic-dock/magnetic-dock-demo";
 import notification_stack_notification_stack_demo from "@/registry/examples/notification-stack/notification-stack-demo";
@@ -54,6 +55,7 @@ import animated_tabs_animated_tabs_demo from "@/registry/examples/animated-tabs/
 import button_button_demo from "@/registry/examples/button/button-demo";
 import radial_card_marquee_radial_card_marquee_demo from "@/registry/examples/radial-card-marquee/radial-card-marquee-demo";
 import assignment_cluster_assignment_cluster_demo from "@/registry/examples/assignment-cluster/assignment-cluster-demo";
+import physics_scene_physics_scene_demo from "@/registry/examples/physics-scene/physics-scene-demo";
 import command_palette_preview_command_palette_preview_demo from "@/registry/examples/command-palette-preview/command-palette-preview-demo";
 import depth_tiles_depth_tiles_demo from "@/registry/examples/depth-tiles/depth-tiles-demo";
 import fluid_slider_fluid_slider_demo from "@/registry/examples/fluid-slider/fluid-slider-demo";
@@ -1860,10 +1862,23 @@ export default function TextHighlightDemo() {
 export default function CodeBlockExample() {
   return (
     <CodeBlock
-      code={\`export function Greeting() {\n  return <h1>Hello, world!</h1>;\n}\`}
-      language="tsx"
-      filename="greeting.tsx"
-      showLineNumbers
+      defaultValue="typescript"
+      files={[
+        {
+          id: "typescript",
+          label: "TypeScript",
+          language: "tsx",
+          code: \`export function greet(name: string) {\n  return "Hello, " + name;\n}\`,
+          showLineNumbers: true,
+        },
+        {
+          id: "javascript",
+          label: "JavaScript",
+          language: "jsx",
+          code: \`export function greet(name) {\n  return "Hello, " + name;\n}\`,
+          showLineNumbers: true,
+        },
+      ]}
     />
   );
 }
@@ -1872,10 +1887,23 @@ export default function CodeBlockExample() {
       anatomy: `export default function CodeBlockExample() {
   return (
     <CodeBlock
-      code={\`export function Greeting() {\n  return <h1>Hello, world!</h1>;\n}\`}
-      language="tsx"
-      filename="greeting.tsx"
-      showLineNumbers
+      defaultValue="typescript"
+      files={[
+        {
+          id: "typescript",
+          label: "TypeScript",
+          language: "tsx",
+          code: \`export function greet(name: string) {\n  return "Hello, " + name;\n}\`,
+          showLineNumbers: true,
+        },
+        {
+          id: "javascript",
+          label: "JavaScript",
+          language: "jsx",
+          code: \`export function greet(name) {\n  return "Hello, " + name;\n}\`,
+          showLineNumbers: true,
+        },
+      ]}
     />
   );
 }`,
@@ -1886,12 +1914,26 @@ export default function CodeBlockExample() {
       code: `import CodeBlock from "@/components/ui/code-block/code-block";
 
 export default function CodeBlockDiffExample() {
-  return <CodeBlock language="ts" filename="config.ts" showDiff code={\`-const theme = "light";\n+const theme = "dark";\n export default theme;\`} />;
+  return (
+    <CodeBlock
+      language="ts"
+      filename="theme.ts"
+      showDiff
+      code={\` export const theme = {\n-  accent: "sky",\n-  radius: "0.5rem",\n+  accent: "violet",\n+  radius: "0.75rem",\n };\`}
+    />
+  );
 }
 `,
       imports: `import CodeBlock from "@/components/ui/code-block/code-block";`,
       anatomy: `export default function CodeBlockDiffExample() {
-  return <CodeBlock language="ts" filename="config.ts" showDiff code={\`-const theme = "light";\n+const theme = "dark";\n export default theme;\`} />;
+  return (
+    <CodeBlock
+      language="ts"
+      filename="theme.ts"
+      showDiff
+      code={\` export const theme = {\n-  accent: "sky",\n-  radius: "0.5rem",\n+  accent: "violet",\n+  radius: "0.75rem",\n };\`}
+    />
+  );
 }`,
     },
     {
@@ -1900,12 +1942,28 @@ export default function CodeBlockDiffExample() {
       code: `import CodeBlock from "@/components/ui/code-block/code-block";
 
 export default function CodeBlockHighlightExample() {
-  return <CodeBlock language="tsx" filename="button.tsx" showLineNumbers highlightLines={[2, 3]} code={\`export function Button() {\n  return <button type="button">Save</button>;\n}\`} />;
+  return (
+    <CodeBlock
+      language="tsx"
+      filename="save-button.tsx"
+      showLineNumbers
+      highlightLines="4-7"
+      code={\`type SaveButtonProps = {\n  pending?: boolean;\n};\n\nexport function SaveButton({ pending }: SaveButtonProps) {\n  return <button disabled={pending}>{pending ? "Saving…" : "Save"}</button>;\n}\`}
+    />
+  );
 }
 `,
       imports: `import CodeBlock from "@/components/ui/code-block/code-block";`,
       anatomy: `export default function CodeBlockHighlightExample() {
-  return <CodeBlock language="tsx" filename="button.tsx" showLineNumbers highlightLines={[2, 3]} code={\`export function Button() {\n  return <button type="button">Save</button>;\n}\`} />;
+  return (
+    <CodeBlock
+      language="tsx"
+      filename="save-button.tsx"
+      showLineNumbers
+      highlightLines="4-7"
+      code={\`type SaveButtonProps = {\n  pending?: boolean;\n};\n\nexport function SaveButton({ pending }: SaveButtonProps) {\n  return <button disabled={pending}>{pending ? "Saving…" : "Save"}</button>;\n}\`}
+    />
+  );
 }`,
     },
     {
@@ -1914,12 +1972,116 @@ export default function CodeBlockHighlightExample() {
       code: `import CodeBlock from "@/components/ui/code-block/code-block";
 
 export default function CodeBlockFocusExample() {
-  return <CodeBlock language="tsx" filename="button.tsx" focusLines="2-3" code={\`export function Button() {\n  return <button type="button">\n    Save\n  </button>;\n}\`} />;
+  return (
+    <CodeBlock
+      language="ts"
+      filename="format-price.ts"
+      focusLines="4"
+      code={\`export function formatPrice(amount: number, currency = "USD") {\n  const formatter = new Intl.NumberFormat("en-US", {\n    style: "currency",\n    currency,\n  });\n\n  return formatter.format(amount);\n}\`}
+    />
+  );
 }
 `,
       imports: `import CodeBlock from "@/components/ui/code-block/code-block";`,
       anatomy: `export default function CodeBlockFocusExample() {
-  return <CodeBlock language="tsx" filename="button.tsx" focusLines="2-3" code={\`export function Button() {\n  return <button type="button">\n    Save\n  </button>;\n}\`} />;
+  return (
+    <CodeBlock
+      language="ts"
+      filename="format-price.ts"
+      focusLines="4"
+      code={\`export function formatPrice(amount: number, currency = "USD") {\n  const formatter = new Intl.NumberFormat("en-US", {\n    style: "currency",\n    currency,\n  });\n\n  return formatter.format(amount);\n}\`}
+    />
+  );
+}`,
+    },
+    {
+      name: "multiple-files",
+      component: code_block_code_block_multiple_files,
+      code: `import CodeBlock from "@/components/ui/code-block/code-block";
+
+export default function CodeBlockMultipleFilesExample() {
+  return (
+    <CodeBlock
+      defaultValue="user-menu"
+      files={[
+        {
+          id: "user-menu",
+          label: "user-menu.tsx",
+          language: "tsx",
+          showLineNumbers: true,
+          code: \`import type { UserMenuProps } from "./user-menu.types";
+
+export function UserMenu({ user }: UserMenuProps) {
+  return <button className="user-menu">{user.name}</button>;
+}\`,
+        },
+        {
+          id: "types",
+          label: "user-menu.types.ts",
+          language: "ts",
+          showLineNumbers: true,
+          code: \`export type UserMenuProps = {
+  user: {
+    name: string;
+  };
+};\`,
+        },
+        {
+          id: "styles",
+          label: "user-menu.css",
+          language: "css",
+          showLineNumbers: true,
+          code: \`.user-menu {
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+}\`,
+        },
+      ]}
+    />
+  );
+}
+`,
+      imports: `import CodeBlock from "@/components/ui/code-block/code-block";`,
+      anatomy: `export default function CodeBlockMultipleFilesExample() {
+  return (
+    <CodeBlock
+      defaultValue="user-menu"
+      files={[
+        {
+          id: "user-menu",
+          label: "user-menu.tsx",
+          language: "tsx",
+          showLineNumbers: true,
+          code: \`import type { UserMenuProps } from "./user-menu.types";
+
+export function UserMenu({ user }: UserMenuProps) {
+  return <button className="user-menu">{user.name}</button>;
+}\`,
+        },
+        {
+          id: "types",
+          label: "user-menu.types.ts",
+          language: "ts",
+          showLineNumbers: true,
+          code: \`export type UserMenuProps = {
+  user: {
+    name: string;
+  };
+};\`,
+        },
+        {
+          id: "styles",
+          label: "user-menu.css",
+          language: "css",
+          showLineNumbers: true,
+          code: \`.user-menu {
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+}\`,
+        },
+      ]}
+    />
+  );
 }`,
     }
   ],
@@ -5158,6 +5320,138 @@ const people = [
 export default function AssignmentClusterDemo() {
   const [value, setValue] = useState(["1", "2"]);
   return <AssignmentCluster items={people} value={value} onChange={setValue} />;
+}`,
+    }
+  ],
+  "physics-scene": [
+    {
+      name: "default",
+      component: physics_scene_physics_scene_demo,
+      code: `import {
+  PhysicsBody,
+  PhysicsScene,
+} from "@/components/ui/physics-scene/physics-scene";
+
+export default function PhysicsSceneDemo() {
+  return (
+    <PhysicsScene className="h-96 w-full" gravity={{ x: 0, y: 0.72 }}>
+      <PhysicsBody
+        aria-hidden="true"
+        shape="circle"
+        size={110}
+        className="bg-contain bg-center bg-no-repeat"
+        style={{
+          backgroundImage:
+            "url('/assets/physics-scence/OSS%20Sticker%20Next%20Dark.svg')",
+        }}
+      />
+      <PhysicsBody
+        aria-hidden="true"
+        shape="circle"
+        size={114}
+        className="bg-contain bg-center bg-no-repeat"
+        style={{
+          backgroundImage:
+            "url('/assets/physics-scence/OSS%20Sticker%20Nitro.svg')",
+        }}
+      />
+      <PhysicsBody
+        aria-hidden="true"
+        shape="rectangle"
+        width={138}
+        height={100}
+        className="bg-contain bg-center bg-no-repeat"
+        style={{
+          backgroundImage:
+            "url('/assets/physics-scence/OSS%20Sticker%20Nuxt.svg')",
+        }}
+      />
+      <PhysicsBody
+        aria-hidden="true"
+        shape="rectangle"
+        width={93}
+        height={112}
+        className="bg-contain bg-center bg-no-repeat"
+        style={{
+          backgroundImage:
+            "url('/assets/physics-scence/OSS%20Sticker%20Svelte.svg')",
+        }}
+      />
+      <PhysicsBody
+        aria-hidden="true"
+        shape="polygon"
+        size={118}
+        className="bg-contain bg-center bg-no-repeat"
+        style={{
+          backgroundImage:
+            "url('/assets/physics-scence/OSS%20Sticker%20Turborepo.svg')",
+        }}
+      />
+    </PhysicsScene>
+  );
+}
+`,
+      imports: `import {
+  PhysicsBody,
+  PhysicsScene,
+} from "@/components/ui/physics-scene/physics-scene";`,
+      anatomy: `export default function PhysicsSceneDemo() {
+  return (
+    <PhysicsScene className="h-96 w-full" gravity={{ x: 0, y: 0.72 }}>
+      <PhysicsBody
+        aria-hidden="true"
+        shape="circle"
+        size={110}
+        className="bg-contain bg-center bg-no-repeat"
+        style={{
+          backgroundImage:
+            "url('/assets/physics-scence/OSS%20Sticker%20Next%20Dark.svg')",
+        }}
+      />
+      <PhysicsBody
+        aria-hidden="true"
+        shape="circle"
+        size={114}
+        className="bg-contain bg-center bg-no-repeat"
+        style={{
+          backgroundImage:
+            "url('/assets/physics-scence/OSS%20Sticker%20Nitro.svg')",
+        }}
+      />
+      <PhysicsBody
+        aria-hidden="true"
+        shape="rectangle"
+        width={138}
+        height={100}
+        className="bg-contain bg-center bg-no-repeat"
+        style={{
+          backgroundImage:
+            "url('/assets/physics-scence/OSS%20Sticker%20Nuxt.svg')",
+        }}
+      />
+      <PhysicsBody
+        aria-hidden="true"
+        shape="rectangle"
+        width={93}
+        height={112}
+        className="bg-contain bg-center bg-no-repeat"
+        style={{
+          backgroundImage:
+            "url('/assets/physics-scence/OSS%20Sticker%20Svelte.svg')",
+        }}
+      />
+      <PhysicsBody
+        aria-hidden="true"
+        shape="polygon"
+        size={118}
+        className="bg-contain bg-center bg-no-repeat"
+        style={{
+          backgroundImage:
+            "url('/assets/physics-scence/OSS%20Sticker%20Turborepo.svg')",
+        }}
+      />
+    </PhysicsScene>
+  );
 }`,
     }
   ],
@@ -9088,14 +9382,50 @@ import {
   SiPython,
   SiTypescript,
 } from "@icons-pack/react-simple-icons";
-import { codeToHtml, type ShikiTransformer } from "shiki";
 import { Check, Copy, Terminal } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { codeToHtml, type ShikiTransformer } from "shiki";
 import { cn } from "@/lib/sona-utils";
+import {
+  AnimatedDropdown,
+  AnimatedDropdownContent,
+  AnimatedDropdownItem,
+  AnimatedDropdownTrigger,
+  AnimatedDropdownTriggerIndicator,
+} from "../animated-dropdown/animated-dropdown";
+
+export interface CodeBlockFile {
+  /** Stable identifier for selecting this file. */
+  id: string;
+  /** Visible label used in the file selector. */
+  label: string;
+  /** Source code rendered when this file is active. */
+  code: string;
+  /** Language identifier used for syntax highlighting. */
+  language?: string;
+  /** Filename shown when this is the only file. */
+  filename?: string;
+  /** Shows a numbered gutter for this file. */
+  showLineNumbers?: boolean;
+  /** Lines to emphasize for this file. */
+  highlightLines?: number[] | string;
+  /** Styles added and removed lines for this file. */
+  showDiff?: boolean;
+  /** Lines to keep visually focused for this file. */
+  focusLines?: number[] | string;
+}
 
 export interface CodeBlockProps {
-  /** Source code to render. */
-  code: string;
+  /** Source code to render when files is not provided. @default "" */
+  code?: string;
+  /** Optional files that add a header selector when more than one is provided. @default undefined */
+  files?: CodeBlockFile[];
+  /** Controlled active file identifier. @default undefined */
+  value?: string;
+  /** Initially active file identifier when uncontrolled. @default first file */
+  defaultValue?: string;
+  /** Called when the active file changes. @default undefined */
+  onValueChange?: (value: string) => void;
   /** Language identifier used for syntax highlighting. @default "tsx" */
   language?: string;
   /** Optional filename shown in the header. @default undefined */
@@ -9150,25 +9480,70 @@ function createLineTransformers(
       name: "code-block-lines",
       preprocess(source) {
         return options.showDiff
-          ? source.split("\n").map((line) => line.replace(/^[-+ ]/, "")).join("\n")
+          ? source
+              .split("\n")
+              .map((line) => line.replace(/^[-+ ]/, ""))
+              .join("\n")
           : source;
       },
       line(node, lineNumber) {
         node.properties["data-line-number"] = String(lineNumber);
-        if (highlighted.has(lineNumber)) node.properties["data-highlighted"] = "true";
+        if (highlighted.has(lineNumber))
+          node.properties["data-highlighted"] = "true";
         if (focused.has(lineNumber)) node.properties["data-focused"] = "true";
         if (options.showDiff) {
           const original = originalLines[lineNumber - 1] ?? "";
           if (original.startsWith("+")) node.properties["data-diff"] = "added";
-          if (original.startsWith("-")) node.properties["data-diff"] = "removed";
+          if (original.startsWith("-"))
+            node.properties["data-diff"] = "removed";
         }
       },
     },
   ];
 }
 
+function escapeHtml(value: string) {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+function createPlainCodeHtml(
+  code: string,
+  options: Pick<CodeBlockProps, "highlightLines" | "focusLines" | "showDiff">,
+) {
+  const highlighted = parseLines(options.highlightLines);
+  const focused = parseLines(options.focusLines);
+
+  return code
+    .split("\n")
+    .map((line, index) => {
+      const lineNumber = index + 1;
+      const source = options.showDiff ? line.replace(/^[-+ ]/, "") : line;
+      const attributes = [
+        \`data-line-number="\${lineNumber}"\`,
+        highlighted.has(lineNumber) ? 'data-highlighted="true"' : "",
+        focused.has(lineNumber) ? 'data-focused="true"' : "",
+        options.showDiff && line.startsWith("+") ? 'data-diff="added"' : "",
+        options.showDiff && line.startsWith("-") ? 'data-diff="removed"' : "",
+      ]
+        .filter(Boolean)
+        .join(" ");
+
+      return \`<span class="line" \${attributes}>\${escapeHtml(source) || " "}</span>\`;
+    })
+    .join("\n");
+}
+
 export default function CodeBlock({
-  code,
+  code = "",
+  files,
+  value,
+  defaultValue,
+  onValueChange,
   language = "tsx",
   filename,
   showLineNumbers = false,
@@ -9178,52 +9553,176 @@ export default function CodeBlock({
   className,
 }: CodeBlockProps) {
   const [copied, setCopied] = useState(false);
-  const emphasized = parseLines(highlightLines);
-  const focused = parseLines(focusLines);
-  const lines = useMemo(() => code.split("\n"), [code]);
+  const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue);
+  const copyResetTimeout = useRef<number | undefined>(undefined);
+  const fileSelectorLabelId = useId();
+  const selectedFile =
+    files?.find((file) => file.id === (value ?? uncontrolledValue)) ??
+    files?.[0];
+  const hasFileSelector = (files?.length ?? 0) > 1;
+  const activeCode = selectedFile?.code ?? code;
+  const activeLanguage = selectedFile?.language ?? language;
+  const activeFilename = selectedFile?.filename ?? filename;
+  const activeShowLineNumbers =
+    selectedFile?.showLineNumbers ?? showLineNumbers;
+  const activeHighlightLines = selectedFile?.highlightLines ?? highlightLines;
+  const activeShowDiff = selectedFile?.showDiff ?? showDiff;
+  const activeFocusLines = selectedFile?.focusLines ?? focusLines;
+  const lines = useMemo(() => activeCode.split("\n"), [activeCode]);
   const source = useMemo(() => {
-    const source = showDiff
+    const source = activeShowDiff
       ? lines.map((line) => line.replace(/^[-+ ]/, "")).join("\n")
-      : code;
+      : activeCode;
     return source;
-  }, [code, lines, showDiff]);
-  const [html, setHtml] = useState("");
+  }, [activeCode, activeShowDiff, lines]);
+  const [html, setHtml] = useState(() =>
+    createPlainCodeHtml(activeCode, {
+      highlightLines: activeHighlightLines,
+      focusLines: activeFocusLines,
+      showDiff: activeShowDiff,
+    }),
+  );
+
   useEffect(() => {
     let active = true;
-    void codeToHtml(source, { lang: language, themes: { light: "github-light", dark: "github-dark" }, defaultColor: "light-dark()", transformers: createLineTransformers(code, { highlightLines, focusLines, showDiff }) }).then((result) => {
-      if (active) setHtml(result.replace(/^<pre[^>]*><code>/, "").replace(/<\/code><\/pre>\$/, ""));
-    });
-    return () => { active = false; };
-  }, [code, focusLines, highlightLines, language, showDiff, source]);
+    setHtml(
+      createPlainCodeHtml(activeCode, {
+        highlightLines: activeHighlightLines,
+        focusLines: activeFocusLines,
+        showDiff: activeShowDiff,
+      }),
+    );
+
+    void codeToHtml(source, {
+      lang: activeLanguage,
+      themes: { light: "github-light", dark: "github-dark" },
+      defaultColor: "light-dark()",
+      transformers: createLineTransformers(activeCode, {
+        highlightLines: activeHighlightLines,
+        focusLines: activeFocusLines,
+        showDiff: activeShowDiff,
+      }),
+    })
+      .then((result) => {
+        if (active) {
+          setHtml(
+            result
+              .replace(/^<pre[^>]*><code[^>]*>/, "")
+              .replace(/<\/code><\/pre>\$/, ""),
+          );
+        }
+      })
+      .catch(() => undefined);
+
+    return () => {
+      active = false;
+    };
+  }, [
+    activeCode,
+    activeFocusLines,
+    activeHighlightLines,
+    activeLanguage,
+    activeShowDiff,
+    source,
+  ]);
+
+  useEffect(
+    () => () => {
+      if (copyResetTimeout.current)
+        window.clearTimeout(copyResetTimeout.current);
+    },
+    [],
+  );
 
   async function copyCode() {
-    await navigator.clipboard.writeText(
-      showDiff
-        ? lines.map((line) => line.replace(/^[-+ ]/, "")).join("\n")
-        : code,
-    );
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1400);
+    try {
+      await navigator.clipboard.writeText(
+        activeShowDiff
+          ? lines.map((line) => line.replace(/^[-+ ]/, "")).join("\n")
+          : activeCode,
+      );
+      setCopied(true);
+      if (copyResetTimeout.current) {
+        window.clearTimeout(copyResetTimeout.current);
+      }
+      copyResetTimeout.current = window.setTimeout(
+        () => setCopied(false),
+        1400,
+      );
+    } catch {
+      setCopied(false);
+    }
+  }
+
+  function selectFile(nextValue: string) {
+    if (value === undefined) setUncontrolledValue(nextValue);
+    setCopied(false);
+    onValueChange?.(nextValue);
   }
 
   return (
     <div
       className={cn(
-        "relative w-full overflow-hidden rounded-xl border border-border/60 bg-card",
+        "group relative w-full max-w-full rounded-xl border border-border/60 bg-muted p-1 pt-0",
         className,
       )}
     >
-      {(filename || language) && (
-        <div className="flex h-11 items-center justify-between border-b border-border/60 px-4 text-xs text-muted-foreground">
-          <span className="flex items-center gap-2">
-            {languageIcon(language)}
-            {filename ?? language}
-          </span>
+      {(activeFilename || activeLanguage || hasFileSelector) && (
+        <div className="flex h-11 items-center justify-between gap-3 px-3 text-xs text-muted-foreground">
+          {hasFileSelector && selectedFile ? (
+            <AnimatedDropdown modal={false}>
+              <span id={fileSelectorLabelId} className="sr-only">
+                Select source file
+              </span>
+              <AnimatedDropdownTrigger
+                aria-labelledby={fileSelectorLabelId}
+                className="h-7 max-w-48 bg-transparent px-1.5 py-1 text-xs text-foreground hover:bg-accent data-[popup-open]:bg-accent"
+              >
+                {languageIcon(activeLanguage)}
+                <span className="truncate">{selectedFile.label}</span>
+                <AnimatedDropdownTriggerIndicator className="size-3.5 text-muted-foreground" />
+              </AnimatedDropdownTrigger>
+              <AnimatedDropdownContent
+                align="start"
+                sideOffset={4}
+                className="min-w-[var(--anchor-width)]"
+              >
+                {files?.map((file) => {
+                  const isSelected = file.id === selectedFile.id;
+
+                  return (
+                    <AnimatedDropdownItem
+                      key={file.id}
+                      className={cn(isSelected && "bg-accent")}
+                      onClick={() => selectFile(file.id)}
+                    >
+                      <span className="flex min-w-0 items-center gap-2">
+                        {languageIcon(file.language ?? language)}
+                        <span className="truncate">{file.label}</span>
+                        {isSelected && (
+                          <Check
+                            aria-hidden="true"
+                            className="ml-auto size-3.5 text-muted-foreground"
+                          />
+                        )}
+                      </span>
+                    </AnimatedDropdownItem>
+                  );
+                })}
+              </AnimatedDropdownContent>
+            </AnimatedDropdown>
+          ) : (
+            <span className="flex items-center gap-2">
+              {languageIcon(activeLanguage)}
+              {activeFilename ?? selectedFile?.label ?? activeLanguage}
+            </span>
+          )}
           <button
             type="button"
             onClick={copyCode}
-            className="rounded-md p-1.5 hover:bg-accent"
-            aria-label="Copy code"
+            className="grid size-7 shrink-0 place-items-center rounded-md text-muted-foreground transition-[background-color,color,transform] duration-150 ease-out hover:bg-accent hover:text-foreground hover:cursor-pointer active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+            aria-label={copied ? "Code copied" : "Copy code"}
+            title={copied ? "Copied" : "Copy code"}
           >
             {copied ? (
               <Check className="size-4" />
@@ -9233,22 +9732,25 @@ export default function CodeBlock({
           </button>
         </div>
       )}
-      <div className="overflow-x-auto p-4 text-[.8125rem] leading-normal">
+      <div className="max-h-96 overflow-auto rounded-lg border border-border/60 bg-card">
         <div
           className={cn(
-            "flex min-w-max",
-            focusLines && "[&_.line:not([data-focused])]:opacity-45",
+            "flex min-w-max py-3 text-[.8125rem] leading-6",
+            activeFocusLines &&
+              "[&_.line:not([data-focused])]:opacity-50 [&_.line:not([data-focused])]:blur-[1px]",
           )}
         >
-          {showLineNumbers && (
-            <div className="mr-4 select-none text-right text-muted-foreground">
-              {lines.map((_, i) => (
-                <div key={i}>{i + 1}</div>
-              ))}
+          {activeShowLineNumbers && (
+            <div className="mr-3 select-none border-border/50 border-r px-2 text-right text-muted-foreground tabular-nums">
+              {lines.map((_, index) => {
+                const lineNumber = index + 1;
+                return <div key={lineNumber}>{lineNumber}</div>;
+              })}
             </div>
           )}
           <div
-            className="th-code-content block w-full whitespace-pre [&_.line]:inline-block [&_.line]:w-full [&_.line]:min-w-full [&_.th-line]:inline-block [&_.th-line]:w-full [&_.th-line]:min-w-full [&_.line[data-highlighted]]:bg-primary/10 [&_.line[data-diff=added]]:bg-green-500/10 [&_.line[data-diff=removed]]:bg-red-500/10 [&_.line[data-focused]]:font-medium"
+            className="th-code-content block w-full whitespace-pre [&_.line]:inline-block [&_.line]:w-full [&_.line]:min-w-full [&_.th-line]:inline-block [&_.th-line]:w-full [&_.th-line]:min-w-full [&_.line]:px-3 [&_.line]:pr-8 [&_.line[data-highlighted=true]]:border-primary/50 [&_.line[data-highlighted=true]]:border-l-2 [&_.line[data-highlighted=true]]:bg-primary/10 [&_.line[data-highlighted=true]]:pl-[calc(0.75rem-2px)] [&_.line[data-diff=added]]:border-green-500/70 [&_.line[data-diff=added]]:border-l-2 [&_.line[data-diff=added]]:bg-green-500/10 [&_.line[data-diff=added]]:pl-[calc(0.75rem-2px)] [&_.line[data-diff=removed]]:border-red-500/70 [&_.line[data-diff=removed]]:border-l-2 [&_.line[data-diff=removed]]:bg-red-500/10 [&_.line[data-diff=removed]]:pl-[calc(0.75rem-2px)] [&_.line[data-focused=true]]:font-medium"
+            // biome-ignore lint/security/noDangerouslySetInnerHtml: Shiki emits escaped syntax markup and the plain fallback escapes raw code.
             dangerouslySetInnerHTML={{ __html: html }}
           />
         </div>
@@ -16438,6 +16940,561 @@ export default function AssignmentCluster({
       target: "components/sonaui/assignment-cluster/assignment-cluster.tsx"
     }
   ],
+  "physics-scene": [
+    {
+      type: "registry:ui",
+      content: `"use client";
+
+import Matter from "matter-js";
+import {
+  type HTMLAttributes,
+  type ReactNode,
+  type PointerEvent as ReactPointerEvent,
+  useEffect,
+  useRef,
+} from "react";
+
+import { cn } from "@/lib/sona-utils";
+
+type Point = { x: number; y: number };
+type Shape = "circle" | "rectangle" | "polygon";
+
+type PhysicsBodyRecord = {
+  body: Matter.Body;
+  element: HTMLDivElement;
+};
+
+type ActiveDrag = {
+  body: Matter.Body;
+  element: HTMLDivElement;
+  offset: Point;
+  pointerId: number;
+  origin: Point;
+  previous: Point;
+  previousTime: number;
+  moved: boolean;
+};
+
+const WALL_THICKNESS = 96;
+const DRAG_THRESHOLD = 4;
+
+function clamp(value: number, minimum: number, maximum: number) {
+  return Math.min(Math.max(value, minimum), maximum);
+}
+
+/**
+ * A bounded Matter.js simulation surface that lets predefined shape bodies fall,
+ * collide, and respond directly to pointer dragging.
+ */
+export interface PhysicsSceneProps
+  extends Omit<HTMLAttributes<HTMLElement>, "children"> {
+  /** PhysicsBody elements that supply visual content and collision geometry. */
+  children: ReactNode;
+  /** The horizontal and vertical gravity applied to every dynamic body. @default { x: 0, y: 0.8 } */
+  gravity?: Point;
+  /** Default surface friction for bodies that do not set their own friction. @default 0.08 */
+  friction?: number;
+  /** Default collision bounce for bodies that do not set their own restitution. @default 0.32 */
+  restitution?: number;
+  /** Multiplies velocity after a collision. Use 1 for natural Matter.js impact response. @default 1 */
+  collisionForce?: number;
+  /** Pauses the simulation without changing the bodies' current positions. @default false */
+  paused?: boolean;
+  /** Enables direct pointer dragging for non-interactive shape content. @default true */
+  enableDrag?: boolean;
+  /** Allows bodies to rotate from collision and drag momentum. @default true */
+  allowRotation?: boolean;
+  /** Recreates the scene when this value changes. @default undefined */
+  resetKey?: React.Key;
+  /** Accessible label for the simulation region. @default "Physics scene" */
+  ariaLabel?: string;
+}
+
+type SharedPhysicsBodyProps = Omit<
+  HTMLAttributes<HTMLDivElement>,
+  "children"
+> & {
+  /** Optional content displayed inside the physical body. @default undefined */
+  children?: ReactNode;
+  /** Initial body center in pixels, relative to the scene. Omit for a loose falling pile. @default undefined */
+  position?: Point;
+  /** Surface friction for this body. @default undefined */
+  friction?: number;
+  /** Collision bounce for this body. @default undefined */
+  restitution?: number;
+  /** Makes the body immovable. @default false */
+  static?: boolean;
+};
+
+/** A configurable visual body with circle, rectangle, or polygon collision geometry. */
+export interface PhysicsBodyProps extends SharedPhysicsBodyProps {
+  /** Collision geometry used by Matter.js. */
+  shape: Shape;
+  /** Equal width and height in pixels for circle and polygon bodies. @default 96 */
+  size?: number;
+  /** Width of a rectangle body in pixels. @default 152 */
+  width?: number;
+  /** Height of a rectangle body in pixels. @default 96 */
+  height?: number;
+  /** Number of equal sides in the polygon. @default 6 */
+  sides?: number;
+}
+
+/** A round convenience wrapper around PhysicsBody. */
+export interface PhysicsCircleProps extends SharedPhysicsBodyProps {
+  /** Diameter of the circle in pixels. @default 96 */
+  size?: number;
+}
+
+/** A rectangular convenience wrapper around PhysicsBody. */
+export interface PhysicsRectangleProps extends SharedPhysicsBodyProps {
+  /** Width of the rectangle in pixels. @default 152 */
+  width?: number;
+  /** Height of the rectangle in pixels. @default 96 */
+  height?: number;
+}
+
+/** A regular polygon convenience wrapper around PhysicsBody. */
+export interface PhysicsPolygonProps extends SharedPhysicsBodyProps {
+  /** Diameter of the polygon in pixels. @default 104 */
+  size?: number;
+  /** Number of equal sides in the polygon. @default 6 */
+  sides?: number;
+}
+
+function numberAttribute(value: number | undefined) {
+  return value === undefined ? undefined : String(value);
+}
+
+export function PhysicsBody({
+  children,
+  className,
+  shape,
+  size,
+  width: widthProp,
+  height: heightProp,
+  sides,
+  position,
+  friction,
+  restitution,
+  static: isStatic = false,
+  style,
+  ...props
+}: PhysicsBodyProps) {
+  const width = widthProp ?? (shape === "rectangle" ? 152 : (size ?? 96));
+  const height = heightProp ?? (shape === "rectangle" ? 96 : (size ?? 96));
+
+  return (
+    <div
+      {...props}
+      data-physics-body
+      data-physics-friction={numberAttribute(friction)}
+      data-physics-height={height}
+      data-physics-position-x={numberAttribute(position?.x)}
+      data-physics-position-y={numberAttribute(position?.y)}
+      data-physics-restitution={numberAttribute(restitution)}
+      data-physics-shape={shape}
+      data-physics-sides={numberAttribute(sides)}
+      data-physics-static={isStatic || undefined}
+      data-physics-width={width}
+      className={cn(
+        "absolute top-0 left-0 grid touch-none place-items-center select-none opacity-0 will-change-transform",
+        className,
+      )}
+      style={{ ...style, height, width }}
+    >
+      {children}
+    </div>
+  );
+}
+
+export function PhysicsCircle({ size = 96, ...props }: PhysicsCircleProps) {
+  return <PhysicsBody {...props} shape="circle" size={size} />;
+}
+
+export function PhysicsRectangle({
+  width = 152,
+  height = 96,
+  ...props
+}: PhysicsRectangleProps) {
+  return (
+    <PhysicsBody {...props} shape="rectangle" width={width} height={height} />
+  );
+}
+
+export function PhysicsPolygon({
+  size = 104,
+  sides = 6,
+  ...props
+}: PhysicsPolygonProps) {
+  return (
+    <PhysicsBody
+      {...props}
+      shape="polygon"
+      size={size}
+      sides={Math.max(3, Math.round(sides))}
+    />
+  );
+}
+
+function pointFromEvent(element: HTMLElement, event: ReactPointerEvent) {
+  const rect = element.getBoundingClientRect();
+  return { x: event.clientX - rect.left, y: event.clientY - rect.top };
+}
+
+function positionElement(record: PhysicsBodyRecord) {
+  const { body, element } = record;
+  const width = Number(element.dataset.physicsWidth);
+  const height = Number(element.dataset.physicsHeight);
+  element.style.opacity = "1";
+  element.style.transform = \`translate3d(\${body.position.x - width / 2}px, \${body.position.y - height / 2}px, 0) rotate(\${body.angle}rad)\`;
+}
+
+function positionStaticElements(root: HTMLElement) {
+  const elements = Array.from(
+    root.querySelectorAll<HTMLDivElement>("[data-physics-body]"),
+  );
+  const rect = root.getBoundingClientRect();
+  const columns = Math.max(1, Math.floor(rect.width / 144));
+
+  for (const [index, element] of elements.entries()) {
+    const width = Number(element.dataset.physicsWidth);
+    const height = Number(element.dataset.physicsHeight);
+    const column = index % columns;
+    const row = Math.floor(index / columns);
+    const x = Math.max(16, (rect.width - columns * width) / 2) + column * width;
+    const y = 24 + row * (height + 18);
+    element.style.opacity = "1";
+    element.style.transform = \`translate3d(\${x}px, \${y}px, 0)\`;
+  }
+}
+
+function PhysicsScene({
+  children,
+  className,
+  gravity = { x: 0, y: 0.8 },
+  friction = 0.08,
+  restitution = 0.32,
+  collisionForce = 1,
+  paused = false,
+  enableDrag = true,
+  allowRotation = true,
+  resetKey,
+  ariaLabel = "Physics scene",
+  onPointerDown,
+  onPointerMove,
+  onPointerUp,
+  onPointerCancel,
+  onClickCapture,
+  ...props
+}: PhysicsSceneProps) {
+  const rootRef = useRef<HTMLElement>(null);
+  const recordsRef = useRef(new Map<HTMLDivElement, PhysicsBodyRecord>());
+  const pausedRef = useRef(paused);
+  const dragEnabledRef = useRef(enableDrag);
+  const activeDragRef = useRef<ActiveDrag | null>(null);
+  const suppressClickRef = useRef(false);
+
+  pausedRef.current = paused;
+  dragEnabledRef.current = enableDrag;
+
+  useEffect(() => {
+    void resetKey;
+    const root = rootRef.current;
+    if (!root) return;
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (reducedMotion) {
+      positionStaticElements(root);
+      return;
+    }
+
+    const sceneRect = root.getBoundingClientRect();
+    if (sceneRect.width === 0 || sceneRect.height === 0) return;
+
+    const engine = Matter.Engine.create({
+      gravity: { x: gravity.x, y: gravity.y },
+    });
+    const impactMultiplier = clamp(collisionForce, 0, 1.75);
+    const records = recordsRef.current;
+    records.clear();
+
+    const createWalls = (width: number, height: number) => [
+      Matter.Bodies.rectangle(
+        width / 2,
+        -WALL_THICKNESS / 2,
+        width + WALL_THICKNESS * 2,
+        WALL_THICKNESS,
+        {
+          isStatic: true,
+        },
+      ),
+      Matter.Bodies.rectangle(
+        width / 2,
+        height + WALL_THICKNESS / 2,
+        width + WALL_THICKNESS * 2,
+        WALL_THICKNESS,
+        {
+          isStatic: true,
+        },
+      ),
+      Matter.Bodies.rectangle(
+        -WALL_THICKNESS / 2,
+        height / 2,
+        WALL_THICKNESS,
+        height + WALL_THICKNESS * 2,
+        {
+          isStatic: true,
+        },
+      ),
+      Matter.Bodies.rectangle(
+        width + WALL_THICKNESS / 2,
+        height / 2,
+        WALL_THICKNESS,
+        height + WALL_THICKNESS * 2,
+        {
+          isStatic: true,
+        },
+      ),
+    ];
+
+    let walls = createWalls(sceneRect.width, sceneRect.height);
+    Matter.Composite.add(engine.world, walls);
+
+    const elements = Array.from(
+      root.querySelectorAll<HTMLDivElement>("[data-physics-body]"),
+    );
+    const bodies = elements.map((element, index) => {
+      const width = Number(element.dataset.physicsWidth);
+      const height = Number(element.dataset.physicsHeight);
+      const positionX = Number(element.dataset.physicsPositionX);
+      const positionY = Number(element.dataset.physicsPositionY);
+      const bodyFriction = element.dataset.physicsFriction;
+      const bodyRestitution = element.dataset.physicsRestitution;
+      const x = Number.isFinite(positionX)
+        ? positionX
+        : clamp(
+            sceneRect.width * (0.16 + ((index * 0.237) % 0.68)),
+            width / 2 + 16,
+            sceneRect.width - width / 2 - 16,
+          );
+      const y = Number.isFinite(positionY)
+        ? positionY
+        : Math.min(
+            sceneRect.height - height / 2 - 16,
+            height / 2 + 24 + index * (height * 0.35),
+          );
+      const options = {
+        friction: bodyFriction === undefined ? friction : Number(bodyFriction),
+        restitution:
+          bodyRestitution === undefined ? restitution : Number(bodyRestitution),
+        isStatic: element.dataset.physicsStatic === "true",
+      };
+      const shape = element.dataset.physicsShape as Shape;
+      const body =
+        shape === "circle"
+          ? Matter.Bodies.circle(x, y, width / 2, options)
+          : shape === "polygon"
+            ? Matter.Bodies.polygon(
+                x,
+                y,
+                Number(element.dataset.physicsSides) || 6,
+                Math.min(width, height) / 2,
+                options,
+              )
+            : Matter.Bodies.rectangle(x, y, width, height, options);
+
+      if (!allowRotation) Matter.Body.setInertia(body, Infinity);
+      const record = { body, element };
+      records.set(element, record);
+      positionElement(record);
+      return body;
+    });
+
+    Matter.Composite.add(engine.world, bodies);
+
+    const amplifyCollision = (event: Matter.IEventCollision<Matter.Engine>) => {
+      if (impactMultiplier === 1) return;
+      for (const pair of event.pairs) {
+        for (const body of [pair.bodyA, pair.bodyB]) {
+          if (!body.isStatic) {
+            Matter.Body.setVelocity(body, {
+              x: body.velocity.x * impactMultiplier,
+              y: body.velocity.y * impactMultiplier,
+            });
+          }
+        }
+      }
+    };
+    Matter.Events.on(engine, "collisionStart", amplifyCollision);
+
+    let frameId = 0;
+    let previousTime = performance.now();
+    const tick = (now: number) => {
+      if (!pausedRef.current && !document.hidden) {
+        Matter.Engine.update(engine, Math.min(now - previousTime, 1000 / 30));
+        for (const record of records.values()) positionElement(record);
+      }
+      previousTime = now;
+      frameId = requestAnimationFrame(tick);
+    };
+    frameId = requestAnimationFrame(tick);
+
+    const resizeObserver = new ResizeObserver(([entry]) => {
+      if (!entry) return;
+      const { width, height } = entry.contentRect;
+      Matter.Composite.remove(engine.world, walls);
+      walls = createWalls(width, height);
+      Matter.Composite.add(engine.world, walls);
+    });
+    resizeObserver.observe(root);
+
+    return () => {
+      cancelAnimationFrame(frameId);
+      resizeObserver.disconnect();
+      Matter.Events.off(engine, "collisionStart", amplifyCollision);
+      records.clear();
+      Matter.Engine.clear(engine);
+    };
+  }, [
+    allowRotation,
+    collisionForce,
+    friction,
+    gravity.x,
+    gravity.y,
+    resetKey,
+    restitution,
+  ]);
+
+  const finishDrag = (event: ReactPointerEvent<HTMLElement>) => {
+    const activeDrag = activeDragRef.current;
+    if (!activeDrag || activeDrag.pointerId !== event.pointerId) return;
+    const root = rootRef.current;
+    if (root?.hasPointerCapture(event.pointerId)) {
+      root.releasePointerCapture(event.pointerId);
+    }
+    if (activeDrag.moved) suppressClickRef.current = true;
+    activeDragRef.current = null;
+  };
+
+  return (
+    <section
+      {...props}
+      ref={rootRef}
+      aria-label={ariaLabel}
+      className={cn(
+        "relative isolate min-h-64 overflow-hidden rounded-3xl border border-border bg-secondary/40",
+        className,
+      )}
+      onClickCapture={(event) => {
+        if (suppressClickRef.current) {
+          event.preventDefault();
+          event.stopPropagation();
+          suppressClickRef.current = false;
+        }
+        onClickCapture?.(event);
+      }}
+      onPointerCancel={(event) => {
+        finishDrag(event);
+        onPointerCancel?.(event);
+      }}
+      onPointerDown={(event) => {
+        const target = event.target as HTMLElement;
+        const element = target.closest<HTMLDivElement>("[data-physics-body]");
+        const record = element ? recordsRef.current.get(element) : undefined;
+        const isInteractive = target.closest(
+          "a, button, input, select, textarea, [contenteditable='true']",
+        );
+
+        if (
+          event.button === 0 &&
+          dragEnabledRef.current &&
+          record &&
+          !record.body.isStatic &&
+          !isInteractive
+        ) {
+          const point = pointFromEvent(event.currentTarget, event);
+          event.currentTarget.setPointerCapture(event.pointerId);
+          activeDragRef.current = {
+            body: record.body,
+            element: record.element,
+            offset: {
+              x: point.x - record.body.position.x,
+              y: point.y - record.body.position.y,
+            },
+            pointerId: event.pointerId,
+            origin: point,
+            previous: point,
+            previousTime: event.timeStamp,
+            moved: false,
+          };
+        }
+        onPointerDown?.(event);
+      }}
+      onPointerMove={(event) => {
+        const activeDrag = activeDragRef.current;
+        if (activeDrag?.pointerId === event.pointerId) {
+          const point = pointFromEvent(event.currentTarget, event);
+          const distance = Math.hypot(
+            point.x - activeDrag.origin.x,
+            point.y - activeDrag.origin.y,
+          );
+          if (distance > DRAG_THRESHOLD) activeDrag.moved = true;
+
+          if (activeDrag.moved) {
+            event.preventDefault();
+            const elapsed = Math.max(
+              1,
+              event.timeStamp - activeDrag.previousTime,
+            );
+            const width = Number(activeDrag.element.dataset.physicsWidth);
+            const height = Number(activeDrag.element.dataset.physicsHeight);
+            const sceneRect = event.currentTarget.getBoundingClientRect();
+            Matter.Body.setPosition(activeDrag.body, {
+              x: clamp(
+                point.x - activeDrag.offset.x,
+                width / 2,
+                sceneRect.width - width / 2,
+              ),
+              y: clamp(
+                point.y - activeDrag.offset.y,
+                height / 2,
+                sceneRect.height - height / 2,
+              ),
+            });
+            Matter.Body.setVelocity(activeDrag.body, {
+              x: ((point.x - activeDrag.previous.x) / elapsed) * 16.67,
+              y: ((point.y - activeDrag.previous.y) / elapsed) * 16.67,
+            });
+            activeDrag.previous = point;
+            activeDrag.previousTime = event.timeStamp;
+            positionElement({
+              body: activeDrag.body,
+              element: activeDrag.element,
+            });
+          }
+        }
+        onPointerMove?.(event);
+      }}
+      onPointerUp={(event) => {
+        finishDrag(event);
+        onPointerUp?.(event);
+      }}
+    >
+      {children}
+    </section>
+  );
+}
+
+export { PhysicsScene };
+export default PhysicsScene;
+`,
+      path: "physics-scene/physics-scene.tsx",
+      target: "components/sonaui/physics-scene/physics-scene.tsx"
+    }
+  ],
   "command-palette-preview": [
     {
       type: "registry:ui",
@@ -17685,7 +18742,7 @@ export default function FluidSlider({
                 />
               }
               className={cn(
-                "w-full! absolute inset-0 origin-left rounded-(--fluid-slider-border-radius) bg-(--fluid-slider-surface) shadow-[inset_0_1px_0_color-mix(in_oklab,var(--background)_55%,transparent),0_1px_2px_color-mix(in_oklab,var(--foreground)_5%,transparent)] transition-[filter,background-color] duration-150 rtl:origin-right",
+                "w-full! h-full! absolute inset-0 origin-left rounded-(--fluid-slider-border-radius) bg-(--fluid-slider-surface) shadow-[inset_0_1px_0_color-mix(in_oklab,var(--background)_55%,transparent),0_1px_2px_color-mix(in_oklab,var(--foreground)_5%,transparent)] transition-[filter,background-color] duration-150 rtl:origin-right",
                 surfaceClassName,
               )}
               style={{ insetInlineStart: 0, insetInlineEnd: 0 }}
@@ -18037,12 +19094,13 @@ export default function AnimatedSwitch({
             // browsers that suppress that click after movement.
             suppressClickRef.current = true;
 
-            if (nextChecked !== resolvedChecked) {
+            if (!error && nextChecked !== resolvedChecked) {
               setVisualChecked(nextChecked);
               onCheckedChange?.(nextChecked);
             }
 
-            if (nextChecked === resolvedChecked) {
+            if (error || nextChecked === resolvedChecked) {
+              if (error) playBlockedFeedback();
               thumbAnimationRef.current?.stop();
               if (shouldReduceMotion) {
                 thumbX.set(restingX);
@@ -22669,6 +23727,22 @@ export const componentMetadata = {
       "motion"
     ]
   },
+  "physics-scene": {
+    "name": "physics-scene",
+    "type": "registry:ui",
+    "title": "Physics Scene",
+    "description": "A bounded Matter.js scene where predefined React shape bodies fall, collide, and respond to direct dragging.",
+    "files": [
+      {
+        "path": "registry/sonaui/physics-scene/physics-scene.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "dependencies": [
+      "matter-js",
+      "@types/matter-js"
+    ]
+  },
   "spotlight-card": {
     "name": "spotlight-card",
     "type": "registry:ui",
@@ -22699,6 +23773,9 @@ export const componentMetadata = {
       "shiki",
       "lucide-react",
       "@icons-pack/react-simple-icons"
+    ],
+    "registryDependencies": [
+      "@sona-ui/animated-dropdown"
     ]
   },
   "hold-to-delete-button": {

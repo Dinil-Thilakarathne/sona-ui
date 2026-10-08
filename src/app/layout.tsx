@@ -6,6 +6,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import FeaturedBar from "@/components/common/featured-bar";
 import { ThemeProvider } from "@/components/common/theme-provider";
 import { TracwellProvider } from "@/components/common/tracwell-provider";
@@ -73,10 +74,6 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <script
-          // biome-ignore lint/security/noDangerouslySetInnerHtml: static theme bootstrap script
-          dangerouslySetInnerHTML={{ __html: themeInitializationScript }}
-        />
-        <script
           type="application/ld+json"
           // biome-ignore lint/security/noDangerouslySetInnerHtml: serialized static site metadata
           dangerouslySetInnerHTML={{ __html: structuredDataJson }}
@@ -85,6 +82,9 @@ export default function RootLayout({
       <body
         className={`${geistMono.variable} ${geistSans.variable} ${clashDisplay.variable} ${HelveticaNeue.variable} bg-background text-foreground antialiased relative`}
       >
+        <Script id="theme-initialization" strategy="beforeInteractive">
+          {themeInitializationScript}
+        </Script>
         <TracwellProvider>
           <ThemeProvider>
             {FEATURE_FLAG && <FeaturedBar />}

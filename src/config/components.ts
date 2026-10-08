@@ -162,6 +162,13 @@ export const componentNavigationLinks: ComponentItemsPropsType[] = [
     href: "/docs/magnetic-button",
     type: "Motion",
   },
+  {
+    name: "Physics Scene",
+    slug: "physics-scene",
+    href: "/docs/physics-scene",
+    type: "Motion",
+    tag: "new",
+  },
   // {
   //   name: "Link Preview",
   //   slug: "link-preview",
