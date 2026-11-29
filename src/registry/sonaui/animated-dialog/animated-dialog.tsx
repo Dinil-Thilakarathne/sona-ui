@@ -204,7 +204,7 @@ export function AnimatedDialogContent({
                         : motionTransition.enter
                     }
                     className={cn(
-                      "w-full max-w-md overflow-hidden rounded-2xl p-6",
+                      "max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl p-6",
                       "bg-popover text-popover-foreground shadow-2xl",
                       "border border-border/80",
                       className,
