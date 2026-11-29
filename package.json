@@ -32,7 +32,8 @@
     "lint": "biome lint && oxlint",
     "format": "biome format --write",
     "check": "biome check --write",
-    "test": "vitest run"
+    "test": "vitest run",
+    "reel": "bun run scripts/render-reel.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",
