@@ -9,7 +9,7 @@ import {
 import { type ReactNode, useRef } from "react";
 import { cn } from "@/lib/sona-utils";
 
-interface BubbleUpButtonProps
+export interface BubbleUpButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   /** Content to display inside the button */
   children?: ReactNode;
@@ -25,6 +25,10 @@ export default function BubbleUpButton({
   },
   className = "",
   disabled = false,
+  onMouseEnter,
+  onMouseLeave,
+  onFocus,
+  onBlur,
   ...props
 }: BubbleUpButtonProps) {
   const controls = useAnimation();
@@ -54,10 +58,23 @@ export default function BubbleUpButton({
 
   return (
     <button
-      onMouseEnter={fill}
-      onMouseLeave={drain}
-      onFocus={fill}
-      onBlur={drain}
+      {...props}
+      onMouseEnter={(event) => {
+        onMouseEnter?.(event);
+        fill();
+      }}
+      onMouseLeave={(event) => {
+        onMouseLeave?.(event);
+        drain();
+      }}
+      onFocus={(event) => {
+        onFocus?.(event);
+        fill();
+      }}
+      onBlur={(event) => {
+        onBlur?.(event);
+        drain();
+      }}
       disabled={disabled}
       className={cn(
         "relative isolate flex h-fit w-fit cursor-pointer overflow-clip rounded-2xl bg-background text-foreground px-16 py-2",
@@ -66,7 +83,6 @@ export default function BubbleUpButton({
         disabled && "cursor-not-allowed opacity-50",
         className,
       )}
-      {...props}
     >
       <motion.div
         animate={controls}
