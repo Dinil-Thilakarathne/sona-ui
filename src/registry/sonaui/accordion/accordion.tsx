@@ -50,7 +50,7 @@ const accordionWrapperVariants = cva(
 );
 
 const accordionItemVariants = cva(
-  "relative w-full min-w-0 overflow-hidden bg-background text-foreground transition-[transform,border-radius] duration-300",
+  "relative w-full min-w-0 overflow-hidden bg-background text-foreground transition-[transform,border-radius] duration-300 motion-reduce:transition-none",
   {
     variants: {
       variant: {
