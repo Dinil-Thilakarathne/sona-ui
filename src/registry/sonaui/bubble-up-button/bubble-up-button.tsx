@@ -14,7 +14,7 @@ export interface BubbleUpButtonProps
   /** Content to display inside the button */
   children?: ReactNode;
   /** Motion configuration for animations */
-  motionControls?: MotionConfigProps;
+  motionControls?: Pick<MotionConfigProps, "transition">;
   /** Additional CSS classes */
   className?: string;
 }
@@ -25,8 +25,8 @@ export default function BubbleUpButton({
   },
   className = "",
   disabled = false,
-  onMouseEnter,
-  onMouseLeave,
+  onPointerEnter,
+  onPointerLeave,
   onFocus,
   onBlur,
   ...props
@@ -59,13 +59,14 @@ export default function BubbleUpButton({
   return (
     <button
       {...props}
-      onMouseEnter={(event) => {
-        onMouseEnter?.(event);
-        fill();
+      onPointerEnter={(event) => {
+        onPointerEnter?.(event);
+        // Touch has no hover; fill on focus instead so it never sticks.
+        if (event.pointerType !== "touch") fill();
       }}
-      onMouseLeave={(event) => {
-        onMouseLeave?.(event);
-        drain();
+      onPointerLeave={(event) => {
+        onPointerLeave?.(event);
+        if (event.pointerType !== "touch") drain();
       }}
       onFocus={(event) => {
         onFocus?.(event);
