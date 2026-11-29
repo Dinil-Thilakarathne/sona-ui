@@ -15,6 +15,10 @@ Most components rely on the standard shadcn semantic tokens for surfaces, text, 
 
 Components that need Sona-specific values declare the small sona-theme foundation. The CLI installs it only when a component needs it. It adds the Sona radius and danger-state tokens without copying this documentation site's stylesheet into your project.
 
+## Motion tokens
+
+`sona-theme` also defines motion tokens as CSS variables: `--ease-sona-enter`, `--ease-sona-exit`, `--ease-sona-move` and `--sona-duration-{exit,enter,feedback,spatial,expressive}`. CSS-driven components read them with built-in fallbacks, so they still animate if the theme is not installed. Override them in your stylesheet to retune motion across every installed component.
+
 ## Set up dark mode
 
 For a Next.js project, install next-themes and provide it at the root of the application. Other frameworks can use the same semantic tokens with their preferred theme strategy.

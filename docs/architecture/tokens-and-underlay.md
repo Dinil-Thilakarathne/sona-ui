@@ -1,6 +1,6 @@
 # Design tokens, motion tokens, and the UI SDK underlay
 
-Status: proposal, not implemented. Branch: `feat/motion-tokens`.
+Status: Phase 1 in progress (tokens added to `sona-theme`, pilot components migrated); Phase 2 not started. Branch: `feat/motion-tokens`.
 
 ## Problem
 
@@ -32,4 +32,6 @@ Plan:
 3. **Migrate** component by component, one PR each, keeping Base UI where UI SDK has no equivalent primitive.
 4. **Agent layer.** Expose `createAgent` as an optional add-on once the primitives are in.
 
-Risks: beta APIs can change; two behaviour layers during migration; Sona's own motion (Motion library springs) must sit on top of UI SDK's CSS-driven states.
+Tokens and UI SDK are separate layers and do not conflict. UI SDK owns behaviour and state and exposes it as `data-*` attributes. Sona's motion tokens own timing. UI SDK's motion is CSS-driven, so the CSS variables apply directly. Components that use Motion-library springs keep that JS mechanism on top of UI SDK's state.
+
+Risks: beta APIs can change, and two behaviour layers coexist during migration.
