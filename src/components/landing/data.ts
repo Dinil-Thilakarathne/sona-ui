@@ -158,17 +158,11 @@ export const landingComponents: LandingComponent[] = [
     preview: "effect",
   },
   {
-    name: "Fan View",
-    slug: "fan-view",
+    name: "Fan Menu",
+    slug: "fan-menu",
     category: "Effects",
-    description: "A layered spatial arrangement for visual collections.",
-    preview: "effect",
-  },
-  {
-    name: "Circular Dock Menu",
-    slug: "circular-dock-menu",
-    category: "Effects",
-    description: "A radial action surface with a deliberate interaction model.",
+    description:
+      "A menu that fans out of one trigger, chosen in a single press-slide-release gesture.",
     preview: "effect",
   },
   {
