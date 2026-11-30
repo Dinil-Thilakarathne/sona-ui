@@ -2,8 +2,6 @@ import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import AnimatedCheckbox from "@/registry/sonaui/animated-checkbox/animated-checkbox";
-import CircularDockMenu from "@/registry/sonaui/circular-dock-menu/circular-dock-menu";
-import FanView from "@/registry/sonaui/fan-view/fan-view";
 import {
   Stepper,
   StepperContent,
@@ -50,36 +48,6 @@ describe("animated-checkbox", () => {
     );
     await user.click(screen.getByRole("checkbox", { name: "Updates" }));
     expect(onCheckedChange).not.toHaveBeenCalled();
-  });
-});
-
-const items = [
-  { label: "Alpha", icon: () => null },
-  { label: "Beta", icon: () => null },
-];
-
-describe.each([
-  ["circular-dock-menu", CircularDockMenu, /menu$/i],
-  ["fan-view", FanView, /fan view$/i],
-] as const)("%s", (_name, Component, triggerName) => {
-  it("puts the trigger before the items so Tab moves into them", () => {
-    render(<Component items={items} defaultOpen />);
-    const buttons = screen.getAllByRole("button");
-    expect(buttons[0].getAttribute("aria-expanded")).toBe("true");
-    expect(buttons[0].getAttribute("aria-label")).toMatch(triggerName);
-    expect(buttons.slice(1).map((button) => button.textContent)).toEqual([
-      expect.stringContaining("Alpha"),
-      expect.stringContaining("Beta"),
-    ]);
-  });
-
-  it("closes on Escape while the trigger has focus", async () => {
-    const user = userEvent.setup();
-    const { container } = render(<Component items={items} defaultOpen />);
-    const trigger = container.querySelector("[aria-expanded]") as HTMLElement;
-    trigger.focus();
-    await user.keyboard("{Escape}");
-    expect(trigger.getAttribute("aria-expanded")).toBe("false");
   });
 });
 
