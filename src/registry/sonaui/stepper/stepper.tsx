@@ -1,24 +1,34 @@
 "use client";
 
+import { motion, useReducedMotion } from "motion/react";
 import {
   createContext,
   type HTMLAttributes,
   type ReactNode,
   useContext,
+  useEffect,
   useId,
+  useRef,
   useState,
 } from "react";
+import { Collapse } from "@/lib/sona-collapse";
+import { motionTransition } from "@/lib/sona-motion";
 import { cn } from "@/lib/sona-utils";
+
+export type StepperStatus = "complete" | "active" | "upcoming" | "error";
 
 type StepperContextValue = {
   value: number;
   setValue: (value: number) => void;
   orientation: "horizontal" | "vertical";
+  layout: "split" | "stacked";
+  rootRef: React.RefObject<HTMLDivElement | null>;
 };
 
 type StepperItemContextValue = {
   step: number;
   active: boolean;
+  status: StepperStatus;
   id: string;
 };
 
@@ -49,6 +59,12 @@ export interface StepperProps extends HTMLAttributes<HTMLDivElement> {
   onValueChange?: (value: number) => void;
   /** The direction of the step navigation. @default "horizontal" */
   orientation?: "horizontal" | "vertical";
+  /**
+   * `split` shows a navigation list beside one panel. `stacked` puts each
+   * step's trigger, summary and content together in one column, so a finished
+   * step collapses into its summary as the next one opens. @default "split"
+   */
+  layout?: "split" | "stacked";
 }
 
 export function Stepper({
@@ -57,10 +73,12 @@ export function Stepper({
   defaultValue = 1,
   onValueChange,
   orientation = "horizontal",
+  layout = "split",
   className,
   ...props
 }: StepperProps) {
   const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue);
+  const rootRef = useRef<HTMLDivElement>(null);
   const activeValue = value ?? uncontrolledValue;
   const setValue = (nextValue: number) => {
     if (value === undefined) setUncontrolledValue(nextValue);
@@ -69,12 +87,16 @@ export function Stepper({
 
   return (
     <StepperContext.Provider
-      value={{ value: activeValue, setValue, orientation }}
+      value={{ value: activeValue, setValue, orientation, layout, rootRef }}
     >
       <div
+        ref={rootRef}
         data-orientation={orientation}
+        data-layout={layout}
         className={cn(
-          "grid gap-6 data-[orientation=vertical]:md:grid-cols-[minmax(11rem,0.35fr)_minmax(0,1fr)]",
+          layout === "stacked"
+            ? "flex flex-col"
+            : "grid gap-6 data-[orientation=vertical]:md:grid-cols-[minmax(11rem,0.35fr)_minmax(0,1fr)]",
           className,
         )}
         {...props}
@@ -109,26 +131,52 @@ export function StepperNav({
 export interface StepperItemProps extends HTMLAttributes<HTMLDivElement> {
   /** The one-based value that identifies this step. */
   step: number;
+  /**
+   * Overrides the derived status. By default a step before the active one is
+   * `complete`, the active one is `active`, and later ones are `upcoming`.
+   * Use `error` to flag a step that needs attention.
+   */
+  status?: StepperStatus;
   /** Step trigger and optional separator. */
   children: ReactNode;
 }
 
 export function StepperItem({
   step,
+  status: statusProp,
   children,
   className,
   ...props
 }: StepperItemProps) {
-  const { value } = useStepper("StepperItem");
+  const { value, layout } = useStepper("StepperItem");
   const id = useId();
+  const derived: StepperStatus =
+    step < value ? "complete" : step === value ? "active" : "upcoming";
+  const status = statusProp ?? derived;
   return (
-    <StepperItemContext.Provider value={{ step, active: value === step, id }}>
-      <div className={cn("flex min-w-0 items-center", className)} {...props}>
+    <StepperItemContext.Provider
+      value={{ step, active: value === step, status, id }}
+    >
+      <div
+        data-status={status}
+        data-active={value === step || undefined}
+        className={cn(
+          "flex min-w-0",
+          layout === "stacked" ? "flex-col items-stretch" : "items-center",
+          className,
+        )}
+        {...props}
+      >
         {children}
       </div>
     </StepperItemContext.Provider>
   );
 }
+
+const statusLabel: Partial<Record<StepperStatus, string>> = {
+  complete: "completed",
+  error: "has an error",
+};
 
 export function StepperTrigger({
   children,
@@ -137,7 +185,7 @@ export function StepperTrigger({
   ...props
 }: React.ButtonHTMLAttributes<HTMLButtonElement>) {
   const { setValue } = useStepper("StepperTrigger");
-  const { step, active } = useStepperItem("StepperTrigger");
+  const { step, active, status } = useStepperItem("StepperTrigger");
   return (
     <button
       type="button"
@@ -154,7 +202,34 @@ export function StepperTrigger({
       {...props}
     >
       {children}
+      {statusLabel[status] ? (
+        <span className="sr-only">, {statusLabel[status]}</span>
+      ) : null}
     </button>
+  );
+}
+
+function CheckMark() {
+  const reduce = useReducedMotion();
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+      className="size-3.5"
+      data-slot="stepper-check"
+    >
+      <motion.path
+        d="M3 8.5l3.25 3.25L13 4.75"
+        stroke="currentColor"
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        initial={reduce ? false : { pathLength: 0 }}
+        animate={{ pathLength: 1 }}
+        transition={reduce ? { duration: 0 } : motionTransition.feedback}
+      />
+    </svg>
   );
 }
 
@@ -163,18 +238,29 @@ export function StepperIndicator({
   className,
   ...props
 }: HTMLAttributes<HTMLSpanElement>) {
-  const { active } = useStepperItem("StepperIndicator");
+  const { active, status } = useStepperItem("StepperIndicator");
   return (
     <span
+      data-status={status}
       className={cn(
         "grid size-6 shrink-0 place-items-center rounded-full border border-border bg-background font-mono text-[10px] text-muted-foreground transition-colors",
         "relative z-1",
         active && "border-primary bg-primary text-primary-foreground",
+        status === "complete" &&
+          "border-primary bg-primary text-primary-foreground",
+        status === "error" &&
+          "border-destructive bg-destructive/10 text-destructive",
         className,
       )}
       {...props}
     >
-      {children}
+      {status === "complete" ? (
+        <CheckMark />
+      ) : status === "error" ? (
+        <span aria-hidden="true">!</span>
+      ) : (
+        children
+      )}
     </span>
   );
 }
@@ -192,12 +278,37 @@ export function StepperTitle({
   );
 }
 
+/**
+ * A connector between two steps. It fills as the step before it is completed.
+ */
 export function StepperSeparator({ className }: { className?: string }) {
+  const reduce = useReducedMotion();
+  const { orientation } = useStepper("StepperSeparator");
+  const item = useContext(StepperItemContext);
+  const vertical = orientation === "vertical";
+  const filled = item?.status === "complete";
   return (
     <span
       aria-hidden="true"
-      className={cn("mx-1 h-px min-w-4 flex-1 bg-border", className)}
-    />
+      data-filled={filled || undefined}
+      className={cn(
+        "relative overflow-hidden bg-border",
+        vertical ? "my-1 ml-5 min-h-4 w-px" : "mx-1 h-px min-w-4 flex-1",
+        className,
+      )}
+    >
+      <motion.span
+        className={cn(
+          "absolute inset-0 bg-primary",
+          vertical ? "origin-top" : "origin-left",
+        )}
+        initial={false}
+        animate={
+          vertical ? { scaleY: filled ? 1 : 0 } : { scaleX: filled ? 1 : 0 }
+        }
+        transition={reduce ? { duration: 0 } : motionTransition.spatial}
+      />
+    </span>
   );
 }
 
@@ -214,11 +325,14 @@ export function StepperPanel({
 }
 
 export interface StepperContentProps extends HTMLAttributes<HTMLDivElement> {
-  /** The step value associated with this panel. */
-  value: number;
+  /**
+   * The step value associated with this panel. Optional inside a StepperItem,
+   * where it defaults to that item's step.
+   */
+  value?: number;
   /** Always renders the content and keeps it visible, whichever step is active. @default false */
   forceMount?: boolean;
-  /** Keeps inactive content mounted but hidden, so its state is preserved. @default false */
+  /** Keeps inactive content mounted but hidden, without animation, so its state is preserved. @default false */
   keepMounted?: boolean;
   /** Content shown for this step. */
   children: ReactNode;
@@ -232,18 +346,103 @@ export function StepperContent({
   className,
   ...props
 }: StepperContentProps) {
-  const { value: activeValue } = useStepper("StepperContent");
-  const active = activeValue === value;
-  if (!active && !forceMount && !keepMounted) return null;
+  const { value: activeValue, rootRef } = useStepper("StepperContent");
+  const item = useContext(StepperItemContext);
+  const step = value ?? item?.step;
+  const active = activeValue === step;
+  const ref = useRef<HTMLDivElement>(null);
+  const wasActive = useRef(active);
 
-  return (
+  // When a step is handed off from inside another step's content (for example
+  // a "Continue" button), keyboard focus would be left on a collapsing element.
+  // Move it to the newly opened content. Focus that is on a trigger stays put.
+  useEffect(() => {
+    const becameActive = active && !wasActive.current;
+    wasActive.current = active;
+    if (!becameActive) return;
+    const focused = document.activeElement;
+    if (
+      focused instanceof HTMLElement &&
+      rootRef.current?.contains(focused) &&
+      focused.closest("[data-stepper-content]")
+    ) {
+      ref.current?.focus({ preventScroll: true });
+    }
+  }, [active, rootRef]);
+
+  const body = (
     <div
-      hidden={!active && !forceMount}
-      className={cn("min-w-0", className)}
+      ref={ref}
+      tabIndex={-1}
+      data-stepper-content=""
+      hidden={!active && !forceMount && keepMounted ? true : undefined}
+      className={cn("min-w-0 outline-none", className)}
       {...props}
     >
       {children}
     </div>
+  );
+
+  if (forceMount || keepMounted) return body;
+  return <Collapse open={active}>{body}</Collapse>;
+}
+
+export interface StepperSummaryProps extends HTMLAttributes<HTMLDivElement> {
+  /** The collapsed form of a finished step. Shown while the step is complete. */
+  children: ReactNode;
+}
+
+/**
+ * A compact, readable summary of a completed step. Place it inside a
+ * StepperItem; it opens when the step is complete and collapses when the step
+ * is edited again.
+ */
+export function StepperSummary({
+  children,
+  className,
+  ...props
+}: StepperSummaryProps) {
+  const { status } = useStepperItem("StepperSummary");
+  return (
+    <Collapse open={status === "complete"}>
+      <div
+        data-slot="stepper-summary"
+        className={cn(
+          "flex min-w-0 items-center justify-between gap-3 py-1 pl-2 text-sm text-muted-foreground",
+          className,
+        )}
+        {...props}
+      >
+        {children}
+      </div>
+    </Collapse>
+  );
+}
+
+/** An explicit control that returns to this step so it can be edited. */
+export function StepperEdit({
+  children = "Edit",
+  className,
+  onClick,
+  ...props
+}: React.ButtonHTMLAttributes<HTMLButtonElement>) {
+  const { setValue } = useStepper("StepperEdit");
+  const { step } = useStepperItem("StepperEdit");
+  return (
+    <button
+      type="button"
+      onClick={(event) => {
+        setValue(step);
+        onClick?.(event);
+      }}
+      className={cn(
+        "shrink-0 rounded-md px-2 py-1 text-foreground text-xs underline-offset-4 hover:underline hover:cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        className,
+      )}
+      {...props}
+    >
+      {children}
+    </button>
   );
 }
 
