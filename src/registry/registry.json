@@ -623,7 +623,7 @@
     "name": "swipe-action-row",
     "type": "registry:ui",
     "title": "Swipe Action Row",
-    "description": "A coordinated list-row interaction with two-sided actions, keyboard opening, outside dismissal, and action-owned full swipes.",
+    "description": "A coordinated list-row interaction with two-sided actions, keyboard opening, outside dismissal, action-owned full swipes, and a removal slot that collapses the row and leaves an undo placeholder.",
     "files": [
       {
         "path": "registry/sonaui/swipe-action-row/swipe-action-row.tsx",
