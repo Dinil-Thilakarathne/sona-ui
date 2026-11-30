@@ -690,6 +690,26 @@
       ]
     },
     {
+      "name": "arc-carousel",
+      "title": "Arc Carousel",
+      "category": "components",
+      "status": "stable",
+      "summary": "A circular focal image with thumbnails on a curved track; choosing one swaps it into focus, with optional autoplay.",
+      "keywords": [
+        "carousel",
+        "arc",
+        "gallery",
+        "selection",
+        "autoplay"
+      ],
+      "docs": "https://sonaui.com/docs/arc-carousel",
+      "registryItem": "https://sonaui.com/r/arc-carousel.json",
+      "detail": "https://sonaui.com/agent/components/arc-carousel.json",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
       "name": "radial-card-marquee",
       "title": "Circular Card Marquee",
       "category": "effects",

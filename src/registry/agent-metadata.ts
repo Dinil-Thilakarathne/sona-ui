@@ -1189,6 +1189,13 @@ Object.assign(allAgentResourceMetadata, {
     "A menu that fans a small set of related actions out of one trigger in an arc or a fan, with press-slide-release selection.",
     ["menu", "radial", "fan", "gesture", "actions"],
   ),
+  "arc-carousel": catalogEntry(
+    "arc-carousel",
+    "Arc Carousel",
+    "components",
+    "A circular focal image with thumbnails on a curved track; choosing one swaps it into focus, with optional autoplay.",
+    ["carousel", "arc", "gallery", "selection", "autoplay"],
+  ),
   "radial-card-marquee": catalogEntry(
     "radial-card-marquee",
     "Circular Card Marquee",

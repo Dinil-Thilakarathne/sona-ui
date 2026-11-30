@@ -646,5 +646,19 @@
     ],
     "dependencies": ["motion"],
     "registryDependencies": ["@sona-ui/sona-utils"]
+  },
+  {
+    "name": "arc-carousel",
+    "type": "registry:ui",
+    "title": "Arc Carousel",
+    "description": "A circular focal image with thumbnails on a curved track. Selecting a thumbnail swaps it into focus, with optional autoplay, keyboard navigation and reduced-motion support.",
+    "files": [
+      {
+        "path": "registry/sonaui/arc-carousel/arc-carousel.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "dependencies": ["motion"],
+    "registryDependencies": ["@sona-ui/sona-utils"]
   }
 ]

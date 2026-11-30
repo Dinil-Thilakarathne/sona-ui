@@ -442,6 +442,86 @@ export const componentProps: Record<string, PropMeta[]> = {
       "description": "Additional classes for the tab list."
     }
   ],
+  "arc-carousel": [
+    {
+      "name": "items",
+      "type": "ArcCarouselItem[]",
+      "default": "[]",
+      "description": "Items shown in the focal circle and along the arc."
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "default": "undefined",
+      "description": "Controlled index of the focused item."
+    },
+    {
+      "name": "defaultValue",
+      "type": "number",
+      "default": "0",
+      "description": "Initial focused index when uncontrolled."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(index: number) => void",
+      "default": "undefined",
+      "description": "Called with the new index when the focused item changes."
+    },
+    {
+      "name": "autoplay",
+      "type": "boolean",
+      "default": "false",
+      "description": "Advance automatically. Never runs under reduced motion."
+    },
+    {
+      "name": "interval",
+      "type": "number",
+      "default": "4000",
+      "description": "Milliseconds between automatic advances."
+    },
+    {
+      "name": "pauseOnHover",
+      "type": "boolean",
+      "default": "true",
+      "description": "Pause autoplay while the pointer or focus is inside."
+    },
+    {
+      "name": "visibleCount",
+      "type": "number",
+      "default": "3",
+      "description": "Number of thumbnails shown on the arc. Extra items wait out of sight."
+    },
+    {
+      "name": "side",
+      "type": "\"left\" | \"right\"",
+      "default": "\"right\"",
+      "description": "Which side of the focal circle the arc sits on."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Image carousel\"",
+      "description": "Accessible label for the carousel."
+    },
+    {
+      "name": "stiffness",
+      "type": "number",
+      "default": "170",
+      "description": "Spring stiffness for item travel."
+    },
+    {
+      "name": "damping",
+      "type": "number",
+      "default": "26",
+      "description": "Spring damping for item travel."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "undefined",
+      "description": "Additional classes for the root."
+    }
+  ],
   "assignment-cluster": [
     {
       "name": "items",
