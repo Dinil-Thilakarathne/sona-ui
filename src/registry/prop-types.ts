@@ -2652,6 +2652,12 @@ export const componentProps: Record<string, PropMeta[]> = {
       "type": "\"horizontal\" | \"vertical\"",
       "default": "\"horizontal\"",
       "description": "The direction of the step navigation."
+    },
+    {
+      "name": "layout",
+      "type": "\"split\" | \"stacked\"",
+      "default": "\"split\"",
+      "description": "`split` shows a navigation list beside one panel. `stacked` puts each step's trigger, summary and content together in one column, so a finished step collapses into its summary as the next one opens."
     }
   ],
   "swipe-action-row": [
