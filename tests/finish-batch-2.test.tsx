@@ -73,6 +73,37 @@ describe("smart-overflow", () => {
     );
   });
 
+  it("never moves a primary action into the menu while pinPrimary is on", async () => {
+    mockWidths(50, 100);
+    render(
+      <SmartOverflow>
+        <SmartOverflowAction id="a" priority="primary">
+          Alpha
+        </SmartOverflowAction>
+        <SmartOverflowAction id="b">Beta</SmartOverflowAction>
+      </SmartOverflow>,
+    );
+    await waitFor(() =>
+      expect(screen.queryByRole("button", { name: "Beta" })).toBeNull(),
+    );
+    expect(screen.getByRole("button", { name: "Alpha" })).toBeTruthy();
+  });
+
+  it("lets primary actions overflow when pinPrimary is false", async () => {
+    mockWidths(50, 100);
+    render(
+      <SmartOverflow pinPrimary={false}>
+        <SmartOverflowAction id="a" priority="primary">
+          Alpha
+        </SmartOverflowAction>
+        <SmartOverflowAction id="b">Beta</SmartOverflowAction>
+      </SmartOverflow>,
+    );
+    await waitFor(() =>
+      expect(screen.queryByRole("button", { name: "Alpha" })).toBeNull(),
+    );
+  });
+
   it("keeps the invisible measuring row contained so it cannot add page overflow", () => {
     mockWidths(1000, 100);
     const { container } = render(<Demo />);

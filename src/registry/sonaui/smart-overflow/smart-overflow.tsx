@@ -50,6 +50,8 @@ export interface SmartOverflowProps {
   moreLabel?: string;
   /** Whether every action is unavailable. @default false */
   disabled?: boolean;
+  /** Keep `priority="primary"` actions visible even when space runs out, so only other actions move into the menu. @default true */
+  pinPrimary?: boolean;
   /** Additional CSS classes for the group container. @default undefined */
   className?: string;
   /** Additional CSS classes applied to each visible action. @default undefined */
@@ -92,6 +94,7 @@ export default function SmartOverflow({
   ariaLabel = "Actions",
   moreLabel = "More actions",
   disabled = false,
+  pinPrimary = true,
   className,
   actionClassName,
   moreButtonClassName,
@@ -147,14 +150,16 @@ export default function SmartOverflow({
         Math.max(0, itemCount - 1) * gap
       );
     };
-    const removable = [...visible].sort((a, b) => {
-      const priorityDifference =
-        priorityWeight(a.priority) - priorityWeight(b.priority);
-      return (
-        priorityDifference ||
-        layoutActions.indexOf(b) - layoutActions.indexOf(a)
-      );
-    });
+    const removable = visible
+      .filter((action) => !(pinPrimary && action.priority === "primary"))
+      .sort((a, b) => {
+        const priorityDifference =
+          priorityWeight(a.priority) - priorityWeight(b.priority);
+        return (
+          priorityDifference ||
+          layoutActions.indexOf(b) - layoutActions.indexOf(a)
+        );
+      });
 
     while (requiredWidth() > root.clientWidth && removable.length > 0) {
       const next = removable.shift();
@@ -174,7 +179,7 @@ export default function SmartOverflow({
         : nextVisibleIds,
     );
     setIsMeasured(true);
-  }, [actions, layoutActions]);
+  }, [actions, layoutActions, pinPrimary]);
 
   useLayoutEffect(() => {
     updateLayout();
