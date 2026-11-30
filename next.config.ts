@@ -18,6 +18,12 @@ const nextConfig = {
         destination: "/docs/fan-menu",
         permanent: true,
       },
+      // Animated Checkbox was retired as a standalone component.
+      {
+        source: "/docs/animated-checkbox",
+        destination: "/components",
+        permanent: true,
+      },
     ];
   },
   async headers() {

@@ -1,7 +1,6 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import AnimatedCheckbox from "@/registry/sonaui/animated-checkbox/animated-checkbox";
 import {
   Stepper,
   StepperContent,
@@ -13,43 +12,6 @@ import {
 } from "@/registry/sonaui/stepper/stepper";
 
 afterEach(cleanup);
-
-describe("animated-checkbox", () => {
-  it("toggles uncontrolled and reports changes", async () => {
-    const user = userEvent.setup();
-    const onCheckedChange = vi.fn();
-    render(
-      <AnimatedCheckbox label="Updates" onCheckedChange={onCheckedChange} />,
-    );
-    const box = screen.getByRole("checkbox", { name: "Updates" });
-    expect(box.getAttribute("aria-checked")).toBe("false");
-    await user.click(box);
-    expect(box.getAttribute("aria-checked")).toBe("true");
-    expect(onCheckedChange.mock.calls[0][0]).toBe(true);
-  });
-
-  it("follows the controlled value", async () => {
-    const user = userEvent.setup();
-    render(<AnimatedCheckbox label="Updates" checked={false} />);
-    const box = screen.getByRole("checkbox", { name: "Updates" });
-    await user.click(box);
-    expect(box.getAttribute("aria-checked")).toBe("false");
-  });
-
-  it("ignores clicks when disabled", async () => {
-    const user = userEvent.setup();
-    const onCheckedChange = vi.fn();
-    render(
-      <AnimatedCheckbox
-        label="Updates"
-        disabled
-        onCheckedChange={onCheckedChange}
-      />,
-    );
-    await user.click(screen.getByRole("checkbox", { name: "Updates" }));
-    expect(onCheckedChange).not.toHaveBeenCalled();
-  });
-});
 
 describe("stepper", () => {
   function Demo({
