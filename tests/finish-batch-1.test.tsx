@@ -84,7 +84,13 @@ describe.each([
 });
 
 describe("stepper", () => {
-  function Demo({ forceMount = false }: { forceMount?: boolean }) {
+  function Demo({
+    forceMount = false,
+    keepMounted = false,
+  }: {
+    forceMount?: boolean;
+    keepMounted?: boolean;
+  }) {
     return (
       <Stepper defaultValue={1}>
         <StepperNav>
@@ -98,7 +104,11 @@ describe("stepper", () => {
           ))}
         </StepperNav>
         <StepperContent value={1}>One</StepperContent>
-        <StepperContent value={2} forceMount={forceMount}>
+        <StepperContent
+          value={2}
+          forceMount={forceMount}
+          keepMounted={keepMounted}
+        >
           Two
         </StepperContent>
       </Stepper>
@@ -112,8 +122,15 @@ describe("stepper", () => {
     expect(trigger.hasAttribute("aria-pressed")).toBe(false);
   });
 
-  it("hides inactive content that is force mounted", () => {
+  it("keeps force-mounted content visible whichever step is active", () => {
     render(<Demo forceMount />);
+    // forceMount means always shown: the manual install guide relies on it.
+    const inactive = screen.getByText("Two", { selector: "div" });
+    expect(inactive.hasAttribute("hidden")).toBe(false);
+  });
+
+  it("hides inactive content that is only kept mounted", () => {
+    render(<Demo keepMounted />);
     const inactive = screen.getByText("Two", { selector: "div" });
     expect(inactive.hasAttribute("hidden")).toBe(true);
     expect(screen.getByText("One").hasAttribute("hidden")).toBe(false);
