@@ -6,7 +6,6 @@ import animated_dropdown_animated_dropdown_demo from "@/registry/examples/animat
 import live_activity_live_activity_demo from "@/registry/examples/live-activity/live-activity-demo";
 import live_activity_live_activity_music from "@/registry/examples/live-activity/live-activity-music";
 import live_activity_live_activity_recording from "@/registry/examples/live-activity/live-activity-recording";
-import circular_dock_menu_circular_dock_menu_demo from "@/registry/examples/circular-dock-menu/circular-dock-menu-demo";
 import image_trail_image_trail_interactive from "@/registry/examples/image-trail/image-trail-interactive";
 import image_trail_image_trail_blur from "@/registry/examples/image-trail/image-trail-blur";
 import image_trail_image_trail_demo from "@/registry/examples/image-trail/image-trail-demo";
@@ -39,10 +38,11 @@ import bubble_up_button_bubble_up_button_demo from "@/registry/examples/bubble-u
 import chip_chip_demo from "@/registry/examples/chip/chip-demo";
 import github_star_history_github_star_history_demo from "@/registry/examples/github-star-history/github-star-history-demo";
 import animated_checkbox_animated_checkbox_demo from "@/registry/examples/animated-checkbox/animated-checkbox-demo";
-import fan_view_fan_view_demo from "@/registry/examples/fan-view/fan-view-demo";
 import stepper_stepper_demo from "@/registry/examples/stepper/stepper-demo";
 import schedule_chip_schedule_chip_demo from "@/registry/examples/schedule-chip/schedule-chip-demo";
 import lightbox_lightbox_demo from "@/registry/examples/lightbox/lightbox-demo";
+import fan_menu_fan_menu_demo from "@/registry/examples/fan-menu/fan-menu-demo";
+import fan_menu_fan_menu_fan from "@/registry/examples/fan-menu/fan-menu-fan";
 import circular_context_menu_circular_context_menu_demo from "@/registry/examples/circular-context-menu/circular-context-menu-demo";
 import marquee_marquee_demo from "@/registry/examples/marquee/marquee-demo";
 import ripple_button_ripple_button_demo from "@/registry/examples/ripple-button/ripple-button-demo";
@@ -1470,60 +1470,6 @@ export default function LiveActivityRecording() {
       </span>
     </div>
   );
-}`,
-    }
-  ],
-  "circular-dock-menu": [
-    {
-      name: "default",
-      component: circular_dock_menu_circular_dock_menu_demo,
-      code: `"use client";
-
-import {
-  BookOpen,
-  Clapperboard,
-  FileText,
-  ImageIcon,
-  Music,
-} from "lucide-react";
-
-import CircularDockMenu from "@/components/ui/circular-dock-menu/circular-dock-menu";
-
-const ITEMS = [
-  { label: "Document", icon: FileText },
-  { label: "Learning", icon: BookOpen },
-  { label: "Music", icon: Music },
-  { label: "Video", icon: Clapperboard },
-  { label: "Image", icon: ImageIcon },
-];
-
-export default function CircularDockMenuDemo() {
-  return <CircularDockMenu items={ITEMS} />;
-}
-`,
-      imports: ``,
-      anatomy: `"use client";
-
-import {
-  BookOpen,
-  Clapperboard,
-  FileText,
-  ImageIcon,
-  Music,
-} from "lucide-react";
-
-import CircularDockMenu from "@/components/ui/circular-dock-menu/circular-dock-menu";
-
-const ITEMS = [
-  { label: "Document", icon: FileText },
-  { label: "Learning", icon: BookOpen },
-  { label: "Music", icon: Music },
-  { label: "Video", icon: Clapperboard },
-  { label: "Image", icon: ImageIcon },
-];
-
-export default function CircularDockMenuDemo() {
-  return <CircularDockMenu items={ITEMS} />;
 }`,
     }
   ],
@@ -3939,44 +3885,6 @@ export default function AnimatedCheckboxDemo() {
 }`,
     }
   ],
-  "fan-view": [
-    {
-      name: "default",
-      component: fan_view_fan_view_demo,
-      code: `"use client";
-
-import FanView from "@/components/ui/fan-view/fan-view";
-
-const ITEMS = [
-  { label: "Music", width: 164 },
-  { label: "Video", width: 160 },
-  { label: "Image", width: 156 },
-  { label: "Learning", width: 180 },
-  { label: "Document", width: 196 },
-];
-
-export default function FanViewDemo() {
-  return <FanView items={ITEMS} />;
-}
-`,
-      imports: ``,
-      anatomy: `"use client";
-
-import FanView from "@/components/ui/fan-view/fan-view";
-
-const ITEMS = [
-  { label: "Music", width: 164 },
-  { label: "Video", width: 160 },
-  { label: "Image", width: 156 },
-  { label: "Learning", width: 180 },
-  { label: "Document", width: 196 },
-];
-
-export default function FanViewDemo() {
-  return <FanView items={ITEMS} />;
-}`,
-    }
-  ],
   "stepper": [
     {
       name: "default",
@@ -4292,6 +4200,96 @@ export default function LightboxDemo() {
       src="/og/accordion-og.png"
     />
   );
+}`,
+    }
+  ],
+  "fan-menu": [
+    {
+      name: "default",
+      component: fan_menu_fan_menu_demo,
+      code: `"use client";
+
+import {
+  BookOpen,
+  Clapperboard,
+  FileText,
+  ImageIcon,
+  Music,
+} from "lucide-react";
+
+import FanMenu from "@/components/ui/fan-menu/fan-menu";
+
+const ITEMS = [
+  { label: "Document", icon: FileText },
+  { label: "Learning", icon: BookOpen },
+  { label: "Music", icon: Music },
+  { label: "Video", icon: Clapperboard },
+  { label: "Image", icon: ImageIcon },
+];
+
+export default function FanMenuDemo() {
+  return <FanMenu items={ITEMS} />;
+}
+`,
+      imports: ``,
+      anatomy: `"use client";
+
+import {
+  BookOpen,
+  Clapperboard,
+  FileText,
+  ImageIcon,
+  Music,
+} from "lucide-react";
+
+import FanMenu from "@/components/ui/fan-menu/fan-menu";
+
+const ITEMS = [
+  { label: "Document", icon: FileText },
+  { label: "Learning", icon: BookOpen },
+  { label: "Music", icon: Music },
+  { label: "Video", icon: Clapperboard },
+  { label: "Image", icon: ImageIcon },
+];
+
+export default function FanMenuDemo() {
+  return <FanMenu items={ITEMS} />;
+}`,
+    },
+    {
+      name: "fan",
+      component: fan_menu_fan_menu_fan,
+      code: `"use client";
+
+import FanMenu from "@/components/ui/fan-menu/fan-menu";
+
+const ITEMS = [
+  { label: "Music", width: 164 },
+  { label: "Video", width: 160 },
+  { label: "Image", width: 156 },
+  { label: "Learning", width: 180 },
+  { label: "Document", width: 196 },
+];
+
+export default function FanMenuFan() {
+  return <FanMenu layout="fan" label="fan menu" items={ITEMS} />;
+}
+`,
+      imports: ``,
+      anatomy: `"use client";
+
+import FanMenu from "@/components/ui/fan-menu/fan-menu";
+
+const ITEMS = [
+  { label: "Music", width: 164 },
+  { label: "Video", width: 160 },
+  { label: "Image", width: 156 },
+  { label: "Learning", width: 180 },
+  { label: "Document", width: 196 },
+];
+
+export default function FanMenuFan() {
+  return <FanMenu layout="fan" label="fan menu" items={ITEMS} />;
 }`,
     }
   ],
@@ -8805,269 +8803,6 @@ export default LiveActivity;
       target: "components/sonaui/live-activity/live-activity.tsx"
     }
   ],
-  "circular-dock-menu": [
-    {
-      type: "registry:ui",
-      content: `"use client";
-
-import {
-  AnimatePresence,
-  MotionConfig,
-  type Transition,
-  useReducedMotion,
-} from "motion/react";
-import * as m from "motion/react-m";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-
-import { cn } from "@/lib/sona-utils";
-
-export interface DockMenuItem {
-  /** Display label shown on the item pill. */
-  label: string;
-  /** Icon component (e.g. from lucide-react). */
-  icon: React.ComponentType<{
-    className?: string;
-    strokeWidth?: number;
-    "aria-hidden"?: boolean | "true" | "false";
-  }>;
-  /** Called when the item is selected. */
-  onSelect?: () => void;
-}
-
-export interface CircularDockMenuProps {
-  /**
-   * Items rendered as arc pills when the menu is open.
-   */
-  items?: DockMenuItem[];
-  /** Controlled open state. */
-  open?: boolean;
-  /** Initial open state for uncontrolled usage. @default false */
-  defaultOpen?: boolean;
-  /** Called when the menu opens or closes. */
-  onOpenChange?: (open: boolean) => void;
-  /**
-   * Spring stiffness for the open/close animation.
-   * @default 420
-   */
-  stiffness?: number;
-  /**
-   * Spring damping for the open/close animation.
-   * @default 32
-   */
-  damping?: number;
-  /** Additional CSS classes for the root container. */
-  className?: string;
-}
-
-const DEFAULT_ITEMS: DockMenuItem[] = [];
-
-function getArcPosition(index: number, total: number) {
-  const progress = total <= 1 ? 0 : index / (total - 1);
-  const radius = 500 - progress * 270;
-  const angle = (-140 + progress * 36) * (Math.PI / 180);
-  return {
-    x: Math.cos(angle) * radius,
-    y: Math.sin(angle) * radius,
-    rotate: -12 + progress * 9,
-  };
-}
-
-export default function CircularDockMenu({
-  items = DEFAULT_ITEMS,
-  open: controlledOpen,
-  defaultOpen = false,
-  onOpenChange,
-  stiffness = 420,
-  damping = 32,
-  className,
-}: CircularDockMenuProps) {
-  const [internalOpen, setInternalOpen] = useState(defaultOpen);
-  const isControlled = controlledOpen !== undefined;
-  const isOpen = isControlled ? controlledOpen : internalOpen;
-  const rootRef = useRef<HTMLDivElement>(null);
-  const triggerRef = useRef<HTMLButtonElement>(null);
-  const shouldReduceMotion = useReducedMotion();
-
-  const springConfig: Transition = useMemo(
-    () => ({ type: "spring", stiffness, damping, mass: 0.8 }),
-    [stiffness, damping],
-  );
-  const resolvedTransition: Transition = shouldReduceMotion
-    ? { duration: 0 }
-    : springConfig;
-
-  const setOpen = useCallback(
-    (nextOpen: boolean) => {
-      if (!isControlled) setInternalOpen(nextOpen);
-      onOpenChange?.(nextOpen);
-    },
-    [isControlled, onOpenChange],
-  );
-
-  const positionedItems = useMemo(
-    () =>
-      items.map((item, index) => ({
-        ...item,
-        ...getArcPosition(index, items.length),
-      })),
-    [items],
-  );
-
-  useEffect(() => {
-    if (!isOpen) return;
-    const handlePointerDown = (event: PointerEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
-    };
-    document.addEventListener("pointerdown", handlePointerDown);
-    return () => document.removeEventListener("pointerdown", handlePointerDown);
-  }, [isOpen, setOpen]);
-
-  // Escape closes the menu from the trigger or any item and returns focus.
-  const handleKeyDown = (event: React.KeyboardEvent) => {
-    if (event.key === "Escape" && isOpen) {
-      event.preventDefault();
-      setOpen(false);
-      triggerRef.current?.focus();
-    }
-  };
-
-  return (
-    <MotionConfig transition={resolvedTransition}>
-      <div
-        className={cn(
-          "flex min-h-[520px] w-full items-center justify-center overflow-hidden px-4 py-10",
-          className,
-        )}
-      >
-        {/* biome-ignore lint/a11y/noStaticElementInteractions: delegates Escape from the interactive trigger and items inside it */}
-        <div
-          ref={rootRef}
-          className="relative h-[440px] max-w-[520px] w-full"
-          onKeyDown={handleKeyDown}
-        >
-          {/* The trigger comes first in the DOM so Tab moves from it into the
-              items. Visual stacking is handled by z-index. */}
-          <m.button
-            ref={triggerRef}
-            type="button"
-            aria-expanded={isOpen}
-            aria-label={isOpen ? "Close menu" : "Open menu"}
-            onClick={() => setOpen(!isOpen)}
-            className={cn(
-              "absolute bottom-12 left-1/2 z-20 flex size-24 -translate-x-1/2 items-center justify-center rounded-full border",
-              "border-border bg-background text-foreground shadow-lg",
-              "hover:border-border/80 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-            )}
-            whileHover={shouldReduceMotion ? {} : { scale: 1.04 }}
-            whileTap={shouldReduceMotion ? {} : { scale: 0.94 }}
-          >
-            <m.span
-              className="block relative size-9"
-              animate={isOpen ? "open" : "closed"}
-              initial={false}
-            >
-              <m.span
-                className="absolute left-0 top-1/2 h-1 w-full bg-foreground rounded-full -translate-y-1/2"
-                variants={{ closed: { rotate: 0 }, open: { rotate: 45 } }}
-              />
-              <m.span
-                className="absolute left-0 top-1/2 h-1 w-full bg-foreground rounded-full -translate-y-1/2"
-                variants={{ closed: { rotate: 90 }, open: { rotate: -45 } }}
-              />
-            </m.span>
-          </m.button>
-
-          <AnimatePresence initial={false}>
-            {isOpen &&
-              positionedItems.map(
-                ({ label, icon: Icon, onSelect, x, y, rotate }, index) => (
-                  <m.div
-                    key={label}
-                    className="absolute bottom-12 left-1/2 z-10"
-                    initial={
-                      shouldReduceMotion
-                        ? false
-                        : {
-                            x: 0,
-                            y: 0,
-                            opacity: 0,
-                            scale: 0.56,
-                            rotate: 8,
-                            filter: "blur(10px)",
-                          }
-                    }
-                    animate={{
-                      x,
-                      y,
-                      opacity: 1,
-                      scale: 1,
-                      rotate,
-                      filter: "blur(0px)",
-                      transition: {
-                        ...(shouldReduceMotion
-                          ? { duration: 0 }
-                          : springConfig),
-                        delay: shouldReduceMotion
-                          ? 0
-                          : (items.length - index - 1) * 0.045,
-                      },
-                    }}
-                    exit={
-                      shouldReduceMotion
-                        ? { opacity: 0, transition: { duration: 0 } }
-                        : {
-                            x: 0,
-                            y: 0,
-                            opacity: 0,
-                            scale: 0.48,
-                            rotate: 10,
-                            filter: "blur(10px)",
-                            transition: {
-                              duration: 0.2,
-                              ease: "easeInOut",
-                              delay: index * 0.025,
-                            },
-                          }
-                    }
-                  >
-                    <m.button
-                      type="button"
-                      className={cn(
-                        "relative flex h-14 -translate-x-1/2 items-center gap-3 rounded-full border px-5",
-                        "border-border bg-background text-foreground shadow-lg",
-                        "cursor-pointer text-lg font-semibold whitespace-nowrap",
-                        "hover:border-border/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                      )}
-                      onClick={() => {
-                        onSelect?.();
-                        setOpen(false);
-                      }}
-                      whileHover={
-                        shouldReduceMotion ? {} : { scale: 1.05, zIndex: 20 }
-                      }
-                      whileTap={shouldReduceMotion ? {} : { scale: 0.96 }}
-                    >
-                      <Icon
-                        aria-hidden="true"
-                        className="size-6 text-muted-foreground"
-                        strokeWidth={2}
-                      />
-                      <span>{label}</span>
-                    </m.button>
-                  </m.div>
-                ),
-              )}
-          </AnimatePresence>
-        </div>
-      </div>
-    </MotionConfig>
-  );
-}
-`,
-      path: "circular-dock-menu/circular-dock-menu.tsx",
-      target: "components/sonaui/circular-dock-menu/circular-dock-menu.tsx"
-    }
-  ],
   "image-trail": [
     {
       type: "registry:ui",
@@ -12817,266 +12552,6 @@ export default function AnimatedCheckbox({
       target: "components/sonaui/animated-checkbox/animated-checkbox.tsx"
     }
   ],
-  "fan-view": [
-    {
-      type: "registry:ui",
-      content: `"use client";
-
-import {
-  AnimatePresence,
-  MotionConfig,
-  type Transition,
-  useReducedMotion,
-} from "motion/react";
-import * as m from "motion/react-m";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-
-import { cn } from "@/lib/sona-utils";
-
-export interface FanViewItem {
-  /** Display label shown on the card. */
-  label: string;
-  /**
-   * Width of the card pill in pixels.
-   * @default 160
-   */
-  width?: number;
-  /** Called when the item is selected. */
-  onSelect?: () => void;
-}
-
-export interface FanViewProps {
-  /**
-   * Items displayed as fanned cards when open.
-   */
-  items?: FanViewItem[];
-  /** Controlled open state. */
-  open?: boolean;
-  /** Initial open state for uncontrolled usage. @default false */
-  defaultOpen?: boolean;
-  /** Called when the view opens or closes. */
-  onOpenChange?: (open: boolean) => void;
-  /**
-   * Spring stiffness for the fan animation.
-   * @default 540
-   */
-  stiffness?: number;
-  /**
-   * Spring damping for the fan animation.
-   * @default 28
-   */
-  damping?: number;
-  /** Additional CSS classes for the root container. */
-  className?: string;
-}
-
-const DEFAULT_ITEMS: FanViewItem[] = [];
-
-function getFanPoint(index: number, total: number) {
-  const progress = total <= 1 ? 0 : index / (total - 1);
-  const angle = (progress - 0.5) * 80 * (Math.PI / 180);
-  const radius = 190;
-  return {
-    x: Math.sin(angle) * radius,
-    y: -(Math.cos(angle) * radius * 0.65 + 110),
-    rotate: (progress - 0.5) * 28,
-    zIndex: total - index,
-  };
-}
-
-export default function FanView({
-  items = DEFAULT_ITEMS,
-  open: controlledOpen,
-  defaultOpen = false,
-  onOpenChange,
-  stiffness = 540,
-  damping = 28,
-  className,
-}: FanViewProps) {
-  const [internalOpen, setInternalOpen] = useState(defaultOpen);
-  const isControlled = controlledOpen !== undefined;
-  const isOpen = isControlled ? controlledOpen : internalOpen;
-  const rootRef = useRef<HTMLDivElement>(null);
-  const triggerRef = useRef<HTMLButtonElement>(null);
-  const shouldReduceMotion = useReducedMotion();
-
-  const springConfig: Transition = useMemo(
-    () => ({ type: "spring", stiffness, damping, mass: 0.95 }),
-    [stiffness, damping],
-  );
-  const resolvedTransition: Transition = shouldReduceMotion
-    ? { duration: 0 }
-    : springConfig;
-  const setOpen = useCallback(
-    (nextOpen: boolean) => {
-      if (!isControlled) setInternalOpen(nextOpen);
-      onOpenChange?.(nextOpen);
-    },
-    [isControlled, onOpenChange],
-  );
-
-  const positionedItems = useMemo(
-    () =>
-      items.map((item, index) => ({
-        ...item,
-        ...getFanPoint(index, items.length),
-      })),
-    [items],
-  );
-
-  useEffect(() => {
-    if (!isOpen) return;
-    const handlePointerDown = (event: PointerEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
-    };
-    document.addEventListener("pointerdown", handlePointerDown);
-    return () => document.removeEventListener("pointerdown", handlePointerDown);
-  }, [isOpen, setOpen]);
-
-  // Escape closes the menu from the trigger or any item and returns focus.
-  const handleKeyDown = (event: React.KeyboardEvent) => {
-    if (event.key === "Escape" && isOpen) {
-      event.preventDefault();
-      setOpen(false);
-      triggerRef.current?.focus();
-    }
-  };
-
-  return (
-    <MotionConfig transition={resolvedTransition}>
-      <div
-        className={cn(
-          "flex min-h-[420px] w-full items-end justify-center px-4 pb-16 pt-8",
-          className,
-        )}
-      >
-        {/* biome-ignore lint/a11y/noStaticElementInteractions: delegates Escape from the interactive trigger and items inside it */}
-        <div
-          ref={rootRef}
-          className="relative flex items-end justify-center"
-          onKeyDown={handleKeyDown}
-        >
-          {/* The trigger comes first in the DOM so Tab moves from it into the
-              items. Visual stacking is handled by z-index. */}
-          <m.button
-            ref={triggerRef}
-            type="button"
-            aria-expanded={isOpen}
-            aria-label={isOpen ? "Close fan view" : "Open fan view"}
-            onClick={() => setOpen(!isOpen)}
-            className={cn(
-              "relative z-20 flex h-16 w-16 items-center justify-center rounded-full border",
-              "border-border bg-background text-foreground shadow-lg",
-              "hover:border-border/80 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-            )}
-            whileHover={shouldReduceMotion ? {} : { scale: 1.04 }}
-            whileTap={shouldReduceMotion ? {} : { scale: 0.94 }}
-          >
-            <m.span
-              className="block relative size-8"
-              animate={isOpen ? "open" : "closed"}
-              initial={false}
-            >
-              <m.span
-                className="absolute left-0 top-1/2 h-1 w-full bg-foreground rounded-full -translate-y-1/2"
-                variants={{ closed: { rotate: 0 }, open: { rotate: 45 } }}
-              />
-              <m.span
-                className="absolute left-0 top-1/2 h-1 w-full bg-foreground rounded-full -translate-y-1/2"
-                variants={{ closed: { rotate: 90 }, open: { rotate: -45 } }}
-              />
-            </m.span>
-          </m.button>
-
-          <AnimatePresence initial={false}>
-            {isOpen &&
-              positionedItems.map(
-                (
-                  { label, onSelect, width = 160, x, y, rotate, zIndex },
-                  index,
-                ) => (
-                  <m.button
-                    key={label}
-                    type="button"
-                    title={label}
-                    aria-label={label}
-                    className="absolute bottom-0 left-1/2 cursor-pointer -translate-x-1/2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                    style={{ width, zIndex }}
-                    initial={
-                      shouldReduceMotion
-                        ? false
-                        : {
-                            x: 0,
-                            y: 0,
-                            opacity: 0,
-                            scale: 0.55,
-                            rotate: 0,
-                            filter: "blur(10px)",
-                          }
-                    }
-                    animate={{
-                      x,
-                      y,
-                      opacity: 1,
-                      scale: 1,
-                      rotate,
-                      filter: "blur(0px)",
-                      transition: {
-                        ...(shouldReduceMotion
-                          ? { duration: 0 }
-                          : springConfig),
-                        delay: shouldReduceMotion ? 0 : index * 0.04,
-                      },
-                    }}
-                    exit={
-                      shouldReduceMotion
-                        ? { opacity: 0, transition: { duration: 0 } }
-                        : {
-                            x: 0,
-                            y: 0,
-                            opacity: 0,
-                            scale: 0.45,
-                            rotate: 0,
-                            filter: "blur(10px)",
-                            transition: {
-                              duration: 0.18,
-                              ease: "easeInOut",
-                              delay: (items.length - index - 1) * 0.025,
-                            },
-                          }
-                    }
-                    whileHover={
-                      shouldReduceMotion ? {} : { scale: 1.05, zIndex: 30 }
-                    }
-                    whileTap={shouldReduceMotion ? {} : { scale: 0.96 }}
-                    onClick={() => {
-                      onSelect?.();
-                      setOpen(false);
-                    }}
-                  >
-                    <span
-                      className={cn(
-                        "flex h-12 w-full items-center justify-center rounded-xl border px-5",
-                        "border-border bg-foreground text-background shadow-sm",
-                        "text-[17px] font-medium whitespace-nowrap",
-                      )}
-                    >
-                      {label}
-                    </span>
-                  </m.button>
-                ),
-              )}
-          </AnimatePresence>
-        </div>
-      </div>
-    </MotionConfig>
-  );
-}
-`,
-      path: "fan-view/fan-view.tsx",
-      target: "components/sonaui/fan-view/fan-view.tsx"
-    }
-  ],
   "stepper": [
     {
       type: "registry:ui",
@@ -14085,6 +13560,519 @@ export default function Lightbox({
 `,
       path: "lightbox/lightbox.tsx",
       target: "components/sonaui/lightbox/lightbox.tsx"
+    }
+  ],
+  "fan-menu": [
+    {
+      type: "registry:ui",
+      content: `"use client";
+
+import {
+  AnimatePresence,
+  MotionConfig,
+  type Transition,
+  useReducedMotion,
+} from "motion/react";
+import * as m from "motion/react-m";
+import {
+  type ComponentType,
+  type KeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+
+import { cn } from "@/lib/sona-utils";
+
+export interface FanMenuItem {
+  /** Display label shown on the item. */
+  label: string;
+  /** Optional icon component (for example from lucide-react), shown in the arc layout. */
+  icon?: ComponentType<{
+    className?: string;
+    strokeWidth?: number;
+    "aria-hidden"?: boolean | "true" | "false";
+  }>;
+  /**
+   * Width of the item in pixels in the fan layout.
+   * @default 160
+   */
+  width?: number;
+  /** Called when the item is selected. */
+  onSelect?: () => void;
+}
+
+export interface FanMenuProps {
+  /** Items spread out from the trigger when the menu is open. */
+  items?: FanMenuItem[];
+  /**
+   * How items are arranged. \`arc\` curves them up and to the left with an icon
+   * and label; \`fan\` spreads compact cards around the trigger. The arc needs
+   * room, so it falls back to the fan when the container is narrow.
+   * @default "arc"
+   */
+  layout?: "arc" | "fan";
+  /** Controlled open state. */
+  open?: boolean;
+  /** Initial open state for uncontrolled usage. @default false */
+  defaultOpen?: boolean;
+  /** Called when the menu opens or closes. */
+  onOpenChange?: (open: boolean) => void;
+  /**
+   * Press the trigger, slide onto an item and release to choose it. A quick
+   * tap still opens the menu for pointer, touch and keyboard users.
+   * @default true
+   */
+  pressToSelect?: boolean;
+  /**
+   * Name of what the trigger opens, used in its accessible label ("Open menu").
+   * @default "menu"
+   */
+  label?: string;
+  /**
+   * Spring stiffness for the open and close animation.
+   * @default 420
+   */
+  stiffness?: number;
+  /**
+   * Spring damping for the open and close animation.
+   * @default 32
+   */
+  damping?: number;
+  /** Additional CSS classes for the root container. */
+  className?: string;
+}
+
+const DEFAULT_ITEMS: FanMenuItem[] = [];
+/** Below this container width the arc would run off screen, so the fan is used. */
+const ARC_MIN_WIDTH = 560;
+const FAN_REFERENCE_WIDTH = 420;
+/** A press shorter than this, without sliding onto an item, counts as a tap. */
+const TAP_MS = 250;
+const SLIDE_THRESHOLD = 6;
+
+function getArcPosition(index: number, total: number) {
+  const progress = total <= 1 ? 0 : index / (total - 1);
+  const radius = 500 - progress * 270;
+  const angle = (-140 + progress * 36) * (Math.PI / 180);
+  return {
+    x: Math.cos(angle) * radius,
+    y: Math.sin(angle) * radius,
+    rotate: -12 + progress * 9,
+    zIndex: 10,
+  };
+}
+
+function getFanPosition(index: number, total: number, scale: number) {
+  const progress = total <= 1 ? 0 : index / (total - 1);
+  const angle = (progress - 0.5) * 80 * (Math.PI / 180);
+  const radius = 190 * scale;
+  return {
+    x: Math.sin(angle) * radius,
+    y: -(Math.cos(angle) * radius * 0.65 + 110),
+    rotate: (progress - 0.5) * 28,
+    zIndex: total - index,
+  };
+}
+
+export default function FanMenu({
+  items = DEFAULT_ITEMS,
+  layout = "arc",
+  open: controlledOpen,
+  defaultOpen = false,
+  onOpenChange,
+  pressToSelect = true,
+  label = "menu",
+  stiffness = 420,
+  damping = 32,
+  className,
+}: FanMenuProps) {
+  const [internalOpen, setInternalOpen] = useState(defaultOpen);
+  const isControlled = controlledOpen !== undefined;
+  const isOpen = isControlled ? controlledOpen : internalOpen;
+  const [width, setWidth] = useState(0);
+  const [highlighted, setHighlighted] = useState<number | null>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const press = useRef<{
+    pointerId: number;
+    startedAt: number;
+    startedOpen: boolean;
+    originX: number;
+    originY: number;
+    moved: boolean;
+  } | null>(null);
+  const suppressClick = useRef(false);
+  const shouldReduceMotion = useReducedMotion();
+
+  // Narrow containers cannot hold the arc, so it falls back to the fan.
+  const effectiveLayout =
+    layout === "arc" && width > 0 && width < ARC_MIN_WIDTH ? "fan" : layout;
+  const fanScale =
+    width > 0 ? Math.min(1, Math.max(0.6, width / FAN_REFERENCE_WIDTH)) : 1;
+
+  const springConfig: Transition = useMemo(
+    () => ({
+      type: "spring",
+      stiffness,
+      damping,
+      mass: effectiveLayout === "arc" ? 0.8 : 0.95,
+    }),
+    [stiffness, damping, effectiveLayout],
+  );
+  const resolvedTransition: Transition = shouldReduceMotion
+    ? { duration: 0 }
+    : springConfig;
+
+  const setOpen = useCallback(
+    (nextOpen: boolean) => {
+      if (!isControlled) setInternalOpen(nextOpen);
+      onOpenChange?.(nextOpen);
+      if (!nextOpen) setHighlighted(null);
+    },
+    [isControlled, onOpenChange],
+  );
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+    const update = () => setWidth(container.getBoundingClientRect().width);
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
+
+  const positionedItems = useMemo(
+    () =>
+      items.map((item, index) => ({
+        ...item,
+        ...(effectiveLayout === "arc"
+          ? getArcPosition(index, items.length)
+          : getFanPosition(index, items.length, fanScale)),
+      })),
+    [items, effectiveLayout, fanScale],
+  );
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", handlePointerDown);
+    return () => document.removeEventListener("pointerdown", handlePointerDown);
+  }, [isOpen, setOpen]);
+
+  const itemElements = () =>
+    Array.from(
+      rootRef.current?.querySelectorAll<HTMLButtonElement>("[data-fan-item]") ??
+        [],
+    );
+
+  const selectItem = (index: number) => {
+    items[index]?.onSelect?.();
+    setOpen(false);
+  };
+
+  // Escape closes from anywhere inside; arrows move between the items.
+  const handleKeyDown = (event: KeyboardEvent) => {
+    if (!isOpen) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      setOpen(false);
+      triggerRef.current?.focus();
+      return;
+    }
+    const forward = event.key === "ArrowDown" || event.key === "ArrowRight";
+    const backward = event.key === "ArrowUp" || event.key === "ArrowLeft";
+    if (!forward && !backward) return;
+    const elements = itemElements();
+    if (elements.length === 0) return;
+    event.preventDefault();
+    const current = elements.indexOf(
+      document.activeElement as HTMLButtonElement,
+    );
+    const next =
+      current === -1
+        ? forward
+          ? 0
+          : elements.length - 1
+        : (current + (forward ? 1 : -1) + elements.length) % elements.length;
+    elements[next]?.focus();
+  };
+
+  const indexAtPoint = (x: number, y: number) => {
+    const element = document.elementFromPoint(x, y)?.closest("[data-fan-item]");
+    if (!element) return null;
+    const index = itemElements().indexOf(element as HTMLButtonElement);
+    return index === -1 ? null : index;
+  };
+
+  const handlePointerDown = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    suppressClick.current = false;
+    if (!pressToSelect || event.button !== 0 || !event.isPrimary) return;
+    press.current = {
+      pointerId: event.pointerId,
+      startedAt: event.timeStamp,
+      startedOpen: isOpen,
+      originX: event.clientX,
+      originY: event.clientY,
+      moved: false,
+    };
+    event.currentTarget.setPointerCapture?.(event.pointerId);
+    // Opening on press is what lets the same gesture slide onto an item.
+    if (!isOpen) setOpen(true);
+  };
+
+  const handlePointerMove = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    const current = press.current;
+    if (!current || current.pointerId !== event.pointerId) return;
+    if (
+      Math.hypot(
+        event.clientX - current.originX,
+        event.clientY - current.originY,
+      ) > SLIDE_THRESHOLD
+    ) {
+      current.moved = true;
+    }
+    if (current.moved)
+      setHighlighted(indexAtPoint(event.clientX, event.clientY));
+  };
+
+  const finishPress = (
+    event: ReactPointerEvent<HTMLButtonElement>,
+    cancelled: boolean,
+  ) => {
+    const current = press.current;
+    if (!current || current.pointerId !== event.pointerId) return;
+    press.current = null;
+    if (event.currentTarget.hasPointerCapture?.(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+    suppressClick.current = true;
+    if (cancelled) {
+      if (!current.startedOpen) setOpen(false);
+      return;
+    }
+    const target = current.moved
+      ? indexAtPoint(event.clientX, event.clientY)
+      : null;
+    if (target !== null) {
+      selectItem(target);
+      return;
+    }
+    const held = event.timeStamp - current.startedAt;
+    if (current.startedOpen) {
+      // A press on an already open menu is a click on the trigger.
+      if (!current.moved && held < TAP_MS) setOpen(false);
+      setHighlighted(null);
+    } else if (current.moved || held >= TAP_MS) {
+      // Held, slid, and released on nothing: dismiss.
+      setOpen(false);
+    }
+    // A quick tap leaves the menu open.
+  };
+
+  const arc = effectiveLayout === "arc";
+
+  return (
+    <MotionConfig transition={resolvedTransition}>
+      <div
+        ref={containerRef}
+        className={cn(
+          "flex w-full justify-center overflow-hidden px-4",
+          arc
+            ? "min-h-[520px] items-center py-10"
+            : "min-h-[420px] items-end pb-16 pt-8",
+          className,
+        )}
+      >
+        {/* biome-ignore lint/a11y/noStaticElementInteractions: delegates Escape and arrow keys from the interactive trigger and items inside it */}
+        <div
+          ref={rootRef}
+          data-layout={effectiveLayout}
+          onKeyDown={handleKeyDown}
+          className={cn(
+            "relative",
+            arc
+              ? "h-[440px] w-full max-w-[520px]"
+              : "flex items-end justify-center",
+          )}
+        >
+          {/* The trigger comes first in the DOM so Tab moves from it into the
+              items. Visual stacking is handled by z-index. */}
+          <m.button
+            ref={triggerRef}
+            type="button"
+            aria-expanded={isOpen}
+            aria-label={isOpen ? \`Close \${label}\` : \`Open \${label}\`}
+            onClick={() => {
+              if (suppressClick.current) {
+                suppressClick.current = false;
+                return;
+              }
+              setOpen(!isOpen);
+            }}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={(event) => finishPress(event, false)}
+            onPointerCancel={(event) => finishPress(event, true)}
+            className={cn(
+              "z-20 flex items-center justify-center rounded-full border touch-none",
+              "border-border bg-background text-foreground shadow-lg",
+              "hover:border-border/80 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+              arc
+                ? "absolute bottom-12 left-1/2 size-24 -translate-x-1/2"
+                : "relative size-16",
+            )}
+            whileHover={shouldReduceMotion ? {} : { scale: 1.04 }}
+            whileTap={shouldReduceMotion ? {} : { scale: 0.94 }}
+          >
+            <m.span
+              className={cn("relative block", arc ? "size-9" : "size-8")}
+              animate={isOpen ? "open" : "closed"}
+              initial={false}
+            >
+              <m.span
+                className="absolute left-0 top-1/2 h-1 w-full -translate-y-1/2 rounded-full bg-foreground"
+                variants={{ closed: { rotate: 0 }, open: { rotate: 45 } }}
+              />
+              <m.span
+                className="absolute left-0 top-1/2 h-1 w-full -translate-y-1/2 rounded-full bg-foreground"
+                variants={{ closed: { rotate: 90 }, open: { rotate: -45 } }}
+              />
+            </m.span>
+          </m.button>
+
+          <AnimatePresence initial={false}>
+            {isOpen &&
+              positionedItems.map(
+                (
+                  {
+                    label: itemLabel,
+                    icon: Icon,
+                    width: itemWidth = 160,
+                    onSelect,
+                    x,
+                    y,
+                    rotate,
+                    zIndex,
+                  },
+                  index,
+                ) => (
+                  <m.div
+                    key={itemLabel}
+                    className={cn(
+                      "absolute left-1/2",
+                      arc ? "bottom-12" : "bottom-0",
+                    )}
+                    style={{ zIndex }}
+                    initial={
+                      shouldReduceMotion
+                        ? false
+                        : {
+                            x: 0,
+                            y: 0,
+                            opacity: 0,
+                            scale: arc ? 0.56 : 0.55,
+                            rotate: arc ? 8 : 0,
+                            filter: "blur(10px)",
+                          }
+                    }
+                    animate={{
+                      x,
+                      y,
+                      opacity: 1,
+                      scale: highlighted === index ? 1.08 : 1,
+                      rotate,
+                      filter: "blur(0px)",
+                      transition: {
+                        ...(shouldReduceMotion
+                          ? { duration: 0 }
+                          : springConfig),
+                        delay: shouldReduceMotion
+                          ? 0
+                          : arc
+                            ? (items.length - index - 1) * 0.045
+                            : index * 0.04,
+                      },
+                    }}
+                    exit={
+                      shouldReduceMotion
+                        ? { opacity: 0, transition: { duration: 0 } }
+                        : {
+                            x: 0,
+                            y: 0,
+                            opacity: 0,
+                            scale: arc ? 0.48 : 0.45,
+                            rotate: arc ? 10 : 0,
+                            filter: "blur(10px)",
+                            transition: {
+                              duration: arc ? 0.2 : 0.18,
+                              ease: "easeInOut",
+                              delay: arc
+                                ? index * 0.025
+                                : (items.length - index - 1) * 0.025,
+                            },
+                          }
+                    }
+                  >
+                    <m.button
+                      type="button"
+                      data-fan-item=""
+                      data-highlighted={highlighted === index || undefined}
+                      title={itemLabel}
+                      aria-label={arc ? undefined : itemLabel}
+                      style={arc ? undefined : { width: itemWidth }}
+                      className={cn(
+                        "-translate-x-1/2 cursor-pointer whitespace-nowrap",
+                        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+                        arc
+                          ? "relative flex h-14 items-center gap-3 rounded-full border border-border bg-background px-5 text-lg font-semibold text-foreground shadow-lg hover:border-border/80"
+                          : "block rounded-xl",
+                      )}
+                      onClick={() => {
+                        onSelect?.();
+                        setOpen(false);
+                      }}
+                      whileHover={shouldReduceMotion ? {} : { scale: 1.05 }}
+                      whileTap={shouldReduceMotion ? {} : { scale: 0.96 }}
+                    >
+                      {arc ? (
+                        <>
+                          {Icon ? (
+                            <Icon
+                              aria-hidden="true"
+                              className="size-6 text-muted-foreground"
+                              strokeWidth={2}
+                            />
+                          ) : null}
+                          <span>{itemLabel}</span>
+                        </>
+                      ) : (
+                        <span className="flex h-12 w-full items-center justify-center rounded-xl border border-border bg-foreground px-5 text-[17px] font-medium text-background shadow-sm">
+                          {itemLabel}
+                        </span>
+                      )}
+                    </m.button>
+                  </m.div>
+                ),
+              )}
+          </AnimatePresence>
+        </div>
+      </div>
+    </MotionConfig>
+  );
+}
+
+export { FanMenu };
+`,
+      path: "fan-menu/fan-menu.tsx",
+      target: "components/sonaui/fan-menu/fan-menu.tsx"
     }
   ],
   "circular-context-menu": [
@@ -24706,37 +24694,6 @@ export const componentMetadata = {
       "motion"
     ]
   },
-  "circular-dock-menu": {
-    "name": "circular-dock-menu",
-    "type": "registry:ui",
-    "title": "Circular Dock Menu",
-    "description": "A circular dock menu with controlled state, keyboard dismissal, item callbacks, outside-click handling, and reduced-motion support.",
-    "files": [
-      {
-        "path": "registry/sonaui/circular-dock-menu/circular-dock-menu.tsx",
-        "type": "registry:ui"
-      }
-    ],
-    "dependencies": [
-      "motion",
-      "lucide-react"
-    ]
-  },
-  "fan-view": {
-    "name": "fan-view",
-    "type": "registry:ui",
-    "title": "Fan View",
-    "description": "A fanned card menu with controlled state, item callbacks, keyboard dismissal, outside-click handling, and reduced-motion support.",
-    "files": [
-      {
-        "path": "registry/sonaui/fan-view/fan-view.tsx",
-        "type": "registry:ui"
-      }
-    ],
-    "dependencies": [
-      "motion"
-    ]
-  },
   "smart-overflow": {
     "name": "smart-overflow",
     "type": "registry:ui",
@@ -24844,6 +24801,24 @@ export const componentMetadata = {
     "files": [
       {
         "path": "registry/sonaui/stepper/stepper.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@sona-ui/sona-utils"
+    ]
+  },
+  "fan-menu": {
+    "name": "fan-menu",
+    "type": "registry:ui",
+    "title": "Fan Menu",
+    "description": "A menu that fans its items out of one trigger in an arc or a fan, with press-slide-release selection, keyboard and outside dismissal, a responsive fallback, and reduced-motion support.",
+    "files": [
+      {
+        "path": "registry/sonaui/fan-menu/fan-menu.tsx",
         "type": "registry:ui"
       }
     ],

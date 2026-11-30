@@ -38,7 +38,7 @@
     "reducedMotion": "Open and close actions without spring travel, blur, hover scaling, or press scaling."
   },
   "related": [
-    "circular-dock-menu",
+    "fan-menu",
     "animated-dropdown",
     "smart-overflow"
   ],
