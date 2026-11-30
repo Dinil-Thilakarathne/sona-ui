@@ -131,13 +131,6 @@ export const componentNavigationLinks: ComponentItemsPropsType[] = [
     type: "Actions & Inputs",
   },
   // {
-  //   name: "Activity Graph",
-  //   slug: "activity-graph",
-  //   href: "/docs/activity-graph",
-  //   type: "Components",
-  //   tag: "new",
-  // },
-  // {
   //   name: "Animated Tabs",
   //   slug: "animated-tabs",
   //   href: "/docs/animated-tabs",
@@ -271,6 +264,27 @@ export const componentNavigationLinks: ComponentItemsPropsType[] = [
     slug: "stepper",
     href: "/docs/stepper",
     type: "Navigation & Disclosure",
+    tag: "new",
+  },
+  {
+    name: "Activity Graph",
+    slug: "activity-graph",
+    href: "/docs/activity-graph",
+    type: "Actions & Inputs",
+    tag: "new",
+  },
+  {
+    name: "Smart Overflow",
+    slug: "smart-overflow",
+    href: "/docs/smart-overflow",
+    type: "Actions & Inputs",
+    tag: "new",
+  },
+  {
+    name: "Live Activity",
+    slug: "live-activity",
+    href: "/docs/live-activity",
+    type: "Motion",
     tag: "new",
   },
 ];
