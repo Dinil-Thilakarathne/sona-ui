@@ -8461,8 +8461,9 @@ function ActivityButton({
       {...props}
       type="button"
       data-slot={\`live-activity-\${kind}\`}
-      aria-expanded={ctx.expanded}
-      aria-controls={ctx.panelId}
+      // Close is an action, not a disclosure, so it does not report expanded.
+      aria-expanded={kind === "close" ? undefined : ctx.expanded}
+      aria-controls={kind === "close" ? undefined : ctx.panelId}
       aria-label={
         props["aria-label"] ??
         (kind === "close"
@@ -15856,38 +15857,42 @@ export default function SmartOverflow({
         ref={rootRef}
         aria-label={ariaLabel}
         className={cn(
-          "m-0 flex w-full min-w-0 items-center gap-1 border-0 p-0",
+          "relative m-0 flex w-full min-w-0 items-center gap-1 border-0 p-0",
           className,
         )}
       >
+        {/* Off-screen measuring row. Contained and zero-height so its invisible
+            copies of every action can never add page overflow. */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -z-10 flex gap-1 opacity-0"
+          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-0 overflow-hidden opacity-0"
         >
-          {actions.map((action) => (
+          <div className="flex w-max gap-1">
+            {actions.map((action) => (
+              <span
+                key={action.id}
+                ref={(node) => {
+                  if (node) measureRefs.current.set(action.id, node);
+                  else measureRefs.current.delete(action.id);
+                }}
+                className={cn(
+                  "inline-flex h-9 items-center gap-2 whitespace-nowrap rounded-lg px-3 text-sm font-medium",
+                  actionClassName,
+                )}
+              >
+                <ActionContents action={action} />
+              </span>
+            ))}
             <span
-              key={action.id}
-              ref={(node) => {
-                if (node) measureRefs.current.set(action.id, node);
-                else measureRefs.current.delete(action.id);
-              }}
+              ref={moreMeasureRef}
               className={cn(
-                "inline-flex h-9 items-center gap-2 whitespace-nowrap rounded-lg px-3 text-sm font-medium",
-                actionClassName,
+                "grid size-9 place-items-center rounded-lg",
+                moreButtonClassName,
               )}
             >
-              <ActionContents action={action} />
+              <Ellipsis aria-hidden="true" className="size-4" />
             </span>
-          ))}
-          <span
-            ref={moreMeasureRef}
-            className={cn(
-              "grid size-9 place-items-center rounded-lg",
-              moreButtonClassName,
-            )}
-          >
-            <Ellipsis aria-hidden="true" className="size-4" />
-          </span>
+          </div>
         </div>
 
         <div
@@ -15917,7 +15922,7 @@ export default function SmartOverflow({
                 onClick={action.onSelect}
                 className={cn(
                   "inline-flex h-9 min-w-0 shrink-0 items-center gap-2 rounded-lg px-3 text-sm font-medium text-foreground",
-                  "transition-[background-color,transform] duration-150 ease-out hover:bg-accent active:scale-[0.97]",
+                  "transition-[background-color,transform] duration-[var(--sona-duration-exit,120ms)] ease-out hover:bg-accent active:scale-[0.97]",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                   "disabled:pointer-events-none disabled:opacity-45 motion-reduce:transition-none",
                   actionClassName,
@@ -15945,7 +15950,7 @@ export default function SmartOverflow({
                     disabled={disabled}
                     className={cn(
                       "grid size-9 shrink-0 place-items-center rounded-lg text-muted-foreground",
-                      "transition-[background-color,transform] duration-150 ease-out hover:bg-accent hover:text-foreground active:scale-[0.97]",
+                      "transition-[background-color,transform] duration-[var(--sona-duration-exit,120ms)] ease-out hover:bg-accent hover:text-foreground active:scale-[0.97]",
                       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                       "data-[popup-open]:bg-accent data-[popup-open]:text-foreground disabled:pointer-events-none disabled:opacity-45 motion-reduce:transition-none",
                       moreButtonClassName,
@@ -15963,7 +15968,7 @@ export default function SmartOverflow({
                       <Menu.Popup
                         className={cn(
                           "min-w-44 origin-[var(--transform-origin)] rounded-xl border border-border/60 bg-popover p-1 text-popover-foreground shadow-lg",
-                          "transition-[opacity,transform] starting:scale-95 starting:opacity-0 duration-150 motion-reduce:duration-0",
+                          "transition-[opacity,transform] starting:scale-95 starting:opacity-0 data-[ending-style]:scale-95 data-[ending-style]:opacity-0 duration-[var(--sona-duration-enter,180ms)] motion-reduce:duration-0",
                           menuClassName,
                         )}
                       >
@@ -20161,7 +20166,6 @@ const ActivityGraph = forwardRef<HTMLDivElement, ActivityGraphProps>(
                         aria-rowindex={(index % 7) + 1}
                         aria-colindex={Math.floor(index / 7) + 1}
                         aria-label={\`\${dateFormatter.format(cell.date)}: \${label}\`}
-                        aria-current={isSelected ? "date" : undefined}
                         aria-selected={isSelected}
                         tabIndex={index === rovingIndex ? 0 : -1}
                         ref={(node: HTMLButtonElement | null) => {
@@ -20211,7 +20215,7 @@ const ActivityGraph = forwardRef<HTMLDivElement, ActivityGraphProps>(
                         onBlur={() => setFocusedKey(null)}
                         onKeyDown={(event) => handleKeyDown(event, index)}
                         className={cn(
-                          "relative isolate rounded-[var(--activity-graph-cell-radius)] outline-none transition-[filter,box-shadow] duration-150 before:absolute before:inset-[calc(var(--activity-graph-cell-gap)/-2)] before:content-[''] hover:brightness-110",
+                          "relative isolate rounded-[var(--activity-graph-cell-radius)] outline-none transition-[filter,box-shadow] duration-[var(--sona-duration-exit,120ms)] before:absolute before:inset-[calc(var(--activity-graph-cell-gap)/-2)] before:content-[''] hover:brightness-110",
                           "focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-[var(--activity-graph-focus-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                           "active:scale-[0.96]",
                           isSelected &&
