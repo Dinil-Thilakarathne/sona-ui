@@ -1,0 +1,65 @@
+---
+title: Fan Menu
+slug: fan-menu
+component: fan-menu
+tags: ["UI", "Menu", "Animation", "Gesture", "Component"]
+---
+
+Use Fan Menu for a small set of related actions that open from one trigger. Items spread out in an arc or a fan, and the menu closes after a selection, an outside press, or Escape.
+
+Its distinguishing interaction is **press, slide, release**: hold the trigger, slide onto an item and let go to choose it in a single gesture. A quick tap still opens the menu for pointer, touch and keyboard users, so nobody needs the gesture.
+
+## Preview
+
+<ComponentPreview component="fan-menu" name="default" />
+
+## Installation
+
+<ComponentInstallation component="fan-menu" />
+
+## Layouts
+
+`layout="arc"` curves icon-and-label items up and to the left. `layout="fan"` spreads compact cards around the trigger. The arc needs room: when its container is narrower than 560px it falls back to the fan automatically, so nothing runs off screen.
+
+<ComponentPreview component="fan-menu" name="fan" />
+
+## Basic usage
+
+<CodeBlockWrapper language="tsx" filename="actions.tsx" code={`import FanMenu from "@/components/ui/fan-menu/fan-menu";
+
+const items = [
+  { label: "Library", onSelect: () => console.log("Library") },
+  { label: "Profile", onSelect: () => console.log("Profile") },
+];
+
+export function Actions() {
+  return <FanMenu layout="fan" items={items} />;
+}`} />
+
+## Usage
+
+<ComponentUsage component="fan-menu" />
+
+## API
+
+<PropTable component="fan-menu" />
+
+## Accessibility
+
+- The trigger comes first in the DOM, so Tab moves from it into the items.
+- Escape closes the menu from the trigger or any item and returns focus to the trigger. Arrow keys move between the items.
+- The trigger reports `aria-expanded` and is named "Open menu" or "Close menu"; use `label` to name what it opens.
+- Press-slide-release is an addition, never a requirement. Every item is also reachable by tap, click and keyboard.
+- Reduced motion removes the fanning movement; selection and dismissal work the same.
+
+## Coming from Circular Dock Menu or Fan View
+
+Fan Menu replaces both. The old arc is `layout="arc"` (the default) and the old fan is `layout="fan"`. The props are the same; `FanView`'s `width` per item still applies in the fan layout.
+
+## Contact
+
+Found a bug or need help using this component? [Open an issue on GitHub](https://github.com/Dinil-Thilakarathne/sona-ui/issues).
+
+## License & Usage
+
+Sona UI is available under the MIT license. You may use, modify, and distribute this component in personal and commercial projects.
