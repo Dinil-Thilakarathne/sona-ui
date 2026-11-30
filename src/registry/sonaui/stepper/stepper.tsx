@@ -137,13 +137,11 @@ export function StepperTrigger({
   ...props
 }: React.ButtonHTMLAttributes<HTMLButtonElement>) {
   const { setValue } = useStepper("StepperTrigger");
-  const { step, active, id } = useStepperItem("StepperTrigger");
+  const { step, active } = useStepperItem("StepperTrigger");
   return (
     <button
       type="button"
       aria-current={active ? "step" : undefined}
-      aria-pressed={active}
-      aria-describedby={`${id}-label`}
       onClick={(event) => {
         setValue(step);
         onClick?.(event);
@@ -236,12 +234,7 @@ export function StepperContent({
   if (!active && !forceMount) return null;
 
   return (
-    <div
-      hidden={!active && !forceMount}
-      aria-hidden={!active && !forceMount}
-      className={cn("min-w-0", className)}
-      {...props}
-    >
+    <div hidden={!active} className={cn("min-w-0", className)} {...props}>
       {children}
     </div>
   );
