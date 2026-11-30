@@ -38,6 +38,7 @@ import expandable_data_card_expandable_data_card_demo from "@/registry/examples/
 import bubble_up_button_bubble_up_button_demo from "@/registry/examples/bubble-up-button/bubble-up-button-demo";
 import chip_chip_demo from "@/registry/examples/chip/chip-demo";
 import github_star_history_github_star_history_demo from "@/registry/examples/github-star-history/github-star-history-demo";
+import animated_checkbox_animated_checkbox_demo from "@/registry/examples/animated-checkbox/animated-checkbox-demo";
 import fan_view_fan_view_demo from "@/registry/examples/fan-view/fan-view-demo";
 import stepper_stepper_demo from "@/registry/examples/stepper/stepper-demo";
 import schedule_chip_schedule_chip_demo from "@/registry/examples/schedule-chip/schedule-chip-demo";
@@ -3903,6 +3904,40 @@ export default function GitHubStarHistoryDemo() {
 }`,
     }
   ],
+  "animated-checkbox": [
+    {
+      name: "default",
+      component: animated_checkbox_animated_checkbox_demo,
+      code: `"use client";
+
+import AnimatedCheckbox from "@/components/ui/animated-checkbox/animated-checkbox";
+
+export default function AnimatedCheckboxDemo() {
+  return (
+    <div className="flex flex-col gap-3">
+      <AnimatedCheckbox label="Send product updates" defaultChecked />
+      <AnimatedCheckbox label="Share usage data" />
+      <AnimatedCheckbox label="Unavailable option" disabled />
+    </div>
+  );
+}
+`,
+      imports: ``,
+      anatomy: `"use client";
+
+import AnimatedCheckbox from "@/components/ui/animated-checkbox/animated-checkbox";
+
+export default function AnimatedCheckboxDemo() {
+  return (
+    <div className="flex flex-col gap-3">
+      <AnimatedCheckbox label="Send product updates" defaultChecked />
+      <AnimatedCheckbox label="Share usage data" />
+      <AnimatedCheckbox label="Unavailable option" disabled />
+    </div>
+  );
+}`,
+    }
+  ],
   "fan-view": [
     {
       name: "default",
@@ -7532,11 +7567,10 @@ export interface AnimatedDropdownItemProps {
   className?: string;
 }
 
-export interface AnimatedDropdownTriggerProps {
+export interface AnimatedDropdownTriggerProps
+  extends Omit<Menu.Trigger.Props, "className" | "children"> {
   children: ReactNode;
   className?: string;
-  /** Associates the trigger with an external visible label. */
-  "aria-labelledby"?: string;
 }
 
 export interface AnimatedDropdownTriggerIndicatorProps {
@@ -7591,15 +7625,15 @@ export function AnimatedDropdown({
 export function AnimatedDropdownTrigger({
   children,
   className,
-  "aria-labelledby": ariaLabelledBy,
+  ...props
 }: AnimatedDropdownTriggerProps) {
   return (
     <Menu.Trigger
-      aria-labelledby={ariaLabelledBy}
+      {...props}
       className={cn(
         "group inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5",
         "bg-secondary text-secondary-foreground text-sm font-medium",
-        "hover:cursor-pointer hover:bg-popover transition-colors duration-150",
+        "hover:cursor-pointer hover:bg-popover transition-colors duration-[var(--sona-duration-exit,120ms)]",
         "focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
         className,
       )}
@@ -7627,7 +7661,7 @@ export function AnimatedDropdownTriggerIndicator({
       strokeLinejoin="round"
       className={cn(
         "size-4 shrink-0 text-secondary-foreground",
-        "transition-transform duration-150 ease-[cubic-bezier(0.16,1,0.3,1)]",
+        "transition-transform duration-[var(--sona-duration-enter,180ms)] ease-[var(--ease-sona-enter,cubic-bezier(0.23,1,0.32,1))]",
         "group-data-[popup-open]:rotate-180 motion-reduce:transition-none",
         className,
       )}
@@ -7672,9 +7706,10 @@ export function AnimatedDropdownContent({
             // Enter animation (CSS @starting-style + transition)
             "transition-[opacity,transform]",
             "starting:scale-95 starting:opacity-0",
+            "data-[ending-style]:scale-95 data-[ending-style]:opacity-0",
             shouldReduceMotion
-              ? "duration-0 starting:scale-100 starting:opacity-100"
-              : "duration-150",
+              ? "duration-0 starting:scale-100 starting:opacity-100 data-[ending-style]:scale-100"
+              : "duration-[var(--sona-duration-enter,180ms)] ease-[var(--ease-sona-enter,cubic-bezier(0.23,1,0.32,1))]",
             className,
           )}
         >
@@ -7712,7 +7747,7 @@ export function AnimatedDropdownItem({
       className={cn(
         "group relative flex cursor-pointer select-none items-center gap-2.5",
         "rounded-lg px-2.5 py-2 text-sm outline-none",
-        "transition-colors duration-75",
+        "transition-colors duration-[var(--sona-duration-exit,120ms)]",
         variant === "danger"
           ? "text-destructive focus:text-destructive-foreground"
           : "text-popover-foreground",
@@ -8635,6 +8670,15 @@ export default function CircularDockMenu({
     return () => document.removeEventListener("pointerdown", handlePointerDown);
   }, [isOpen, setOpen]);
 
+  // Escape closes the menu from the trigger or any item and returns focus.
+  const handleKeyDown = (event: React.KeyboardEvent) => {
+    if (event.key === "Escape" && isOpen) {
+      event.preventDefault();
+      setOpen(false);
+      triggerRef.current?.focus();
+    }
+  };
+
   return (
     <MotionConfig transition={resolvedTransition}>
       <div
@@ -8643,7 +8687,44 @@ export default function CircularDockMenu({
           className,
         )}
       >
-        <div ref={rootRef} className="relative h-[440px] max-w-[520px] w-full">
+        {/* biome-ignore lint/a11y/noStaticElementInteractions: delegates Escape from the interactive trigger and items inside it */}
+        <div
+          ref={rootRef}
+          className="relative h-[440px] max-w-[520px] w-full"
+          onKeyDown={handleKeyDown}
+        >
+          {/* The trigger comes first in the DOM so Tab moves from it into the
+              items. Visual stacking is handled by z-index. */}
+          <m.button
+            ref={triggerRef}
+            type="button"
+            aria-expanded={isOpen}
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            onClick={() => setOpen(!isOpen)}
+            className={cn(
+              "absolute bottom-12 left-1/2 z-20 flex size-24 -translate-x-1/2 items-center justify-center rounded-full border",
+              "border-border bg-background text-foreground shadow-lg",
+              "hover:border-border/80 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+            )}
+            whileHover={shouldReduceMotion ? {} : { scale: 1.04 }}
+            whileTap={shouldReduceMotion ? {} : { scale: 0.94 }}
+          >
+            <m.span
+              className="block relative size-9"
+              animate={isOpen ? "open" : "closed"}
+              initial={false}
+            >
+              <m.span
+                className="absolute left-0 top-1/2 h-1 w-full bg-foreground rounded-full -translate-y-1/2"
+                variants={{ closed: { rotate: 0 }, open: { rotate: 45 } }}
+              />
+              <m.span
+                className="absolute left-0 top-1/2 h-1 w-full bg-foreground rounded-full -translate-y-1/2"
+                variants={{ closed: { rotate: 90 }, open: { rotate: -45 } }}
+              />
+            </m.span>
+          </m.button>
+
           <AnimatePresence initial={false}>
             {isOpen &&
               positionedItems.map(
@@ -8709,13 +8790,6 @@ export default function CircularDockMenu({
                         onSelect?.();
                         setOpen(false);
                       }}
-                      onKeyDown={(event) => {
-                        if (event.key === "Escape") {
-                          event.preventDefault();
-                          setOpen(false);
-                          triggerRef.current?.focus();
-                        }
-                      }}
                       whileHover={
                         shouldReduceMotion ? {} : { scale: 1.05, zIndex: 20 }
                       }
@@ -8732,36 +8806,6 @@ export default function CircularDockMenu({
                 ),
               )}
           </AnimatePresence>
-
-          <m.button
-            ref={triggerRef}
-            type="button"
-            aria-expanded={isOpen}
-            aria-label={isOpen ? "Close menu" : "Open menu"}
-            onClick={() => setOpen(!isOpen)}
-            className={cn(
-              "absolute bottom-12 left-1/2 z-20 flex size-24 -translate-x-1/2 items-center justify-center rounded-full border",
-              "border-border bg-background text-foreground shadow-lg",
-              "hover:border-border/80 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-            )}
-            whileHover={shouldReduceMotion ? {} : { scale: 1.04 }}
-            whileTap={shouldReduceMotion ? {} : { scale: 0.94 }}
-          >
-            <m.span
-              className="block relative size-9"
-              animate={isOpen ? "open" : "closed"}
-              initial={false}
-            >
-              <m.span
-                className="absolute left-0 top-1/2 h-1 w-full bg-foreground rounded-full -translate-y-1/2"
-                variants={{ closed: { rotate: 0 }, open: { rotate: 45 } }}
-              />
-              <m.span
-                className="absolute left-0 top-1/2 h-1 w-full bg-foreground rounded-full -translate-y-1/2"
-                variants={{ closed: { rotate: 90 }, open: { rotate: -45 } }}
-              />
-            </m.span>
-          </m.button>
         </div>
       </div>
     </MotionConfig>
@@ -8890,8 +8934,9 @@ export default function ImageTrail({
   const prefersReducedMotion = useReducedMotion();
   const [trail, setTrail] = useState<TrailItem[]>([]);
 
+  // Last spawn position in client coordinates, so the container rect is only
+  // read when an image spawns and never goes stale while the page scrolls.
   const lastPos = useRef<{ x: number; y: number } | null>(null);
-  const containerRect = useRef<DOMRect | null>(null);
   const imageIndex = useRef(0);
   const idCounter = useRef(0);
   const timers = useRef<Set<ReturnType<typeof setTimeout>>>(new Set());
@@ -8919,6 +8964,7 @@ export default function ImageTrail({
 
   const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
     if (prefersReducedMotion || event.pointerType !== "mouse") return;
+    if (images.length === 0) return;
 
     // Over interactive UI: stop spawning and fast-clear live images so they
     // don't obstruct it. Their exit animation still plays via AnimatePresence.
@@ -8930,15 +8976,17 @@ export default function ImageTrail({
       return;
     }
 
-    const rect =
-      containerRect.current ?? event.currentTarget.getBoundingClientRect();
-    containerRect.current = rect;
+    const last = lastPos.current;
+    if (
+      last &&
+      Math.hypot(event.clientX - last.x, event.clientY - last.y) < threshold
+    )
+      return;
+    lastPos.current = { x: event.clientX, y: event.clientY };
+
+    const rect = event.currentTarget.getBoundingClientRect();
     const x = event.clientX - rect.left;
     const y = event.clientY - rect.top;
-
-    const last = lastPos.current;
-    if (last && Math.hypot(x - last.x, y - last.y) < threshold) return;
-    lastPos.current = { x, y };
 
     const src = images[imageIndex.current % images.length];
     imageIndex.current += 1;
@@ -8964,12 +9012,8 @@ export default function ImageTrail({
   return (
     <div
       onPointerMove={handlePointerMove}
-      onPointerEnter={(event) => {
-        containerRect.current = event.currentTarget.getBoundingClientRect();
-      }}
       onPointerLeave={() => {
         lastPos.current = null;
-        containerRect.current = null;
       }}
       className={cn("relative overflow-hidden", className)}
     >
@@ -10742,8 +10786,10 @@ const sizeClasses = {
 } as const;
 
 const tokenStyle = {
-  "--fluid-tabs-surface": "var(--tabs-surface)",
-  "--fluid-tabs-surface-active": "var(--tabs-indicator)",
+  "--fluid-tabs-surface": "var(--tabs-surface, var(--muted))",
+  "--fluid-tabs-surface-active": "var(--tabs-indicator, var(--background))",
+  "--fluid-tabs-indicator-border":
+    "var(--tabs-indicator-border, var(--border))",
   "--fluid-tabs-label": "var(--muted-foreground)",
   "--fluid-tabs-label-active": "var(--foreground)",
   "--fluid-tabs-hover": "color-mix(in oklab, var(--accent) 35%, transparent)",
@@ -10814,7 +10860,7 @@ export default function FluidTabs({
               }}
               className={(state) =>
                 cn(
-                  "group relative flex cursor-pointer items-center justify-center whitespace-nowrap rounded-lg font-medium text-(--fluid-tabs-label) transition-colors duration-150",
+                  "group relative flex cursor-pointer items-center justify-center whitespace-nowrap rounded-lg font-medium text-(--fluid-tabs-label) transition-colors duration-[var(--sona-duration-exit,120ms)]",
                   sizeClasses[size],
                   "hover:text-(--fluid-tabs-label-active) focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--fluid-tabs-focus-ring)",
                   "disabled:pointer-events-none disabled:opacity-45",
@@ -10826,7 +10872,7 @@ export default function FluidTabs({
               <span
                 aria-hidden="true"
                 className={cn(
-                  "pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-150 group-hover:opacity-100",
+                  "pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-[var(--sona-duration-exit,120ms)] group-hover:opacity-100",
                   hoverClassName,
                   variant === "underline" &&
                     "inset-x-1 top-auto h-0.5 rounded-full",
@@ -10841,7 +10887,7 @@ export default function FluidTabs({
                   className={cn(
                     "pointer-events-none absolute",
                     variant === "capsule" &&
-                      "inset-0 rounded-lg border border-(--tabs-indicator-border)",
+                      "inset-0 rounded-lg border border-(--fluid-tabs-indicator-border)",
                     variant === "underline" &&
                       "inset-x-1 bottom-0 h-0.5 rounded-full",
                     activeIndicatorClassName ??
@@ -11033,6 +11079,17 @@ export default function DotOrbitShader({
   border-bottom-left-radius: 1rem;
   border-bottom-right-radius: 1rem;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .animated {
+    transition-duration: 0.01ms;
+  }
+
+  .animated:has(~ .animated[data-open]),
+  .animated[data-open] ~ .animated {
+    transform: none;
+  }
+}
 `,
       path: "accordion/styles.module.css",
       target: "components/sonaui/accordion/styles.module.css"
@@ -11091,7 +11148,7 @@ const accordionWrapperVariants = cva(
 );
 
 const accordionItemVariants = cva(
-  "relative w-full min-w-0 overflow-hidden bg-background text-foreground transition-[transform,border-radius] duration-300",
+  "relative w-full min-w-0 overflow-hidden bg-background text-foreground transition-[transform,border-radius] duration-[var(--sona-duration-spatial,350ms)] motion-reduce:transition-none",
   {
     variants: {
       variant: {
@@ -11250,7 +11307,7 @@ export function AccordionItemContent({
     <Accordion.Panel
       className={cn(
         "h-[var(--accordion-panel-height)] w-full min-w-0 overflow-hidden text-sm opacity-100",
-        "transition-[height,opacity] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]",
+        "transition-[height,opacity] duration-[var(--sona-duration-enter,180ms)] ease-[var(--ease-sona-enter,cubic-bezier(0.23,1,0.32,1))]",
         "data-starting-style:h-0 data-ending-style:h-0",
         "data-starting-style:opacity-0 data-ending-style:opacity-0",
         "motion-reduce:transition-none",
@@ -11292,7 +11349,7 @@ export default function AnimatedPlusMinusButton({
           y2="12"
           stroke="currentColor"
           strokeWidth="1"
-          className="origin-center transition-opacity duration-200 group-data-panel-open:opacity-0 motion-reduce:transition-none"
+          className="origin-center transition-opacity duration-[var(--sona-duration-feedback,220ms)] group-data-panel-open:opacity-0 motion-reduce:transition-none"
         />
         <line
           x1="12"
@@ -11301,7 +11358,7 @@ export default function AnimatedPlusMinusButton({
           y2="23"
           stroke="currentColor"
           strokeWidth="1"
-          className="origin-center transition-transform duration-200 group-data-panel-open:rotate-90 motion-reduce:transition-none"
+          className="origin-center transition-transform duration-[var(--sona-duration-feedback,220ms)] group-data-panel-open:rotate-90 motion-reduce:transition-none"
         />
       </svg>
     </span>
@@ -11327,7 +11384,7 @@ import { type CSSProperties, useMemo } from "react";
 
 import { cn } from "@/lib/sona-utils";
 
-type SpinningTextProps = {
+export type SpinningTextProps = {
   /** The text content to be animated. Can be a single string or an array of strings. */
   children: string | string[];
   /** Custom styles for the container. */
@@ -11667,12 +11724,12 @@ import {
 import { type ReactNode, useRef } from "react";
 import { cn } from "@/lib/sona-utils";
 
-interface BubbleUpButtonProps
+export interface BubbleUpButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   /** Content to display inside the button */
   children?: ReactNode;
   /** Motion configuration for animations */
-  motionControls?: MotionConfigProps;
+  motionControls?: Pick<MotionConfigProps, "transition">;
   /** Additional CSS classes */
   className?: string;
 }
@@ -11683,6 +11740,10 @@ export default function BubbleUpButton({
   },
   className = "",
   disabled = false,
+  onPointerEnter,
+  onPointerLeave,
+  onFocus,
+  onBlur,
   ...props
 }: BubbleUpButtonProps) {
   const controls = useAnimation();
@@ -11712,19 +11773,32 @@ export default function BubbleUpButton({
 
   return (
     <button
-      onMouseEnter={fill}
-      onMouseLeave={drain}
-      onFocus={fill}
-      onBlur={drain}
+      {...props}
+      onPointerEnter={(event) => {
+        onPointerEnter?.(event);
+        // Touch has no hover; fill on focus instead so it never sticks.
+        if (event.pointerType !== "touch") fill();
+      }}
+      onPointerLeave={(event) => {
+        onPointerLeave?.(event);
+        if (event.pointerType !== "touch") drain();
+      }}
+      onFocus={(event) => {
+        onFocus?.(event);
+        fill();
+      }}
+      onBlur={(event) => {
+        onBlur?.(event);
+        drain();
+      }}
       disabled={disabled}
       className={cn(
         "relative isolate flex h-fit w-fit cursor-pointer overflow-clip rounded-2xl bg-background text-foreground px-16 py-2",
-        "transition-opacity duration-200",
+        "transition-opacity duration-[var(--sona-duration-feedback,220ms)]",
         "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus:outline-none",
         disabled && "cursor-not-allowed opacity-50",
         className,
       )}
-      {...props}
     >
       <motion.div
         animate={controls}
@@ -12325,6 +12399,7 @@ export default function GitHubStarHistory({
 
 import { Checkbox } from "@base-ui/react/checkbox";
 import { motion, useReducedMotion } from "motion/react";
+import { useState } from "react";
 import { cn } from "@/lib/sona-utils";
 
 export interface AnimatedCheckboxProps
@@ -12337,15 +12412,37 @@ export interface AnimatedCheckboxProps
 export default function AnimatedCheckbox({
   label,
   className,
+  checked: checkedProp,
+  defaultChecked = false,
+  onCheckedChange,
+  disabled,
   ...props
 }: AnimatedCheckboxProps) {
   const reduce = useReducedMotion();
+  const [uncontrolledChecked, setUncontrolledChecked] =
+    useState(defaultChecked);
+  // The checkmark animates from this value, so it must track both controlled
+  // and uncontrolled use.
+  const checked = checkedProp ?? uncontrolledChecked;
+
   return (
-    <label className="inline-flex cursor-pointer items-center gap-2 text-sm">
+    // biome-ignore lint/a11y/noLabelWithoutControl: Base UI renders the checkbox input inside this label.
+    <label
+      className={cn(
+        "inline-flex items-center gap-2 text-sm",
+        disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer",
+      )}
+    >
       <Checkbox.Root
         {...props}
+        checked={checked}
+        disabled={disabled}
+        onCheckedChange={(nextChecked, eventDetails) => {
+          setUncontrolledChecked(nextChecked);
+          onCheckedChange?.(nextChecked, eventDetails);
+        }}
         className={cn(
-          "group relative grid size-5 shrink-0 place-items-center rounded-md border border-input bg-background outline-none transition-colors hover:cursor-pointer data-checked:border-foreground data-checked:bg-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+          "group relative grid size-5 shrink-0 place-items-center rounded-md border border-input bg-background outline-none transition-colors hover:cursor-pointer data-checked:border-foreground data-checked:bg-foreground data-disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
           className,
         )}
       >
@@ -12355,14 +12452,15 @@ export default function AnimatedCheckbox({
             fill="none"
             aria-hidden="true"
             className="size-3.5 text-background"
-            initial={false}
-            animate={reduce ? { opacity: 1 } : { opacity: 1 }}
           >
             <motion.path
               d="M6.75,15h-.002c-.227,0-.442-.104-.583-.281L2.165,9.719c-.259-.324-.207-.795,.117-1.054,.325-.259,.796-.206,1.054,.117l3.418,4.272L14.667,3.278c.261-.322,.732-.373,1.055-.111,.322,.261,.372,.733,.111,1.055L7.333,14.722c-.143,.176-.357,.278-.583,.278Z"
               fill="currentColor"
-              initial={{ pathLength: 0, opacity: 0 }}
-              animate={{ pathLength: 1, opacity: 1 }}
+              initial={false}
+              animate={{
+                pathLength: checked ? 1 : 0,
+                opacity: checked ? 1 : 0,
+              }}
               transition={
                 reduce
                   ? { duration: 0 }
@@ -12497,6 +12595,15 @@ export default function FanView({
     return () => document.removeEventListener("pointerdown", handlePointerDown);
   }, [isOpen, setOpen]);
 
+  // Escape closes the menu from the trigger or any item and returns focus.
+  const handleKeyDown = (event: React.KeyboardEvent) => {
+    if (event.key === "Escape" && isOpen) {
+      event.preventDefault();
+      setOpen(false);
+      triggerRef.current?.focus();
+    }
+  };
+
   return (
     <MotionConfig transition={resolvedTransition}>
       <div
@@ -12505,7 +12612,44 @@ export default function FanView({
           className,
         )}
       >
-        <div ref={rootRef} className="relative flex items-end justify-center">
+        {/* biome-ignore lint/a11y/noStaticElementInteractions: delegates Escape from the interactive trigger and items inside it */}
+        <div
+          ref={rootRef}
+          className="relative flex items-end justify-center"
+          onKeyDown={handleKeyDown}
+        >
+          {/* The trigger comes first in the DOM so Tab moves from it into the
+              items. Visual stacking is handled by z-index. */}
+          <m.button
+            ref={triggerRef}
+            type="button"
+            aria-expanded={isOpen}
+            aria-label={isOpen ? "Close fan view" : "Open fan view"}
+            onClick={() => setOpen(!isOpen)}
+            className={cn(
+              "relative z-20 flex h-16 w-16 items-center justify-center rounded-full border",
+              "border-border bg-background text-foreground shadow-lg",
+              "hover:border-border/80 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+            )}
+            whileHover={shouldReduceMotion ? {} : { scale: 1.04 }}
+            whileTap={shouldReduceMotion ? {} : { scale: 0.94 }}
+          >
+            <m.span
+              className="block relative size-8"
+              animate={isOpen ? "open" : "closed"}
+              initial={false}
+            >
+              <m.span
+                className="absolute left-0 top-1/2 h-1 w-full bg-foreground rounded-full -translate-y-1/2"
+                variants={{ closed: { rotate: 0 }, open: { rotate: 45 } }}
+              />
+              <m.span
+                className="absolute left-0 top-1/2 h-1 w-full bg-foreground rounded-full -translate-y-1/2"
+                variants={{ closed: { rotate: 90 }, open: { rotate: -45 } }}
+              />
+            </m.span>
+          </m.button>
+
           <AnimatePresence initial={false}>
             {isOpen &&
               positionedItems.map(
@@ -12571,13 +12715,6 @@ export default function FanView({
                       onSelect?.();
                       setOpen(false);
                     }}
-                    onKeyDown={(event) => {
-                      if (event.key === "Escape") {
-                        event.preventDefault();
-                        setOpen(false);
-                        triggerRef.current?.focus();
-                      }
-                    }}
                   >
                     <span
                       className={cn(
@@ -12592,36 +12729,6 @@ export default function FanView({
                 ),
               )}
           </AnimatePresence>
-
-          <m.button
-            ref={triggerRef}
-            type="button"
-            aria-expanded={isOpen}
-            aria-label={isOpen ? "Close fan view" : "Open fan view"}
-            onClick={() => setOpen(!isOpen)}
-            className={cn(
-              "relative z-20 flex h-16 w-16 items-center justify-center rounded-full border",
-              "border-border bg-background text-foreground shadow-lg",
-              "hover:border-border/80 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-            )}
-            whileHover={shouldReduceMotion ? {} : { scale: 1.04 }}
-            whileTap={shouldReduceMotion ? {} : { scale: 0.94 }}
-          >
-            <m.span
-              className="block relative size-8"
-              animate={isOpen ? "open" : "closed"}
-              initial={false}
-            >
-              <m.span
-                className="absolute left-0 top-1/2 h-1 w-full bg-foreground rounded-full -translate-y-1/2"
-                variants={{ closed: { rotate: 0 }, open: { rotate: 45 } }}
-              />
-              <m.span
-                className="absolute left-0 top-1/2 h-1 w-full bg-foreground rounded-full -translate-y-1/2"
-                variants={{ closed: { rotate: 90 }, open: { rotate: -45 } }}
-              />
-            </m.span>
-          </m.button>
         </div>
       </div>
     </MotionConfig>
@@ -12774,13 +12881,11 @@ export function StepperTrigger({
   ...props
 }: React.ButtonHTMLAttributes<HTMLButtonElement>) {
   const { setValue } = useStepper("StepperTrigger");
-  const { step, active, id } = useStepperItem("StepperTrigger");
+  const { step, active } = useStepperItem("StepperTrigger");
   return (
     <button
       type="button"
       aria-current={active ? "step" : undefined}
-      aria-pressed={active}
-      aria-describedby={\`\${id}-label\`}
       onClick={(event) => {
         setValue(step);
         onClick?.(event);
@@ -12873,12 +12978,7 @@ export function StepperContent({
   if (!active && !forceMount) return null;
 
   return (
-    <div
-      hidden={!active && !forceMount}
-      aria-hidden={!active && !forceMount}
-      className={cn("min-w-0", className)}
-      {...props}
-    >
+    <div hidden={!active} className={cn("min-w-0", className)} {...props}>
       {children}
     </div>
   );
@@ -13850,6 +13950,8 @@ export default CircularContextMenu;
       content: `"use client";
 
 import {
+  type MotionValue,
+  motion,
   useAnimationFrame,
   useMotionValue,
   useReducedMotion,
@@ -13857,7 +13959,7 @@ import {
   useSpring,
   useVelocity,
 } from "motion/react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/sona-utils";
 
 export interface MarqueeProps {
@@ -13921,8 +14023,10 @@ export default function Marquee({
   const containerRef = useRef<HTMLDivElement>(null);
   const segmentRef = useRef<HTMLDivElement>(null);
 
-  // How many copies are rendered (updated by ResizeObserver)
-  const countRef = useRef<number>(typeof repeat === "number" ? repeat : 4);
+  // How many copies are rendered when \`repeat\` is "auto". State, not a ref, so
+  // the measured count actually re-renders (a ref left short segments in wide
+  // containers with empty space).
+  const [autoCount, setAutoCount] = useState(4);
 
   // Motion value for translation — never stored in React state
   const baseX = useMotionValue(0);
@@ -13958,10 +14062,11 @@ export default function Marquee({
         ? segment.offsetHeight
         : segment.offsetWidth;
       if (segmentSize > 0) {
-        countRef.current = Math.max(
+        const next = Math.max(
           2,
           Math.ceil((containerSize * 2) / segmentSize) + 1,
         );
+        setAutoCount((current) => (current === next ? current : next));
       }
     }
 
@@ -13973,11 +14078,21 @@ export default function Marquee({
   }, [repeat, isVertical, shouldReduceMotion]);
 
   // Hover handlers
+  // Keyboard focus pauses too, so focusable content inside the strip can be
+  // reached and read.
   const onMouseEnter = () => {
     if (pauseOnHover) isHovered.current = true;
   };
   const onMouseLeave = () => {
     if (pauseOnHover) isHovered.current = false;
+  };
+  const onFocus = () => {
+    if (pauseOnHover) isHovered.current = true;
+  };
+  const onBlur = (event: React.FocusEvent<HTMLElement>) => {
+    if (pauseOnHover && !event.currentTarget.contains(event.relatedTarget)) {
+      isHovered.current = false;
+    }
   };
 
   // Main animation loop — all in motion values, zero React state
@@ -14030,7 +14145,7 @@ export default function Marquee({
     baseX.set(next);
   });
 
-  const copies = repeat !== "auto" ? repeat : countRef.current;
+  const copies = repeat !== "auto" ? repeat : autoCount;
   const items = Array.from({ length: copies });
 
   if (shouldReduceMotion) {
@@ -14068,6 +14183,8 @@ export default function Marquee({
       className={cn("overflow-hidden", containerClassName)}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
+      onFocus={onFocus}
+      onBlur={onBlur}
     >
       {/* The track: a flex row/col of copies, translated as a unit */}
       <MotionTrack
@@ -14085,8 +14202,6 @@ export default function Marquee({
 }
 
 // Split into a separate component to isolate motion subscription
-import { type MotionValue, motion } from "motion/react";
-
 function MotionTrack({
   baseX,
   isVertical,
@@ -14189,6 +14304,7 @@ export default function RippleButton({
   duration = 0.5,
   rippleStyle,
   disabled,
+  type = "button",
   onPointerEnter,
   onPointerDown,
   onPointerUp,
@@ -14222,6 +14338,7 @@ export default function RippleButton({
         className,
       )}
       disabled={disabled}
+      type={type}
       onPointerEnter={(e) => {
         onPointerEnter?.(e);
         if (disabled) return;
@@ -15348,7 +15465,7 @@ export function AnimatedDialogTrigger({
       className={cn(
         "inline-flex items-center justify-center rounded-lg px-4 py-2",
         "bg-foreground text-background text-sm font-medium",
-        "hover:bg-foreground/90 hover:cursor-pointer transition-colors duration-150",
+        "hover:bg-foreground/90 hover:cursor-pointer transition-colors duration-[var(--sona-duration-exit,120ms)]",
         "focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
         className,
       )}
@@ -15451,7 +15568,7 @@ export function AnimatedDialogContent({
                         : motionTransition.enter
                     }
                     className={cn(
-                      "w-full max-w-md overflow-hidden rounded-2xl p-6",
+                      "max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl p-6",
                       "bg-popover text-popover-foreground shadow-2xl",
                       "border border-border/80",
                       className,
@@ -15511,7 +15628,7 @@ export function AnimatedDialogClose({
       className={cn(
         "inline-flex items-center justify-center rounded-lg px-4 py-2",
         "bg-secondary text-secondary-foreground text-sm font-medium",
-        "hover:bg-muted transition-colors duration-150",
+        "hover:bg-muted transition-colors duration-[var(--sona-duration-exit,120ms)]",
         "focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
         className,
       )}
@@ -16051,6 +16168,9 @@ export default function SplitText({
         variant,
         mask,
         scrollTrigger,
+        start,
+        autoSplit,
+        markers,
       ],
       scope: containerRef,
       revertOnUpdate: true,
@@ -16252,6 +16372,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       size = "md",
       className,
       disabled,
+      type = "button",
       ...props
     },
     ref,
@@ -16262,6 +16383,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       <motion.button
         ref={ref}
         disabled={disabled}
+        type={type}
         whileTap={disabled || shouldReduceMotion ? undefined : { scale: 0.97 }}
         whileHover={
           disabled || shouldReduceMotion ? undefined : { scale: 1.02 }
@@ -17348,6 +17470,26 @@ function PhysicsScene({
       Matter.Composite.remove(engine.world, walls);
       walls = createWalls(width, height);
       Matter.Composite.add(engine.world, walls);
+
+      // Shrinking the scene can leave bodies outside the new walls, where
+      // nothing can bring them back. Pull them inside.
+      for (const record of records.values()) {
+        const bodyWidth = Number(record.element.dataset.physicsWidth);
+        const bodyHeight = Number(record.element.dataset.physicsHeight);
+        Matter.Body.setPosition(record.body, {
+          x: clamp(
+            record.body.position.x,
+            bodyWidth / 2,
+            Math.max(bodyWidth / 2, width - bodyWidth / 2),
+          ),
+          y: clamp(
+            record.body.position.y,
+            bodyHeight / 2,
+            Math.max(bodyHeight / 2, height - bodyHeight / 2),
+          ),
+        });
+        positionElement(record);
+      }
     });
     resizeObserver.observe(root);
 
@@ -17386,6 +17528,9 @@ function PhysicsScene({
       aria-label={ariaLabel}
       className={cn(
         "relative isolate min-h-64 overflow-hidden rounded-3xl border border-border bg-secondary/40",
+        // Bodies block touch panning so they can be dragged. Without drag,
+        // let the page scroll over them.
+        !enableDrag && "[&_[data-physics-body]]:touch-auto",
         className,
       )}
       onClickCapture={(event) => {
@@ -18375,6 +18520,7 @@ export default function FluidSlider({
   const direction = useMotionValue(1);
   const press = useMotionValue(0);
   const pressAnimationRef = useRef<ReturnType<typeof animate> | null>(null);
+  const valueEditDoneRef = useRef(false);
 
   useEffect(() => {
     const target = progress / 100;
@@ -18551,10 +18697,15 @@ export default function FluidSlider({
         Math.max(decimalPlaces(step), decimalPlaces(min), decimalPlaces(max)),
       ),
     );
+    valueEditDoneRef.current = false;
     setEditingValue(true);
   };
 
   const finishValueEdit = (commit: boolean) => {
+    // Moving focus below fires blur on the input; ignore that second call so
+    // Escape cancels instead of committing.
+    if (valueEditDoneRef.current) return;
+    valueEditDoneRef.current = true;
     if (commit) {
       const parsed = Number(inputValue);
       if (Number.isFinite(parsed))
@@ -18742,7 +18893,7 @@ export default function FluidSlider({
                 />
               }
               className={cn(
-                "w-full! h-full! absolute inset-0 origin-left rounded-(--fluid-slider-border-radius) bg-(--fluid-slider-surface) shadow-[inset_0_1px_0_color-mix(in_oklab,var(--background)_55%,transparent),0_1px_2px_color-mix(in_oklab,var(--foreground)_5%,transparent)] transition-[filter,background-color] duration-150 rtl:origin-right",
+                "w-full! h-full! absolute inset-0 origin-left rounded-(--fluid-slider-border-radius) bg-(--fluid-slider-surface) shadow-[inset_0_1px_0_color-mix(in_oklab,var(--background)_55%,transparent),0_1px_2px_color-mix(in_oklab,var(--foreground)_5%,transparent)] transition-[filter,background-color] duration-[var(--sona-duration-exit,120ms)] rtl:origin-right",
                 surfaceClassName,
               )}
               style={{ insetInlineStart: 0, insetInlineEnd: 0 }}
@@ -18796,7 +18947,7 @@ export default function FluidSlider({
                   disabled={!editableValue || disabled}
                   onClick={startValueEdit}
                   className={cn(
-                    "font-medium text-(--fluid-slider-value) text-sm tabular-nums outline-none transition-colors duration-150 focus-visible:text-(--fluid-slider-label) disabled:cursor-default disabled:pointer-events-none",
+                    "font-medium text-(--fluid-slider-value) text-sm tabular-nums outline-none transition-colors duration-[var(--sona-duration-exit,120ms)] focus-visible:text-(--fluid-slider-label) disabled:cursor-default disabled:pointer-events-none",
                     editableValue &&
                       "cursor-text hover:text-(--fluid-slider-label)",
                     valueClassName,
@@ -18827,7 +18978,7 @@ export default function FluidSlider({
               <span
                 aria-hidden="true"
                 className={cn(
-                  "pointer-events-none absolute top-1/2 start-1/2 h-7 w-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-(--fluid-slider-handle) opacity-90 shadow-[0_0_0_1px_color-mix(in_oklab,var(--background)_30%,transparent)] transition-[height,opacity] duration-150 group-data-[pressed]/fluid-slider-control:h-8 group-data-[pressed]/fluid-slider-control:opacity-100 rtl:translate-x-1/2",
+                  "pointer-events-none absolute top-1/2 start-1/2 h-7 w-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-(--fluid-slider-handle) opacity-90 shadow-[0_0_0_1px_color-mix(in_oklab,var(--background)_30%,transparent)] transition-[height,opacity] duration-[var(--sona-duration-exit,120ms)] group-data-[pressed]/fluid-slider-control:h-8 group-data-[pressed]/fluid-slider-control:opacity-100 rtl:translate-x-1/2",
                   handleClassName,
                 )}
               />
@@ -20491,7 +20642,9 @@ import { ChevronLeft } from "lucide-react";
 import { MotionConfig, motion, useReducedMotion } from "motion/react";
 import {
   type CSSProperties,
+  type KeyboardEvent,
   type ReactNode,
+  useEffect,
   useLayoutEffect,
   useRef,
   useState,
@@ -20573,10 +20726,14 @@ export default function ExpandingAction({
   const shouldReduceMotion = useReducedMotion();
   const isOpen = open ?? internalOpen;
   const previousIsOpen = useRef(isOpen);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const backRef = useRef<HTMLButtonElement>(null);
+  const movedByUserRef = useRef(false);
   const hasEnabledItem = items.some((item) => !item.disabled);
   const widthTransition = shouldReduceMotion ? { duration: 0 } : widthSpring;
 
   const setOpen = (nextOpen: boolean) => {
+    movedByUserRef.current = true;
     if (open === undefined) setInternalOpen(nextOpen);
     onOpenChange?.(nextOpen);
   };
@@ -20588,6 +20745,22 @@ export default function ExpandingAction({
     setIsSurfaceAnimating(true);
   }, [isOpen]);
 
+  // The trigger and the choices are different elements, so move focus with the
+  // swap. Only for user-initiated changes; a controlled prop change must not
+  // steal focus.
+  useEffect(() => {
+    if (!movedByUserRef.current) return;
+    movedByUserRef.current = false;
+    (isOpen ? backRef : triggerRef).current?.focus();
+  }, [isOpen]);
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "Escape" && isOpen) {
+      event.stopPropagation();
+      setOpen(false);
+    }
+  };
+
   return (
     <MotionConfig reducedMotion="user">
       <motion.div
@@ -20595,6 +20768,7 @@ export default function ExpandingAction({
         animate={
           contentBounds.width ? { width: contentBounds.width } : undefined
         }
+        onKeyDown={handleKeyDown}
         onAnimationStart={() => setIsSurfaceAnimating(true)}
         onAnimationComplete={() => setIsSurfaceAnimating(false)}
         className={cn(
@@ -20615,6 +20789,7 @@ export default function ExpandingAction({
         >
           {!isOpen ? (
             <button
+              ref={triggerRef}
               type="button"
               disabled={disabled || !hasEnabledItem}
               onClick={() => setOpen(true)}
@@ -20637,6 +20812,7 @@ export default function ExpandingAction({
           ) : (
             <div className="relative flex items-center gap-1">
               <button
+                ref={backRef}
                 type="button"
                 disabled={disabled}
                 onClick={() => setOpen(false)}
@@ -21661,7 +21837,7 @@ export function SwipeActionRowAction({
     <SwipeActionsPrimitive.SwipeAction
       className={cn(
         "flex min-w-20 select-none flex-col items-center justify-center gap-1.5 whitespace-nowrap px-4 font-medium text-xs",
-        "bg-secondary text-secondary-foreground transition-[filter] duration-150 ease-[cubic-bezier(0.16,1,0.3,1)]",
+        "bg-secondary text-secondary-foreground transition-[filter] duration-[var(--sona-duration-exit,120ms)] ease-[var(--ease-sona-enter,cubic-bezier(0.23,1,0.32,1))]",
         "focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foreground",
         "data-armed:brightness-90 disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
@@ -21753,13 +21929,15 @@ export default function StaggerText({
   return (
     <Tag
       className={cn("overflow-clip tracking-wide select-text", className)}
-      aria-label={text}
       onCopy={(e) => {
         e.preventDefault();
         e.clipboardData.setData("text/plain", text);
       }}
       {...props}
     >
+      {/* The animated characters are aria-hidden; this is the accessible text.
+          aria-label would be ignored on a plain span. */}
+      <span className="sr-only">{text}</span>
       {characters.map((char, i) => {
         const delay = Math.abs(activeIndex - i);
         return (
@@ -22722,7 +22900,7 @@ export default function HoldToDeleteButton({
     <motion.button
       type="button"
       className={cn(
-        "relative flex h-12 min-w-48 touch-none cursor-pointer select-none items-center justify-center gap-2 overflow-clip rounded-full bg-destructive/10 px-5 font-medium text-destructive shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--color-destructive)_40%,transparent),0_1px_2px_rgb(0_0_0/0.06)] outline-none transition-[background-color,color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-destructive/50 disabled:cursor-not-allowed disabled:opacity-50",
+        "relative flex h-12 min-w-48 touch-none cursor-pointer select-none items-center justify-center gap-2 overflow-clip rounded-full bg-destructive/10 px-5 font-medium text-destructive shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--color-destructive)_40%,transparent),0_1px_2px_rgb(0_0_0/0.06)] outline-none transition-[background-color,color,box-shadow] duration-[var(--sona-duration-exit,120ms)] focus-visible:ring-2 focus-visible:ring-destructive/50 disabled:cursor-not-allowed disabled:opacity-50",
         isCompleted &&
           "bg-green-600/10 text-green-600 shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--color-green-600)_40%,transparent),0_1px_2px_rgb(0_0_0/0.06)] focus-visible:ring-green-600/50",
         className,
@@ -22732,6 +22910,8 @@ export default function HoldToDeleteButton({
       animate={buttonControls}
       onPointerDown={(event) => {
         if (disabled) return;
+        // Only the primary button starts a hold; ignore right and middle clicks.
+        if (event.pointerType === "mouse" && event.button !== 0) return;
         event.currentTarget.setPointerCapture(event.pointerId);
         handlePointerDown();
       }}
@@ -22749,7 +22929,12 @@ export default function HoldToDeleteButton({
       }}
       onBlur={cancelHold}
     >
-      <span className="relative flex items-center justify-center gap-2">
+      {/* Visual only. The sr-only live region below is the accessible name, so
+          the three hidden state labels are not read together. */}
+      <span
+        aria-hidden="true"
+        className="relative flex items-center justify-center gap-2"
+      >
         {renderVisualContent()}
       </span>
       <motion.span
@@ -23198,7 +23383,15 @@ export const componentMetadata = {
     "registryDependencies": [],
     "cssVars": {
       "theme": {
-        "radius-sona": "0.75rem"
+        "radius-sona": "0.75rem",
+        "ease-sona-enter": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "ease-sona-exit": "cubic-bezier(0.4, 0, 1, 1)",
+        "ease-sona-move": "cubic-bezier(0.65, 0, 0.35, 1)",
+        "sona-duration-exit": "120ms",
+        "sona-duration-enter": "180ms",
+        "sona-duration-feedback": "220ms",
+        "sona-duration-spatial": "350ms",
+        "sona-duration-expressive": "400ms"
       },
       "light": {
         "danger": "oklch(0.97 0.04 25)",
