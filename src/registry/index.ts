@@ -37,7 +37,6 @@ import expandable_data_card_expandable_data_card_demo from "@/registry/examples/
 import bubble_up_button_bubble_up_button_demo from "@/registry/examples/bubble-up-button/bubble-up-button-demo";
 import chip_chip_demo from "@/registry/examples/chip/chip-demo";
 import github_star_history_github_star_history_demo from "@/registry/examples/github-star-history/github-star-history-demo";
-import animated_checkbox_animated_checkbox_demo from "@/registry/examples/animated-checkbox/animated-checkbox-demo";
 import stepper_stepper_demo from "@/registry/examples/stepper/stepper-demo";
 import schedule_chip_schedule_chip_demo from "@/registry/examples/schedule-chip/schedule-chip-demo";
 import lightbox_lightbox_demo from "@/registry/examples/lightbox/lightbox-demo";
@@ -3847,40 +3846,6 @@ export default function GitHubStarHistoryDemo() {
       data={state.data}
       repository={state.repository}
     />
-  );
-}`,
-    }
-  ],
-  "animated-checkbox": [
-    {
-      name: "default",
-      component: animated_checkbox_animated_checkbox_demo,
-      code: `"use client";
-
-import AnimatedCheckbox from "@/components/ui/animated-checkbox/animated-checkbox";
-
-export default function AnimatedCheckboxDemo() {
-  return (
-    <div className="flex flex-col gap-3">
-      <AnimatedCheckbox label="Send product updates" defaultChecked />
-      <AnimatedCheckbox label="Share usage data" />
-      <AnimatedCheckbox label="Unavailable option" disabled />
-    </div>
-  );
-}
-`,
-      imports: ``,
-      anatomy: `"use client";
-
-import AnimatedCheckbox from "@/components/ui/animated-checkbox/animated-checkbox";
-
-export default function AnimatedCheckboxDemo() {
-  return (
-    <div className="flex flex-col gap-3">
-      <AnimatedCheckbox label="Send product updates" defaultChecked />
-      <AnimatedCheckbox label="Share usage data" />
-      <AnimatedCheckbox label="Unavailable option" disabled />
-    </div>
   );
 }`,
     }
@@ -12463,93 +12428,6 @@ export default function GitHubStarHistory({
 `,
       path: "github-star-history/github-star-history.tsx",
       target: "components/sonaui/github-star-history/github-star-history.tsx"
-    }
-  ],
-  "animated-checkbox": [
-    {
-      type: "registry:ui",
-      content: `"use client";
-
-import { Checkbox } from "@base-ui/react/checkbox";
-import { motion, useReducedMotion } from "motion/react";
-import { useState } from "react";
-import { cn } from "@/lib/sona-utils";
-
-export interface AnimatedCheckboxProps
-  extends React.ComponentPropsWithoutRef<typeof Checkbox.Root> {
-  /** Optional label rendered beside the control. */
-  label?: React.ReactNode;
-}
-
-/** An accessible Base UI checkbox with a drawn checkmark and shared motion states. */
-export default function AnimatedCheckbox({
-  label,
-  className,
-  checked: checkedProp,
-  defaultChecked = false,
-  onCheckedChange,
-  disabled,
-  ...props
-}: AnimatedCheckboxProps) {
-  const reduce = useReducedMotion();
-  const [uncontrolledChecked, setUncontrolledChecked] =
-    useState(defaultChecked);
-  // The checkmark animates from this value, so it must track both controlled
-  // and uncontrolled use.
-  const checked = checkedProp ?? uncontrolledChecked;
-
-  return (
-    // biome-ignore lint/a11y/noLabelWithoutControl: Base UI renders the checkbox input inside this label.
-    <label
-      className={cn(
-        "inline-flex items-center gap-2 text-sm",
-        disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer",
-      )}
-    >
-      <Checkbox.Root
-        {...props}
-        checked={checked}
-        disabled={disabled}
-        onCheckedChange={(nextChecked, eventDetails) => {
-          setUncontrolledChecked(nextChecked);
-          onCheckedChange?.(nextChecked, eventDetails);
-        }}
-        className={cn(
-          "group relative grid size-5 shrink-0 place-items-center rounded-md border border-input bg-background outline-none transition-colors hover:cursor-pointer data-checked:border-foreground data-checked:bg-foreground data-disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-          className,
-        )}
-      >
-        <Checkbox.Indicator keepMounted>
-          <motion.svg
-            viewBox="0 0 16 16"
-            fill="none"
-            aria-hidden="true"
-            className="size-3.5 text-background"
-          >
-            <motion.path
-              d="M6.75,15h-.002c-.227,0-.442-.104-.583-.281L2.165,9.719c-.259-.324-.207-.795,.117-1.054,.325-.259,.796-.206,1.054,.117l3.418,4.272L14.667,3.278c.261-.322,.732-.373,1.055-.111,.322,.261,.372,.733,.111,1.055L7.333,14.722c-.143,.176-.357,.278-.583,.278Z"
-              fill="currentColor"
-              initial={false}
-              animate={{
-                pathLength: checked ? 1 : 0,
-                opacity: checked ? 1 : 0,
-              }}
-              transition={
-                reduce
-                  ? { duration: 0 }
-                  : { duration: 0.2, ease: [0.22, 1, 0.36, 1] }
-              }
-            />
-          </motion.svg>
-        </Checkbox.Indicator>
-      </Checkbox.Root>
-      {label && <span>{label}</span>}
-    </label>
-  );
-}
-`,
-      path: "animated-checkbox/animated-checkbox.tsx",
-      target: "components/sonaui/animated-checkbox/animated-checkbox.tsx"
     }
   ],
   "stepper": [
@@ -24179,25 +24057,6 @@ export const componentMetadata = {
     "dependencies": [
       "@base-ui/react",
       "motion"
-    ]
-  },
-  "animated-checkbox": {
-    "name": "animated-checkbox",
-    "type": "registry:ui",
-    "title": "Animated Checkbox",
-    "description": "An accessible Base UI checkbox with a drawn checkmark and a restrained animated state change.",
-    "files": [
-      {
-        "path": "registry/sonaui/animated-checkbox/animated-checkbox.tsx",
-        "type": "registry:ui"
-      }
-    ],
-    "dependencies": [
-      "@base-ui/react",
-      "motion"
-    ],
-    "registryDependencies": [
-      "@sona-ui/sona-utils"
     ]
   },
   "morph-surface": {

@@ -228,14 +228,6 @@ export const componentProps: Record<string, PropMeta[]> = {
       "description": "Additional classes for the intensity legend."
     }
   ],
-  "animated-checkbox": [
-    {
-      "name": "label",
-      "type": "React.ReactNode",
-      "default": "—",
-      "description": "Optional label rendered beside the control."
-    }
-  ],
   "animated-dialog": [
     {
       "name": "children",
