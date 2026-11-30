@@ -106,7 +106,7 @@ export function SwipeActionRowAction({
     <SwipeActionsPrimitive.SwipeAction
       className={cn(
         "flex min-w-20 select-none flex-col items-center justify-center gap-1.5 whitespace-nowrap px-4 font-medium text-xs",
-        "bg-secondary text-secondary-foreground transition-[filter] duration-150 ease-[cubic-bezier(0.16,1,0.3,1)]",
+        "bg-secondary text-secondary-foreground transition-[filter] duration-[var(--sona-duration-exit,120ms)] ease-[var(--ease-sona-enter,cubic-bezier(0.23,1,0.32,1))]",
         "focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foreground",
         "data-armed:brightness-90 disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
