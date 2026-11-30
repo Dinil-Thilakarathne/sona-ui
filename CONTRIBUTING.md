@@ -106,6 +106,20 @@ Unsure where to begin contributing to Sona UI? You can start by looking through 
 
 Documentation is just as important as code. If you find a typo or an explanation that is not clear, please open a PR to fix it.
 
+## Component Admission Checklist
+
+Every new or promoted component must pass this before it is built. The `/promote-to-sona` skill reads this section, so keep it the single source of truth. The full motion principles live in `docs/motion-idea-bank.md`.
+
+1. **Job:** it solves a recurring job in at least three credible product contexts.
+2. **Unique:** it adds something beyond a standard primitive or visual skin, and does not duplicate a listed component (see `docs/audit/fit-the-library.md`).
+3. **Meaningful motion:** motion carries meaning, and transitions are interruptible.
+4. **Accessibility:** keyboard, touch, screen reader, visible focus and reduced motion are part of the first version.
+5. **Tokens:** no hardcoded colors or durations; use Sona tokens with CSS-variable fallbacks.
+6. **Copy-and-use:** it installs cleanly into an empty project (`bun scripts/check-registry-closure.ts`).
+7. **Small API:** composable, controlled state where coordination is needed, consumers own network and persistence.
+8. **License:** the source is yours or permissively licensed, with credit given.
+9. **Tests and docs:** regression tests, a realistic demo and an MDX page.
+
 ## Styleguides
 
 ### Commit Messages
