@@ -24,6 +24,26 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "sona-collapse",
+      "type": "registry:lib",
+      "title": "Sona Collapse",
+      "description": "An interruptible height-and-fade collapse with reduced-motion support, shared by components that open and close blocks of content.",
+      "files": [
+        {
+          "path": "registry/sonaui/sona-collapse/sona-collapse.tsx",
+          "type": "registry:lib",
+          "target": "@lib/sona-collapse.tsx"
+        }
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@sona-ui/sona-motion"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "sona-motion",
       "type": "registry:lib",
       "title": "Sona Motion",

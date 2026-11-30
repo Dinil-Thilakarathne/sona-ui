@@ -2432,6 +2432,38 @@ export const componentProps: Record<string, PropMeta[]> = {
       "description": "Additional CSS classes for the overflow menu."
     }
   ],
+  "sona-collapse": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": "required",
+      "description": "Whether the content is shown."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": "required",
+      "description": "Content that grows and shrinks with `open`."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "—",
+      "description": "Additional classes for the animated wrapper."
+    },
+    {
+      "name": "keepMounted",
+      "type": "boolean",
+      "default": "false",
+      "description": "Keep the content mounted while closed (hidden and inert) so its state is preserved."
+    },
+    {
+      "name": "onExitComplete",
+      "type": "() => void",
+      "default": "—",
+      "description": "Called after the closing animation has finished and the content unmounted."
+    }
+  ],
   "spinning-text": [
     {
       "name": "children",
