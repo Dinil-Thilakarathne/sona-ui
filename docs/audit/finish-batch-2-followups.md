@@ -3,7 +3,7 @@
 Components finished and listed in this batch: activity-graph, smart-overflow, live-activity. Items found but not fixed:
 
 ## activity-graph
-- **Invalid ARIA grid structure.** The grid contains `gridcell` buttons directly, with no `row` elements between them. Screen readers may not announce cell positions correctly. The layout is week-per-column, so real rows would be weekdays across weeks, while the DOM order is week-major. Options: wrap each week in a `role="row"` element with `display: contents` and treat weeks as rows (keyboard Left/Right then moves between rows, which is unusual), or restructure the DOM weekday-major. This is a design decision, so it is not changed here.
+- ~~Invalid ARIA grid structure~~ **Fixed.** The grid is now weekday-major with real `row` elements (rows are weekdays, columns are weeks), which matches the arrow keys: Left and Right move along a row, Up and Down move between rows.
 - Month, weekday and date labels use a hard-coded `en` locale with no locale prop.
 - The model recomputes when `data`, `startDate` or `endDate` change identity, so passing inline arrays or `new Date()` recomputes every render.
 - The tooltip easing is hard-coded rather than taken from the motion tokens.
