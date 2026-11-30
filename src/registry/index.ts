@@ -12960,8 +12960,10 @@ export function StepperPanel({
 export interface StepperContentProps extends HTMLAttributes<HTMLDivElement> {
   /** The step value associated with this panel. */
   value: number;
-  /** Keeps inactive content mounted. @default false */
+  /** Always renders the content and keeps it visible, whichever step is active. @default false */
   forceMount?: boolean;
+  /** Keeps inactive content mounted but hidden, so its state is preserved. @default false */
+  keepMounted?: boolean;
   /** Content shown for this step. */
   children: ReactNode;
 }
@@ -12969,16 +12971,21 @@ export interface StepperContentProps extends HTMLAttributes<HTMLDivElement> {
 export function StepperContent({
   value,
   forceMount = false,
+  keepMounted = false,
   children,
   className,
   ...props
 }: StepperContentProps) {
   const { value: activeValue } = useStepper("StepperContent");
   const active = activeValue === value;
-  if (!active && !forceMount) return null;
+  if (!active && !forceMount && !keepMounted) return null;
 
   return (
-    <div hidden={!active} className={cn("min-w-0", className)} {...props}>
+    <div
+      hidden={!active && !forceMount}
+      className={cn("min-w-0", className)}
+      {...props}
+    >
       {children}
     </div>
   );
