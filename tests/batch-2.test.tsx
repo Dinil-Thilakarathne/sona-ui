@@ -73,8 +73,11 @@ describe("fluid-slider value editor", () => {
         onValueChange={onValueChange}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "50" }));
-    const input = screen.getByLabelText("Edit slider value");
+    // Open the editor with the keyboard: the pointer path goes through Base
+    // UI's press handling, which is unreliable in jsdom.
+    screen.getByRole("button", { name: "50" }).focus();
+    await user.keyboard("{Enter}");
+    const input = await screen.findByLabelText("Edit slider value");
     onValueChange.mockClear();
     fireEvent.change(input, { target: { value: "80" } });
     fireEvent.keyDown(input, { key: "Escape" });
@@ -91,8 +94,11 @@ describe("fluid-slider value editor", () => {
         onValueChange={onValueChange}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "50" }));
-    const input = screen.getByLabelText("Edit slider value");
+    // Open the editor with the keyboard: the pointer path goes through Base
+    // UI's press handling, which is unreliable in jsdom.
+    screen.getByRole("button", { name: "50" }).focus();
+    await user.keyboard("{Enter}");
+    const input = await screen.findByLabelText("Edit slider value");
     onValueChange.mockClear();
     fireEvent.change(input, { target: { value: "80" } });
     fireEvent.keyDown(input, { key: "Enter" });
