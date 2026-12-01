@@ -112,6 +112,15 @@ export default function CircularDockMenu({
     return () => document.removeEventListener("pointerdown", handlePointerDown);
   }, [isOpen, setOpen]);
 
+  // Escape closes the menu from the trigger or any item and returns focus.
+  const handleKeyDown = (event: React.KeyboardEvent) => {
+    if (event.key === "Escape" && isOpen) {
+      event.preventDefault();
+      setOpen(false);
+      triggerRef.current?.focus();
+    }
+  };
+
   return (
     <MotionConfig transition={resolvedTransition}>
       <div
@@ -120,7 +129,44 @@ export default function CircularDockMenu({
           className,
         )}
       >
-        <div ref={rootRef} className="relative h-[440px] max-w-[520px] w-full">
+        {/* biome-ignore lint/a11y/noStaticElementInteractions: delegates Escape from the interactive trigger and items inside it */}
+        <div
+          ref={rootRef}
+          className="relative h-[440px] max-w-[520px] w-full"
+          onKeyDown={handleKeyDown}
+        >
+          {/* The trigger comes first in the DOM so Tab moves from it into the
+              items. Visual stacking is handled by z-index. */}
+          <m.button
+            ref={triggerRef}
+            type="button"
+            aria-expanded={isOpen}
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            onClick={() => setOpen(!isOpen)}
+            className={cn(
+              "absolute bottom-12 left-1/2 z-20 flex size-24 -translate-x-1/2 items-center justify-center rounded-full border",
+              "border-border bg-background text-foreground shadow-lg",
+              "hover:border-border/80 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+            )}
+            whileHover={shouldReduceMotion ? {} : { scale: 1.04 }}
+            whileTap={shouldReduceMotion ? {} : { scale: 0.94 }}
+          >
+            <m.span
+              className="block relative size-9"
+              animate={isOpen ? "open" : "closed"}
+              initial={false}
+            >
+              <m.span
+                className="absolute left-0 top-1/2 h-1 w-full bg-foreground rounded-full -translate-y-1/2"
+                variants={{ closed: { rotate: 0 }, open: { rotate: 45 } }}
+              />
+              <m.span
+                className="absolute left-0 top-1/2 h-1 w-full bg-foreground rounded-full -translate-y-1/2"
+                variants={{ closed: { rotate: 90 }, open: { rotate: -45 } }}
+              />
+            </m.span>
+          </m.button>
+
           <AnimatePresence initial={false}>
             {isOpen &&
               positionedItems.map(
@@ -186,13 +232,6 @@ export default function CircularDockMenu({
                         onSelect?.();
                         setOpen(false);
                       }}
-                      onKeyDown={(event) => {
-                        if (event.key === "Escape") {
-                          event.preventDefault();
-                          setOpen(false);
-                          triggerRef.current?.focus();
-                        }
-                      }}
                       whileHover={
                         shouldReduceMotion ? {} : { scale: 1.05, zIndex: 20 }
                       }
@@ -209,36 +248,6 @@ export default function CircularDockMenu({
                 ),
               )}
           </AnimatePresence>
-
-          <m.button
-            ref={triggerRef}
-            type="button"
-            aria-expanded={isOpen}
-            aria-label={isOpen ? "Close menu" : "Open menu"}
-            onClick={() => setOpen(!isOpen)}
-            className={cn(
-              "absolute bottom-12 left-1/2 z-20 flex size-24 -translate-x-1/2 items-center justify-center rounded-full border",
-              "border-border bg-background text-foreground shadow-lg",
-              "hover:border-border/80 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-            )}
-            whileHover={shouldReduceMotion ? {} : { scale: 1.04 }}
-            whileTap={shouldReduceMotion ? {} : { scale: 0.94 }}
-          >
-            <m.span
-              className="block relative size-9"
-              animate={isOpen ? "open" : "closed"}
-              initial={false}
-            >
-              <m.span
-                className="absolute left-0 top-1/2 h-1 w-full bg-foreground rounded-full -translate-y-1/2"
-                variants={{ closed: { rotate: 0 }, open: { rotate: 45 } }}
-              />
-              <m.span
-                className="absolute left-0 top-1/2 h-1 w-full bg-foreground rounded-full -translate-y-1/2"
-                variants={{ closed: { rotate: 90 }, open: { rotate: -45 } }}
-              />
-            </m.span>
-          </m.button>
         </div>
       </div>
     </MotionConfig>
