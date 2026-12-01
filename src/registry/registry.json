@@ -663,14 +663,14 @@
     "name": "stepper",
     "type": "registry:ui",
     "title": "Stepper",
-    "description": "A composable step navigation pattern for guiding people through a small, ordered workflow.",
+    "description": "A composable stepper where a finished step collapses into an editable summary as the next opens, with status, an animated completion mark and progress connector, and deliberate focus handoff.",
     "files": [
       {
         "path": "registry/sonaui/stepper/stepper.tsx",
         "type": "registry:ui"
       }
     ],
-    "dependencies": [],
+    "dependencies": ["motion"],
     "registryDependencies": ["@sona-ui/sona-utils"]
   }
 ]
