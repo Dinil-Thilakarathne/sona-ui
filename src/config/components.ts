@@ -232,13 +232,6 @@ export const componentNavigationLinks: ComponentItemsPropsType[] = [
   //   type: "Shaders",
   // },
   {
-    name: "Animated Checkbox",
-    slug: "animated-checkbox",
-    href: "/docs/animated-checkbox",
-    type: "Actions & Inputs",
-    tag: "new",
-  },
-  {
     name: "Swipe Action Row",
     slug: "swipe-action-row",
     href: "/docs/swipe-action-row",
