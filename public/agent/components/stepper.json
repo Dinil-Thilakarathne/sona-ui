@@ -33,9 +33,13 @@
   "registry": {
     "url": "https://sonaui.com/r/stepper.json",
     "type": "registry:ui",
-    "dependencies": [],
+    "dependencies": [
+      "motion"
+    ],
     "registryDependencies": [
-      "@sona-ui/sona-utils"
+      "@sona-ui/sona-utils",
+      "@sona-ui/sona-motion",
+      "@sona-ui/sona-collapse"
     ]
   },
   "docs": {

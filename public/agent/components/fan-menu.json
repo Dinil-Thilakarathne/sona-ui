@@ -1,18 +1,20 @@
 {
   "schemaVersion": 1,
-  "name": "circular-dock-menu",
-  "title": "Circular Dock Menu",
+  "name": "fan-menu",
+  "title": "Fan Menu",
   "category": "components",
   "status": "stable",
-  "summary": "A radial action menu for a small set of spatially related actions.",
-  "docsSlug": "circular-dock-menu",
+  "summary": "A menu that fans a small set of related actions out of one trigger in an arc or a fan, with press-slide-release selection.",
+  "docsSlug": "fan-menu",
   "keywords": [
     "menu",
     "radial",
-    "dock"
+    "fan",
+    "gesture",
+    "actions"
   ],
   "useWhen": [
-    "A radial action menu for a small set of spatially related actions."
+    "A menu that fans a small set of related actions out of one trigger in an arc or a fan, with press-slide-release selection."
   ],
   "avoidWhen": [
     "The interaction does not match the component's focused responsibility."
@@ -29,19 +31,18 @@
     "reducedMotion": "Reduce nonessential choreography while preserving the state change and feedback."
   },
   "registry": {
-    "url": "https://sonaui.com/r/circular-dock-menu.json",
+    "url": "https://sonaui.com/r/fan-menu.json",
     "type": "registry:ui",
     "dependencies": [
-      "motion",
-      "lucide-react"
+      "motion"
     ],
     "registryDependencies": [
       "@sona-ui/sona-utils"
     ]
   },
   "docs": {
-    "url": "https://sonaui.com/docs/circular-dock-menu",
-    "rawUrl": "https://sonaui.com/docs/circular-dock-menu/raw.md",
-    "sourceTitle": "circular-dock-menu"
+    "url": "https://sonaui.com/docs/fan-menu",
+    "rawUrl": "https://sonaui.com/docs/fan-menu/raw.md",
+    "sourceTitle": "fan-menu"
   }
 }

@@ -8,7 +8,7 @@ import {
   Music,
 } from "lucide-react";
 
-import CircularDockMenu from "@/registry/sonaui/circular-dock-menu/circular-dock-menu";
+import FanMenu from "@/registry/sonaui/fan-menu/fan-menu";
 
 const ITEMS = [
   { label: "Document", icon: FileText },
@@ -18,6 +18,6 @@ const ITEMS = [
   { label: "Image", icon: ImageIcon },
 ];
 
-export default function CircularDockMenuDemo() {
-  return <CircularDockMenu items={ITEMS} />;
+export default function FanMenuDemo() {
+  return <FanMenu items={ITEMS} />;
 }

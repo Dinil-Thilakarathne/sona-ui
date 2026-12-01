@@ -554,32 +554,6 @@
     "dependencies": ["lucide-react", "motion"]
   },
   {
-    "name": "circular-dock-menu",
-    "type": "registry:ui",
-    "title": "Circular Dock Menu",
-    "description": "A circular dock menu with controlled state, keyboard dismissal, item callbacks, outside-click handling, and reduced-motion support.",
-    "files": [
-      {
-        "path": "registry/sonaui/circular-dock-menu/circular-dock-menu.tsx",
-        "type": "registry:ui"
-      }
-    ],
-    "dependencies": ["motion", "lucide-react"]
-  },
-  {
-    "name": "fan-view",
-    "type": "registry:ui",
-    "title": "Fan View",
-    "description": "A fanned card menu with controlled state, item callbacks, keyboard dismissal, outside-click handling, and reduced-motion support.",
-    "files": [
-      {
-        "path": "registry/sonaui/fan-view/fan-view.tsx",
-        "type": "registry:ui"
-      }
-    ],
-    "dependencies": ["motion"]
-  },
-  {
     "name": "smart-overflow",
     "type": "registry:ui",
     "title": "Smart Overflow",
@@ -667,6 +641,20 @@
     "files": [
       {
         "path": "registry/sonaui/stepper/stepper.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "dependencies": ["motion"],
+    "registryDependencies": ["@sona-ui/sona-utils"]
+  },
+  {
+    "name": "fan-menu",
+    "type": "registry:ui",
+    "title": "Fan Menu",
+    "description": "A menu that fans its items out of one trigger in an arc or a fan, with press-slide-release selection, keyboard and outside dismissal, a responsive fallback, and reduced-motion support.",
+    "files": [
+      {
+        "path": "registry/sonaui/fan-menu/fan-menu.tsx",
         "type": "registry:ui"
       }
     ],

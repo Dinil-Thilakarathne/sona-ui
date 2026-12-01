@@ -60,14 +60,13 @@ import AvatarShowcase, {
 import Button from "@/registry/sonaui/button/button";
 import Chip from "@/registry/sonaui/chip/chip";
 import CircularContextMenu from "@/registry/sonaui/circular-context-menu/circular-context-menu";
-import CircularDockMenu from "@/registry/sonaui/circular-dock-menu/circular-dock-menu";
 import CodeBlock from "@/registry/sonaui/code-block/code-block";
 import CursorHoverCard from "@/registry/sonaui/cursor-hover-card/cursor-hover-card";
 import DepthTiles from "@/registry/sonaui/depth-tiles/depth-tiles";
 import DotOrbitShader from "@/registry/sonaui/dot-orbit-shader/dot-orbit-shader";
 import ExpandableTabs from "@/registry/sonaui/expandable-tabs/expandable-tabs";
 import ExpandingAction from "@/registry/sonaui/expanding-action/expanding-action";
-import FanView from "@/registry/sonaui/fan-view/fan-view";
+import FanMenu from "@/registry/sonaui/fan-menu/fan-menu";
 import FloatingViewer, {
   type FloatingViewerCorner,
 } from "@/registry/sonaui/floating-viewer/floating-viewer";
@@ -2069,8 +2068,24 @@ export const playgroundRegistry: Record<string, PlaygroundEntry> = {
     ),
   },
 
-  "circular-dock-menu": {
+  "fan-menu": {
     controls: [
+      {
+        type: "select",
+        prop: "layout",
+        label: "Layout",
+        options: [
+          { label: "Arc", value: "arc" },
+          { label: "Fan", value: "fan" },
+        ],
+        default: "arc",
+      },
+      {
+        type: "toggle",
+        prop: "pressToSelect",
+        label: "Press, slide, release",
+        default: true,
+      },
       {
         type: "slider",
         prop: "stiffness",
@@ -2091,51 +2106,17 @@ export const playgroundRegistry: Record<string, PlaygroundEntry> = {
       },
     ],
     render: (v) => (
-      <CircularDockMenu
+      <FanMenu
+        layout={v.layout as "arc" | "fan"}
+        pressToSelect={v.pressToSelect as boolean}
         stiffness={v.stiffness as number}
         damping={v.damping as number}
         items={[
-          { label: "Document", icon: FileText },
-          { label: "Learning", icon: BookOpen },
-          { label: "Music", icon: Music },
-          { label: "Video", icon: Clapperboard },
-          { label: "Image", icon: ImageIcon },
-        ]}
-      />
-    ),
-  },
-
-  "fan-view": {
-    controls: [
-      {
-        type: "slider",
-        prop: "stiffness",
-        label: "Spring stiffness",
-        min: 100,
-        max: 800,
-        step: 20,
-        default: 540,
-      },
-      {
-        type: "slider",
-        prop: "damping",
-        label: "Spring damping",
-        min: 10,
-        max: 60,
-        step: 2,
-        default: 28,
-      },
-    ],
-    render: (v) => (
-      <FanView
-        stiffness={v.stiffness as number}
-        damping={v.damping as number}
-        items={[
-          { label: "Music", width: 164 },
-          { label: "Video", width: 160 },
-          { label: "Image", width: 156 },
-          { label: "Learning", width: 180 },
-          { label: "Document", width: 196 },
+          { label: "Document", icon: FileText, width: 196 },
+          { label: "Learning", icon: BookOpen, width: 180 },
+          { label: "Music", icon: Music, width: 164 },
+          { label: "Video", icon: Clapperboard, width: 160 },
+          { label: "Image", icon: ImageIcon, width: 156 },
         ]}
       />
     ),

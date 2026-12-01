@@ -920,7 +920,7 @@ Object.assign(allAgentResourceMetadata, {
       reducedMotion:
         "Keep all targets and labels available while removing pointer-driven magnification.",
     },
-    related: ["magnetic-button", "circular-dock-menu", "fluid-tabs"],
+    related: ["magnetic-button", "fan-menu", "fluid-tabs"],
   },
   "notification-stack": {
     name: "notification-stack",
@@ -1189,19 +1189,12 @@ Object.assign(allAgentResourceMetadata, {
     "A deliberate destructive action that requires sustained input before completing deletion.",
     ["delete", "destructive action", "hold"],
   ),
-  "circular-dock-menu": catalogEntry(
-    "circular-dock-menu",
-    "Circular Dock Menu",
+  "fan-menu": catalogEntry(
+    "fan-menu",
+    "Fan Menu",
     "components",
-    "A radial action menu for a small set of spatially related actions.",
-    ["menu", "radial", "dock"],
-  ),
-  "fan-view": catalogEntry(
-    "fan-view",
-    "Fan View",
-    "effects",
-    "A fan-like arrangement for browsing a small set of layered visual items.",
-    ["gallery", "fan", "cards"],
+    "A menu that fans a small set of related actions out of one trigger in an arc or a fan, with press-slide-release selection.",
+    ["menu", "radial", "fan", "gesture", "actions"],
   ),
   "radial-card-marquee": catalogEntry(
     "radial-card-marquee",
@@ -1296,7 +1289,7 @@ Object.assign(allAgentResourceMetadata, {
       reducedMotion:
         "Open and close actions without spring travel, blur, hover scaling, or press scaling.",
     },
-    related: ["circular-dock-menu", "animated-dropdown", "smart-overflow"],
+    related: ["fan-menu", "animated-dropdown", "smart-overflow"],
   },
   stepper: catalogEntry(
     "stepper",

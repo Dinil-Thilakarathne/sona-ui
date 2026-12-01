@@ -630,50 +630,6 @@ export const componentProps: Record<string, PropMeta[]> = {
       "description": "Prevents opening the menu."
     }
   ],
-  "circular-dock-menu": [
-    {
-      "name": "items",
-      "type": "DockMenuItem[]",
-      "default": "—",
-      "description": "Items rendered as arc pills when the menu is open."
-    },
-    {
-      "name": "open",
-      "type": "boolean",
-      "default": "—",
-      "description": "Controlled open state."
-    },
-    {
-      "name": "defaultOpen",
-      "type": "boolean",
-      "default": "false",
-      "description": "Initial open state for uncontrolled usage."
-    },
-    {
-      "name": "onOpenChange",
-      "type": "(open: boolean) => void",
-      "default": "—",
-      "description": "Called when the menu opens or closes."
-    },
-    {
-      "name": "stiffness",
-      "type": "number",
-      "default": "420",
-      "description": "Spring stiffness for the open/close animation."
-    },
-    {
-      "name": "damping",
-      "type": "number",
-      "default": "32",
-      "description": "Spring damping for the open/close animation."
-    },
-    {
-      "name": "className",
-      "type": "string",
-      "default": "—",
-      "description": "Additional CSS classes for the root container."
-    }
-  ],
   "code-block": [
     {
       "name": "code",
@@ -1104,12 +1060,18 @@ export const componentProps: Record<string, PropMeta[]> = {
       "description": "Additional classes applied to every choice button."
     }
   ],
-  "fan-view": [
+  "fan-menu": [
     {
       "name": "items",
-      "type": "FanViewItem[]",
+      "type": "FanMenuItem[]",
       "default": "—",
-      "description": "Items displayed as fanned cards when open."
+      "description": "Items spread out from the trigger when the menu is open."
+    },
+    {
+      "name": "layout",
+      "type": "\"arc\" | \"fan\"",
+      "default": "\"arc\"",
+      "description": "How items are arranged. `arc` curves them up and to the left with an icon and label; `fan` spreads compact cards around the trigger. The arc needs room, so it falls back to the fan when the container is narrow."
     },
     {
       "name": "open",
@@ -1127,19 +1089,31 @@ export const componentProps: Record<string, PropMeta[]> = {
       "name": "onOpenChange",
       "type": "(open: boolean) => void",
       "default": "—",
-      "description": "Called when the view opens or closes."
+      "description": "Called when the menu opens or closes."
+    },
+    {
+      "name": "pressToSelect",
+      "type": "boolean",
+      "default": "true",
+      "description": "Press the trigger, slide onto an item and release to choose it. A quick tap still opens the menu for pointer, touch and keyboard users."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"menu\"",
+      "description": "Name of what the trigger opens, used in its accessible label (\"Open menu\")."
     },
     {
       "name": "stiffness",
       "type": "number",
-      "default": "540",
-      "description": "Spring stiffness for the fan animation."
+      "default": "420",
+      "description": "Spring stiffness for the open and close animation."
     },
     {
       "name": "damping",
       "type": "number",
-      "default": "28",
-      "description": "Spring damping for the fan animation."
+      "default": "32",
+      "description": "Spring damping for the open and close animation."
     },
     {
       "name": "className",

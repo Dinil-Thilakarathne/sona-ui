@@ -1,6 +1,6 @@
 "use client";
 
-import FanView from "@/registry/sonaui/fan-view/fan-view";
+import FanMenu from "@/registry/sonaui/fan-menu/fan-menu";
 
 const ITEMS = [
   { label: "Music", width: 164 },
@@ -10,6 +10,6 @@ const ITEMS = [
   { label: "Document", width: 196 },
 ];
 
-export default function FanViewDemo() {
-  return <FanView items={ITEMS} />;
+export default function FanMenuFan() {
+  return <FanMenu layout="fan" label="fan menu" items={ITEMS} />;
 }
