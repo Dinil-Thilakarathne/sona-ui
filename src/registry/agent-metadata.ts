@@ -1,3 +1,5 @@
+import { retiredComponentSlugs } from "../config/retired-components";
+
 export type AgentResourceCategory =
   | "components"
   | "effects"
@@ -1305,22 +1307,7 @@ Object.assign(allAgentResourceMetadata, {
   ),
 });
 
-const retiredAgentResourceNames = new Set([
-  "schedule-chip",
-  "chip",
-  "assignment-cluster",
-  "cursor-hover-card",
-  "magnetic-dock",
-  "notification-stack",
-  "command-palette-preview",
-  "animated-segmented-control",
-  "smart-breadcrumbs",
-  "expandable-data-card",
-  "github-star-history",
-  "testimonial-card",
-  "text-highlight",
-  "radial-card-slider",
-]);
+const retiredAgentResourceNames = retiredComponentSlugs;
 
 export const agentResourceMetadata = Object.fromEntries(
   Object.entries(allAgentResourceMetadata)
