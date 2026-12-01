@@ -403,6 +403,26 @@ function PhysicsScene({
       Matter.Composite.remove(engine.world, walls);
       walls = createWalls(width, height);
       Matter.Composite.add(engine.world, walls);
+
+      // Shrinking the scene can leave bodies outside the new walls, where
+      // nothing can bring them back. Pull them inside.
+      for (const record of records.values()) {
+        const bodyWidth = Number(record.element.dataset.physicsWidth);
+        const bodyHeight = Number(record.element.dataset.physicsHeight);
+        Matter.Body.setPosition(record.body, {
+          x: clamp(
+            record.body.position.x,
+            bodyWidth / 2,
+            Math.max(bodyWidth / 2, width - bodyWidth / 2),
+          ),
+          y: clamp(
+            record.body.position.y,
+            bodyHeight / 2,
+            Math.max(bodyHeight / 2, height - bodyHeight / 2),
+          ),
+        });
+        positionElement(record);
+      }
     });
     resizeObserver.observe(root);
 
@@ -441,6 +461,9 @@ function PhysicsScene({
       aria-label={ariaLabel}
       className={cn(
         "relative isolate min-h-64 overflow-hidden rounded-3xl border border-border bg-secondary/40",
+        // Bodies block touch panning so they can be dragged. Without drag,
+        // let the page scroll over them.
+        !enableDrag && "[&_[data-physics-body]]:touch-auto",
         className,
       )}
       onClickCapture={(event) => {
