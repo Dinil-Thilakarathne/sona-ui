@@ -2087,7 +2087,13 @@ export const componentProps: Record<string, PropMeta[]> = {
       "name": "items",
       "type": "RadialCardMarqueeItem[]",
       "default": "[]",
-      "description": "Cards distributed evenly around the circular path."
+      "description": "Cards distributed evenly around the circular path. Omit when using compound cards."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": "—",
+      "description": "Compound Track and Card children for custom composition."
     },
     {
       "name": "speed",
