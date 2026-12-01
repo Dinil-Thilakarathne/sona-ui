@@ -50,7 +50,7 @@ const accordionWrapperVariants = cva(
 );
 
 const accordionItemVariants = cva(
-  "relative w-full min-w-0 overflow-hidden bg-background text-foreground transition-[transform,border-radius] duration-300 motion-reduce:transition-none",
+  "relative w-full min-w-0 overflow-hidden bg-background text-foreground transition-[transform,border-radius] duration-[var(--sona-duration-spatial,350ms)] motion-reduce:transition-none",
   {
     variants: {
       variant: {
@@ -209,7 +209,7 @@ export function AccordionItemContent({
     <Accordion.Panel
       className={cn(
         "h-[var(--accordion-panel-height)] w-full min-w-0 overflow-hidden text-sm opacity-100",
-        "transition-[height,opacity] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]",
+        "transition-[height,opacity] duration-[var(--sona-duration-enter,180ms)] ease-[var(--ease-sona-enter,cubic-bezier(0.23,1,0.32,1))]",
         "data-starting-style:h-0 data-ending-style:h-0",
         "data-starting-style:opacity-0 data-ending-style:opacity-0",
         "motion-reduce:transition-none",
