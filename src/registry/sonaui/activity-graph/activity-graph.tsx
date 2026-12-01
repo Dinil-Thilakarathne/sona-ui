@@ -809,7 +809,6 @@ const ActivityGraph = forwardRef<HTMLDivElement, ActivityGraphProps>(
                         aria-rowindex={(index % 7) + 1}
                         aria-colindex={Math.floor(index / 7) + 1}
                         aria-label={`${dateFormatter.format(cell.date)}: ${label}`}
-                        aria-current={isSelected ? "date" : undefined}
                         aria-selected={isSelected}
                         tabIndex={index === rovingIndex ? 0 : -1}
                         ref={(node: HTMLButtonElement | null) => {
@@ -859,7 +858,7 @@ const ActivityGraph = forwardRef<HTMLDivElement, ActivityGraphProps>(
                         onBlur={() => setFocusedKey(null)}
                         onKeyDown={(event) => handleKeyDown(event, index)}
                         className={cn(
-                          "relative isolate rounded-[var(--activity-graph-cell-radius)] outline-none transition-[filter,box-shadow] duration-150 before:absolute before:inset-[calc(var(--activity-graph-cell-gap)/-2)] before:content-[''] hover:brightness-110",
+                          "relative isolate rounded-[var(--activity-graph-cell-radius)] outline-none transition-[filter,box-shadow] duration-[var(--sona-duration-exit,120ms)] before:absolute before:inset-[calc(var(--activity-graph-cell-gap)/-2)] before:content-[''] hover:brightness-110",
                           "focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-[var(--activity-graph-focus-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                           "active:scale-[0.96]",
                           isSelected &&
