@@ -13,6 +13,7 @@ type Payload = {
   name: string;
   dependencies?: string[];
   registryDependencies?: string[];
+  cssVars?: { theme?: Record<string, string> };
   files: Array<{ content: string; target: string }>;
 };
 
@@ -58,6 +59,69 @@ const importPattern =
 
 const problems: string[] = [];
 
+// Custom properties a copied component may rely on without defining itself:
+// the standard shadcn tokens, anything sona-theme adds, Tailwind-generated
+// `--color-*`/`--radius-*` variables, and variables injected by Base UI.
+const STANDARD_TOKENS = new Set([
+  "background",
+  "foreground",
+  "card",
+  "card-foreground",
+  "popover",
+  "popover-foreground",
+  "primary",
+  "primary-foreground",
+  "secondary",
+  "secondary-foreground",
+  "muted",
+  "muted-foreground",
+  "accent",
+  "accent-foreground",
+  "destructive",
+  "destructive-foreground",
+  "border",
+  "input",
+  "ring",
+  "radius",
+]);
+const themeTokens = new Set<string>();
+for (const key of Object.keys(
+  payloads.get("sona-theme")?.cssVars?.theme ?? {},
+)) {
+  themeTokens.add(key);
+}
+const INJECTED_PREFIXES = [
+  "--color-",
+  "--radius",
+  "--font-",
+  "--tw-",
+  "--accordion-",
+  "--transform-origin",
+  "--popup-",
+  "--anchor-",
+  "--available-",
+  "--positioner-",
+  "--sona-",
+  "--ease-",
+];
+
+function undefinedVariables(content: string) {
+  const defined = new Set(
+    [...content.matchAll(/["']?(--[a-zA-Z0-9-]+)["']?\s*:/g)].map((m) => m[1]),
+  );
+  const missing = new Set<string>();
+  for (const match of content.matchAll(/var\((--[a-zA-Z0-9-]+)\s*([,)])/g)) {
+    const name = match[1];
+    if (match[2] === ",") continue; // has a fallback
+    if (defined.has(name)) continue;
+    if (STANDARD_TOKENS.has(name.slice(2)) || themeTokens.has(name.slice(2)))
+      continue;
+    if (INJECTED_PREFIXES.some((prefix) => name.startsWith(prefix))) continue;
+    missing.add(name);
+  }
+  return missing;
+}
+
 for (const [name, payload] of payloads) {
   const members = [...closure(name)].map((member) => payloads.get(member));
   const provided = new Set<string>();
@@ -70,6 +134,13 @@ for (const [name, payload] of payloads) {
   }
 
   for (const file of payload.files) {
+    if (/\.(tsx|css)$/.test(file.target)) {
+      for (const variable of undefinedVariables(file.content)) {
+        problems.push(
+          `${name}: ${file.target} reads ${variable} with no fallback and no definition in sona-theme or the standard shadcn tokens`,
+        );
+      }
+    }
     if (!/\.(tsx?|jsx?)$/.test(file.target)) continue;
     for (const match of file.content.matchAll(importPattern)) {
       const specifier = match[1];
