@@ -66,6 +66,7 @@ import DepthTiles from "@/registry/sonaui/depth-tiles/depth-tiles";
 import DotOrbitShader from "@/registry/sonaui/dot-orbit-shader/dot-orbit-shader";
 import ExpandableTabs from "@/registry/sonaui/expandable-tabs/expandable-tabs";
 import ExpandingAction from "@/registry/sonaui/expanding-action/expanding-action";
+import ArcCarousel from "@/registry/sonaui/arc-carousel/arc-carousel";
 import FanMenu from "@/registry/sonaui/fan-menu/fan-menu";
 import FloatingViewer, {
   type FloatingViewerCorner,
@@ -2117,6 +2118,91 @@ export const playgroundRegistry: Record<string, PlaygroundEntry> = {
           { label: "Music", icon: Music, width: 164 },
           { label: "Video", icon: Clapperboard, width: 160 },
           { label: "Image", icon: ImageIcon, width: 156 },
+        ]}
+      />
+    ),
+  },
+
+  "arc-carousel": {
+    controls: [
+      { type: "toggle", prop: "autoplay", label: "Autoplay", default: false },
+      {
+        type: "slider",
+        prop: "interval",
+        label: "Interval (ms)",
+        min: 1500,
+        max: 8000,
+        step: 250,
+        default: 3500,
+      },
+      {
+        type: "slider",
+        prop: "visibleCount",
+        label: "Thumbnails on arc",
+        min: 1,
+        max: 4,
+        step: 1,
+        default: 3,
+      },
+      {
+        type: "select",
+        prop: "side",
+        label: "Arc side",
+        options: [
+          { label: "Right", value: "right" },
+          { label: "Left", value: "left" },
+        ],
+        default: "right",
+      },
+      {
+        type: "slider",
+        prop: "stiffness",
+        label: "Spring stiffness",
+        min: 60,
+        max: 400,
+        step: 10,
+        default: 170,
+      },
+      {
+        type: "slider",
+        prop: "damping",
+        label: "Spring damping",
+        min: 10,
+        max: 50,
+        step: 1,
+        default: 26,
+      },
+    ],
+    render: (v) => (
+      <ArcCarousel
+        autoplay={v.autoplay as boolean}
+        interval={v.interval as number}
+        visibleCount={v.visibleCount as number}
+        side={v.side as "left" | "right"}
+        stiffness={v.stiffness as number}
+        damping={v.damping as number}
+        label="Outdoor stories"
+        items={[
+          {
+            alt: "A hiker in a blue rain jacket looking over misty hills",
+            image:
+              "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=900&q=85",
+          },
+          {
+            alt: "Warm light over a foggy mountain ridge",
+            image:
+              "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85",
+          },
+          {
+            alt: "A cyclist riding along a coastal road",
+            image:
+              "https://images.unsplash.com/photo-1541625602330-2277a4c46182?auto=format&fit=crop&w=900&q=85",
+          },
+          {
+            alt: "A lake reflecting snowy peaks at dawn",
+            image:
+              "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=900&q=85",
+          },
         ]}
       />
     ),

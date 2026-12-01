@@ -246,6 +246,13 @@ export const componentNavigationLinks: ComponentItemsPropsType[] = [
     tag: "new",
   },
   {
+    name: "Arc Carousel",
+    slug: "arc-carousel",
+    href: "/docs/arc-carousel",
+    type: "Navigation & Disclosure",
+    tag: "new",
+  },
+  {
     name: "Stepper",
     slug: "stepper",
     href: "/docs/stepper",
