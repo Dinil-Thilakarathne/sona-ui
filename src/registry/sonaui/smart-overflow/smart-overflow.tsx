@@ -50,6 +50,8 @@ export interface SmartOverflowProps {
   moreLabel?: string;
   /** Whether every action is unavailable. @default false */
   disabled?: boolean;
+  /** Keep `priority="primary"` actions visible even when space runs out, so only other actions move into the menu. @default true */
+  pinPrimary?: boolean;
   /** Additional CSS classes for the group container. @default undefined */
   className?: string;
   /** Additional CSS classes applied to each visible action. @default undefined */
@@ -92,6 +94,7 @@ export default function SmartOverflow({
   ariaLabel = "Actions",
   moreLabel = "More actions",
   disabled = false,
+  pinPrimary = true,
   className,
   actionClassName,
   moreButtonClassName,
@@ -147,14 +150,16 @@ export default function SmartOverflow({
         Math.max(0, itemCount - 1) * gap
       );
     };
-    const removable = [...visible].sort((a, b) => {
-      const priorityDifference =
-        priorityWeight(a.priority) - priorityWeight(b.priority);
-      return (
-        priorityDifference ||
-        layoutActions.indexOf(b) - layoutActions.indexOf(a)
-      );
-    });
+    const removable = visible
+      .filter((action) => !(pinPrimary && action.priority === "primary"))
+      .sort((a, b) => {
+        const priorityDifference =
+          priorityWeight(a.priority) - priorityWeight(b.priority);
+        return (
+          priorityDifference ||
+          layoutActions.indexOf(b) - layoutActions.indexOf(a)
+        );
+      });
 
     while (requiredWidth() > root.clientWidth && removable.length > 0) {
       const next = removable.shift();
@@ -174,7 +179,7 @@ export default function SmartOverflow({
         : nextVisibleIds,
     );
     setIsMeasured(true);
-  }, [actions, layoutActions]);
+  }, [actions, layoutActions, pinPrimary]);
 
   useLayoutEffect(() => {
     updateLayout();
@@ -210,38 +215,42 @@ export default function SmartOverflow({
         ref={rootRef}
         aria-label={ariaLabel}
         className={cn(
-          "m-0 flex w-full min-w-0 items-center gap-1 border-0 p-0",
+          "relative m-0 flex w-full min-w-0 items-center gap-1 border-0 p-0",
           className,
         )}
       >
+        {/* Off-screen measuring row. Contained and zero-height so its invisible
+            copies of every action can never add page overflow. */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -z-10 flex gap-1 opacity-0"
+          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-0 overflow-hidden opacity-0"
         >
-          {actions.map((action) => (
+          <div className="flex w-max gap-1">
+            {actions.map((action) => (
+              <span
+                key={action.id}
+                ref={(node) => {
+                  if (node) measureRefs.current.set(action.id, node);
+                  else measureRefs.current.delete(action.id);
+                }}
+                className={cn(
+                  "inline-flex h-9 items-center gap-2 whitespace-nowrap rounded-lg px-3 text-sm font-medium",
+                  actionClassName,
+                )}
+              >
+                <ActionContents action={action} />
+              </span>
+            ))}
             <span
-              key={action.id}
-              ref={(node) => {
-                if (node) measureRefs.current.set(action.id, node);
-                else measureRefs.current.delete(action.id);
-              }}
+              ref={moreMeasureRef}
               className={cn(
-                "inline-flex h-9 items-center gap-2 whitespace-nowrap rounded-lg px-3 text-sm font-medium",
-                actionClassName,
+                "grid size-9 place-items-center rounded-lg",
+                moreButtonClassName,
               )}
             >
-              <ActionContents action={action} />
+              <Ellipsis aria-hidden="true" className="size-4" />
             </span>
-          ))}
-          <span
-            ref={moreMeasureRef}
-            className={cn(
-              "grid size-9 place-items-center rounded-lg",
-              moreButtonClassName,
-            )}
-          >
-            <Ellipsis aria-hidden="true" className="size-4" />
-          </span>
+          </div>
         </div>
 
         <div
@@ -271,7 +280,7 @@ export default function SmartOverflow({
                 onClick={action.onSelect}
                 className={cn(
                   "inline-flex h-9 min-w-0 shrink-0 items-center gap-2 rounded-lg px-3 text-sm font-medium text-foreground",
-                  "transition-[background-color,transform] duration-150 ease-out hover:bg-accent active:scale-[0.97]",
+                  "transition-[background-color,transform] duration-[var(--sona-duration-exit,120ms)] ease-out hover:bg-accent active:scale-[0.97]",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                   "disabled:pointer-events-none disabled:opacity-45 motion-reduce:transition-none",
                   actionClassName,
@@ -299,7 +308,7 @@ export default function SmartOverflow({
                     disabled={disabled}
                     className={cn(
                       "grid size-9 shrink-0 place-items-center rounded-lg text-muted-foreground",
-                      "transition-[background-color,transform] duration-150 ease-out hover:bg-accent hover:text-foreground active:scale-[0.97]",
+                      "transition-[background-color,transform] duration-[var(--sona-duration-exit,120ms)] ease-out hover:bg-accent hover:text-foreground active:scale-[0.97]",
                       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                       "data-[popup-open]:bg-accent data-[popup-open]:text-foreground disabled:pointer-events-none disabled:opacity-45 motion-reduce:transition-none",
                       moreButtonClassName,
@@ -317,7 +326,7 @@ export default function SmartOverflow({
                       <Menu.Popup
                         className={cn(
                           "min-w-44 origin-[var(--transform-origin)] rounded-xl border border-border/60 bg-popover p-1 text-popover-foreground shadow-lg",
-                          "transition-[opacity,transform] starting:scale-95 starting:opacity-0 duration-150 motion-reduce:duration-0",
+                          "transition-[opacity,transform] starting:scale-95 starting:opacity-0 data-[ending-style]:scale-95 data-[ending-style]:opacity-0 duration-[var(--sona-duration-enter,180ms)] motion-reduce:duration-0",
                           menuClassName,
                         )}
                       >

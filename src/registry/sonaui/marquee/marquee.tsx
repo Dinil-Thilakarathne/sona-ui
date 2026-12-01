@@ -1,6 +1,8 @@
 "use client";
 
 import {
+  type MotionValue,
+  motion,
   useAnimationFrame,
   useMotionValue,
   useReducedMotion,
@@ -8,7 +10,7 @@ import {
   useSpring,
   useVelocity,
 } from "motion/react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/sona-utils";
 
 export interface MarqueeProps {
@@ -72,8 +74,10 @@ export default function Marquee({
   const containerRef = useRef<HTMLDivElement>(null);
   const segmentRef = useRef<HTMLDivElement>(null);
 
-  // How many copies are rendered (updated by ResizeObserver)
-  const countRef = useRef<number>(typeof repeat === "number" ? repeat : 4);
+  // How many copies are rendered when `repeat` is "auto". State, not a ref, so
+  // the measured count actually re-renders (a ref left short segments in wide
+  // containers with empty space).
+  const [autoCount, setAutoCount] = useState(4);
 
   // Motion value for translation — never stored in React state
   const baseX = useMotionValue(0);
@@ -109,10 +113,11 @@ export default function Marquee({
         ? segment.offsetHeight
         : segment.offsetWidth;
       if (segmentSize > 0) {
-        countRef.current = Math.max(
+        const next = Math.max(
           2,
           Math.ceil((containerSize * 2) / segmentSize) + 1,
         );
+        setAutoCount((current) => (current === next ? current : next));
       }
     }
 
@@ -124,11 +129,21 @@ export default function Marquee({
   }, [repeat, isVertical, shouldReduceMotion]);
 
   // Hover handlers
+  // Keyboard focus pauses too, so focusable content inside the strip can be
+  // reached and read.
   const onMouseEnter = () => {
     if (pauseOnHover) isHovered.current = true;
   };
   const onMouseLeave = () => {
     if (pauseOnHover) isHovered.current = false;
+  };
+  const onFocus = () => {
+    if (pauseOnHover) isHovered.current = true;
+  };
+  const onBlur = (event: React.FocusEvent<HTMLElement>) => {
+    if (pauseOnHover && !event.currentTarget.contains(event.relatedTarget)) {
+      isHovered.current = false;
+    }
   };
 
   // Main animation loop — all in motion values, zero React state
@@ -181,7 +196,7 @@ export default function Marquee({
     baseX.set(next);
   });
 
-  const copies = repeat !== "auto" ? repeat : countRef.current;
+  const copies = repeat !== "auto" ? repeat : autoCount;
   const items = Array.from({ length: copies });
 
   if (shouldReduceMotion) {
@@ -219,6 +234,8 @@ export default function Marquee({
       className={cn("overflow-hidden", containerClassName)}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
+      onFocus={onFocus}
+      onBlur={onBlur}
     >
       {/* The track: a flex row/col of copies, translated as a unit */}
       <MotionTrack
@@ -236,8 +253,6 @@ export default function Marquee({
 }
 
 // Split into a separate component to isolate motion subscription
-import { type MotionValue, motion } from "motion/react";
-
 function MotionTrack({
   baseX,
   isVertical,

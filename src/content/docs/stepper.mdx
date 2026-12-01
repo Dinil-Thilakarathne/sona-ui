@@ -5,9 +5,11 @@ component: stepper
 tags: ["UI", "Workflow", "Internal"]
 ---
 
-Stepper communicates a short, ordered process while keeping each step's content close to its navigation. It is currently used internally to structure manual component installation.
+Stepper guides people through a short, ordered process. In the `stacked` layout it is a step handoff: the active step is a full panel, and when you move on it collapses into a compact summary you can edit again, while the next step opens beneath it. Going back reverses the relationship, and the motion is interruptible.
 
-Use it for a small workflow where people may move directly between steps. It is not a progress tracker for background work or a substitute for route-level navigation.
+Use it for a small workflow such as checkout, onboarding or booking. The component owns the presentation and focus handling; **you own validation**. It never decides that a step is valid, so you control when to move on.
+
+It is also used internally to structure manual component installation. It is not a progress tracker for background work or a substitute for route-level navigation.
 
 ## Preview
 
@@ -25,9 +27,19 @@ Use it for a small workflow where people may move directly between steps. It is 
 
 <PropTable component="stepper" />
 
+## Step status
+
+Each step is `complete`, `active` or `upcoming`, derived from the active step. Pass `status="error"` on a `StepperItem` to flag a step that needs attention. Completed steps draw a checkmark, the connector fills as steps are completed, and screen readers hear "completed" or "has an error" after the step title. Under reduced motion every change is immediate.
+
+## Summaries and editing
+
+Place a `StepperSummary` inside a `StepperItem` to show the collapsed form of a finished step, and a `StepperEdit` inside it as an explicit control that returns to that step. Summaries open only while their step is complete.
+
 ## Accessibility
 
-The step navigation is labeled and each trigger is a native button with current-step state. Keep step titles concise and preserve a logical reading order between the navigation and panels.
+The step navigation is labeled and each trigger is a native button with current-step state. When a step is handed off from a control inside another step (for example a Continue button), focus moves to the newly opened content so it is not lost on the collapsing one. Focus on a trigger stays on the trigger. Keep step titles concise and preserve a logical reading order.
+
+`StepperContent` also accepts `forceMount` (always visible, used by the install guide) and `keepMounted` (mounted but hidden when inactive, so its state is preserved).
 
 ## Styling
 

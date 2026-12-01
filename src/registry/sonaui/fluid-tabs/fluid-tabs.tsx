@@ -59,8 +59,10 @@ const sizeClasses = {
 } as const;
 
 const tokenStyle = {
-  "--fluid-tabs-surface": "var(--tabs-surface)",
-  "--fluid-tabs-surface-active": "var(--tabs-indicator)",
+  "--fluid-tabs-surface": "var(--tabs-surface, var(--muted))",
+  "--fluid-tabs-surface-active": "var(--tabs-indicator, var(--background))",
+  "--fluid-tabs-indicator-border":
+    "var(--tabs-indicator-border, var(--border))",
   "--fluid-tabs-label": "var(--muted-foreground)",
   "--fluid-tabs-label-active": "var(--foreground)",
   "--fluid-tabs-hover": "color-mix(in oklab, var(--accent) 35%, transparent)",
@@ -131,7 +133,7 @@ export default function FluidTabs({
               }}
               className={(state) =>
                 cn(
-                  "group relative flex cursor-pointer items-center justify-center whitespace-nowrap rounded-lg font-medium text-(--fluid-tabs-label) transition-colors duration-150",
+                  "group relative flex cursor-pointer items-center justify-center whitespace-nowrap rounded-lg font-medium text-(--fluid-tabs-label) transition-colors duration-[var(--sona-duration-exit,120ms)]",
                   sizeClasses[size],
                   "hover:text-(--fluid-tabs-label-active) focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--fluid-tabs-focus-ring)",
                   "disabled:pointer-events-none disabled:opacity-45",
@@ -143,7 +145,7 @@ export default function FluidTabs({
               <span
                 aria-hidden="true"
                 className={cn(
-                  "pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-150 group-hover:opacity-100",
+                  "pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-[var(--sona-duration-exit,120ms)] group-hover:opacity-100",
                   hoverClassName,
                   variant === "underline" &&
                     "inset-x-1 top-auto h-0.5 rounded-full",
@@ -158,7 +160,7 @@ export default function FluidTabs({
                   className={cn(
                     "pointer-events-none absolute",
                     variant === "capsule" &&
-                      "inset-0 rounded-lg border border-(--tabs-indicator-border)",
+                      "inset-0 rounded-lg border border-(--fluid-tabs-indicator-border)",
                     variant === "underline" &&
                       "inset-x-1 bottom-0 h-0.5 rounded-full",
                     activeIndicatorClassName ??

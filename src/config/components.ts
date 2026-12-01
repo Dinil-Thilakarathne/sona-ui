@@ -131,13 +131,6 @@ export const componentNavigationLinks: ComponentItemsPropsType[] = [
     type: "Actions & Inputs",
   },
   // {
-  //   name: "Activity Graph",
-  //   slug: "activity-graph",
-  //   href: "/docs/activity-graph",
-  //   type: "Components",
-  //   tag: "new",
-  // },
-  // {
   //   name: "Animated Tabs",
   //   slug: "animated-tabs",
   //   href: "/docs/animated-tabs",
@@ -161,6 +154,13 @@ export const componentNavigationLinks: ComponentItemsPropsType[] = [
     slug: "magnetic-button",
     href: "/docs/magnetic-button",
     type: "Motion",
+  },
+  {
+    name: "Physics Scene",
+    slug: "physics-scene",
+    href: "/docs/physics-scene",
+    type: "Motion",
+    tag: "new",
   },
   // {
   //   name: "Link Preview",
@@ -220,18 +220,6 @@ export const componentNavigationLinks: ComponentItemsPropsType[] = [
     type: "Actions & Inputs",
   },
   // {
-  //   name: "Circular Dock Menu",
-  //   slug: "circular-dock-menu",
-  //   href: "/docs/circular-dock-menu",
-  //   type: "Components",
-  // },
-  // {
-  //   name: "Fan View",
-  //   slug: "fan-view",
-  //   href: "/docs/fan-view",
-  //   type: "Components",
-  // },
-  // {
   //   name: "Mesh Gradient",
   //   slug: "mesh-gradient-shader",
   //   href: "/docs/mesh-gradient-shader",
@@ -243,6 +231,55 @@ export const componentNavigationLinks: ComponentItemsPropsType[] = [
   //   href: "/docs/dot-orbit-shader",
   //   type: "Shaders",
   // },
+  {
+    name: "Swipe Action Row",
+    slug: "swipe-action-row",
+    href: "/docs/swipe-action-row",
+    type: "Actions & Inputs",
+    tag: "new",
+  },
+  {
+    name: "Fan Menu",
+    slug: "fan-menu",
+    href: "/docs/fan-menu",
+    type: "Navigation & Disclosure",
+    tag: "new",
+  },
+  {
+    name: "Arc Carousel",
+    slug: "arc-carousel",
+    href: "/docs/arc-carousel",
+    type: "Navigation & Disclosure",
+    tag: "new",
+  },
+  {
+    name: "Stepper",
+    slug: "stepper",
+    href: "/docs/stepper",
+    type: "Navigation & Disclosure",
+    tag: "new",
+  },
+  {
+    name: "Activity Graph",
+    slug: "activity-graph",
+    href: "/docs/activity-graph",
+    type: "Actions & Inputs",
+    tag: "new",
+  },
+  {
+    name: "Smart Overflow",
+    slug: "smart-overflow",
+    href: "/docs/smart-overflow",
+    type: "Actions & Inputs",
+    tag: "new",
+  },
+  {
+    name: "Live Activity",
+    slug: "live-activity",
+    href: "/docs/live-activity",
+    type: "Motion",
+    tag: "new",
+  },
 ];
 
 export const groupedComponents = componentNavigationLinks.reduce<

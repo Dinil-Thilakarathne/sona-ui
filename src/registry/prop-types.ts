@@ -228,14 +228,6 @@ export const componentProps: Record<string, PropMeta[]> = {
       "description": "Additional classes for the intensity legend."
     }
   ],
-  "animated-checkbox": [
-    {
-      "name": "label",
-      "type": "React.ReactNode",
-      "default": "—",
-      "description": "Optional label rendered beside the control."
-    }
-  ],
   "animated-dialog": [
     {
       "name": "children",
@@ -450,6 +442,86 @@ export const componentProps: Record<string, PropMeta[]> = {
       "description": "Additional classes for the tab list."
     }
   ],
+  "arc-carousel": [
+    {
+      "name": "items",
+      "type": "ArcCarouselItem[]",
+      "default": "[]",
+      "description": "Items shown in the focal circle and along the arc."
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "default": "undefined",
+      "description": "Controlled index of the focused item."
+    },
+    {
+      "name": "defaultValue",
+      "type": "number",
+      "default": "0",
+      "description": "Initial focused index when uncontrolled."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(index: number) => void",
+      "default": "undefined",
+      "description": "Called with the new index when the focused item changes."
+    },
+    {
+      "name": "autoplay",
+      "type": "boolean",
+      "default": "false",
+      "description": "Advance automatically. Never runs under reduced motion."
+    },
+    {
+      "name": "interval",
+      "type": "number",
+      "default": "4000",
+      "description": "Milliseconds between automatic advances."
+    },
+    {
+      "name": "pauseOnHover",
+      "type": "boolean",
+      "default": "true",
+      "description": "Pause autoplay while the pointer or focus is inside."
+    },
+    {
+      "name": "visibleCount",
+      "type": "number",
+      "default": "3",
+      "description": "Number of thumbnails shown on the arc. Extra items wait out of sight."
+    },
+    {
+      "name": "side",
+      "type": "\"left\" | \"right\"",
+      "default": "\"right\"",
+      "description": "Which side of the focal circle the arc sits on."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Image carousel\"",
+      "description": "Accessible label for the carousel."
+    },
+    {
+      "name": "stiffness",
+      "type": "number",
+      "default": "170",
+      "description": "Spring stiffness for item travel."
+    },
+    {
+      "name": "damping",
+      "type": "number",
+      "default": "26",
+      "description": "Spring damping for item travel."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "undefined",
+      "description": "Additional classes for the root."
+    }
+  ],
   "assignment-cluster": [
     {
       "name": "items",
@@ -547,7 +619,7 @@ export const componentProps: Record<string, PropMeta[]> = {
     },
     {
       "name": "motionControls",
-      "type": "MotionConfigProps",
+      "type": "Pick<MotionConfigProps, \"transition\">",
       "default": "—",
       "description": "Motion configuration for animations"
     },
@@ -630,56 +702,36 @@ export const componentProps: Record<string, PropMeta[]> = {
       "description": "Prevents opening the menu."
     }
   ],
-  "circular-dock-menu": [
-    {
-      "name": "items",
-      "type": "DockMenuItem[]",
-      "default": "—",
-      "description": "Items rendered as arc pills when the menu is open."
-    },
-    {
-      "name": "open",
-      "type": "boolean",
-      "default": "—",
-      "description": "Controlled open state."
-    },
-    {
-      "name": "defaultOpen",
-      "type": "boolean",
-      "default": "false",
-      "description": "Initial open state for uncontrolled usage."
-    },
-    {
-      "name": "onOpenChange",
-      "type": "(open: boolean) => void",
-      "default": "—",
-      "description": "Called when the menu opens or closes."
-    },
-    {
-      "name": "stiffness",
-      "type": "number",
-      "default": "420",
-      "description": "Spring stiffness for the open/close animation."
-    },
-    {
-      "name": "damping",
-      "type": "number",
-      "default": "32",
-      "description": "Spring damping for the open/close animation."
-    },
-    {
-      "name": "className",
-      "type": "string",
-      "default": "—",
-      "description": "Additional CSS classes for the root container."
-    }
-  ],
   "code-block": [
     {
       "name": "code",
       "type": "string",
-      "default": "required",
-      "description": "Source code to render."
+      "default": "\"\"",
+      "description": "Source code to render when files is not provided."
+    },
+    {
+      "name": "files",
+      "type": "CodeBlockFile[]",
+      "default": "undefined",
+      "description": "Optional files that add a header selector when more than one is provided."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": "undefined",
+      "description": "Controlled active file identifier."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": "first file",
+      "description": "Initially active file identifier when uncontrolled."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "default": "undefined",
+      "description": "Called when the active file changes."
     },
     {
       "name": "language",
@@ -1080,12 +1132,18 @@ export const componentProps: Record<string, PropMeta[]> = {
       "description": "Additional classes applied to every choice button."
     }
   ],
-  "fan-view": [
+  "fan-menu": [
     {
       "name": "items",
-      "type": "FanViewItem[]",
+      "type": "FanMenuItem[]",
       "default": "—",
-      "description": "Items displayed as fanned cards when open."
+      "description": "Items spread out from the trigger when the menu is open."
+    },
+    {
+      "name": "layout",
+      "type": "\"arc\" | \"fan\"",
+      "default": "\"arc\"",
+      "description": "How items are arranged. `arc` curves them up and to the left with an icon and label; `fan` spreads compact cards around the trigger. The arc needs room, so it falls back to the fan when the container is narrow."
     },
     {
       "name": "open",
@@ -1103,19 +1161,31 @@ export const componentProps: Record<string, PropMeta[]> = {
       "name": "onOpenChange",
       "type": "(open: boolean) => void",
       "default": "—",
-      "description": "Called when the view opens or closes."
+      "description": "Called when the menu opens or closes."
+    },
+    {
+      "name": "pressToSelect",
+      "type": "boolean",
+      "default": "true",
+      "description": "Press the trigger, slide onto an item and release to choose it. A quick tap still opens the menu for pointer, touch and keyboard users."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"menu\"",
+      "description": "Name of what the trigger opens, used in its accessible label (\"Open menu\")."
     },
     {
       "name": "stiffness",
       "type": "number",
-      "default": "540",
-      "description": "Spring stiffness for the fan animation."
+      "default": "420",
+      "description": "Spring stiffness for the open and close animation."
     },
     {
       "name": "damping",
       "type": "number",
-      "default": "28",
-      "description": "Spring damping for the fan animation."
+      "default": "32",
+      "description": "Spring damping for the open and close animation."
     },
     {
       "name": "className",
@@ -1996,12 +2066,80 @@ export const componentProps: Record<string, PropMeta[]> = {
       "description": "Additional CSS classes for the stack container."
     }
   ],
+  "physics-scene": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": "required",
+      "description": "PhysicsBody elements that supply visual content and collision geometry."
+    },
+    {
+      "name": "gravity",
+      "type": "Point",
+      "default": "{ x: 0, y: 0.8 }",
+      "description": "The horizontal and vertical gravity applied to every dynamic body."
+    },
+    {
+      "name": "friction",
+      "type": "number",
+      "default": "0.08",
+      "description": "Default surface friction for bodies that do not set their own friction."
+    },
+    {
+      "name": "restitution",
+      "type": "number",
+      "default": "0.32",
+      "description": "Default collision bounce for bodies that do not set their own restitution."
+    },
+    {
+      "name": "collisionForce",
+      "type": "number",
+      "default": "1",
+      "description": "Multiplies velocity after a collision. Use 1 for natural Matter.js impact response."
+    },
+    {
+      "name": "paused",
+      "type": "boolean",
+      "default": "false",
+      "description": "Pauses the simulation without changing the bodies' current positions."
+    },
+    {
+      "name": "enableDrag",
+      "type": "boolean",
+      "default": "true",
+      "description": "Enables direct pointer dragging for non-interactive shape content."
+    },
+    {
+      "name": "allowRotation",
+      "type": "boolean",
+      "default": "true",
+      "description": "Allows bodies to rotate from collision and drag momentum."
+    },
+    {
+      "name": "resetKey",
+      "type": "React.Key",
+      "default": "undefined",
+      "description": "Recreates the scene when this value changes."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "default": "\"Physics scene\"",
+      "description": "Accessible label for the simulation region."
+    }
+  ],
   "radial-card-marquee": [
     {
       "name": "items",
       "type": "RadialCardMarqueeItem[]",
       "default": "[]",
-      "description": "Cards distributed evenly around the circular path."
+      "description": "Cards distributed evenly around the circular path. Omit when using compound cards."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": "—",
+      "description": "Compound Track and Card children for custom composition."
     },
     {
       "name": "speed",
@@ -2322,6 +2460,12 @@ export const componentProps: Record<string, PropMeta[]> = {
       "description": "Whether every action is unavailable."
     },
     {
+      "name": "pinPrimary",
+      "type": "boolean",
+      "default": "true",
+      "description": "Keep `priority=\"primary\"` actions visible even when space runs out, so only other actions move into the menu."
+    },
+    {
       "name": "className",
       "type": "string",
       "default": "undefined",
@@ -2344,6 +2488,38 @@ export const componentProps: Record<string, PropMeta[]> = {
       "type": "string",
       "default": "undefined",
       "description": "Additional CSS classes for the overflow menu."
+    }
+  ],
+  "sona-collapse": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": "required",
+      "description": "Whether the content is shown."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": "required",
+      "description": "Content that grows and shrinks with `open`."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "—",
+      "description": "Additional classes for the animated wrapper."
+    },
+    {
+      "name": "keepMounted",
+      "type": "boolean",
+      "default": "false",
+      "description": "Keep the content mounted while closed (hidden and inert) so its state is preserved."
+    },
+    {
+      "name": "onExitComplete",
+      "type": "() => void",
+      "default": "—",
+      "description": "Called after the closing animation has finished and the content unmounted."
     }
   ],
   "spinning-text": [
@@ -2534,6 +2710,12 @@ export const componentProps: Record<string, PropMeta[]> = {
       "type": "\"horizontal\" | \"vertical\"",
       "default": "\"horizontal\"",
       "description": "The direction of the step navigation."
+    },
+    {
+      "name": "layout",
+      "type": "\"split\" | \"stacked\"",
+      "default": "\"split\"",
+      "description": "`split` shows a navigation list beside one panel. `stacked` puts each step's trigger, summary and content together in one column, so a finished step collapses into its summary as the next one opens."
     }
   ],
   "swipe-action-row": [

@@ -5,13 +5,19 @@ component: code-block
 tags: ["UI", "Code", "Developer"]
 ---
 
-Use Code Block to present readable source code with syntax highlighting and a built-in copy action. It supports filenames, line numbers, highlighted ranges, focused lines, and diff states without requiring a separate rendering pipeline in the consumer.
+Use Code Block to present readable source code with syntax highlighting, a labeled header, and a built-in copy action. It supports filenames, line numbers, multiple source files, highlighted ranges, focused lines, and diff states without requiring a separate rendering pipeline in the consumer.
 
 ## Preview
 
 <ComponentPreview component="code-block" name="default" />
 
 ## Examples
+
+### Multiple files
+
+Pass a `files` array to add a compact selector in the header. The active file owns its language, code, line states, and copied source.
+
+<ComponentPreview component="code-block" name="multiple-files" />
 
 ### Highlighted lines
 
@@ -39,10 +45,10 @@ Use Code Block to present readable source code with syntax highlighting and a bu
 
 ## Accessibility
 
-The copy action is a labeled native button. Keep the source text complete and understandable without relying only on syntax color, highlighted backgrounds, or diff color.
+The copy action is a labeled native button with visible keyboard focus. Keep the source text complete and understandable without relying only on syntax color, highlighted backgrounds, or diff color.
 
 When showing a diff, retain the surrounding explanation so added and removed lines have context.
 
 ## Styling
 
-The component owns scrolling, code spacing, syntax colors, and the optional header. Use `className` to adjust its outer surface or fit it into a wider documentation layout.
+The component owns its header, scrolling, code spacing, syntax colors, and inset code surface. Use `className` to adjust its outer surface or fit it into a wider documentation layout.

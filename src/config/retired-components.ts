@@ -1,0 +1,23 @@
+/**
+ * Components that were retired from the public registry and agent catalog
+ * (commit 02d02b8, 2026-09-29) but whose source and docs pages still exist.
+ *
+ * They are excluded from the sitemap, marked noindex, and never published as
+ * agent resources. Delete a slug here only when the component is re-registered.
+ */
+export const retiredComponentSlugs: ReadonlySet<string> = new Set([
+  "schedule-chip",
+  "chip",
+  "assignment-cluster",
+  "cursor-hover-card",
+  "magnetic-dock",
+  "notification-stack",
+  "command-palette-preview",
+  "animated-segmented-control",
+  "smart-breadcrumbs",
+  "expandable-data-card",
+  "github-star-history",
+  "testimonial-card",
+  "text-highlight",
+  "radial-card-slider",
+]);

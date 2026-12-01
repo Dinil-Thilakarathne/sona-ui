@@ -1,0 +1,36 @@
+---
+title: Physics Scene
+slug: physics-scene
+component: physics-scene
+tags: ["UI", "Motion", "Physics", "Component"]
+---
+
+Use Physics Scene to let a small collection of React content fall, collide, and respond to direct dragging inside a bounded surface. Use `PhysicsBody` for every object, choosing its `shape` independently from the consumer-owned visual content.
+
+## Preview
+
+<ComponentPreview component="physics-scene" name="default" />
+
+## Installation
+
+<ComponentInstallation component="physics-scene" />
+
+## Usage
+
+<ComponentUsage component="physics-scene" />
+
+## API
+
+<PropTable component="physics-scene" />
+
+## Accessibility
+
+Physics Scene is labelled as a region and respects `prefers-reduced-motion` by arranging bodies into a still grid. Keep the content inside each body concise and avoid placing primary links, buttons, or form controls inside a draggable body. Interactive descendants retain their native behavior and do not start a drag.
+
+## Styling
+
+Use `className` on `PhysicsScene` to set the scene height. Style each `PhysicsBody` directly with its own `className`, allowing brand marks, text, icons, images, and small cards to remain consumer-owned. `PhysicsCircle`, `PhysicsRectangle`, and `PhysicsPolygon` remain optional convenience wrappers.
+
+## License & Usage
+
+Sona UI is available under the MIT license. You may use, modify, and distribute this component in personal and commercial projects.

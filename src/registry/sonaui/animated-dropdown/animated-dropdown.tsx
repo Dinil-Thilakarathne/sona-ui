@@ -88,11 +88,10 @@ export interface AnimatedDropdownItemProps {
   className?: string;
 }
 
-export interface AnimatedDropdownTriggerProps {
+export interface AnimatedDropdownTriggerProps
+  extends Omit<Menu.Trigger.Props, "className" | "children"> {
   children: ReactNode;
   className?: string;
-  /** Associates the trigger with an external visible label. */
-  "aria-labelledby"?: string;
 }
 
 export interface AnimatedDropdownTriggerIndicatorProps {
@@ -147,15 +146,15 @@ export function AnimatedDropdown({
 export function AnimatedDropdownTrigger({
   children,
   className,
-  "aria-labelledby": ariaLabelledBy,
+  ...props
 }: AnimatedDropdownTriggerProps) {
   return (
     <Menu.Trigger
-      aria-labelledby={ariaLabelledBy}
+      {...props}
       className={cn(
         "group inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5",
         "bg-secondary text-secondary-foreground text-sm font-medium",
-        "hover:cursor-pointer hover:bg-popover transition-colors duration-150",
+        "hover:cursor-pointer hover:bg-popover transition-colors duration-[var(--sona-duration-exit,120ms)]",
         "focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
         className,
       )}
@@ -183,7 +182,7 @@ export function AnimatedDropdownTriggerIndicator({
       strokeLinejoin="round"
       className={cn(
         "size-4 shrink-0 text-secondary-foreground",
-        "transition-transform duration-150 ease-[cubic-bezier(0.16,1,0.3,1)]",
+        "transition-transform duration-[var(--sona-duration-enter,180ms)] ease-[var(--ease-sona-enter,cubic-bezier(0.23,1,0.32,1))]",
         "group-data-[popup-open]:rotate-180 motion-reduce:transition-none",
         className,
       )}
@@ -228,9 +227,10 @@ export function AnimatedDropdownContent({
             // Enter animation (CSS @starting-style + transition)
             "transition-[opacity,transform]",
             "starting:scale-95 starting:opacity-0",
+            "data-[ending-style]:scale-95 data-[ending-style]:opacity-0",
             shouldReduceMotion
-              ? "duration-0 starting:scale-100 starting:opacity-100"
-              : "duration-150",
+              ? "duration-0 starting:scale-100 starting:opacity-100 data-[ending-style]:scale-100"
+              : "duration-[var(--sona-duration-enter,180ms)] ease-[var(--ease-sona-enter,cubic-bezier(0.23,1,0.32,1))]",
             className,
           )}
         >
@@ -268,7 +268,7 @@ export function AnimatedDropdownItem({
       className={cn(
         "group relative flex cursor-pointer select-none items-center gap-2.5",
         "rounded-lg px-2.5 py-2 text-sm outline-none",
-        "transition-colors duration-75",
+        "transition-colors duration-[var(--sona-duration-exit,120ms)]",
         variant === "danger"
           ? "text-destructive focus:text-destructive-foreground"
           : "text-popover-foreground",

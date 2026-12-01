@@ -171,26 +171,6 @@
       ]
     },
     {
-      "name": "animated-checkbox",
-      "title": "Animated Checkbox",
-      "category": "components",
-      "status": "stable",
-      "summary": "An accessible checkbox with a restrained animated checkmark and clear checked state.",
-      "keywords": [
-        "checkbox",
-        "form control",
-        "boolean setting",
-        "checkmark"
-      ],
-      "docs": "https://sonaui.com/docs/animated-checkbox",
-      "registryItem": "https://sonaui.com/r/animated-checkbox.json",
-      "detail": "https://sonaui.com/agent/components/animated-checkbox.json",
-      "dependencies": [
-        "@base-ui/react",
-        "motion"
-      ]
-    },
-    {
       "name": "button",
       "title": "Button",
       "category": "components",
@@ -650,6 +630,27 @@
       ]
     },
     {
+      "name": "physics-scene",
+      "title": "Physics Scene",
+      "category": "components",
+      "status": "preview",
+      "summary": "A bounded Matter.js scene that gives predefined React shape bodies direct dragging, gravity, and collision behavior.",
+      "keywords": [
+        "physics",
+        "matter.js",
+        "drag",
+        "collision",
+        "shapes"
+      ],
+      "docs": "https://sonaui.com/docs/physics-scene",
+      "registryItem": "https://sonaui.com/r/physics-scene.json",
+      "detail": "https://sonaui.com/agent/components/physics-scene.json",
+      "dependencies": [
+        "matter-js",
+        "@types/matter-js"
+      ]
+    },
+    {
       "name": "hold-to-delete-button",
       "title": "Hold To Delete Button",
       "category": "components",
@@ -669,38 +670,41 @@
       ]
     },
     {
-      "name": "circular-dock-menu",
-      "title": "Circular Dock Menu",
+      "name": "fan-menu",
+      "title": "Fan Menu",
       "category": "components",
       "status": "stable",
-      "summary": "A radial action menu for a small set of spatially related actions.",
+      "summary": "A menu that fans a small set of related actions out of one trigger in an arc or a fan, with press-slide-release selection.",
       "keywords": [
         "menu",
         "radial",
-        "dock"
+        "fan",
+        "gesture",
+        "actions"
       ],
-      "docs": "https://sonaui.com/docs/circular-dock-menu",
-      "registryItem": "https://sonaui.com/r/circular-dock-menu.json",
-      "detail": "https://sonaui.com/agent/components/circular-dock-menu.json",
+      "docs": "https://sonaui.com/docs/fan-menu",
+      "registryItem": "https://sonaui.com/r/fan-menu.json",
+      "detail": "https://sonaui.com/agent/components/fan-menu.json",
       "dependencies": [
-        "motion",
-        "lucide-react"
+        "motion"
       ]
     },
     {
-      "name": "fan-view",
-      "title": "Fan View",
-      "category": "effects",
+      "name": "arc-carousel",
+      "title": "Arc Carousel",
+      "category": "components",
       "status": "stable",
-      "summary": "A fan-like arrangement for browsing a small set of layered visual items.",
+      "summary": "A circular focal image with thumbnails on a curved track; choosing one swaps it into focus, with optional autoplay.",
       "keywords": [
+        "carousel",
+        "arc",
         "gallery",
-        "fan",
-        "cards"
+        "selection",
+        "autoplay"
       ],
-      "docs": "https://sonaui.com/docs/fan-view",
-      "registryItem": "https://sonaui.com/r/fan-view.json",
-      "detail": "https://sonaui.com/agent/components/fan-view.json",
+      "docs": "https://sonaui.com/docs/arc-carousel",
+      "registryItem": "https://sonaui.com/r/arc-carousel.json",
+      "detail": "https://sonaui.com/agent/components/arc-carousel.json",
       "dependencies": [
         "motion"
       ]
@@ -804,7 +808,9 @@
       "docs": "https://sonaui.com/docs/stepper",
       "registryItem": "https://sonaui.com/r/stepper.json",
       "detail": "https://sonaui.com/agent/components/stepper.json",
-      "dependencies": []
+      "dependencies": [
+        "motion"
+      ]
     }
   ]
 }

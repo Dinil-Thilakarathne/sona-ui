@@ -639,8 +639,9 @@ function ActivityButton({
       {...props}
       type="button"
       data-slot={`live-activity-${kind}`}
-      aria-expanded={ctx.expanded}
-      aria-controls={ctx.panelId}
+      // Close is an action, not a disclosure, so it does not report expanded.
+      aria-expanded={kind === "close" ? undefined : ctx.expanded}
+      aria-controls={kind === "close" ? undefined : ctx.panelId}
       aria-label={
         props["aria-label"] ??
         (kind === "close"

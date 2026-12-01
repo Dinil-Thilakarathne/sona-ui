@@ -6,6 +6,7 @@ import { notFound, redirect } from "next/navigation";
 import { getComponentDocumentationData } from "@/components/docs-focus/component-doc-data";
 import type { DocsPageLink } from "@/components/docs-page-navigation/docs-page-navigation";
 import { componentNavigationLinks } from "@/config/components";
+import { retiredComponentSlugs } from "@/config/retired-components";
 import { SITE_METADATA } from "@/config/site";
 import { FIRST_COMP_LINK } from "@/lib/constants";
 import { getDocDescription } from "@/lib/docs-metadata";
@@ -72,6 +73,11 @@ export async function generateMetadata({
   return {
     title: doc.title,
     description,
+    // Retired components keep their page but must not be indexed: their
+    // install commands no longer resolve.
+    robots: retiredComponentSlugs.has(doc.slug)
+      ? { index: false, follow: true }
+      : undefined,
     alternates: {
       canonical: `${SITE_METADATA.siteLink}/docs/${doc.slug}`,
     },

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sona-collapse",
+  "type": "registry:lib",
+  "title": "Sona Collapse",
+  "description": "An interruptible height-and-fade collapse with reduced-motion support, shared by components that open and close blocks of content.",
+  "files": [
+    {
+      "path": "registry/sonaui/sona-collapse/sona-collapse.tsx",
+      "type": "registry:lib",
+      "target": "@lib/sona-collapse.tsx",
+      "content": "\"use client\";\n\nimport { AnimatePresence, motion, useReducedMotion } from \"motion/react\";\nimport type { ReactNode } from \"react\";\n\nimport { motionTransition } from \"@/lib/sona-motion\";\n\nexport interface CollapseProps {\n  /** Whether the content is shown. */\n  open: boolean;\n  /** Content that grows and shrinks with `open`. */\n  children: ReactNode;\n  /** Additional classes for the animated wrapper. */\n  className?: string;\n  /**\n   * Keep the content mounted while closed (hidden and inert) so its state is\n   * preserved. @default false\n   */\n  keepMounted?: boolean;\n  /** Called after the closing animation has finished and the content unmounted. */\n  onExitComplete?: () => void;\n}\n\n/**\n * Animates a block between zero height and its natural height.\n *\n * Interruptible: reversing mid-transition continues from the rendered height.\n * Under reduced motion the change is immediate. The wrapper clips its\n * content, so leave a little padding inside for focus rings.\n */\nexport function Collapse({\n  open,\n  children,\n  className,\n  keepMounted = false,\n  onExitComplete,\n}: CollapseProps) {\n  const reduce = useReducedMotion();\n  const transition = reduce\n    ? motionTransition.instant\n    : motionTransition.spatial;\n\n  if (keepMounted) {\n    return (\n      <motion.div\n        initial={false}\n        animate={{ height: open ? \"auto\" : 0, opacity: open ? 1 : 0 }}\n        transition={transition}\n        style={{ overflow: \"hidden\" }}\n        className={className}\n        inert={!open}\n        aria-hidden={!open}\n      >\n        {children}\n      </motion.div>\n    );\n  }\n\n  return (\n    <AnimatePresence initial={false} onExitComplete={onExitComplete}>\n      {open ? (\n        <motion.div\n          key=\"collapse\"\n          initial={{ height: 0, opacity: 0 }}\n          animate={{ height: \"auto\", opacity: 1 }}\n          exit={{ height: 0, opacity: 0 }}\n          transition={transition}\n          style={{ overflow: \"hidden\" }}\n          className={className}\n        >\n          {children}\n        </motion.div>\n      ) : null}\n    </AnimatePresence>\n  );\n}\n\nexport default Collapse;\n"
+    }
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@sona-ui/sona-motion"
+  ]
+}

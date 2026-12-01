@@ -60,14 +60,14 @@ import AvatarShowcase, {
 import Button from "@/registry/sonaui/button/button";
 import Chip from "@/registry/sonaui/chip/chip";
 import CircularContextMenu from "@/registry/sonaui/circular-context-menu/circular-context-menu";
-import CircularDockMenu from "@/registry/sonaui/circular-dock-menu/circular-dock-menu";
 import CodeBlock from "@/registry/sonaui/code-block/code-block";
 import CursorHoverCard from "@/registry/sonaui/cursor-hover-card/cursor-hover-card";
 import DepthTiles from "@/registry/sonaui/depth-tiles/depth-tiles";
 import DotOrbitShader from "@/registry/sonaui/dot-orbit-shader/dot-orbit-shader";
 import ExpandableTabs from "@/registry/sonaui/expandable-tabs/expandable-tabs";
 import ExpandingAction from "@/registry/sonaui/expanding-action/expanding-action";
-import FanView from "@/registry/sonaui/fan-view/fan-view";
+import ArcCarousel from "@/registry/sonaui/arc-carousel/arc-carousel";
+import FanMenu from "@/registry/sonaui/fan-menu/fan-menu";
 import FloatingViewer, {
   type FloatingViewerCorner,
 } from "@/registry/sonaui/floating-viewer/floating-viewer";
@@ -84,6 +84,9 @@ import MorphSurface, {
   type MorphSurfaceOrigin,
   type MorphSurfaceReducedMotion,
 } from "@/registry/sonaui/morph-surface/morph-surface";
+import PhysicsScene, {
+  PhysicsBody,
+} from "@/registry/sonaui/physics-scene/physics-scene";
 import RadialCardMarquee from "@/registry/sonaui/radial-card-marquee/radial-card-marquee";
 import RippleButton, {
   RippleButtonText,
@@ -1589,10 +1592,22 @@ export const playgroundRegistry: Record<string, PlaygroundEntry> = {
     ],
     render: (v) => (
       <CodeBlock
-        code={`export function Greeting() {\n  return <h1>Hello, world!</h1>;\n}`}
-        language="tsx"
-        filename="greeting.tsx"
-        showLineNumbers={v.showLineNumbers as boolean}
+        files={[
+          {
+            id: "typescript",
+            label: "TypeScript",
+            language: "tsx",
+            code: `export function greet(name: string) {\n  return "Hello, " + name;\n}`,
+            showLineNumbers: v.showLineNumbers as boolean,
+          },
+          {
+            id: "javascript",
+            label: "JavaScript",
+            language: "jsx",
+            code: `export function greet(name) {\n  return "Hello, " + name;\n}`,
+            showLineNumbers: v.showLineNumbers as boolean,
+          },
+        ]}
       />
     ),
   },
@@ -1634,6 +1649,154 @@ export const playgroundRegistry: Record<string, PlaygroundEntry> = {
           Move your cursor across the card to reveal the spotlight.
         </p>
       </SpotlightCard>
+    ),
+  },
+  "physics-scene": {
+    controls: [
+      {
+        type: "slider",
+        prop: "gravityY",
+        label: "Gravity",
+        min: 0.1,
+        max: 1.4,
+        step: 0.05,
+        default: 0.72,
+      },
+      {
+        type: "slider",
+        prop: "restitution",
+        label: "Bounce",
+        min: 0,
+        max: 0.9,
+        step: 0.05,
+        default: 0.32,
+      },
+      {
+        type: "slider",
+        prop: "collisionForce",
+        label: "Impact force",
+        min: 0,
+        max: 1.75,
+        step: 0.05,
+        default: 1,
+      },
+      {
+        type: "slider",
+        prop: "friction",
+        label: "Friction",
+        min: 0,
+        max: 0.3,
+        step: 0.01,
+        default: 0.08,
+      },
+      {
+        type: "toggle",
+        prop: "paused",
+        label: "Pause physics",
+        default: false,
+      },
+    ],
+    render: (v) => (
+      <PhysicsScene
+        className="h-96 w-full"
+        collisionForce={v.collisionForce as number}
+        friction={v.friction as number}
+        gravity={{ x: 0, y: v.gravityY as number }}
+        paused={v.paused as boolean}
+        restitution={v.restitution as number}
+      >
+        <PhysicsBody
+          aria-hidden="true"
+          shape="circle"
+          size={110}
+          position={{ x: 64, y: 66 }}
+          className="bg-contain bg-center bg-no-repeat"
+          style={{
+            backgroundImage:
+              "url('/assets/physics-scence/OSS%20Sticker%20Next%20Dark.svg')",
+          }}
+        />
+        <PhysicsBody
+          aria-hidden="true"
+          shape="circle"
+          size={114}
+          position={{ x: 176, y: 64 }}
+          className="bg-contain bg-center bg-no-repeat"
+          style={{
+            backgroundImage:
+              "url('/assets/physics-scence/OSS%20Sticker%20Nitro.svg')",
+          }}
+        />
+        <PhysicsBody
+          aria-hidden="true"
+          shape="rectangle"
+          width={138}
+          height={100}
+          position={{ x: 286, y: 64 }}
+          className="bg-contain bg-center bg-no-repeat"
+          style={{
+            backgroundImage:
+              "url('/assets/physics-scence/OSS%20Sticker%20Nuxt.svg')",
+          }}
+        />
+        <PhysicsBody
+          aria-hidden="true"
+          shape="circle"
+          size={110}
+          position={{ x: 74, y: 182 }}
+          className="bg-contain bg-center bg-no-repeat"
+          style={{
+            backgroundImage:
+              "url('/assets/physics-scence/OSS%20Sticker%20Next%20Dark.svg')",
+          }}
+        />
+        <PhysicsBody
+          aria-hidden="true"
+          shape="rectangle"
+          width={93}
+          height={112}
+          position={{ x: 188, y: 180 }}
+          className="bg-contain bg-center bg-no-repeat"
+          style={{
+            backgroundImage:
+              "url('/assets/physics-scence/OSS%20Sticker%20Svelte.svg')",
+          }}
+        />
+        <PhysicsBody
+          aria-hidden="true"
+          shape="circle"
+          size={114}
+          position={{ x: 294, y: 180 }}
+          className="bg-contain bg-center bg-no-repeat"
+          style={{
+            backgroundImage:
+              "url('/assets/physics-scence/OSS%20Sticker%20Nitro.svg')",
+          }}
+        />
+        <PhysicsBody
+          aria-hidden="true"
+          shape="rectangle"
+          width={138}
+          height={100}
+          position={{ x: 118, y: 292 }}
+          className="bg-contain bg-center bg-no-repeat"
+          style={{
+            backgroundImage:
+              "url('/assets/physics-scence/OSS%20Sticker%20Nuxt.svg')",
+          }}
+        />
+        <PhysicsBody
+          aria-hidden="true"
+          shape="polygon"
+          size={118}
+          position={{ x: 256, y: 292 }}
+          className="bg-contain bg-center bg-no-repeat"
+          style={{
+            backgroundImage:
+              "url('/assets/physics-scence/OSS%20Sticker%20Turborepo.svg')",
+          }}
+        />
+      </PhysicsScene>
     ),
   },
   "magnetic-dock": {
@@ -1906,8 +2069,24 @@ export const playgroundRegistry: Record<string, PlaygroundEntry> = {
     ),
   },
 
-  "circular-dock-menu": {
+  "fan-menu": {
     controls: [
+      {
+        type: "select",
+        prop: "layout",
+        label: "Layout",
+        options: [
+          { label: "Arc", value: "arc" },
+          { label: "Fan", value: "fan" },
+        ],
+        default: "arc",
+      },
+      {
+        type: "toggle",
+        prop: "pressToSelect",
+        label: "Press, slide, release",
+        default: true,
+      },
       {
         type: "slider",
         prop: "stiffness",
@@ -1928,51 +2107,102 @@ export const playgroundRegistry: Record<string, PlaygroundEntry> = {
       },
     ],
     render: (v) => (
-      <CircularDockMenu
+      <FanMenu
+        layout={v.layout as "arc" | "fan"}
+        pressToSelect={v.pressToSelect as boolean}
         stiffness={v.stiffness as number}
         damping={v.damping as number}
         items={[
-          { label: "Document", icon: FileText },
-          { label: "Learning", icon: BookOpen },
-          { label: "Music", icon: Music },
-          { label: "Video", icon: Clapperboard },
-          { label: "Image", icon: ImageIcon },
+          { label: "Document", icon: FileText, width: 196 },
+          { label: "Learning", icon: BookOpen, width: 180 },
+          { label: "Music", icon: Music, width: 164 },
+          { label: "Video", icon: Clapperboard, width: 160 },
+          { label: "Image", icon: ImageIcon, width: 156 },
         ]}
       />
     ),
   },
 
-  "fan-view": {
+  "arc-carousel": {
     controls: [
+      { type: "toggle", prop: "autoplay", label: "Autoplay", default: false },
+      {
+        type: "slider",
+        prop: "interval",
+        label: "Interval (ms)",
+        min: 1500,
+        max: 8000,
+        step: 250,
+        default: 3500,
+      },
+      {
+        type: "slider",
+        prop: "visibleCount",
+        label: "Thumbnails on arc",
+        min: 1,
+        max: 4,
+        step: 1,
+        default: 3,
+      },
+      {
+        type: "select",
+        prop: "side",
+        label: "Arc side",
+        options: [
+          { label: "Right", value: "right" },
+          { label: "Left", value: "left" },
+        ],
+        default: "right",
+      },
       {
         type: "slider",
         prop: "stiffness",
         label: "Spring stiffness",
-        min: 100,
-        max: 800,
-        step: 20,
-        default: 540,
+        min: 60,
+        max: 400,
+        step: 10,
+        default: 170,
       },
       {
         type: "slider",
         prop: "damping",
         label: "Spring damping",
         min: 10,
-        max: 60,
-        step: 2,
-        default: 28,
+        max: 50,
+        step: 1,
+        default: 26,
       },
     ],
     render: (v) => (
-      <FanView
+      <ArcCarousel
+        autoplay={v.autoplay as boolean}
+        interval={v.interval as number}
+        visibleCount={v.visibleCount as number}
+        side={v.side as "left" | "right"}
         stiffness={v.stiffness as number}
         damping={v.damping as number}
+        label="Outdoor stories"
         items={[
-          { label: "Music", width: 164 },
-          { label: "Video", width: 160 },
-          { label: "Image", width: 156 },
-          { label: "Learning", width: 180 },
-          { label: "Document", width: 196 },
+          {
+            alt: "A hiker in a blue rain jacket looking over misty hills",
+            image:
+              "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=900&q=85",
+          },
+          {
+            alt: "Warm light over a foggy mountain ridge",
+            image:
+              "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85",
+          },
+          {
+            alt: "A cyclist riding along a coastal road",
+            image:
+              "https://images.unsplash.com/photo-1541625602330-2277a4c46182?auto=format&fit=crop&w=900&q=85",
+          },
+          {
+            alt: "A lake reflecting snowy peaks at dawn",
+            image:
+              "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=900&q=85",
+          },
         ]}
       />
     ),
