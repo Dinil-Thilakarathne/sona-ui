@@ -547,7 +547,7 @@ export const componentProps: Record<string, PropMeta[]> = {
     },
     {
       "name": "motionControls",
-      "type": "MotionConfigProps",
+      "type": "Pick<MotionConfigProps, \"transition\">",
       "default": "—",
       "description": "Motion configuration for animations"
     },

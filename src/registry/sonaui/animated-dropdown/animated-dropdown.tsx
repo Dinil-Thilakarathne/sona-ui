@@ -88,11 +88,10 @@ export interface AnimatedDropdownItemProps {
   className?: string;
 }
 
-export interface AnimatedDropdownTriggerProps {
+export interface AnimatedDropdownTriggerProps
+  extends Omit<Menu.Trigger.Props, "className" | "children"> {
   children: ReactNode;
   className?: string;
-  /** Associates the trigger with an external visible label. */
-  "aria-labelledby"?: string;
 }
 
 export interface AnimatedDropdownTriggerIndicatorProps {
@@ -147,11 +146,11 @@ export function AnimatedDropdown({
 export function AnimatedDropdownTrigger({
   children,
   className,
-  "aria-labelledby": ariaLabelledBy,
+  ...props
 }: AnimatedDropdownTriggerProps) {
   return (
     <Menu.Trigger
-      aria-labelledby={ariaLabelledBy}
+      {...props}
       className={cn(
         "group inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5",
         "bg-secondary text-secondary-foreground text-sm font-medium",
@@ -228,8 +227,9 @@ export function AnimatedDropdownContent({
             // Enter animation (CSS @starting-style + transition)
             "transition-[opacity,transform]",
             "starting:scale-95 starting:opacity-0",
+            "data-[ending-style]:scale-95 data-[ending-style]:opacity-0",
             shouldReduceMotion
-              ? "duration-0 starting:scale-100 starting:opacity-100"
+              ? "duration-0 starting:scale-100 starting:opacity-100 data-[ending-style]:scale-100"
               : "duration-150",
             className,
           )}
