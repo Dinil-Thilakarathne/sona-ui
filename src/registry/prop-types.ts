@@ -2380,6 +2380,12 @@ export const componentProps: Record<string, PropMeta[]> = {
       "description": "Whether every action is unavailable."
     },
     {
+      "name": "pinPrimary",
+      "type": "boolean",
+      "default": "true",
+      "description": "Keep `priority=\"primary\"` actions visible even when space runs out, so only other actions move into the menu."
+    },
+    {
       "name": "className",
       "type": "string",
       "default": "undefined",

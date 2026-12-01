@@ -33,7 +33,7 @@ export function DocumentActions() {
 
 ## Examples
 
-Assign `primary` to actions that should remain visible longest. `secondary` actions move into the menu before primary actions, starting from the end of the child order. Use `overflow` for actions that should always live in the three-dot menu.
+Assign `primary` to actions that must stay visible. By default (`pinPrimary`) primary actions are never moved into the menu; only `secondary` actions move, starting from the end of the child order. Set `pinPrimary={false}` to let primary actions overflow as a last resort. Use `overflow` for actions that should always live in the three-dot menu.
 
 Use `destructive` for actions such as Archive or Delete. They retain their own visual treatment in the menu. Keep destructive actions in overflow unless they are genuinely the user's main next step.
 
