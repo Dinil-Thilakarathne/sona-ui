@@ -17,11 +17,32 @@ A continuous circular card marquee for visual browsing and ambient editorial mot
 
 ## Behavior
 
-The marquee renders one card per item and advances a single circular phase through Motion values. This keeps the loop continuous without cloning cards or updating React state on every frame. The orbit radius adapts to the card width and item count so neighboring cards preserve a readable gap.
+The marquee renders one card per item and advances a single circular phase through Motion values. This keeps the loop continuous without cloning cards or updating React state on every frame. On small screens, it keeps the first three cards in a tighter, front-focused orbit so cards remain readable without creating horizontal page overflow.
 
 ## Usage
 
 <ComponentUsage component="radial-card-marquee" />
+
+## Compound usage
+
+Use the compound API when cards are easier to author inline. The `items` prop remains available for data-driven lists.
+
+```tsx
+<RadialCardMarquee speed={0.2}>
+  <RadialCardMarquee.Track>
+    <RadialCardMarquee.Card
+      image="/tropical.jpg"
+      alt="Orange tropical drink"
+      label="Tropical"
+    />
+    <RadialCardMarquee.Card
+      image="/leaf.jpg"
+      alt="Leaf seen from below"
+      label="Leaf"
+    />
+  </RadialCardMarquee.Track>
+</RadialCardMarquee>
+```
 
 ## Props
 

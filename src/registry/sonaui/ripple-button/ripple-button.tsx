@@ -40,6 +40,7 @@ export default function RippleButton({
   duration = 0.5,
   rippleStyle,
   disabled,
+  type = "button",
   onPointerEnter,
   onPointerDown,
   onPointerUp,
@@ -73,6 +74,7 @@ export default function RippleButton({
         className,
       )}
       disabled={disabled}
+      type={type}
       onPointerEnter={(e) => {
         onPointerEnter?.(e);
         if (disabled) return;

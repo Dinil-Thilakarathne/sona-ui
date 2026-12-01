@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "name": "physics-scene",
+  "title": "Physics Scene",
+  "category": "components",
+  "status": "preview",
+  "summary": "A bounded Matter.js scene that gives predefined React shape bodies direct dragging, gravity, and collision behavior.",
+  "docsSlug": "physics-scene",
+  "keywords": [
+    "physics",
+    "matter.js",
+    "drag",
+    "collision",
+    "shapes"
+  ],
+  "useWhen": [
+    "A small, playful cluster of visual content should feel tactile and respond to direct manipulation.",
+    "Circles, rectangles, or regular polygons are enough collision geometry for the intended visual treatment."
+  ],
+  "avoidWhen": [
+    "The content is a primary task flow, form, navigation surface, or other interface that needs exact stable placement.",
+    "The design requires custom collision outlines, dynamic body creation, or a game-scale number of bodies."
+  ],
+  "capabilities": [
+    "Contained gravity and collision simulation",
+    "One PhysicsBody API with circle, rectangle, and regular polygon collision geometry",
+    "Consumer-owned React content and styling",
+    "Direct pointer drag with release velocity",
+    "Per-body and scene-level friction and bounce",
+    "Configurable collision impact force",
+    "Pause and reset-key support"
+  ],
+  "accessibility": [
+    "Labels the simulation as a region.",
+    "Respects prefers-reduced-motion by arranging bodies into a stable grid.",
+    "Interactive descendants retain native behavior and do not begin a drag.",
+    "Consumers should not put essential actions inside moving bodies."
+  ],
+  "motion": {
+    "purpose": "Make a small collection of visual objects feel tactile through immediate gravity, collision, and direct manipulation.",
+    "reducedMotion": "Replace continuous simulation with a stable, visible grid of the same body content."
+  },
+  "related": [
+    "magnetic-button",
+    "depth-tiles",
+    "radial-card-marquee"
+  ],
+  "registry": {
+    "url": "https://sonaui.com/r/physics-scene.json",
+    "type": "registry:ui",
+    "dependencies": [
+      "matter-js",
+      "@types/matter-js"
+    ],
+    "registryDependencies": [
+      "@sona-ui/sona-utils"
+    ]
+  },
+  "docs": {
+    "url": "https://sonaui.com/docs/physics-scene",
+    "rawUrl": "https://sonaui.com/docs/physics-scene/raw.md",
+    "sourceTitle": "physics-scene"
+  }
+}

@@ -6,7 +6,8 @@ import animated_dropdown_animated_dropdown_demo from "@/registry/examples/animat
 import live_activity_live_activity_demo from "@/registry/examples/live-activity/live-activity-demo";
 import live_activity_live_activity_music from "@/registry/examples/live-activity/live-activity-music";
 import live_activity_live_activity_recording from "@/registry/examples/live-activity/live-activity-recording";
-import circular_dock_menu_circular_dock_menu_demo from "@/registry/examples/circular-dock-menu/circular-dock-menu-demo";
+import arc_carousel_arc_carousel_demo from "@/registry/examples/arc-carousel/arc-carousel-demo";
+import arc_carousel_arc_carousel_autoplay from "@/registry/examples/arc-carousel/arc-carousel-autoplay";
 import image_trail_image_trail_interactive from "@/registry/examples/image-trail/image-trail-interactive";
 import image_trail_image_trail_blur from "@/registry/examples/image-trail/image-trail-blur";
 import image_trail_image_trail_demo from "@/registry/examples/image-trail/image-trail-demo";
@@ -17,6 +18,7 @@ import code_block_code_block_demo from "@/registry/examples/code-block/code-bloc
 import code_block_code_block_diff from "@/registry/examples/code-block/code-block-diff";
 import code_block_code_block_highlight from "@/registry/examples/code-block/code-block-highlight";
 import code_block_code_block_focus from "@/registry/examples/code-block/code-block-focus";
+import code_block_code_block_multiple_files from "@/registry/examples/code-block/code-block-multiple-files";
 import magnetic_button_magnetic_button_demo from "@/registry/examples/magnetic-button/magnetic-button-demo";
 import magnetic_dock_magnetic_dock_demo from "@/registry/examples/magnetic-dock/magnetic-dock-demo";
 import notification_stack_notification_stack_demo from "@/registry/examples/notification-stack/notification-stack-demo";
@@ -37,10 +39,11 @@ import expandable_data_card_expandable_data_card_demo from "@/registry/examples/
 import bubble_up_button_bubble_up_button_demo from "@/registry/examples/bubble-up-button/bubble-up-button-demo";
 import chip_chip_demo from "@/registry/examples/chip/chip-demo";
 import github_star_history_github_star_history_demo from "@/registry/examples/github-star-history/github-star-history-demo";
-import fan_view_fan_view_demo from "@/registry/examples/fan-view/fan-view-demo";
 import stepper_stepper_demo from "@/registry/examples/stepper/stepper-demo";
 import schedule_chip_schedule_chip_demo from "@/registry/examples/schedule-chip/schedule-chip-demo";
 import lightbox_lightbox_demo from "@/registry/examples/lightbox/lightbox-demo";
+import fan_menu_fan_menu_demo from "@/registry/examples/fan-menu/fan-menu-demo";
+import fan_menu_fan_menu_fan from "@/registry/examples/fan-menu/fan-menu-fan";
 import circular_context_menu_circular_context_menu_demo from "@/registry/examples/circular-context-menu/circular-context-menu-demo";
 import marquee_marquee_demo from "@/registry/examples/marquee/marquee-demo";
 import ripple_button_ripple_button_demo from "@/registry/examples/ripple-button/ripple-button-demo";
@@ -54,6 +57,7 @@ import animated_tabs_animated_tabs_demo from "@/registry/examples/animated-tabs/
 import button_button_demo from "@/registry/examples/button/button-demo";
 import radial_card_marquee_radial_card_marquee_demo from "@/registry/examples/radial-card-marquee/radial-card-marquee-demo";
 import assignment_cluster_assignment_cluster_demo from "@/registry/examples/assignment-cluster/assignment-cluster-demo";
+import physics_scene_physics_scene_demo from "@/registry/examples/physics-scene/physics-scene-demo";
 import command_palette_preview_command_palette_preview_demo from "@/registry/examples/command-palette-preview/command-palette-preview-demo";
 import depth_tiles_depth_tiles_demo from "@/registry/examples/depth-tiles/depth-tiles-demo";
 import fluid_slider_fluid_slider_demo from "@/registry/examples/fluid-slider/fluid-slider-demo";
@@ -75,6 +79,7 @@ import mesh_gradient_shader_mesh_gradient_shader_monochrome from "@/registry/exa
 import link_preview_link_preview_demo from "@/registry/examples/link-preview/link-preview-demo";
 import radial_card_slider_radial_card_slider_demo from "@/registry/examples/radial-card-slider/radial-card-slider-demo";
 import swipe_action_row_swipe_action_row_demo from "@/registry/examples/swipe-action-row/swipe-action-row-demo";
+import swipe_action_row_swipe_action_row_undo from "@/registry/examples/swipe-action-row/swipe-action-row-undo";
 import stagger_text_stagger_text_demo from "@/registry/examples/stagger-text/stagger-text-demo";
 import avatar_showcase_avatar_showcase_demo from "@/registry/examples/avatar-showcase/avatar-showcase-demo";
 import floating_viewer_floating_viewer_demo from "@/registry/examples/floating-viewer/floating-viewer-demo";
@@ -1469,57 +1474,139 @@ export default function LiveActivityRecording() {
 }`,
     }
   ],
-  "circular-dock-menu": [
+  "arc-carousel": [
     {
       name: "default",
-      component: circular_dock_menu_circular_dock_menu_demo,
-      code: `"use client";
+      component: arc_carousel_arc_carousel_demo,
+      code: `import ArcCarousel from "@/components/ui/arc-carousel/arc-carousel";
 
-import {
-  BookOpen,
-  Clapperboard,
-  FileText,
-  ImageIcon,
-  Music,
-} from "lucide-react";
-
-import CircularDockMenu from "@/components/ui/circular-dock-menu/circular-dock-menu";
-
-const ITEMS = [
-  { label: "Document", icon: FileText },
-  { label: "Learning", icon: BookOpen },
-  { label: "Music", icon: Music },
-  { label: "Video", icon: Clapperboard },
-  { label: "Image", icon: ImageIcon },
+const items = [
+  {
+    alt: "A hiker in a blue rain jacket looking over misty hills",
+    image:
+      "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    alt: "Warm light over a foggy mountain ridge",
+    image:
+      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    alt: "A cyclist riding along a coastal road",
+    image:
+      "https://images.unsplash.com/photo-1541625602330-2277a4c46182?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    alt: "A lake reflecting snowy peaks at dawn",
+    image:
+      "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=900&q=85",
+  },
 ];
 
-export default function CircularDockMenuDemo() {
-  return <CircularDockMenu items={ITEMS} />;
+export default function ArcCarouselDemo() {
+  return <ArcCarousel items={items} label="Outdoor stories" />;
 }
 `,
-      imports: ``,
-      anatomy: `"use client";
-
-import {
-  BookOpen,
-  Clapperboard,
-  FileText,
-  ImageIcon,
-  Music,
-} from "lucide-react";
-
-import CircularDockMenu from "@/components/ui/circular-dock-menu/circular-dock-menu";
-
-const ITEMS = [
-  { label: "Document", icon: FileText },
-  { label: "Learning", icon: BookOpen },
-  { label: "Music", icon: Music },
-  { label: "Video", icon: Clapperboard },
-  { label: "Image", icon: ImageIcon },
+      imports: `import ArcCarousel from "@/components/ui/arc-carousel/arc-carousel";`,
+      anatomy: `const items = [
+  {
+    alt: "A hiker in a blue rain jacket looking over misty hills",
+    image:
+      "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    alt: "Warm light over a foggy mountain ridge",
+    image:
+      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    alt: "A cyclist riding along a coastal road",
+    image:
+      "https://images.unsplash.com/photo-1541625602330-2277a4c46182?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    alt: "A lake reflecting snowy peaks at dawn",
+    image:
+      "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=900&q=85",
+  },
 ];
 
-export default function CircularDockMenuDemo() {
-  return <CircularDockMenu items={ITEMS} />;
+export default function ArcCarouselDemo() {
+  return <ArcCarousel items={items} label="Outdoor stories" />;
+}`,
+    },
+    {
+      name: "autoplay",
+      component: arc_carousel_arc_carousel_autoplay,
+      code: `import ArcCarousel from "@/components/ui/arc-carousel/arc-carousel";
+
+const items = [
+  {
+    alt: "A hiker in a blue rain jacket looking over misty hills",
+    image:
+      "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    alt: "Warm light over a foggy mountain ridge",
+    image:
+      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    alt: "A cyclist riding along a coastal road",
+    image:
+      "https://images.unsplash.com/photo-1541625602330-2277a4c46182?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    alt: "A lake reflecting snowy peaks at dawn",
+    image:
+      "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=900&q=85",
+  },
+];
+
+export default function ArcCarouselAutoplay() {
+  return (
+    <ArcCarousel
+      autoplay
+      interval={3500}
+      items={items}
+      label="Outdoor stories"
+    />
+  );
+}
+`,
+      imports: `import ArcCarousel from "@/components/ui/arc-carousel/arc-carousel";`,
+      anatomy: `const items = [
+  {
+    alt: "A hiker in a blue rain jacket looking over misty hills",
+    image:
+      "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    alt: "Warm light over a foggy mountain ridge",
+    image:
+      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    alt: "A cyclist riding along a coastal road",
+    image:
+      "https://images.unsplash.com/photo-1541625602330-2277a4c46182?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    alt: "A lake reflecting snowy peaks at dawn",
+    image:
+      "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=900&q=85",
+  },
+];
+
+export default function ArcCarouselAutoplay() {
+  return (
+    <ArcCarousel
+      autoplay
+      interval={3500}
+      items={items}
+      label="Outdoor stories"
+    />
+  );
 }`,
     }
   ],
@@ -1860,10 +1947,23 @@ export default function TextHighlightDemo() {
 export default function CodeBlockExample() {
   return (
     <CodeBlock
-      code={\`export function Greeting() {\n  return <h1>Hello, world!</h1>;\n}\`}
-      language="tsx"
-      filename="greeting.tsx"
-      showLineNumbers
+      defaultValue="typescript"
+      files={[
+        {
+          id: "typescript",
+          label: "TypeScript",
+          language: "tsx",
+          code: \`export function greet(name: string) {\n  return "Hello, " + name;\n}\`,
+          showLineNumbers: true,
+        },
+        {
+          id: "javascript",
+          label: "JavaScript",
+          language: "jsx",
+          code: \`export function greet(name) {\n  return "Hello, " + name;\n}\`,
+          showLineNumbers: true,
+        },
+      ]}
     />
   );
 }
@@ -1872,10 +1972,23 @@ export default function CodeBlockExample() {
       anatomy: `export default function CodeBlockExample() {
   return (
     <CodeBlock
-      code={\`export function Greeting() {\n  return <h1>Hello, world!</h1>;\n}\`}
-      language="tsx"
-      filename="greeting.tsx"
-      showLineNumbers
+      defaultValue="typescript"
+      files={[
+        {
+          id: "typescript",
+          label: "TypeScript",
+          language: "tsx",
+          code: \`export function greet(name: string) {\n  return "Hello, " + name;\n}\`,
+          showLineNumbers: true,
+        },
+        {
+          id: "javascript",
+          label: "JavaScript",
+          language: "jsx",
+          code: \`export function greet(name) {\n  return "Hello, " + name;\n}\`,
+          showLineNumbers: true,
+        },
+      ]}
     />
   );
 }`,
@@ -1886,12 +1999,26 @@ export default function CodeBlockExample() {
       code: `import CodeBlock from "@/components/ui/code-block/code-block";
 
 export default function CodeBlockDiffExample() {
-  return <CodeBlock language="ts" filename="config.ts" showDiff code={\`-const theme = "light";\n+const theme = "dark";\n export default theme;\`} />;
+  return (
+    <CodeBlock
+      language="ts"
+      filename="theme.ts"
+      showDiff
+      code={\` export const theme = {\n-  accent: "sky",\n-  radius: "0.5rem",\n+  accent: "violet",\n+  radius: "0.75rem",\n };\`}
+    />
+  );
 }
 `,
       imports: `import CodeBlock from "@/components/ui/code-block/code-block";`,
       anatomy: `export default function CodeBlockDiffExample() {
-  return <CodeBlock language="ts" filename="config.ts" showDiff code={\`-const theme = "light";\n+const theme = "dark";\n export default theme;\`} />;
+  return (
+    <CodeBlock
+      language="ts"
+      filename="theme.ts"
+      showDiff
+      code={\` export const theme = {\n-  accent: "sky",\n-  radius: "0.5rem",\n+  accent: "violet",\n+  radius: "0.75rem",\n };\`}
+    />
+  );
 }`,
     },
     {
@@ -1900,12 +2027,28 @@ export default function CodeBlockDiffExample() {
       code: `import CodeBlock from "@/components/ui/code-block/code-block";
 
 export default function CodeBlockHighlightExample() {
-  return <CodeBlock language="tsx" filename="button.tsx" showLineNumbers highlightLines={[2, 3]} code={\`export function Button() {\n  return <button type="button">Save</button>;\n}\`} />;
+  return (
+    <CodeBlock
+      language="tsx"
+      filename="save-button.tsx"
+      showLineNumbers
+      highlightLines="4-7"
+      code={\`type SaveButtonProps = {\n  pending?: boolean;\n};\n\nexport function SaveButton({ pending }: SaveButtonProps) {\n  return <button disabled={pending}>{pending ? "Saving…" : "Save"}</button>;\n}\`}
+    />
+  );
 }
 `,
       imports: `import CodeBlock from "@/components/ui/code-block/code-block";`,
       anatomy: `export default function CodeBlockHighlightExample() {
-  return <CodeBlock language="tsx" filename="button.tsx" showLineNumbers highlightLines={[2, 3]} code={\`export function Button() {\n  return <button type="button">Save</button>;\n}\`} />;
+  return (
+    <CodeBlock
+      language="tsx"
+      filename="save-button.tsx"
+      showLineNumbers
+      highlightLines="4-7"
+      code={\`type SaveButtonProps = {\n  pending?: boolean;\n};\n\nexport function SaveButton({ pending }: SaveButtonProps) {\n  return <button disabled={pending}>{pending ? "Saving…" : "Save"}</button>;\n}\`}
+    />
+  );
 }`,
     },
     {
@@ -1914,12 +2057,116 @@ export default function CodeBlockHighlightExample() {
       code: `import CodeBlock from "@/components/ui/code-block/code-block";
 
 export default function CodeBlockFocusExample() {
-  return <CodeBlock language="tsx" filename="button.tsx" focusLines="2-3" code={\`export function Button() {\n  return <button type="button">\n    Save\n  </button>;\n}\`} />;
+  return (
+    <CodeBlock
+      language="ts"
+      filename="format-price.ts"
+      focusLines="4"
+      code={\`export function formatPrice(amount: number, currency = "USD") {\n  const formatter = new Intl.NumberFormat("en-US", {\n    style: "currency",\n    currency,\n  });\n\n  return formatter.format(amount);\n}\`}
+    />
+  );
 }
 `,
       imports: `import CodeBlock from "@/components/ui/code-block/code-block";`,
       anatomy: `export default function CodeBlockFocusExample() {
-  return <CodeBlock language="tsx" filename="button.tsx" focusLines="2-3" code={\`export function Button() {\n  return <button type="button">\n    Save\n  </button>;\n}\`} />;
+  return (
+    <CodeBlock
+      language="ts"
+      filename="format-price.ts"
+      focusLines="4"
+      code={\`export function formatPrice(amount: number, currency = "USD") {\n  const formatter = new Intl.NumberFormat("en-US", {\n    style: "currency",\n    currency,\n  });\n\n  return formatter.format(amount);\n}\`}
+    />
+  );
+}`,
+    },
+    {
+      name: "multiple-files",
+      component: code_block_code_block_multiple_files,
+      code: `import CodeBlock from "@/components/ui/code-block/code-block";
+
+export default function CodeBlockMultipleFilesExample() {
+  return (
+    <CodeBlock
+      defaultValue="user-menu"
+      files={[
+        {
+          id: "user-menu",
+          label: "user-menu.tsx",
+          language: "tsx",
+          showLineNumbers: true,
+          code: \`import type { UserMenuProps } from "./user-menu.types";
+
+export function UserMenu({ user }: UserMenuProps) {
+  return <button className="user-menu">{user.name}</button>;
+}\`,
+        },
+        {
+          id: "types",
+          label: "user-menu.types.ts",
+          language: "ts",
+          showLineNumbers: true,
+          code: \`export type UserMenuProps = {
+  user: {
+    name: string;
+  };
+};\`,
+        },
+        {
+          id: "styles",
+          label: "user-menu.css",
+          language: "css",
+          showLineNumbers: true,
+          code: \`.user-menu {
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+}\`,
+        },
+      ]}
+    />
+  );
+}
+`,
+      imports: `import CodeBlock from "@/components/ui/code-block/code-block";`,
+      anatomy: `export default function CodeBlockMultipleFilesExample() {
+  return (
+    <CodeBlock
+      defaultValue="user-menu"
+      files={[
+        {
+          id: "user-menu",
+          label: "user-menu.tsx",
+          language: "tsx",
+          showLineNumbers: true,
+          code: \`import type { UserMenuProps } from "./user-menu.types";
+
+export function UserMenu({ user }: UserMenuProps) {
+  return <button className="user-menu">{user.name}</button>;
+}\`,
+        },
+        {
+          id: "types",
+          label: "user-menu.types.ts",
+          language: "ts",
+          showLineNumbers: true,
+          code: \`export type UserMenuProps = {
+  user: {
+    name: string;
+  };
+};\`,
+        },
+        {
+          id: "styles",
+          label: "user-menu.css",
+          language: "css",
+          showLineNumbers: true,
+          code: \`.user-menu {
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+}\`,
+        },
+      ]}
+    />
+  );
 }`,
     }
   ],
@@ -3741,123 +3988,161 @@ export default function GitHubStarHistoryDemo() {
 }`,
     }
   ],
-  "fan-view": [
+  "stepper": [
     {
       name: "default",
-      component: fan_view_fan_view_demo,
+      component: stepper_stepper_demo,
       code: `"use client";
 
-import FanView from "@/components/ui/fan-view/fan-view";
+import { useState } from "react";
 
-const ITEMS = [
-  { label: "Music", width: 164 },
-  { label: "Video", width: 160 },
-  { label: "Image", width: 156 },
-  { label: "Learning", width: 180 },
-  { label: "Document", width: 196 },
+import {
+  Stepper,
+  StepperContent,
+  StepperEdit,
+  StepperIndicator,
+  StepperItem,
+  StepperSeparator,
+  StepperSummary,
+  StepperTitle,
+  StepperTrigger,
+} from "@/components/ui/stepper/stepper";
+
+const steps = [
+  {
+    title: "Delivery details",
+    summary: "Maya Chen · 14 Harbour Street, Leith",
+    body: "Confirm where the order should be delivered.",
+  },
+  {
+    title: "Payment",
+    summary: "Visa ending 4242",
+    body: "Choose how you would like to pay.",
+  },
+  {
+    title: "Review",
+    summary: "Ready to place order",
+    body: "Check everything before placing your order.",
+  },
 ];
 
-export default function FanViewDemo() {
-  return <FanView items={ITEMS} />;
+export default function StepperDemo() {
+  const [value, setValue] = useState(1);
+
+  return (
+    <Stepper
+      layout="stacked"
+      orientation="vertical"
+      value={value}
+      onValueChange={setValue}
+      className="w-full max-w-md"
+    >
+      {steps.map((step, index) => {
+        const number = index + 1;
+        return (
+          <StepperItem key={step.title} step={number}>
+            <StepperTrigger>
+              <StepperIndicator>{number}</StepperIndicator>
+              <StepperTitle>{step.title}</StepperTitle>
+            </StepperTrigger>
+            <StepperSummary className="pl-11">
+              <span className="truncate">{step.summary}</span>
+              <StepperEdit />
+            </StepperSummary>
+            <StepperContent className="pl-11">
+              <p className="py-2 text-muted-foreground text-sm">{step.body}</p>
+              {number < steps.length ? (
+                <button
+                  type="button"
+                  onClick={() => setValue(number + 1)}
+                  className="mb-2 rounded-lg bg-foreground px-3 py-1.5 text-background text-sm hover:cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  Continue
+                </button>
+              ) : null}
+            </StepperContent>
+            {number < steps.length ? <StepperSeparator /> : null}
+          </StepperItem>
+        );
+      })}
+    </Stepper>
+  );
 }
 `,
       imports: ``,
       anatomy: `"use client";
 
-import FanView from "@/components/ui/fan-view/fan-view";
+import { useState } from "react";
 
-const ITEMS = [
-  { label: "Music", width: 164 },
-  { label: "Video", width: 160 },
-  { label: "Image", width: 156 },
-  { label: "Learning", width: 180 },
-  { label: "Document", width: 196 },
-];
-
-export default function FanViewDemo() {
-  return <FanView items={ITEMS} />;
-}`,
-    }
-  ],
-  "stepper": [
-    {
-      name: "default",
-      component: stepper_stepper_demo,
-      code: `import {
+import {
   Stepper,
   StepperContent,
+  StepperEdit,
   StepperIndicator,
   StepperItem,
-  StepperNav,
-  StepperPanel,
+  StepperSeparator,
+  StepperSummary,
   StepperTitle,
   StepperTrigger,
 } from "@/components/ui/stepper/stepper";
 
+const steps = [
+  {
+    title: "Delivery details",
+    summary: "Maya Chen · 14 Harbour Street, Leith",
+    body: "Confirm where the order should be delivered.",
+  },
+  {
+    title: "Payment",
+    summary: "Visa ending 4242",
+    body: "Choose how you would like to pay.",
+  },
+  {
+    title: "Review",
+    summary: "Ready to place order",
+    body: "Check everything before placing your order.",
+  },
+];
+
 export default function StepperDemo() {
+  const [value, setValue] = useState(1);
+
   return (
-    <Stepper defaultValue={1} orientation="vertical" className="max-w-xl">
-      <StepperNav>
-        <StepperItem step={1}>
-          <StepperTrigger>
-            <StepperIndicator>1</StepperIndicator>
-            <StepperTitle>Install dependencies</StepperTitle>
-          </StepperTrigger>
-        </StepperItem>
-        <StepperItem step={2}>
-          <StepperTrigger>
-            <StepperIndicator>2</StepperIndicator>
-            <StepperTitle>Copy the files</StepperTitle>
-          </StepperTrigger>
-        </StepperItem>
-      </StepperNav>
-      <StepperPanel>
-        <StepperContent value={1}>
-          Add the package dependencies before copying the component source.
-        </StepperContent>
-        <StepperContent value={2}>
-          Copy each component file into the matching location in your project.
-        </StepperContent>
-      </StepperPanel>
-    </Stepper>
-  );
-}
-`,
-      imports: `import {
-  Stepper,
-  StepperContent,
-  StepperIndicator,
-  StepperItem,
-  StepperNav,
-  StepperPanel,
-  StepperTitle,
-  StepperTrigger,
-} from "@/components/ui/stepper/stepper";`,
-      anatomy: `export default function StepperDemo() {
-  return (
-    <Stepper defaultValue={1} orientation="vertical" className="max-w-xl">
-      <StepperNav>
-        <StepperItem step={1}>
-          <StepperTrigger>
-            <StepperIndicator>1</StepperIndicator>
-            <StepperTitle>Install dependencies</StepperTitle>
-          </StepperTrigger>
-        </StepperItem>
-        <StepperItem step={2}>
-          <StepperTrigger>
-            <StepperIndicator>2</StepperIndicator>
-            <StepperTitle>Copy the files</StepperTitle>
-          </StepperTrigger>
-        </StepperItem>
-      </StepperNav>
-      <StepperPanel>
-        <StepperContent value={1}>
-          Add the package dependencies before copying the component source.
-        </StepperContent>
-        <StepperContent value={2}>
-          Copy each component file into the matching location in your project.
-        </StepperContent>
-      </StepperPanel>
+    <Stepper
+      layout="stacked"
+      orientation="vertical"
+      value={value}
+      onValueChange={setValue}
+      className="w-full max-w-md"
+    >
+      {steps.map((step, index) => {
+        const number = index + 1;
+        return (
+          <StepperItem key={step.title} step={number}>
+            <StepperTrigger>
+              <StepperIndicator>{number}</StepperIndicator>
+              <StepperTitle>{step.title}</StepperTitle>
+            </StepperTrigger>
+            <StepperSummary className="pl-11">
+              <span className="truncate">{step.summary}</span>
+              <StepperEdit />
+            </StepperSummary>
+            <StepperContent className="pl-11">
+              <p className="py-2 text-muted-foreground text-sm">{step.body}</p>
+              {number < steps.length ? (
+                <button
+                  type="button"
+                  onClick={() => setValue(number + 1)}
+                  className="mb-2 rounded-lg bg-foreground px-3 py-1.5 text-background text-sm hover:cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  Continue
+                </button>
+              ) : null}
+            </StepperContent>
+            {number < steps.length ? <StepperSeparator /> : null}
+          </StepperItem>
+        );
+      })}
     </Stepper>
   );
 }`,
@@ -4018,6 +4303,96 @@ export default function LightboxDemo() {
       src="/og/accordion-og.png"
     />
   );
+}`,
+    }
+  ],
+  "fan-menu": [
+    {
+      name: "default",
+      component: fan_menu_fan_menu_demo,
+      code: `"use client";
+
+import {
+  BookOpen,
+  Clapperboard,
+  FileText,
+  ImageIcon,
+  Music,
+} from "lucide-react";
+
+import FanMenu from "@/components/ui/fan-menu/fan-menu";
+
+const ITEMS = [
+  { label: "Document", icon: FileText },
+  { label: "Learning", icon: BookOpen },
+  { label: "Music", icon: Music },
+  { label: "Video", icon: Clapperboard },
+  { label: "Image", icon: ImageIcon },
+];
+
+export default function FanMenuDemo() {
+  return <FanMenu items={ITEMS} />;
+}
+`,
+      imports: ``,
+      anatomy: `"use client";
+
+import {
+  BookOpen,
+  Clapperboard,
+  FileText,
+  ImageIcon,
+  Music,
+} from "lucide-react";
+
+import FanMenu from "@/components/ui/fan-menu/fan-menu";
+
+const ITEMS = [
+  { label: "Document", icon: FileText },
+  { label: "Learning", icon: BookOpen },
+  { label: "Music", icon: Music },
+  { label: "Video", icon: Clapperboard },
+  { label: "Image", icon: ImageIcon },
+];
+
+export default function FanMenuDemo() {
+  return <FanMenu items={ITEMS} />;
+}`,
+    },
+    {
+      name: "fan",
+      component: fan_menu_fan_menu_fan,
+      code: `"use client";
+
+import FanMenu from "@/components/ui/fan-menu/fan-menu";
+
+const ITEMS = [
+  { label: "Music", width: 164 },
+  { label: "Video", width: 160 },
+  { label: "Image", width: 156 },
+  { label: "Learning", width: 180 },
+  { label: "Document", width: 196 },
+];
+
+export default function FanMenuFan() {
+  return <FanMenu layout="fan" label="fan menu" items={ITEMS} />;
+}
+`,
+      imports: ``,
+      anatomy: `"use client";
+
+import FanMenu from "@/components/ui/fan-menu/fan-menu";
+
+const ITEMS = [
+  { label: "Music", width: 164 },
+  { label: "Video", width: 160 },
+  { label: "Image", width: 156 },
+  { label: "Learning", width: 180 },
+  { label: "Document", width: 196 },
+];
+
+export default function FanMenuFan() {
+  return <FanMenu layout="fan" label="fan menu" items={ITEMS} />;
 }`,
     }
   ],
@@ -5158,6 +5533,216 @@ const people = [
 export default function AssignmentClusterDemo() {
   const [value, setValue] = useState(["1", "2"]);
   return <AssignmentCluster items={people} value={value} onChange={setValue} />;
+}`,
+    }
+  ],
+  "physics-scene": [
+    {
+      name: "default",
+      component: physics_scene_physics_scene_demo,
+      code: `import {
+  PhysicsBody,
+  PhysicsScene,
+} from "@/components/ui/physics-scene/physics-scene";
+
+export default function PhysicsSceneDemo() {
+  return (
+    <PhysicsScene className="h-96 w-full" gravity={{ x: 0, y: 0.72 }}>
+      <PhysicsBody
+        aria-hidden="true"
+        shape="circle"
+        size={110}
+        position={{ x: 64, y: 66 }}
+        className="bg-contain bg-center bg-no-repeat"
+        style={{
+          backgroundImage:
+            "url('/assets/physics-scence/OSS%20Sticker%20Next%20Dark.svg')",
+        }}
+      />
+      <PhysicsBody
+        aria-hidden="true"
+        shape="circle"
+        size={114}
+        position={{ x: 176, y: 64 }}
+        className="bg-contain bg-center bg-no-repeat"
+        style={{
+          backgroundImage:
+            "url('/assets/physics-scence/OSS%20Sticker%20Nitro.svg')",
+        }}
+      />
+      <PhysicsBody
+        aria-hidden="true"
+        shape="rectangle"
+        width={138}
+        height={100}
+        position={{ x: 286, y: 64 }}
+        className="bg-contain bg-center bg-no-repeat"
+        style={{
+          backgroundImage:
+            "url('/assets/physics-scence/OSS%20Sticker%20Nuxt.svg')",
+        }}
+      />
+      <PhysicsBody
+        aria-hidden="true"
+        shape="circle"
+        size={110}
+        position={{ x: 74, y: 182 }}
+        className="bg-contain bg-center bg-no-repeat"
+        style={{
+          backgroundImage:
+            "url('/assets/physics-scence/OSS%20Sticker%20Next%20Dark.svg')",
+        }}
+      />
+      <PhysicsBody
+        aria-hidden="true"
+        shape="rectangle"
+        width={93}
+        height={112}
+        position={{ x: 188, y: 180 }}
+        className="bg-contain bg-center bg-no-repeat"
+        style={{
+          backgroundImage:
+            "url('/assets/physics-scence/OSS%20Sticker%20Svelte.svg')",
+        }}
+      />
+      <PhysicsBody
+        aria-hidden="true"
+        shape="circle"
+        size={114}
+        position={{ x: 294, y: 180 }}
+        className="bg-contain bg-center bg-no-repeat"
+        style={{
+          backgroundImage:
+            "url('/assets/physics-scence/OSS%20Sticker%20Nitro.svg')",
+        }}
+      />
+      <PhysicsBody
+        aria-hidden="true"
+        shape="rectangle"
+        width={138}
+        height={100}
+        position={{ x: 118, y: 292 }}
+        className="bg-contain bg-center bg-no-repeat"
+        style={{
+          backgroundImage:
+            "url('/assets/physics-scence/OSS%20Sticker%20Nuxt.svg')",
+        }}
+      />
+      <PhysicsBody
+        aria-hidden="true"
+        shape="polygon"
+        size={118}
+        position={{ x: 256, y: 292 }}
+        className="bg-contain bg-center bg-no-repeat"
+        style={{
+          backgroundImage:
+            "url('/assets/physics-scence/OSS%20Sticker%20Turborepo.svg')",
+        }}
+      />
+    </PhysicsScene>
+  );
+}
+`,
+      imports: `import {
+  PhysicsBody,
+  PhysicsScene,
+} from "@/components/ui/physics-scene/physics-scene";`,
+      anatomy: `export default function PhysicsSceneDemo() {
+  return (
+    <PhysicsScene className="h-96 w-full" gravity={{ x: 0, y: 0.72 }}>
+      <PhysicsBody
+        aria-hidden="true"
+        shape="circle"
+        size={110}
+        position={{ x: 64, y: 66 }}
+        className="bg-contain bg-center bg-no-repeat"
+        style={{
+          backgroundImage:
+            "url('/assets/physics-scence/OSS%20Sticker%20Next%20Dark.svg')",
+        }}
+      />
+      <PhysicsBody
+        aria-hidden="true"
+        shape="circle"
+        size={114}
+        position={{ x: 176, y: 64 }}
+        className="bg-contain bg-center bg-no-repeat"
+        style={{
+          backgroundImage:
+            "url('/assets/physics-scence/OSS%20Sticker%20Nitro.svg')",
+        }}
+      />
+      <PhysicsBody
+        aria-hidden="true"
+        shape="rectangle"
+        width={138}
+        height={100}
+        position={{ x: 286, y: 64 }}
+        className="bg-contain bg-center bg-no-repeat"
+        style={{
+          backgroundImage:
+            "url('/assets/physics-scence/OSS%20Sticker%20Nuxt.svg')",
+        }}
+      />
+      <PhysicsBody
+        aria-hidden="true"
+        shape="circle"
+        size={110}
+        position={{ x: 74, y: 182 }}
+        className="bg-contain bg-center bg-no-repeat"
+        style={{
+          backgroundImage:
+            "url('/assets/physics-scence/OSS%20Sticker%20Next%20Dark.svg')",
+        }}
+      />
+      <PhysicsBody
+        aria-hidden="true"
+        shape="rectangle"
+        width={93}
+        height={112}
+        position={{ x: 188, y: 180 }}
+        className="bg-contain bg-center bg-no-repeat"
+        style={{
+          backgroundImage:
+            "url('/assets/physics-scence/OSS%20Sticker%20Svelte.svg')",
+        }}
+      />
+      <PhysicsBody
+        aria-hidden="true"
+        shape="circle"
+        size={114}
+        position={{ x: 294, y: 180 }}
+        className="bg-contain bg-center bg-no-repeat"
+        style={{
+          backgroundImage:
+            "url('/assets/physics-scence/OSS%20Sticker%20Nitro.svg')",
+        }}
+      />
+      <PhysicsBody
+        aria-hidden="true"
+        shape="rectangle"
+        width={138}
+        height={100}
+        position={{ x: 118, y: 292 }}
+        className="bg-contain bg-center bg-no-repeat"
+        style={{
+          backgroundImage:
+            "url('/assets/physics-scence/OSS%20Sticker%20Nuxt.svg')",
+        }}
+      />
+      <PhysicsBody
+        aria-hidden="true"
+        shape="polygon"
+        size={118}
+        position={{ x: 256, y: 292 }}
+        className="bg-contain bg-center bg-no-repeat"
+        style={{
+          backgroundImage:
+            "url('/assets/physics-scence/OSS%20Sticker%20Turborepo.svg')",
+        }}
+      />
+    </PhysicsScene>
+  );
 }`,
     }
   ],
@@ -6619,6 +7204,180 @@ export default function SwipeActionRowDemo() {
     </div>
   );
 }`,
+    },
+    {
+      name: "undo",
+      component: swipe_action_row_swipe_action_row_undo,
+      code: `"use client";
+
+import { Archive } from "lucide-react";
+import { useState } from "react";
+
+import SwipeActionRow from "@/components/ui/swipe-action-row/swipe-action-row";
+
+const initialMessages = [
+  { id: 1, sender: "Maya Chen", subject: "Reviewing the motion pass" },
+  { id: 2, sender: "Noah Williams", subject: "Updated project timeline" },
+  { id: 3, sender: "Ava Patel", subject: "Notes from yesterday" },
+];
+
+export default function SwipeActionRowUndo() {
+  const [messages, setMessages] = useState(initialMessages);
+  const [archived, setArchived] = useState<number[]>([]);
+
+  const archive = (id: number) => setArchived((ids) => [...ids, id]);
+  const undo = (id: number) =>
+    setArchived((ids) => ids.filter((value) => value !== id));
+  const finalize = (id: number) => {
+    setMessages((current) => current.filter((message) => message.id !== id));
+    undo(id);
+  };
+
+  return (
+    <div className="w-full max-w-md overflow-clip rounded-2xl border border-border bg-background">
+      <SwipeActionRow.Root render={<div className="divide-y divide-border" />}>
+        {messages.map((message) => (
+          <SwipeActionRow.Slot
+            key={message.id}
+            removed={archived.includes(message.id)}
+            onRemovalFinal={() => finalize(message.id)}
+            undo={
+              <>
+                <span>Archived “{message.subject}”</span>
+                <SwipeActionRow.Undo onClick={() => undo(message.id)} />
+              </>
+            }
+          >
+            <SwipeActionRow.Item closeOnScroll>
+              <SwipeActionRow.Actions side="left">
+                <SwipeActionRow.Action
+                  fullSwipe
+                  className="bg-sky-600 text-white"
+                  onClick={() => archive(message.id)}
+                >
+                  <Archive />
+                  Archive
+                </SwipeActionRow.Action>
+              </SwipeActionRow.Actions>
+              <SwipeActionRow.Content>
+                <div className="flex min-h-20 items-center gap-2 px-4">
+                  <span className="flex min-w-0 flex-1 flex-col text-left">
+                    <span className="font-medium text-sm">
+                      {message.sender}
+                    </span>
+                    <span className="truncate text-muted-foreground text-sm">
+                      {message.subject}
+                    </span>
+                  </span>
+                  {/* The same action without a swipe, for keyboard and pointer users. */}
+                  <button
+                    type="button"
+                    aria-label={\`Archive \${message.subject}\`}
+                    onClick={() => archive(message.id)}
+                    className="grid size-9 shrink-0 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground hover:cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <Archive className="size-4" />
+                  </button>
+                </div>
+              </SwipeActionRow.Content>
+            </SwipeActionRow.Item>
+          </SwipeActionRow.Slot>
+        ))}
+      </SwipeActionRow.Root>
+      {messages.length === 0 ? (
+        <p className="px-4 py-8 text-center text-muted-foreground text-sm">
+          Inbox zero.
+        </p>
+      ) : null}
+    </div>
+  );
+}
+`,
+      imports: ``,
+      anatomy: `"use client";
+
+import { Archive } from "lucide-react";
+import { useState } from "react";
+
+import SwipeActionRow from "@/components/ui/swipe-action-row/swipe-action-row";
+
+const initialMessages = [
+  { id: 1, sender: "Maya Chen", subject: "Reviewing the motion pass" },
+  { id: 2, sender: "Noah Williams", subject: "Updated project timeline" },
+  { id: 3, sender: "Ava Patel", subject: "Notes from yesterday" },
+];
+
+export default function SwipeActionRowUndo() {
+  const [messages, setMessages] = useState(initialMessages);
+  const [archived, setArchived] = useState<number[]>([]);
+
+  const archive = (id: number) => setArchived((ids) => [...ids, id]);
+  const undo = (id: number) =>
+    setArchived((ids) => ids.filter((value) => value !== id));
+  const finalize = (id: number) => {
+    setMessages((current) => current.filter((message) => message.id !== id));
+    undo(id);
+  };
+
+  return (
+    <div className="w-full max-w-md overflow-clip rounded-2xl border border-border bg-background">
+      <SwipeActionRow.Root render={<div className="divide-y divide-border" />}>
+        {messages.map((message) => (
+          <SwipeActionRow.Slot
+            key={message.id}
+            removed={archived.includes(message.id)}
+            onRemovalFinal={() => finalize(message.id)}
+            undo={
+              <>
+                <span>Archived “{message.subject}”</span>
+                <SwipeActionRow.Undo onClick={() => undo(message.id)} />
+              </>
+            }
+          >
+            <SwipeActionRow.Item closeOnScroll>
+              <SwipeActionRow.Actions side="left">
+                <SwipeActionRow.Action
+                  fullSwipe
+                  className="bg-sky-600 text-white"
+                  onClick={() => archive(message.id)}
+                >
+                  <Archive />
+                  Archive
+                </SwipeActionRow.Action>
+              </SwipeActionRow.Actions>
+              <SwipeActionRow.Content>
+                <div className="flex min-h-20 items-center gap-2 px-4">
+                  <span className="flex min-w-0 flex-1 flex-col text-left">
+                    <span className="font-medium text-sm">
+                      {message.sender}
+                    </span>
+                    <span className="truncate text-muted-foreground text-sm">
+                      {message.subject}
+                    </span>
+                  </span>
+                  {/* The same action without a swipe, for keyboard and pointer users. */}
+                  <button
+                    type="button"
+                    aria-label={\`Archive \${message.subject}\`}
+                    onClick={() => archive(message.id)}
+                    className="grid size-9 shrink-0 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground hover:cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <Archive className="size-4" />
+                  </button>
+                </div>
+              </SwipeActionRow.Content>
+            </SwipeActionRow.Item>
+          </SwipeActionRow.Slot>
+        ))}
+      </SwipeActionRow.Root>
+      {messages.length === 0 ? (
+        <p className="px-4 py-8 text-center text-muted-foreground text-sm">
+          Inbox zero.
+        </p>
+      ) : null}
+    </div>
+  );
+}`,
     }
   ],
   "stagger-text": [
@@ -7238,11 +7997,10 @@ export interface AnimatedDropdownItemProps {
   className?: string;
 }
 
-export interface AnimatedDropdownTriggerProps {
+export interface AnimatedDropdownTriggerProps
+  extends Omit<Menu.Trigger.Props, "className" | "children"> {
   children: ReactNode;
   className?: string;
-  /** Associates the trigger with an external visible label. */
-  "aria-labelledby"?: string;
 }
 
 export interface AnimatedDropdownTriggerIndicatorProps {
@@ -7297,15 +8055,15 @@ export function AnimatedDropdown({
 export function AnimatedDropdownTrigger({
   children,
   className,
-  "aria-labelledby": ariaLabelledBy,
+  ...props
 }: AnimatedDropdownTriggerProps) {
   return (
     <Menu.Trigger
-      aria-labelledby={ariaLabelledBy}
+      {...props}
       className={cn(
         "group inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5",
         "bg-secondary text-secondary-foreground text-sm font-medium",
-        "hover:cursor-pointer hover:bg-popover transition-colors duration-150",
+        "hover:cursor-pointer hover:bg-popover transition-colors duration-[var(--sona-duration-exit,120ms)]",
         "focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
         className,
       )}
@@ -7333,7 +8091,7 @@ export function AnimatedDropdownTriggerIndicator({
       strokeLinejoin="round"
       className={cn(
         "size-4 shrink-0 text-secondary-foreground",
-        "transition-transform duration-150 ease-[cubic-bezier(0.16,1,0.3,1)]",
+        "transition-transform duration-[var(--sona-duration-enter,180ms)] ease-[var(--ease-sona-enter,cubic-bezier(0.23,1,0.32,1))]",
         "group-data-[popup-open]:rotate-180 motion-reduce:transition-none",
         className,
       )}
@@ -7378,9 +8136,10 @@ export function AnimatedDropdownContent({
             // Enter animation (CSS @starting-style + transition)
             "transition-[opacity,transform]",
             "starting:scale-95 starting:opacity-0",
+            "data-[ending-style]:scale-95 data-[ending-style]:opacity-0",
             shouldReduceMotion
-              ? "duration-0 starting:scale-100 starting:opacity-100"
-              : "duration-150",
+              ? "duration-0 starting:scale-100 starting:opacity-100 data-[ending-style]:scale-100"
+              : "duration-[var(--sona-duration-enter,180ms)] ease-[var(--ease-sona-enter,cubic-bezier(0.23,1,0.32,1))]",
             className,
           )}
         >
@@ -7418,7 +8177,7 @@ export function AnimatedDropdownItem({
       className={cn(
         "group relative flex cursor-pointer select-none items-center gap-2.5",
         "rounded-lg px-2.5 py-2 text-sm outline-none",
-        "transition-colors duration-75",
+        "transition-colors duration-[var(--sona-duration-exit,120ms)]",
         variant === "danger"
           ? "text-destructive focus:text-destructive-foreground"
           : "text-popover-foreground",
@@ -8132,8 +8891,9 @@ function ActivityButton({
       {...props}
       type="button"
       data-slot={\`live-activity-\${kind}\`}
-      aria-expanded={ctx.expanded}
-      aria-controls={ctx.panelId}
+      // Close is an action, not a disclosure, so it does not report expanded.
+      aria-expanded={kind === "close" ? undefined : ctx.expanded}
+      aria-controls={kind === "close" ? undefined : ctx.panelId}
       aria-label={
         props["aria-label"] ??
         (kind === "close"
@@ -8224,258 +8984,332 @@ export default LiveActivity;
       target: "components/sonaui/live-activity/live-activity.tsx"
     }
   ],
-  "circular-dock-menu": [
+  "arc-carousel": [
     {
       type: "registry:ui",
       content: `"use client";
 
 import {
-  AnimatePresence,
-  MotionConfig,
-  type Transition,
+  motion,
   useReducedMotion,
+  useSpring,
+  useTransform,
 } from "motion/react";
-import * as m from "motion/react-m";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  type KeyboardEvent,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 
 import { cn } from "@/lib/sona-utils";
 
-export interface DockMenuItem {
-  /** Display label shown on the item pill. */
-  label: string;
-  /** Icon component (e.g. from lucide-react). */
-  icon: React.ComponentType<{
-    className?: string;
-    strokeWidth?: number;
-    "aria-hidden"?: boolean | "true" | "false";
-  }>;
-  /** Called when the item is selected. */
-  onSelect?: () => void;
+export interface ArcCarouselItem {
+  /** Stable identifier used when images repeat. */
+  id?: string;
+  /** The image URL shown in the focal circle and on the arc. */
+  image: string;
+  /** Accessible description for the image. */
+  alt: string;
+  /** Accessible name for the item's button. Falls back to \`alt\`. @default undefined */
+  label?: string;
 }
 
-export interface CircularDockMenuProps {
-  /**
-   * Items rendered as arc pills when the menu is open.
-   */
-  items?: DockMenuItem[];
-  /** Controlled open state. */
-  open?: boolean;
-  /** Initial open state for uncontrolled usage. @default false */
-  defaultOpen?: boolean;
-  /** Called when the menu opens or closes. */
-  onOpenChange?: (open: boolean) => void;
-  /**
-   * Spring stiffness for the open/close animation.
-   * @default 420
-   */
+export interface ArcCarouselProps {
+  /** Items shown in the focal circle and along the arc. @default [] */
+  items: ArcCarouselItem[];
+  /** Controlled index of the focused item. @default undefined */
+  value?: number;
+  /** Initial focused index when uncontrolled. @default 0 */
+  defaultValue?: number;
+  /** Called with the new index when the focused item changes. @default undefined */
+  onValueChange?: (index: number) => void;
+  /** Advance automatically. Never runs under reduced motion. @default false */
+  autoplay?: boolean;
+  /** Milliseconds between automatic advances. @default 4000 */
+  interval?: number;
+  /** Pause autoplay while the pointer or focus is inside. @default true */
+  pauseOnHover?: boolean;
+  /** Number of thumbnails shown on the arc. Extra items wait out of sight. @default 3 */
+  visibleCount?: number;
+  /** Which side of the focal circle the arc sits on. @default "right" */
+  side?: "left" | "right";
+  /** Accessible label for the carousel. @default "Image carousel" */
+  label?: string;
+  /** Spring stiffness for item travel. @default 170 */
   stiffness?: number;
-  /**
-   * Spring damping for the open/close animation.
-   * @default 32
-   */
+  /** Spring damping for item travel. @default 26 */
   damping?: number;
-  /** Additional CSS classes for the root container. */
+  /** Additional classes for the root. @default undefined */
   className?: string;
 }
 
-const DEFAULT_ITEMS: DockMenuItem[] = [];
+/* Geometry lives in a 100 x 140 box that scales with the container width. */
+const HEIGHT = 140;
+const CENTER = { x: 44, y: 70 };
+const RADIUS = 46;
+const SPAN = 56; // degrees of arc either side of the horizontal
+const FOCAL = 54;
+const THUMB = 17;
+const END_PAD = 7; // the track extends a little past the outermost slot
 
-function getArcPosition(index: number, total: number) {
-  const progress = total <= 1 ? 0 : index / (total - 1);
-  const radius = 500 - progress * 270;
-  const angle = (-140 + progress * 36) * (Math.PI / 180);
+function slotAngle(slot: number, visible: number) {
+  return SPAN - (2 * SPAN * (slot + 1)) / (visible + 1);
+}
+
+function point(angle: number, mirror: boolean) {
+  const rad = (angle * Math.PI) / 180;
+  const x = CENTER.x + RADIUS * Math.cos(rad);
   return {
-    x: Math.cos(angle) * radius,
-    y: Math.sin(angle) * radius,
-    rotate: -12 + progress * 9,
+    x: mirror ? 100 - x : x,
+    y: CENTER.y + RADIUS * Math.sin(rad),
   };
 }
 
-export default function CircularDockMenu({
-  items = DEFAULT_ITEMS,
-  open: controlledOpen,
-  defaultOpen = false,
-  onOpenChange,
-  stiffness = 420,
-  damping = 32,
-  className,
-}: CircularDockMenuProps) {
-  const [internalOpen, setInternalOpen] = useState(defaultOpen);
-  const isControlled = controlledOpen !== undefined;
-  const isOpen = isControlled ? controlledOpen : internalOpen;
-  const rootRef = useRef<HTMLDivElement>(null);
-  const triggerRef = useRef<HTMLButtonElement>(null);
-  const shouldReduceMotion = useReducedMotion();
+function ArcItem({
+  item,
+  rel,
+  visible,
+  mirror,
+  instant,
+  stiffness,
+  damping,
+  onSelect,
+}: {
+  item: ArcCarouselItem;
+  rel: number;
+  visible: number;
+  mirror: boolean;
+  instant: boolean;
+  stiffness: number;
+  damping: number;
+  onSelect: () => void;
+}) {
+  const focused = rel === 0;
+  const shown = focused || rel <= visible;
+  const targetAngle = focused
+    ? slotAngle(0, visible)
+    : shown
+      ? slotAngle(rel - 1, visible)
+      : -(SPAN + END_PAD);
+  const targetFocus = focused ? 1 : 0;
 
-  const springConfig: Transition = useMemo(
-    () => ({ type: "spring", stiffness, damping, mass: 0.8 }),
-    [stiffness, damping],
-  );
-  const resolvedTransition: Transition = shouldReduceMotion
-    ? { duration: 0 }
-    : springConfig;
-
-  const setOpen = useCallback(
-    (nextOpen: boolean) => {
-      if (!isControlled) setInternalOpen(nextOpen);
-      onOpenChange?.(nextOpen);
-    },
-    [isControlled, onOpenChange],
-  );
-
-  const positionedItems = useMemo(
-    () =>
-      items.map((item, index) => ({
-        ...item,
-        ...getArcPosition(index, items.length),
-      })),
-    [items],
-  );
+  const spring = { stiffness, damping, mass: 1 };
+  const angle = useSpring(targetAngle, spring);
+  const focus = useSpring(targetFocus, spring);
+  const first = useRef(true);
 
   useEffect(() => {
-    if (!isOpen) return;
-    const handlePointerDown = (event: PointerEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    if (instant) {
+      angle.jump(targetAngle);
+      focus.jump(targetFocus);
+    } else {
+      angle.set(targetAngle);
+      focus.set(targetFocus);
+    }
+  }, [angle, focus, instant, targetAngle, targetFocus]);
+
+  const centerX = mirror ? 100 - CENTER.x : CENTER.x;
+  const position = (a: number, f: number) => {
+    const p = point(a, mirror);
+    return {
+      x: p.x + (centerX - p.x) * f,
+      y: p.y + (CENTER.y - p.y) * f,
     };
-    document.addEventListener("pointerdown", handlePointerDown);
-    return () => document.removeEventListener("pointerdown", handlePointerDown);
-  }, [isOpen, setOpen]);
+  };
+  const left = useTransform([angle, focus], ([a, f]: number[]) => {
+    return \`\${position(a, f).x}%\`;
+  });
+  const top = useTransform([angle, focus], ([a, f]: number[]) => {
+    return \`\${(position(a, f).y / HEIGHT) * 100}%\`;
+  });
+  const width = useTransform(focus, (f) => \`\${THUMB + (FOCAL - THUMB) * f}%\`);
+  const opacity = useTransform(focus, (f) => (shown || f > 0.02 ? 1 : 0));
 
   return (
-    <MotionConfig transition={resolvedTransition}>
-      <div
-        className={cn(
-          "flex min-h-[520px] w-full items-center justify-center overflow-hidden px-4 py-10",
-          className,
-        )}
-      >
-        <div ref={rootRef} className="relative h-[440px] max-w-[520px] w-full">
-          <AnimatePresence initial={false}>
-            {isOpen &&
-              positionedItems.map(
-                ({ label, icon: Icon, onSelect, x, y, rotate }, index) => (
-                  <m.div
-                    key={label}
-                    className="absolute bottom-12 left-1/2 z-10"
-                    initial={
-                      shouldReduceMotion
-                        ? false
-                        : {
-                            x: 0,
-                            y: 0,
-                            opacity: 0,
-                            scale: 0.56,
-                            rotate: 8,
-                            filter: "blur(10px)",
-                          }
-                    }
-                    animate={{
-                      x,
-                      y,
-                      opacity: 1,
-                      scale: 1,
-                      rotate,
-                      filter: "blur(0px)",
-                      transition: {
-                        ...(shouldReduceMotion
-                          ? { duration: 0 }
-                          : springConfig),
-                        delay: shouldReduceMotion
-                          ? 0
-                          : (items.length - index - 1) * 0.045,
-                      },
-                    }}
-                    exit={
-                      shouldReduceMotion
-                        ? { opacity: 0, transition: { duration: 0 } }
-                        : {
-                            x: 0,
-                            y: 0,
-                            opacity: 0,
-                            scale: 0.48,
-                            rotate: 10,
-                            filter: "blur(10px)",
-                            transition: {
-                              duration: 0.2,
-                              ease: "easeInOut",
-                              delay: index * 0.025,
-                            },
-                          }
-                    }
-                  >
-                    <m.button
-                      type="button"
-                      className={cn(
-                        "relative flex h-14 -translate-x-1/2 items-center gap-3 rounded-full border px-5",
-                        "border-border bg-background text-foreground shadow-lg",
-                        "cursor-pointer text-lg font-semibold whitespace-nowrap",
-                        "hover:border-border/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                      )}
-                      onClick={() => {
-                        onSelect?.();
-                        setOpen(false);
-                      }}
-                      onKeyDown={(event) => {
-                        if (event.key === "Escape") {
-                          event.preventDefault();
-                          setOpen(false);
-                          triggerRef.current?.focus();
-                        }
-                      }}
-                      whileHover={
-                        shouldReduceMotion ? {} : { scale: 1.05, zIndex: 20 }
-                      }
-                      whileTap={shouldReduceMotion ? {} : { scale: 0.96 }}
-                    >
-                      <Icon
-                        aria-hidden="true"
-                        className="size-6 text-muted-foreground"
-                        strokeWidth={2}
-                      />
-                      <span>{label}</span>
-                    </m.button>
-                  </m.div>
-                ),
-              )}
-          </AnimatePresence>
-
-          <m.button
-            ref={triggerRef}
-            type="button"
-            aria-expanded={isOpen}
-            aria-label={isOpen ? "Close menu" : "Open menu"}
-            onClick={() => setOpen(!isOpen)}
-            className={cn(
-              "absolute bottom-12 left-1/2 z-20 flex size-24 -translate-x-1/2 items-center justify-center rounded-full border",
-              "border-border bg-background text-foreground shadow-lg",
-              "hover:border-border/80 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-            )}
-            whileHover={shouldReduceMotion ? {} : { scale: 1.04 }}
-            whileTap={shouldReduceMotion ? {} : { scale: 0.94 }}
-          >
-            <m.span
-              className="block relative size-9"
-              animate={isOpen ? "open" : "closed"}
-              initial={false}
-            >
-              <m.span
-                className="absolute left-0 top-1/2 h-1 w-full bg-foreground rounded-full -translate-y-1/2"
-                variants={{ closed: { rotate: 0 }, open: { rotate: 45 } }}
-              />
-              <m.span
-                className="absolute left-0 top-1/2 h-1 w-full bg-foreground rounded-full -translate-y-1/2"
-                variants={{ closed: { rotate: 90 }, open: { rotate: -45 } }}
-              />
-            </m.span>
-          </m.button>
-        </div>
-      </div>
-    </MotionConfig>
+    <motion.button
+      type="button"
+      data-arc-item
+      data-focused={focused ? "true" : undefined}
+      aria-label={item.label ?? item.alt}
+      aria-current={focused ? "true" : undefined}
+      tabIndex={shown ? 0 : -1}
+      onClick={focused ? undefined : onSelect}
+      style={{
+        left,
+        top,
+        width,
+        opacity,
+        zIndex: focused ? 1 : 2,
+        pointerEvents: shown ? "auto" : "none",
+      }}
+      className={cn(
+        "absolute aspect-square -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full border-0 bg-muted p-0 outline-none",
+        "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        focused ? "cursor-default" : "cursor-pointer",
+      )}
+    >
+      <img
+        src={item.image}
+        alt={item.alt}
+        draggable={false}
+        className="size-full object-cover"
+      />
+    </motion.button>
   );
 }
+
+export function ArcCarousel({
+  items,
+  value,
+  defaultValue = 0,
+  onValueChange,
+  autoplay = false,
+  interval = 4000,
+  pauseOnHover = true,
+  visibleCount = 3,
+  side = "right",
+  label = "Image carousel",
+  stiffness = 170,
+  damping = 26,
+  className,
+}: ArcCarouselProps) {
+  const reduce = useReducedMotion() ?? false;
+  const rootRef = useRef<HTMLElement>(null);
+  const [inner, setInner] = useState(defaultValue);
+  const [inside, setInside] = useState(false);
+  const [userPaused, setUserPaused] = useState(false);
+  const count = items.length;
+  const controlled = value !== undefined;
+  const raw = controlled ? value : inner;
+  const active = count === 0 ? 0 : ((raw % count) + count) % count;
+  const visible = Math.max(1, Math.min(visibleCount, Math.max(count - 1, 1)));
+  const mirror = side === "left";
+
+  const select = useCallback(
+    (index: number) => {
+      if (count === 0) return;
+      const next = ((index % count) + count) % count;
+      if (next === active) return;
+      if (!controlled) setInner(next);
+      onValueChange?.(next);
+    },
+    [active, controlled, count, onValueChange],
+  );
+
+  const playing =
+    autoplay &&
+    !reduce &&
+    !userPaused &&
+    !(pauseOnHover && inside) &&
+    count > 1;
+
+  useEffect(() => {
+    if (!playing) return;
+    const id = window.setTimeout(() => select(active + 1), interval);
+    return () => window.clearTimeout(id);
+  }, [active, interval, playing, select]);
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+    const keys: Record<string, number> = {
+      ArrowRight: active + 1,
+      ArrowDown: active + 1,
+      ArrowLeft: active - 1,
+      ArrowUp: active - 1,
+      Home: 0,
+      End: count - 1,
+    };
+    if (!(event.key in keys)) return;
+    event.preventDefault();
+    select(keys[event.key]);
+    requestAnimationFrame(() => {
+      rootRef.current
+        ?.querySelector<HTMLElement>('[data-focused="true"]')
+        ?.focus();
+    });
+  };
+
+  if (count === 0) return null;
+
+  const endTop = point(-(SPAN + END_PAD), mirror);
+  const endBottom = point(SPAN + END_PAD, mirror);
+  const arcStart = point(-(SPAN + END_PAD + 6), mirror);
+  const arcEnd = point(SPAN + END_PAD + 6, mirror);
+  const sweep = mirror ? 0 : 1;
+  const path = \`M \${arcStart.x} \${arcStart.y} A \${RADIUS} \${RADIUS} 0 0 \${sweep} \${arcEnd.x} \${arcEnd.y}\`;
+
+  return (
+    <section
+      ref={rootRef}
+      aria-roledescription="carousel"
+      aria-label={label}
+      className={cn("relative mx-auto aspect-[5/7] w-full max-w-sm", className)}
+      onKeyDown={handleKeyDown}
+      onPointerEnter={() => setInside(true)}
+      onPointerLeave={() => setInside(false)}
+      onFocusCapture={() => setInside(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null))
+          setInside(false);
+      }}
+    >
+      <svg
+        aria-hidden="true"
+        viewBox={\`0 0 100 \${HEIGHT}\`}
+        className="pointer-events-none absolute inset-0 size-full text-foreground"
+      >
+        <path
+          d={path}
+          fill="none"
+          stroke="currentColor"
+          strokeOpacity="0.3"
+          strokeWidth="0.35"
+        />
+        <circle cx={endTop.x} cy={endTop.y} r="1.7" fill="currentColor" />
+        <circle cx={endBottom.x} cy={endBottom.y} r="1.7" fill="currentColor" />
+      </svg>
+
+      {items.map((item, index) => (
+        <ArcItem
+          key={item.id ?? \`\${item.alt}-\${item.image}\`}
+          item={item}
+          rel={(index - active + count) % count}
+          visible={visible}
+          mirror={mirror}
+          instant={reduce}
+          stiffness={stiffness}
+          damping={damping}
+          onSelect={() => select(index)}
+        />
+      ))}
+
+      {autoplay && !reduce ? (
+        <button
+          type="button"
+          aria-pressed={userPaused}
+          onClick={() => setUserPaused((paused) => !paused)}
+          className="absolute bottom-0 left-0 rounded-full px-3 py-1 text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          {userPaused ? "Play" : "Pause"}
+        </button>
+      ) : null}
+
+      <p aria-live={playing ? "off" : "polite"} className="sr-only">
+        {items[active].label ?? items[active].alt}
+      </p>
+    </section>
+  );
+}
+
+export default ArcCarousel;
 `,
-      path: "circular-dock-menu/circular-dock-menu.tsx",
-      target: "components/sonaui/circular-dock-menu/circular-dock-menu.tsx"
+      path: "arc-carousel/arc-carousel.tsx",
+      target: "components/sonaui/arc-carousel/arc-carousel.tsx"
     }
   ],
   "image-trail": [
@@ -8596,8 +9430,9 @@ export default function ImageTrail({
   const prefersReducedMotion = useReducedMotion();
   const [trail, setTrail] = useState<TrailItem[]>([]);
 
+  // Last spawn position in client coordinates, so the container rect is only
+  // read when an image spawns and never goes stale while the page scrolls.
   const lastPos = useRef<{ x: number; y: number } | null>(null);
-  const containerRect = useRef<DOMRect | null>(null);
   const imageIndex = useRef(0);
   const idCounter = useRef(0);
   const timers = useRef<Set<ReturnType<typeof setTimeout>>>(new Set());
@@ -8625,6 +9460,7 @@ export default function ImageTrail({
 
   const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
     if (prefersReducedMotion || event.pointerType !== "mouse") return;
+    if (images.length === 0) return;
 
     // Over interactive UI: stop spawning and fast-clear live images so they
     // don't obstruct it. Their exit animation still plays via AnimatePresence.
@@ -8636,15 +9472,17 @@ export default function ImageTrail({
       return;
     }
 
-    const rect =
-      containerRect.current ?? event.currentTarget.getBoundingClientRect();
-    containerRect.current = rect;
+    const last = lastPos.current;
+    if (
+      last &&
+      Math.hypot(event.clientX - last.x, event.clientY - last.y) < threshold
+    )
+      return;
+    lastPos.current = { x: event.clientX, y: event.clientY };
+
+    const rect = event.currentTarget.getBoundingClientRect();
     const x = event.clientX - rect.left;
     const y = event.clientY - rect.top;
-
-    const last = lastPos.current;
-    if (last && Math.hypot(x - last.x, y - last.y) < threshold) return;
-    lastPos.current = { x, y };
 
     const src = images[imageIndex.current % images.length];
     imageIndex.current += 1;
@@ -8670,12 +9508,8 @@ export default function ImageTrail({
   return (
     <div
       onPointerMove={handlePointerMove}
-      onPointerEnter={(event) => {
-        containerRect.current = event.currentTarget.getBoundingClientRect();
-      }}
       onPointerLeave={() => {
         lastPos.current = null;
-        containerRect.current = null;
       }}
       className={cn("relative overflow-hidden", className)}
     >
@@ -8918,6 +9752,92 @@ export function cn(...inputs: ClassValue[]) {
       target: "components/sonaui/sona-utils/sona-utils.ts"
     }
   ],
+  "sona-collapse": [
+    {
+      type: "registry:ui",
+      content: `"use client";
+
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import type { ReactNode } from "react";
+
+import { motionTransition } from "@/lib/sona-motion";
+
+export interface CollapseProps {
+  /** Whether the content is shown. */
+  open: boolean;
+  /** Content that grows and shrinks with \`open\`. */
+  children: ReactNode;
+  /** Additional classes for the animated wrapper. */
+  className?: string;
+  /**
+   * Keep the content mounted while closed (hidden and inert) so its state is
+   * preserved. @default false
+   */
+  keepMounted?: boolean;
+  /** Called after the closing animation has finished and the content unmounted. */
+  onExitComplete?: () => void;
+}
+
+/**
+ * Animates a block between zero height and its natural height.
+ *
+ * Interruptible: reversing mid-transition continues from the rendered height.
+ * Under reduced motion the change is immediate. The wrapper clips its
+ * content, so leave a little padding inside for focus rings.
+ */
+export function Collapse({
+  open,
+  children,
+  className,
+  keepMounted = false,
+  onExitComplete,
+}: CollapseProps) {
+  const reduce = useReducedMotion();
+  const transition = reduce
+    ? motionTransition.instant
+    : motionTransition.spatial;
+
+  if (keepMounted) {
+    return (
+      <motion.div
+        initial={false}
+        animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }}
+        transition={transition}
+        style={{ overflow: "hidden" }}
+        className={className}
+        inert={!open}
+        aria-hidden={!open}
+      >
+        {children}
+      </motion.div>
+    );
+  }
+
+  return (
+    <AnimatePresence initial={false} onExitComplete={onExitComplete}>
+      {open ? (
+        <motion.div
+          key="collapse"
+          initial={{ height: 0, opacity: 0 }}
+          animate={{ height: "auto", opacity: 1 }}
+          exit={{ height: 0, opacity: 0 }}
+          transition={transition}
+          style={{ overflow: "hidden" }}
+          className={className}
+        >
+          {children}
+        </motion.div>
+      ) : null}
+    </AnimatePresence>
+  );
+}
+
+export default Collapse;
+`,
+      path: "sona-collapse/sona-collapse.tsx",
+      target: "components/sonaui/sona-collapse/sona-collapse.tsx"
+    }
+  ],
   "text-highlight": [
     {
       type: "registry:file",
@@ -9088,14 +10008,50 @@ import {
   SiPython,
   SiTypescript,
 } from "@icons-pack/react-simple-icons";
-import { codeToHtml, type ShikiTransformer } from "shiki";
 import { Check, Copy, Terminal } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { codeToHtml, type ShikiTransformer } from "shiki";
 import { cn } from "@/lib/sona-utils";
+import {
+  AnimatedDropdown,
+  AnimatedDropdownContent,
+  AnimatedDropdownItem,
+  AnimatedDropdownTrigger,
+  AnimatedDropdownTriggerIndicator,
+} from "../animated-dropdown/animated-dropdown";
+
+export interface CodeBlockFile {
+  /** Stable identifier for selecting this file. */
+  id: string;
+  /** Visible label used in the file selector. */
+  label: string;
+  /** Source code rendered when this file is active. */
+  code: string;
+  /** Language identifier used for syntax highlighting. */
+  language?: string;
+  /** Filename shown when this is the only file. */
+  filename?: string;
+  /** Shows a numbered gutter for this file. */
+  showLineNumbers?: boolean;
+  /** Lines to emphasize for this file. */
+  highlightLines?: number[] | string;
+  /** Styles added and removed lines for this file. */
+  showDiff?: boolean;
+  /** Lines to keep visually focused for this file. */
+  focusLines?: number[] | string;
+}
 
 export interface CodeBlockProps {
-  /** Source code to render. */
-  code: string;
+  /** Source code to render when files is not provided. @default "" */
+  code?: string;
+  /** Optional files that add a header selector when more than one is provided. @default undefined */
+  files?: CodeBlockFile[];
+  /** Controlled active file identifier. @default undefined */
+  value?: string;
+  /** Initially active file identifier when uncontrolled. @default first file */
+  defaultValue?: string;
+  /** Called when the active file changes. @default undefined */
+  onValueChange?: (value: string) => void;
   /** Language identifier used for syntax highlighting. @default "tsx" */
   language?: string;
   /** Optional filename shown in the header. @default undefined */
@@ -9150,25 +10106,70 @@ function createLineTransformers(
       name: "code-block-lines",
       preprocess(source) {
         return options.showDiff
-          ? source.split("\n").map((line) => line.replace(/^[-+ ]/, "")).join("\n")
+          ? source
+              .split("\n")
+              .map((line) => line.replace(/^[-+ ]/, ""))
+              .join("\n")
           : source;
       },
       line(node, lineNumber) {
         node.properties["data-line-number"] = String(lineNumber);
-        if (highlighted.has(lineNumber)) node.properties["data-highlighted"] = "true";
+        if (highlighted.has(lineNumber))
+          node.properties["data-highlighted"] = "true";
         if (focused.has(lineNumber)) node.properties["data-focused"] = "true";
         if (options.showDiff) {
           const original = originalLines[lineNumber - 1] ?? "";
           if (original.startsWith("+")) node.properties["data-diff"] = "added";
-          if (original.startsWith("-")) node.properties["data-diff"] = "removed";
+          if (original.startsWith("-"))
+            node.properties["data-diff"] = "removed";
         }
       },
     },
   ];
 }
 
+function escapeHtml(value: string) {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+function createPlainCodeHtml(
+  code: string,
+  options: Pick<CodeBlockProps, "highlightLines" | "focusLines" | "showDiff">,
+) {
+  const highlighted = parseLines(options.highlightLines);
+  const focused = parseLines(options.focusLines);
+
+  return code
+    .split("\n")
+    .map((line, index) => {
+      const lineNumber = index + 1;
+      const source = options.showDiff ? line.replace(/^[-+ ]/, "") : line;
+      const attributes = [
+        \`data-line-number="\${lineNumber}"\`,
+        highlighted.has(lineNumber) ? 'data-highlighted="true"' : "",
+        focused.has(lineNumber) ? 'data-focused="true"' : "",
+        options.showDiff && line.startsWith("+") ? 'data-diff="added"' : "",
+        options.showDiff && line.startsWith("-") ? 'data-diff="removed"' : "",
+      ]
+        .filter(Boolean)
+        .join(" ");
+
+      return \`<span class="line" \${attributes}>\${escapeHtml(source) || " "}</span>\`;
+    })
+    .join("\n");
+}
+
 export default function CodeBlock({
-  code,
+  code = "",
+  files,
+  value,
+  defaultValue,
+  onValueChange,
   language = "tsx",
   filename,
   showLineNumbers = false,
@@ -9178,52 +10179,176 @@ export default function CodeBlock({
   className,
 }: CodeBlockProps) {
   const [copied, setCopied] = useState(false);
-  const emphasized = parseLines(highlightLines);
-  const focused = parseLines(focusLines);
-  const lines = useMemo(() => code.split("\n"), [code]);
+  const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue);
+  const copyResetTimeout = useRef<number | undefined>(undefined);
+  const fileSelectorLabelId = useId();
+  const selectedFile =
+    files?.find((file) => file.id === (value ?? uncontrolledValue)) ??
+    files?.[0];
+  const hasFileSelector = (files?.length ?? 0) > 1;
+  const activeCode = selectedFile?.code ?? code;
+  const activeLanguage = selectedFile?.language ?? language;
+  const activeFilename = selectedFile?.filename ?? filename;
+  const activeShowLineNumbers =
+    selectedFile?.showLineNumbers ?? showLineNumbers;
+  const activeHighlightLines = selectedFile?.highlightLines ?? highlightLines;
+  const activeShowDiff = selectedFile?.showDiff ?? showDiff;
+  const activeFocusLines = selectedFile?.focusLines ?? focusLines;
+  const lines = useMemo(() => activeCode.split("\n"), [activeCode]);
   const source = useMemo(() => {
-    const source = showDiff
+    const source = activeShowDiff
       ? lines.map((line) => line.replace(/^[-+ ]/, "")).join("\n")
-      : code;
+      : activeCode;
     return source;
-  }, [code, lines, showDiff]);
-  const [html, setHtml] = useState("");
+  }, [activeCode, activeShowDiff, lines]);
+  const [html, setHtml] = useState(() =>
+    createPlainCodeHtml(activeCode, {
+      highlightLines: activeHighlightLines,
+      focusLines: activeFocusLines,
+      showDiff: activeShowDiff,
+    }),
+  );
+
   useEffect(() => {
     let active = true;
-    void codeToHtml(source, { lang: language, themes: { light: "github-light", dark: "github-dark" }, defaultColor: "light-dark()", transformers: createLineTransformers(code, { highlightLines, focusLines, showDiff }) }).then((result) => {
-      if (active) setHtml(result.replace(/^<pre[^>]*><code>/, "").replace(/<\/code><\/pre>\$/, ""));
-    });
-    return () => { active = false; };
-  }, [code, focusLines, highlightLines, language, showDiff, source]);
+    setHtml(
+      createPlainCodeHtml(activeCode, {
+        highlightLines: activeHighlightLines,
+        focusLines: activeFocusLines,
+        showDiff: activeShowDiff,
+      }),
+    );
+
+    void codeToHtml(source, {
+      lang: activeLanguage,
+      themes: { light: "github-light", dark: "github-dark" },
+      defaultColor: "light-dark()",
+      transformers: createLineTransformers(activeCode, {
+        highlightLines: activeHighlightLines,
+        focusLines: activeFocusLines,
+        showDiff: activeShowDiff,
+      }),
+    })
+      .then((result) => {
+        if (active) {
+          setHtml(
+            result
+              .replace(/^<pre[^>]*><code[^>]*>/, "")
+              .replace(/<\/code><\/pre>\$/, ""),
+          );
+        }
+      })
+      .catch(() => undefined);
+
+    return () => {
+      active = false;
+    };
+  }, [
+    activeCode,
+    activeFocusLines,
+    activeHighlightLines,
+    activeLanguage,
+    activeShowDiff,
+    source,
+  ]);
+
+  useEffect(
+    () => () => {
+      if (copyResetTimeout.current)
+        window.clearTimeout(copyResetTimeout.current);
+    },
+    [],
+  );
 
   async function copyCode() {
-    await navigator.clipboard.writeText(
-      showDiff
-        ? lines.map((line) => line.replace(/^[-+ ]/, "")).join("\n")
-        : code,
-    );
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1400);
+    try {
+      await navigator.clipboard.writeText(
+        activeShowDiff
+          ? lines.map((line) => line.replace(/^[-+ ]/, "")).join("\n")
+          : activeCode,
+      );
+      setCopied(true);
+      if (copyResetTimeout.current) {
+        window.clearTimeout(copyResetTimeout.current);
+      }
+      copyResetTimeout.current = window.setTimeout(
+        () => setCopied(false),
+        1400,
+      );
+    } catch {
+      setCopied(false);
+    }
+  }
+
+  function selectFile(nextValue: string) {
+    if (value === undefined) setUncontrolledValue(nextValue);
+    setCopied(false);
+    onValueChange?.(nextValue);
   }
 
   return (
     <div
       className={cn(
-        "relative w-full overflow-hidden rounded-xl border border-border/60 bg-card",
+        "group relative w-full max-w-full rounded-xl border border-border/60 bg-muted p-1 pt-0",
         className,
       )}
     >
-      {(filename || language) && (
-        <div className="flex h-11 items-center justify-between border-b border-border/60 px-4 text-xs text-muted-foreground">
-          <span className="flex items-center gap-2">
-            {languageIcon(language)}
-            {filename ?? language}
-          </span>
+      {(activeFilename || activeLanguage || hasFileSelector) && (
+        <div className="flex h-11 items-center justify-between gap-3 px-3 text-xs text-muted-foreground">
+          {hasFileSelector && selectedFile ? (
+            <AnimatedDropdown modal={false}>
+              <span id={fileSelectorLabelId} className="sr-only">
+                Select source file
+              </span>
+              <AnimatedDropdownTrigger
+                aria-labelledby={fileSelectorLabelId}
+                className="h-7 max-w-48 bg-transparent px-1.5 py-1 text-xs text-foreground hover:bg-accent data-[popup-open]:bg-accent"
+              >
+                {languageIcon(activeLanguage)}
+                <span className="truncate">{selectedFile.label}</span>
+                <AnimatedDropdownTriggerIndicator className="size-3.5 text-muted-foreground" />
+              </AnimatedDropdownTrigger>
+              <AnimatedDropdownContent
+                align="start"
+                sideOffset={4}
+                className="min-w-[var(--anchor-width)]"
+              >
+                {files?.map((file) => {
+                  const isSelected = file.id === selectedFile.id;
+
+                  return (
+                    <AnimatedDropdownItem
+                      key={file.id}
+                      className={cn(isSelected && "bg-accent")}
+                      onClick={() => selectFile(file.id)}
+                    >
+                      <span className="flex min-w-0 items-center gap-2">
+                        {languageIcon(file.language ?? language)}
+                        <span className="truncate">{file.label}</span>
+                        {isSelected && (
+                          <Check
+                            aria-hidden="true"
+                            className="ml-auto size-3.5 text-muted-foreground"
+                          />
+                        )}
+                      </span>
+                    </AnimatedDropdownItem>
+                  );
+                })}
+              </AnimatedDropdownContent>
+            </AnimatedDropdown>
+          ) : (
+            <span className="flex items-center gap-2">
+              {languageIcon(activeLanguage)}
+              {activeFilename ?? selectedFile?.label ?? activeLanguage}
+            </span>
+          )}
           <button
             type="button"
             onClick={copyCode}
-            className="rounded-md p-1.5 hover:bg-accent"
-            aria-label="Copy code"
+            className="grid size-7 shrink-0 place-items-center rounded-md text-muted-foreground transition-[background-color,color,transform] duration-150 ease-out hover:bg-accent hover:text-foreground hover:cursor-pointer active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+            aria-label={copied ? "Code copied" : "Copy code"}
+            title={copied ? "Copied" : "Copy code"}
           >
             {copied ? (
               <Check className="size-4" />
@@ -9233,22 +10358,25 @@ export default function CodeBlock({
           </button>
         </div>
       )}
-      <div className="overflow-x-auto p-4 text-[.8125rem] leading-normal">
+      <div className="max-h-96 overflow-auto rounded-lg border border-border/60 bg-card">
         <div
           className={cn(
-            "flex min-w-max",
-            focusLines && "[&_.line:not([data-focused])]:opacity-45",
+            "flex min-w-max py-3 text-[.8125rem] leading-6",
+            activeFocusLines &&
+              "[&_.line:not([data-focused])]:opacity-50 [&_.line:not([data-focused])]:blur-[1px]",
           )}
         >
-          {showLineNumbers && (
-            <div className="mr-4 select-none text-right text-muted-foreground">
-              {lines.map((_, i) => (
-                <div key={i}>{i + 1}</div>
-              ))}
+          {activeShowLineNumbers && (
+            <div className="mr-3 select-none border-border/50 border-r px-2 text-right text-muted-foreground tabular-nums">
+              {lines.map((_, index) => {
+                const lineNumber = index + 1;
+                return <div key={lineNumber}>{lineNumber}</div>;
+              })}
             </div>
           )}
           <div
-            className="th-code-content block w-full whitespace-pre [&_.line]:inline-block [&_.line]:w-full [&_.line]:min-w-full [&_.th-line]:inline-block [&_.th-line]:w-full [&_.th-line]:min-w-full [&_.line[data-highlighted]]:bg-primary/10 [&_.line[data-diff=added]]:bg-green-500/10 [&_.line[data-diff=removed]]:bg-red-500/10 [&_.line[data-focused]]:font-medium"
+            className="th-code-content block w-full whitespace-pre [&_.line]:inline-block [&_.line]:w-full [&_.line]:min-w-full [&_.th-line]:inline-block [&_.th-line]:w-full [&_.th-line]:min-w-full [&_.line]:px-3 [&_.line]:pr-8 [&_.line[data-highlighted=true]]:border-primary/50 [&_.line[data-highlighted=true]]:border-l-2 [&_.line[data-highlighted=true]]:bg-primary/10 [&_.line[data-highlighted=true]]:pl-[calc(0.75rem-2px)] [&_.line[data-diff=added]]:border-green-500/70 [&_.line[data-diff=added]]:border-l-2 [&_.line[data-diff=added]]:bg-green-500/10 [&_.line[data-diff=added]]:pl-[calc(0.75rem-2px)] [&_.line[data-diff=removed]]:border-red-500/70 [&_.line[data-diff=removed]]:border-l-2 [&_.line[data-diff=removed]]:bg-red-500/10 [&_.line[data-diff=removed]]:pl-[calc(0.75rem-2px)] [&_.line[data-focused=true]]:font-medium"
+            // biome-ignore lint/security/noDangerouslySetInnerHtml: Shiki emits escaped syntax markup and the plain fallback escapes raw code.
             dangerouslySetInnerHTML={{ __html: html }}
           />
         </div>
@@ -10240,8 +11368,10 @@ const sizeClasses = {
 } as const;
 
 const tokenStyle = {
-  "--fluid-tabs-surface": "var(--tabs-surface)",
-  "--fluid-tabs-surface-active": "var(--tabs-indicator)",
+  "--fluid-tabs-surface": "var(--tabs-surface, var(--muted))",
+  "--fluid-tabs-surface-active": "var(--tabs-indicator, var(--background))",
+  "--fluid-tabs-indicator-border":
+    "var(--tabs-indicator-border, var(--border))",
   "--fluid-tabs-label": "var(--muted-foreground)",
   "--fluid-tabs-label-active": "var(--foreground)",
   "--fluid-tabs-hover": "color-mix(in oklab, var(--accent) 35%, transparent)",
@@ -10312,7 +11442,7 @@ export default function FluidTabs({
               }}
               className={(state) =>
                 cn(
-                  "group relative flex cursor-pointer items-center justify-center whitespace-nowrap rounded-lg font-medium text-(--fluid-tabs-label) transition-colors duration-150",
+                  "group relative flex cursor-pointer items-center justify-center whitespace-nowrap rounded-lg font-medium text-(--fluid-tabs-label) transition-colors duration-[var(--sona-duration-exit,120ms)]",
                   sizeClasses[size],
                   "hover:text-(--fluid-tabs-label-active) focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--fluid-tabs-focus-ring)",
                   "disabled:pointer-events-none disabled:opacity-45",
@@ -10324,7 +11454,7 @@ export default function FluidTabs({
               <span
                 aria-hidden="true"
                 className={cn(
-                  "pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-150 group-hover:opacity-100",
+                  "pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-[var(--sona-duration-exit,120ms)] group-hover:opacity-100",
                   hoverClassName,
                   variant === "underline" &&
                     "inset-x-1 top-auto h-0.5 rounded-full",
@@ -10339,7 +11469,7 @@ export default function FluidTabs({
                   className={cn(
                     "pointer-events-none absolute",
                     variant === "capsule" &&
-                      "inset-0 rounded-lg border border-(--tabs-indicator-border)",
+                      "inset-0 rounded-lg border border-(--fluid-tabs-indicator-border)",
                     variant === "underline" &&
                       "inset-x-1 bottom-0 h-0.5 rounded-full",
                     activeIndicatorClassName ??
@@ -10531,6 +11661,17 @@ export default function DotOrbitShader({
   border-bottom-left-radius: 1rem;
   border-bottom-right-radius: 1rem;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .animated {
+    transition-duration: 0.01ms;
+  }
+
+  .animated:has(~ .animated[data-open]),
+  .animated[data-open] ~ .animated {
+    transform: none;
+  }
+}
 `,
       path: "accordion/styles.module.css",
       target: "components/sonaui/accordion/styles.module.css"
@@ -10589,7 +11730,7 @@ const accordionWrapperVariants = cva(
 );
 
 const accordionItemVariants = cva(
-  "relative w-full min-w-0 overflow-hidden bg-background text-foreground transition-[transform,border-radius] duration-300",
+  "relative w-full min-w-0 overflow-hidden bg-background text-foreground transition-[transform,border-radius] duration-[var(--sona-duration-spatial,350ms)] motion-reduce:transition-none",
   {
     variants: {
       variant: {
@@ -10748,7 +11889,7 @@ export function AccordionItemContent({
     <Accordion.Panel
       className={cn(
         "h-[var(--accordion-panel-height)] w-full min-w-0 overflow-hidden text-sm opacity-100",
-        "transition-[height,opacity] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]",
+        "transition-[height,opacity] duration-[var(--sona-duration-enter,180ms)] ease-[var(--ease-sona-enter,cubic-bezier(0.23,1,0.32,1))]",
         "data-starting-style:h-0 data-ending-style:h-0",
         "data-starting-style:opacity-0 data-ending-style:opacity-0",
         "motion-reduce:transition-none",
@@ -10790,7 +11931,7 @@ export default function AnimatedPlusMinusButton({
           y2="12"
           stroke="currentColor"
           strokeWidth="1"
-          className="origin-center transition-opacity duration-200 group-data-panel-open:opacity-0 motion-reduce:transition-none"
+          className="origin-center transition-opacity duration-[var(--sona-duration-feedback,220ms)] group-data-panel-open:opacity-0 motion-reduce:transition-none"
         />
         <line
           x1="12"
@@ -10799,7 +11940,7 @@ export default function AnimatedPlusMinusButton({
           y2="23"
           stroke="currentColor"
           strokeWidth="1"
-          className="origin-center transition-transform duration-200 group-data-panel-open:rotate-90 motion-reduce:transition-none"
+          className="origin-center transition-transform duration-[var(--sona-duration-feedback,220ms)] group-data-panel-open:rotate-90 motion-reduce:transition-none"
         />
       </svg>
     </span>
@@ -10825,7 +11966,7 @@ import { type CSSProperties, useMemo } from "react";
 
 import { cn } from "@/lib/sona-utils";
 
-type SpinningTextProps = {
+export type SpinningTextProps = {
   /** The text content to be animated. Can be a single string or an array of strings. */
   children: string | string[];
   /** Custom styles for the container. */
@@ -11165,12 +12306,12 @@ import {
 import { type ReactNode, useRef } from "react";
 import { cn } from "@/lib/sona-utils";
 
-interface BubbleUpButtonProps
+export interface BubbleUpButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   /** Content to display inside the button */
   children?: ReactNode;
   /** Motion configuration for animations */
-  motionControls?: MotionConfigProps;
+  motionControls?: Pick<MotionConfigProps, "transition">;
   /** Additional CSS classes */
   className?: string;
 }
@@ -11181,6 +12322,10 @@ export default function BubbleUpButton({
   },
   className = "",
   disabled = false,
+  onPointerEnter,
+  onPointerLeave,
+  onFocus,
+  onBlur,
   ...props
 }: BubbleUpButtonProps) {
   const controls = useAnimation();
@@ -11210,19 +12355,32 @@ export default function BubbleUpButton({
 
   return (
     <button
-      onMouseEnter={fill}
-      onMouseLeave={drain}
-      onFocus={fill}
-      onBlur={drain}
+      {...props}
+      onPointerEnter={(event) => {
+        onPointerEnter?.(event);
+        // Touch has no hover; fill on focus instead so it never sticks.
+        if (event.pointerType !== "touch") fill();
+      }}
+      onPointerLeave={(event) => {
+        onPointerLeave?.(event);
+        if (event.pointerType !== "touch") drain();
+      }}
+      onFocus={(event) => {
+        onFocus?.(event);
+        fill();
+      }}
+      onBlur={(event) => {
+        onBlur?.(event);
+        drain();
+      }}
       disabled={disabled}
       className={cn(
         "relative isolate flex h-fit w-fit cursor-pointer overflow-clip rounded-2xl bg-background text-foreground px-16 py-2",
-        "transition-opacity duration-200",
+        "transition-opacity duration-[var(--sona-duration-feedback,220ms)]",
         "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus:outline-none",
         disabled && "cursor-not-allowed opacity-50",
         className,
       )}
-      {...props}
     >
       <motion.div
         animate={controls}
@@ -11816,344 +12974,40 @@ export default function GitHubStarHistory({
       target: "components/sonaui/github-star-history/github-star-history.tsx"
     }
   ],
-  "animated-checkbox": [
-    {
-      type: "registry:ui",
-      content: `"use client";
-
-import { Checkbox } from "@base-ui/react/checkbox";
-import { motion, useReducedMotion } from "motion/react";
-import { cn } from "@/lib/sona-utils";
-
-export interface AnimatedCheckboxProps
-  extends React.ComponentPropsWithoutRef<typeof Checkbox.Root> {
-  /** Optional label rendered beside the control. */
-  label?: React.ReactNode;
-}
-
-/** An accessible Base UI checkbox with a drawn checkmark and shared motion states. */
-export default function AnimatedCheckbox({
-  label,
-  className,
-  ...props
-}: AnimatedCheckboxProps) {
-  const reduce = useReducedMotion();
-  return (
-    <label className="inline-flex cursor-pointer items-center gap-2 text-sm">
-      <Checkbox.Root
-        {...props}
-        className={cn(
-          "group relative grid size-5 shrink-0 place-items-center rounded-md border border-input bg-background outline-none transition-colors hover:cursor-pointer data-checked:border-foreground data-checked:bg-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-          className,
-        )}
-      >
-        <Checkbox.Indicator keepMounted>
-          <motion.svg
-            viewBox="0 0 16 16"
-            fill="none"
-            aria-hidden="true"
-            className="size-3.5 text-background"
-            initial={false}
-            animate={reduce ? { opacity: 1 } : { opacity: 1 }}
-          >
-            <motion.path
-              d="M6.75,15h-.002c-.227,0-.442-.104-.583-.281L2.165,9.719c-.259-.324-.207-.795,.117-1.054,.325-.259,.796-.206,1.054,.117l3.418,4.272L14.667,3.278c.261-.322,.732-.373,1.055-.111,.322,.261,.372,.733,.111,1.055L7.333,14.722c-.143,.176-.357,.278-.583,.278Z"
-              fill="currentColor"
-              initial={{ pathLength: 0, opacity: 0 }}
-              animate={{ pathLength: 1, opacity: 1 }}
-              transition={
-                reduce
-                  ? { duration: 0 }
-                  : { duration: 0.2, ease: [0.22, 1, 0.36, 1] }
-              }
-            />
-          </motion.svg>
-        </Checkbox.Indicator>
-      </Checkbox.Root>
-      {label && <span>{label}</span>}
-    </label>
-  );
-}
-`,
-      path: "animated-checkbox/animated-checkbox.tsx",
-      target: "components/sonaui/animated-checkbox/animated-checkbox.tsx"
-    }
-  ],
-  "fan-view": [
-    {
-      type: "registry:ui",
-      content: `"use client";
-
-import {
-  AnimatePresence,
-  MotionConfig,
-  type Transition,
-  useReducedMotion,
-} from "motion/react";
-import * as m from "motion/react-m";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-
-import { cn } from "@/lib/sona-utils";
-
-export interface FanViewItem {
-  /** Display label shown on the card. */
-  label: string;
-  /**
-   * Width of the card pill in pixels.
-   * @default 160
-   */
-  width?: number;
-  /** Called when the item is selected. */
-  onSelect?: () => void;
-}
-
-export interface FanViewProps {
-  /**
-   * Items displayed as fanned cards when open.
-   */
-  items?: FanViewItem[];
-  /** Controlled open state. */
-  open?: boolean;
-  /** Initial open state for uncontrolled usage. @default false */
-  defaultOpen?: boolean;
-  /** Called when the view opens or closes. */
-  onOpenChange?: (open: boolean) => void;
-  /**
-   * Spring stiffness for the fan animation.
-   * @default 540
-   */
-  stiffness?: number;
-  /**
-   * Spring damping for the fan animation.
-   * @default 28
-   */
-  damping?: number;
-  /** Additional CSS classes for the root container. */
-  className?: string;
-}
-
-const DEFAULT_ITEMS: FanViewItem[] = [];
-
-function getFanPoint(index: number, total: number) {
-  const progress = total <= 1 ? 0 : index / (total - 1);
-  const angle = (progress - 0.5) * 80 * (Math.PI / 180);
-  const radius = 190;
-  return {
-    x: Math.sin(angle) * radius,
-    y: -(Math.cos(angle) * radius * 0.65 + 110),
-    rotate: (progress - 0.5) * 28,
-    zIndex: total - index,
-  };
-}
-
-export default function FanView({
-  items = DEFAULT_ITEMS,
-  open: controlledOpen,
-  defaultOpen = false,
-  onOpenChange,
-  stiffness = 540,
-  damping = 28,
-  className,
-}: FanViewProps) {
-  const [internalOpen, setInternalOpen] = useState(defaultOpen);
-  const isControlled = controlledOpen !== undefined;
-  const isOpen = isControlled ? controlledOpen : internalOpen;
-  const rootRef = useRef<HTMLDivElement>(null);
-  const triggerRef = useRef<HTMLButtonElement>(null);
-  const shouldReduceMotion = useReducedMotion();
-
-  const springConfig: Transition = useMemo(
-    () => ({ type: "spring", stiffness, damping, mass: 0.95 }),
-    [stiffness, damping],
-  );
-  const resolvedTransition: Transition = shouldReduceMotion
-    ? { duration: 0 }
-    : springConfig;
-  const setOpen = useCallback(
-    (nextOpen: boolean) => {
-      if (!isControlled) setInternalOpen(nextOpen);
-      onOpenChange?.(nextOpen);
-    },
-    [isControlled, onOpenChange],
-  );
-
-  const positionedItems = useMemo(
-    () =>
-      items.map((item, index) => ({
-        ...item,
-        ...getFanPoint(index, items.length),
-      })),
-    [items],
-  );
-
-  useEffect(() => {
-    if (!isOpen) return;
-    const handlePointerDown = (event: PointerEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
-    };
-    document.addEventListener("pointerdown", handlePointerDown);
-    return () => document.removeEventListener("pointerdown", handlePointerDown);
-  }, [isOpen, setOpen]);
-
-  return (
-    <MotionConfig transition={resolvedTransition}>
-      <div
-        className={cn(
-          "flex min-h-[420px] w-full items-end justify-center px-4 pb-16 pt-8",
-          className,
-        )}
-      >
-        <div ref={rootRef} className="relative flex items-end justify-center">
-          <AnimatePresence initial={false}>
-            {isOpen &&
-              positionedItems.map(
-                (
-                  { label, onSelect, width = 160, x, y, rotate, zIndex },
-                  index,
-                ) => (
-                  <m.button
-                    key={label}
-                    type="button"
-                    title={label}
-                    aria-label={label}
-                    className="absolute bottom-0 left-1/2 cursor-pointer -translate-x-1/2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                    style={{ width, zIndex }}
-                    initial={
-                      shouldReduceMotion
-                        ? false
-                        : {
-                            x: 0,
-                            y: 0,
-                            opacity: 0,
-                            scale: 0.55,
-                            rotate: 0,
-                            filter: "blur(10px)",
-                          }
-                    }
-                    animate={{
-                      x,
-                      y,
-                      opacity: 1,
-                      scale: 1,
-                      rotate,
-                      filter: "blur(0px)",
-                      transition: {
-                        ...(shouldReduceMotion
-                          ? { duration: 0 }
-                          : springConfig),
-                        delay: shouldReduceMotion ? 0 : index * 0.04,
-                      },
-                    }}
-                    exit={
-                      shouldReduceMotion
-                        ? { opacity: 0, transition: { duration: 0 } }
-                        : {
-                            x: 0,
-                            y: 0,
-                            opacity: 0,
-                            scale: 0.45,
-                            rotate: 0,
-                            filter: "blur(10px)",
-                            transition: {
-                              duration: 0.18,
-                              ease: "easeInOut",
-                              delay: (items.length - index - 1) * 0.025,
-                            },
-                          }
-                    }
-                    whileHover={
-                      shouldReduceMotion ? {} : { scale: 1.05, zIndex: 30 }
-                    }
-                    whileTap={shouldReduceMotion ? {} : { scale: 0.96 }}
-                    onClick={() => {
-                      onSelect?.();
-                      setOpen(false);
-                    }}
-                    onKeyDown={(event) => {
-                      if (event.key === "Escape") {
-                        event.preventDefault();
-                        setOpen(false);
-                        triggerRef.current?.focus();
-                      }
-                    }}
-                  >
-                    <span
-                      className={cn(
-                        "flex h-12 w-full items-center justify-center rounded-xl border px-5",
-                        "border-border bg-foreground text-background shadow-sm",
-                        "text-[17px] font-medium whitespace-nowrap",
-                      )}
-                    >
-                      {label}
-                    </span>
-                  </m.button>
-                ),
-              )}
-          </AnimatePresence>
-
-          <m.button
-            ref={triggerRef}
-            type="button"
-            aria-expanded={isOpen}
-            aria-label={isOpen ? "Close fan view" : "Open fan view"}
-            onClick={() => setOpen(!isOpen)}
-            className={cn(
-              "relative z-20 flex h-16 w-16 items-center justify-center rounded-full border",
-              "border-border bg-background text-foreground shadow-lg",
-              "hover:border-border/80 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-            )}
-            whileHover={shouldReduceMotion ? {} : { scale: 1.04 }}
-            whileTap={shouldReduceMotion ? {} : { scale: 0.94 }}
-          >
-            <m.span
-              className="block relative size-8"
-              animate={isOpen ? "open" : "closed"}
-              initial={false}
-            >
-              <m.span
-                className="absolute left-0 top-1/2 h-1 w-full bg-foreground rounded-full -translate-y-1/2"
-                variants={{ closed: { rotate: 0 }, open: { rotate: 45 } }}
-              />
-              <m.span
-                className="absolute left-0 top-1/2 h-1 w-full bg-foreground rounded-full -translate-y-1/2"
-                variants={{ closed: { rotate: 90 }, open: { rotate: -45 } }}
-              />
-            </m.span>
-          </m.button>
-        </div>
-      </div>
-    </MotionConfig>
-  );
-}
-`,
-      path: "fan-view/fan-view.tsx",
-      target: "components/sonaui/fan-view/fan-view.tsx"
-    }
-  ],
   "stepper": [
     {
       type: "registry:ui",
       content: `"use client";
 
+import { motion, useReducedMotion } from "motion/react";
 import {
   createContext,
   type HTMLAttributes,
   type ReactNode,
   useContext,
+  useEffect,
   useId,
+  useRef,
   useState,
 } from "react";
+import { Collapse } from "@/lib/sona-collapse";
+import { motionTransition } from "@/lib/sona-motion";
 import { cn } from "@/lib/sona-utils";
+
+export type StepperStatus = "complete" | "active" | "upcoming" | "error";
 
 type StepperContextValue = {
   value: number;
   setValue: (value: number) => void;
   orientation: "horizontal" | "vertical";
+  layout: "split" | "stacked";
+  rootRef: React.RefObject<HTMLDivElement | null>;
 };
 
 type StepperItemContextValue = {
   step: number;
   active: boolean;
+  status: StepperStatus;
   id: string;
 };
 
@@ -12184,6 +13038,12 @@ export interface StepperProps extends HTMLAttributes<HTMLDivElement> {
   onValueChange?: (value: number) => void;
   /** The direction of the step navigation. @default "horizontal" */
   orientation?: "horizontal" | "vertical";
+  /**
+   * \`split\` shows a navigation list beside one panel. \`stacked\` puts each
+   * step's trigger, summary and content together in one column, so a finished
+   * step collapses into its summary as the next one opens. @default "split"
+   */
+  layout?: "split" | "stacked";
 }
 
 export function Stepper({
@@ -12192,10 +13052,12 @@ export function Stepper({
   defaultValue = 1,
   onValueChange,
   orientation = "horizontal",
+  layout = "split",
   className,
   ...props
 }: StepperProps) {
   const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue);
+  const rootRef = useRef<HTMLDivElement>(null);
   const activeValue = value ?? uncontrolledValue;
   const setValue = (nextValue: number) => {
     if (value === undefined) setUncontrolledValue(nextValue);
@@ -12204,12 +13066,16 @@ export function Stepper({
 
   return (
     <StepperContext.Provider
-      value={{ value: activeValue, setValue, orientation }}
+      value={{ value: activeValue, setValue, orientation, layout, rootRef }}
     >
       <div
+        ref={rootRef}
         data-orientation={orientation}
+        data-layout={layout}
         className={cn(
-          "grid gap-6 data-[orientation=vertical]:md:grid-cols-[minmax(11rem,0.35fr)_minmax(0,1fr)]",
+          layout === "stacked"
+            ? "flex flex-col"
+            : "grid gap-6 data-[orientation=vertical]:md:grid-cols-[minmax(11rem,0.35fr)_minmax(0,1fr)]",
           className,
         )}
         {...props}
@@ -12244,26 +13110,52 @@ export function StepperNav({
 export interface StepperItemProps extends HTMLAttributes<HTMLDivElement> {
   /** The one-based value that identifies this step. */
   step: number;
+  /**
+   * Overrides the derived status. By default a step before the active one is
+   * \`complete\`, the active one is \`active\`, and later ones are \`upcoming\`.
+   * Use \`error\` to flag a step that needs attention.
+   */
+  status?: StepperStatus;
   /** Step trigger and optional separator. */
   children: ReactNode;
 }
 
 export function StepperItem({
   step,
+  status: statusProp,
   children,
   className,
   ...props
 }: StepperItemProps) {
-  const { value } = useStepper("StepperItem");
+  const { value, layout } = useStepper("StepperItem");
   const id = useId();
+  const derived: StepperStatus =
+    step < value ? "complete" : step === value ? "active" : "upcoming";
+  const status = statusProp ?? derived;
   return (
-    <StepperItemContext.Provider value={{ step, active: value === step, id }}>
-      <div className={cn("flex min-w-0 items-center", className)} {...props}>
+    <StepperItemContext.Provider
+      value={{ step, active: value === step, status, id }}
+    >
+      <div
+        data-status={status}
+        data-active={value === step || undefined}
+        className={cn(
+          "flex min-w-0",
+          layout === "stacked" ? "flex-col items-stretch" : "items-center",
+          className,
+        )}
+        {...props}
+      >
         {children}
       </div>
     </StepperItemContext.Provider>
   );
 }
+
+const statusLabel: Partial<Record<StepperStatus, string>> = {
+  complete: "completed",
+  error: "has an error",
+};
 
 export function StepperTrigger({
   children,
@@ -12272,13 +13164,11 @@ export function StepperTrigger({
   ...props
 }: React.ButtonHTMLAttributes<HTMLButtonElement>) {
   const { setValue } = useStepper("StepperTrigger");
-  const { step, active, id } = useStepperItem("StepperTrigger");
+  const { step, active, status } = useStepperItem("StepperTrigger");
   return (
     <button
       type="button"
       aria-current={active ? "step" : undefined}
-      aria-pressed={active}
-      aria-describedby={\`\${id}-label\`}
       onClick={(event) => {
         setValue(step);
         onClick?.(event);
@@ -12291,7 +13181,34 @@ export function StepperTrigger({
       {...props}
     >
       {children}
+      {statusLabel[status] ? (
+        <span className="sr-only">, {statusLabel[status]}</span>
+      ) : null}
     </button>
+  );
+}
+
+function CheckMark() {
+  const reduce = useReducedMotion();
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+      className="size-3.5"
+      data-slot="stepper-check"
+    >
+      <motion.path
+        d="M3 8.5l3.25 3.25L13 4.75"
+        stroke="currentColor"
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        initial={reduce ? false : { pathLength: 0 }}
+        animate={{ pathLength: 1 }}
+        transition={reduce ? { duration: 0 } : motionTransition.feedback}
+      />
+    </svg>
   );
 }
 
@@ -12300,18 +13217,29 @@ export function StepperIndicator({
   className,
   ...props
 }: HTMLAttributes<HTMLSpanElement>) {
-  const { active } = useStepperItem("StepperIndicator");
+  const { active, status } = useStepperItem("StepperIndicator");
   return (
     <span
+      data-status={status}
       className={cn(
         "grid size-6 shrink-0 place-items-center rounded-full border border-border bg-background font-mono text-[10px] text-muted-foreground transition-colors",
         "relative z-1",
         active && "border-primary bg-primary text-primary-foreground",
+        status === "complete" &&
+          "border-primary bg-primary text-primary-foreground",
+        status === "error" &&
+          "border-destructive bg-destructive/10 text-destructive",
         className,
       )}
       {...props}
     >
-      {children}
+      {status === "complete" ? (
+        <CheckMark />
+      ) : status === "error" ? (
+        <span aria-hidden="true">!</span>
+      ) : (
+        children
+      )}
     </span>
   );
 }
@@ -12329,12 +13257,37 @@ export function StepperTitle({
   );
 }
 
+/**
+ * A connector between two steps. It fills as the step before it is completed.
+ */
 export function StepperSeparator({ className }: { className?: string }) {
+  const reduce = useReducedMotion();
+  const { orientation } = useStepper("StepperSeparator");
+  const item = useContext(StepperItemContext);
+  const vertical = orientation === "vertical";
+  const filled = item?.status === "complete";
   return (
     <span
       aria-hidden="true"
-      className={cn("mx-1 h-px min-w-4 flex-1 bg-border", className)}
-    />
+      data-filled={filled || undefined}
+      className={cn(
+        "relative overflow-hidden bg-border",
+        vertical ? "my-1 ml-5 min-h-4 w-px" : "mx-1 h-px min-w-4 flex-1",
+        className,
+      )}
+    >
+      <motion.span
+        className={cn(
+          "absolute inset-0 bg-primary",
+          vertical ? "origin-top" : "origin-left",
+        )}
+        initial={false}
+        animate={
+          vertical ? { scaleY: filled ? 1 : 0 } : { scaleX: filled ? 1 : 0 }
+        }
+        transition={reduce ? { duration: 0 } : motionTransition.spatial}
+      />
+    </span>
   );
 }
 
@@ -12351,10 +13304,15 @@ export function StepperPanel({
 }
 
 export interface StepperContentProps extends HTMLAttributes<HTMLDivElement> {
-  /** The step value associated with this panel. */
-  value: number;
-  /** Keeps inactive content mounted. @default false */
+  /**
+   * The step value associated with this panel. Optional inside a StepperItem,
+   * where it defaults to that item's step.
+   */
+  value?: number;
+  /** Always renders the content and keeps it visible, whichever step is active. @default false */
   forceMount?: boolean;
+  /** Keeps inactive content mounted but hidden, without animation, so its state is preserved. @default false */
+  keepMounted?: boolean;
   /** Content shown for this step. */
   children: ReactNode;
 }
@@ -12362,23 +13320,108 @@ export interface StepperContentProps extends HTMLAttributes<HTMLDivElement> {
 export function StepperContent({
   value,
   forceMount = false,
+  keepMounted = false,
   children,
   className,
   ...props
 }: StepperContentProps) {
-  const { value: activeValue } = useStepper("StepperContent");
-  const active = activeValue === value;
-  if (!active && !forceMount) return null;
+  const { value: activeValue, rootRef } = useStepper("StepperContent");
+  const item = useContext(StepperItemContext);
+  const step = value ?? item?.step;
+  const active = activeValue === step;
+  const ref = useRef<HTMLDivElement>(null);
+  const wasActive = useRef(active);
 
-  return (
+  // When a step is handed off from inside another step's content (for example
+  // a "Continue" button), keyboard focus would be left on a collapsing element.
+  // Move it to the newly opened content. Focus that is on a trigger stays put.
+  useEffect(() => {
+    const becameActive = active && !wasActive.current;
+    wasActive.current = active;
+    if (!becameActive) return;
+    const focused = document.activeElement;
+    if (
+      focused instanceof HTMLElement &&
+      rootRef.current?.contains(focused) &&
+      focused.closest("[data-stepper-content]")
+    ) {
+      ref.current?.focus({ preventScroll: true });
+    }
+  }, [active, rootRef]);
+
+  const body = (
     <div
-      hidden={!active && !forceMount}
-      aria-hidden={!active && !forceMount}
-      className={cn("min-w-0", className)}
+      ref={ref}
+      tabIndex={-1}
+      data-stepper-content=""
+      hidden={!active && !forceMount && keepMounted ? true : undefined}
+      className={cn("min-w-0 outline-none", className)}
       {...props}
     >
       {children}
     </div>
+  );
+
+  if (forceMount || keepMounted) return body;
+  return <Collapse open={active}>{body}</Collapse>;
+}
+
+export interface StepperSummaryProps extends HTMLAttributes<HTMLDivElement> {
+  /** The collapsed form of a finished step. Shown while the step is complete. */
+  children: ReactNode;
+}
+
+/**
+ * A compact, readable summary of a completed step. Place it inside a
+ * StepperItem; it opens when the step is complete and collapses when the step
+ * is edited again.
+ */
+export function StepperSummary({
+  children,
+  className,
+  ...props
+}: StepperSummaryProps) {
+  const { status } = useStepperItem("StepperSummary");
+  return (
+    <Collapse open={status === "complete"}>
+      <div
+        data-slot="stepper-summary"
+        className={cn(
+          "flex min-w-0 items-center justify-between gap-3 py-1 pl-2 text-sm text-muted-foreground",
+          className,
+        )}
+        {...props}
+      >
+        {children}
+      </div>
+    </Collapse>
+  );
+}
+
+/** An explicit control that returns to this step so it can be edited. */
+export function StepperEdit({
+  children = "Edit",
+  className,
+  onClick,
+  ...props
+}: React.ButtonHTMLAttributes<HTMLButtonElement>) {
+  const { setValue } = useStepper("StepperEdit");
+  const { step } = useStepperItem("StepperEdit");
+  return (
+    <button
+      type="button"
+      onClick={(event) => {
+        setValue(step);
+        onClick?.(event);
+      }}
+      className={cn(
+        "shrink-0 rounded-md px-2 py-1 text-foreground text-xs underline-offset-4 hover:underline hover:cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        className,
+      )}
+      {...props}
+    >
+      {children}
+    </button>
   );
 }
 
@@ -12941,6 +13984,519 @@ export default function Lightbox({
       target: "components/sonaui/lightbox/lightbox.tsx"
     }
   ],
+  "fan-menu": [
+    {
+      type: "registry:ui",
+      content: `"use client";
+
+import {
+  AnimatePresence,
+  MotionConfig,
+  type Transition,
+  useReducedMotion,
+} from "motion/react";
+import * as m from "motion/react-m";
+import {
+  type ComponentType,
+  type KeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+
+import { cn } from "@/lib/sona-utils";
+
+export interface FanMenuItem {
+  /** Display label shown on the item. */
+  label: string;
+  /** Optional icon component (for example from lucide-react), shown in the arc layout. */
+  icon?: ComponentType<{
+    className?: string;
+    strokeWidth?: number;
+    "aria-hidden"?: boolean | "true" | "false";
+  }>;
+  /**
+   * Width of the item in pixels in the fan layout.
+   * @default 160
+   */
+  width?: number;
+  /** Called when the item is selected. */
+  onSelect?: () => void;
+}
+
+export interface FanMenuProps {
+  /** Items spread out from the trigger when the menu is open. */
+  items?: FanMenuItem[];
+  /**
+   * How items are arranged. \`arc\` curves them up and to the left with an icon
+   * and label; \`fan\` spreads compact cards around the trigger. The arc needs
+   * room, so it falls back to the fan when the container is narrow.
+   * @default "arc"
+   */
+  layout?: "arc" | "fan";
+  /** Controlled open state. */
+  open?: boolean;
+  /** Initial open state for uncontrolled usage. @default false */
+  defaultOpen?: boolean;
+  /** Called when the menu opens or closes. */
+  onOpenChange?: (open: boolean) => void;
+  /**
+   * Press the trigger, slide onto an item and release to choose it. A quick
+   * tap still opens the menu for pointer, touch and keyboard users.
+   * @default true
+   */
+  pressToSelect?: boolean;
+  /**
+   * Name of what the trigger opens, used in its accessible label ("Open menu").
+   * @default "menu"
+   */
+  label?: string;
+  /**
+   * Spring stiffness for the open and close animation.
+   * @default 420
+   */
+  stiffness?: number;
+  /**
+   * Spring damping for the open and close animation.
+   * @default 32
+   */
+  damping?: number;
+  /** Additional CSS classes for the root container. */
+  className?: string;
+}
+
+const DEFAULT_ITEMS: FanMenuItem[] = [];
+/** Below this container width the arc would run off screen, so the fan is used. */
+const ARC_MIN_WIDTH = 560;
+const FAN_REFERENCE_WIDTH = 420;
+/** A press shorter than this, without sliding onto an item, counts as a tap. */
+const TAP_MS = 250;
+const SLIDE_THRESHOLD = 6;
+
+function getArcPosition(index: number, total: number) {
+  const progress = total <= 1 ? 0 : index / (total - 1);
+  const radius = 500 - progress * 270;
+  const angle = (-140 + progress * 36) * (Math.PI / 180);
+  return {
+    x: Math.cos(angle) * radius,
+    y: Math.sin(angle) * radius,
+    rotate: -12 + progress * 9,
+    zIndex: 10,
+  };
+}
+
+function getFanPosition(index: number, total: number, scale: number) {
+  const progress = total <= 1 ? 0 : index / (total - 1);
+  const angle = (progress - 0.5) * 80 * (Math.PI / 180);
+  const radius = 190 * scale;
+  return {
+    x: Math.sin(angle) * radius,
+    y: -(Math.cos(angle) * radius * 0.65 + 110),
+    rotate: (progress - 0.5) * 28,
+    zIndex: total - index,
+  };
+}
+
+export default function FanMenu({
+  items = DEFAULT_ITEMS,
+  layout = "arc",
+  open: controlledOpen,
+  defaultOpen = false,
+  onOpenChange,
+  pressToSelect = true,
+  label = "menu",
+  stiffness = 420,
+  damping = 32,
+  className,
+}: FanMenuProps) {
+  const [internalOpen, setInternalOpen] = useState(defaultOpen);
+  const isControlled = controlledOpen !== undefined;
+  const isOpen = isControlled ? controlledOpen : internalOpen;
+  const [width, setWidth] = useState(0);
+  const [highlighted, setHighlighted] = useState<number | null>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const press = useRef<{
+    pointerId: number;
+    startedAt: number;
+    startedOpen: boolean;
+    originX: number;
+    originY: number;
+    moved: boolean;
+  } | null>(null);
+  const suppressClick = useRef(false);
+  const shouldReduceMotion = useReducedMotion();
+
+  // Narrow containers cannot hold the arc, so it falls back to the fan.
+  const effectiveLayout =
+    layout === "arc" && width > 0 && width < ARC_MIN_WIDTH ? "fan" : layout;
+  const fanScale =
+    width > 0 ? Math.min(1, Math.max(0.6, width / FAN_REFERENCE_WIDTH)) : 1;
+
+  const springConfig: Transition = useMemo(
+    () => ({
+      type: "spring",
+      stiffness,
+      damping,
+      mass: effectiveLayout === "arc" ? 0.8 : 0.95,
+    }),
+    [stiffness, damping, effectiveLayout],
+  );
+  const resolvedTransition: Transition = shouldReduceMotion
+    ? { duration: 0 }
+    : springConfig;
+
+  const setOpen = useCallback(
+    (nextOpen: boolean) => {
+      if (!isControlled) setInternalOpen(nextOpen);
+      onOpenChange?.(nextOpen);
+      if (!nextOpen) setHighlighted(null);
+    },
+    [isControlled, onOpenChange],
+  );
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+    const update = () => setWidth(container.getBoundingClientRect().width);
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
+
+  const positionedItems = useMemo(
+    () =>
+      items.map((item, index) => ({
+        ...item,
+        ...(effectiveLayout === "arc"
+          ? getArcPosition(index, items.length)
+          : getFanPosition(index, items.length, fanScale)),
+      })),
+    [items, effectiveLayout, fanScale],
+  );
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", handlePointerDown);
+    return () => document.removeEventListener("pointerdown", handlePointerDown);
+  }, [isOpen, setOpen]);
+
+  const itemElements = () =>
+    Array.from(
+      rootRef.current?.querySelectorAll<HTMLButtonElement>("[data-fan-item]") ??
+        [],
+    );
+
+  const selectItem = (index: number) => {
+    items[index]?.onSelect?.();
+    setOpen(false);
+  };
+
+  // Escape closes from anywhere inside; arrows move between the items.
+  const handleKeyDown = (event: KeyboardEvent) => {
+    if (!isOpen) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      setOpen(false);
+      triggerRef.current?.focus();
+      return;
+    }
+    const forward = event.key === "ArrowDown" || event.key === "ArrowRight";
+    const backward = event.key === "ArrowUp" || event.key === "ArrowLeft";
+    if (!forward && !backward) return;
+    const elements = itemElements();
+    if (elements.length === 0) return;
+    event.preventDefault();
+    const current = elements.indexOf(
+      document.activeElement as HTMLButtonElement,
+    );
+    const next =
+      current === -1
+        ? forward
+          ? 0
+          : elements.length - 1
+        : (current + (forward ? 1 : -1) + elements.length) % elements.length;
+    elements[next]?.focus();
+  };
+
+  const indexAtPoint = (x: number, y: number) => {
+    const element = document.elementFromPoint(x, y)?.closest("[data-fan-item]");
+    if (!element) return null;
+    const index = itemElements().indexOf(element as HTMLButtonElement);
+    return index === -1 ? null : index;
+  };
+
+  const handlePointerDown = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    suppressClick.current = false;
+    if (!pressToSelect || event.button !== 0 || !event.isPrimary) return;
+    press.current = {
+      pointerId: event.pointerId,
+      startedAt: event.timeStamp,
+      startedOpen: isOpen,
+      originX: event.clientX,
+      originY: event.clientY,
+      moved: false,
+    };
+    event.currentTarget.setPointerCapture?.(event.pointerId);
+    // Opening on press is what lets the same gesture slide onto an item.
+    if (!isOpen) setOpen(true);
+  };
+
+  const handlePointerMove = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    const current = press.current;
+    if (!current || current.pointerId !== event.pointerId) return;
+    if (
+      Math.hypot(
+        event.clientX - current.originX,
+        event.clientY - current.originY,
+      ) > SLIDE_THRESHOLD
+    ) {
+      current.moved = true;
+    }
+    if (current.moved)
+      setHighlighted(indexAtPoint(event.clientX, event.clientY));
+  };
+
+  const finishPress = (
+    event: ReactPointerEvent<HTMLButtonElement>,
+    cancelled: boolean,
+  ) => {
+    const current = press.current;
+    if (!current || current.pointerId !== event.pointerId) return;
+    press.current = null;
+    if (event.currentTarget.hasPointerCapture?.(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+    suppressClick.current = true;
+    if (cancelled) {
+      if (!current.startedOpen) setOpen(false);
+      return;
+    }
+    const target = current.moved
+      ? indexAtPoint(event.clientX, event.clientY)
+      : null;
+    if (target !== null) {
+      selectItem(target);
+      return;
+    }
+    const held = event.timeStamp - current.startedAt;
+    if (current.startedOpen) {
+      // A press on an already open menu is a click on the trigger.
+      if (!current.moved && held < TAP_MS) setOpen(false);
+      setHighlighted(null);
+    } else if (current.moved || held >= TAP_MS) {
+      // Held, slid, and released on nothing: dismiss.
+      setOpen(false);
+    }
+    // A quick tap leaves the menu open.
+  };
+
+  const arc = effectiveLayout === "arc";
+
+  return (
+    <MotionConfig transition={resolvedTransition}>
+      <div
+        ref={containerRef}
+        className={cn(
+          "flex w-full justify-center overflow-hidden px-4",
+          arc
+            ? "min-h-[520px] items-center py-10"
+            : "min-h-[420px] items-end pb-16 pt-8",
+          className,
+        )}
+      >
+        {/* biome-ignore lint/a11y/noStaticElementInteractions: delegates Escape and arrow keys from the interactive trigger and items inside it */}
+        <div
+          ref={rootRef}
+          data-layout={effectiveLayout}
+          onKeyDown={handleKeyDown}
+          className={cn(
+            "relative",
+            arc
+              ? "h-[440px] w-full max-w-[520px]"
+              : "flex items-end justify-center",
+          )}
+        >
+          {/* The trigger comes first in the DOM so Tab moves from it into the
+              items. Visual stacking is handled by z-index. */}
+          <m.button
+            ref={triggerRef}
+            type="button"
+            aria-expanded={isOpen}
+            aria-label={isOpen ? \`Close \${label}\` : \`Open \${label}\`}
+            onClick={() => {
+              if (suppressClick.current) {
+                suppressClick.current = false;
+                return;
+              }
+              setOpen(!isOpen);
+            }}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={(event) => finishPress(event, false)}
+            onPointerCancel={(event) => finishPress(event, true)}
+            className={cn(
+              "z-20 flex items-center justify-center rounded-full border touch-none",
+              "border-border bg-background text-foreground shadow-lg",
+              "hover:border-border/80 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+              arc
+                ? "absolute bottom-12 left-1/2 size-24 -translate-x-1/2"
+                : "relative size-16",
+            )}
+            whileHover={shouldReduceMotion ? {} : { scale: 1.04 }}
+            whileTap={shouldReduceMotion ? {} : { scale: 0.94 }}
+          >
+            <m.span
+              className={cn("relative block", arc ? "size-9" : "size-8")}
+              animate={isOpen ? "open" : "closed"}
+              initial={false}
+            >
+              <m.span
+                className="absolute left-0 top-1/2 h-1 w-full -translate-y-1/2 rounded-full bg-foreground"
+                variants={{ closed: { rotate: 0 }, open: { rotate: 45 } }}
+              />
+              <m.span
+                className="absolute left-0 top-1/2 h-1 w-full -translate-y-1/2 rounded-full bg-foreground"
+                variants={{ closed: { rotate: 90 }, open: { rotate: -45 } }}
+              />
+            </m.span>
+          </m.button>
+
+          <AnimatePresence initial={false}>
+            {isOpen &&
+              positionedItems.map(
+                (
+                  {
+                    label: itemLabel,
+                    icon: Icon,
+                    width: itemWidth = 160,
+                    onSelect,
+                    x,
+                    y,
+                    rotate,
+                    zIndex,
+                  },
+                  index,
+                ) => (
+                  <m.div
+                    key={itemLabel}
+                    className={cn(
+                      "absolute left-1/2",
+                      arc ? "bottom-12" : "bottom-0",
+                    )}
+                    style={{ zIndex }}
+                    initial={
+                      shouldReduceMotion
+                        ? false
+                        : {
+                            x: 0,
+                            y: 0,
+                            opacity: 0,
+                            scale: arc ? 0.56 : 0.55,
+                            rotate: arc ? 8 : 0,
+                            filter: "blur(10px)",
+                          }
+                    }
+                    animate={{
+                      x,
+                      y,
+                      opacity: 1,
+                      scale: highlighted === index ? 1.08 : 1,
+                      rotate,
+                      filter: "blur(0px)",
+                      transition: {
+                        ...(shouldReduceMotion
+                          ? { duration: 0 }
+                          : springConfig),
+                        delay: shouldReduceMotion
+                          ? 0
+                          : arc
+                            ? (items.length - index - 1) * 0.045
+                            : index * 0.04,
+                      },
+                    }}
+                    exit={
+                      shouldReduceMotion
+                        ? { opacity: 0, transition: { duration: 0 } }
+                        : {
+                            x: 0,
+                            y: 0,
+                            opacity: 0,
+                            scale: arc ? 0.48 : 0.45,
+                            rotate: arc ? 10 : 0,
+                            filter: "blur(10px)",
+                            transition: {
+                              duration: arc ? 0.2 : 0.18,
+                              ease: "easeInOut",
+                              delay: arc
+                                ? index * 0.025
+                                : (items.length - index - 1) * 0.025,
+                            },
+                          }
+                    }
+                  >
+                    <m.button
+                      type="button"
+                      data-fan-item=""
+                      data-highlighted={highlighted === index || undefined}
+                      title={itemLabel}
+                      aria-label={arc ? undefined : itemLabel}
+                      style={arc ? undefined : { width: itemWidth }}
+                      className={cn(
+                        "-translate-x-1/2 cursor-pointer whitespace-nowrap",
+                        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+                        arc
+                          ? "relative flex h-14 items-center gap-3 rounded-full border border-border bg-background px-5 text-lg font-semibold text-foreground shadow-lg hover:border-border/80"
+                          : "block rounded-xl",
+                      )}
+                      onClick={() => {
+                        onSelect?.();
+                        setOpen(false);
+                      }}
+                      whileHover={shouldReduceMotion ? {} : { scale: 1.05 }}
+                      whileTap={shouldReduceMotion ? {} : { scale: 0.96 }}
+                    >
+                      {arc ? (
+                        <>
+                          {Icon ? (
+                            <Icon
+                              aria-hidden="true"
+                              className="size-6 text-muted-foreground"
+                              strokeWidth={2}
+                            />
+                          ) : null}
+                          <span>{itemLabel}</span>
+                        </>
+                      ) : (
+                        <span className="flex h-12 w-full items-center justify-center rounded-xl border border-border bg-foreground px-5 text-[17px] font-medium text-background shadow-sm">
+                          {itemLabel}
+                        </span>
+                      )}
+                    </m.button>
+                  </m.div>
+                ),
+              )}
+          </AnimatePresence>
+        </div>
+      </div>
+    </MotionConfig>
+  );
+}
+
+export { FanMenu };
+`,
+      path: "fan-menu/fan-menu.tsx",
+      target: "components/sonaui/fan-menu/fan-menu.tsx"
+    }
+  ],
   "circular-context-menu": [
     {
       type: "registry:ui",
@@ -13348,6 +14904,8 @@ export default CircularContextMenu;
       content: `"use client";
 
 import {
+  type MotionValue,
+  motion,
   useAnimationFrame,
   useMotionValue,
   useReducedMotion,
@@ -13355,7 +14913,7 @@ import {
   useSpring,
   useVelocity,
 } from "motion/react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/sona-utils";
 
 export interface MarqueeProps {
@@ -13419,8 +14977,10 @@ export default function Marquee({
   const containerRef = useRef<HTMLDivElement>(null);
   const segmentRef = useRef<HTMLDivElement>(null);
 
-  // How many copies are rendered (updated by ResizeObserver)
-  const countRef = useRef<number>(typeof repeat === "number" ? repeat : 4);
+  // How many copies are rendered when \`repeat\` is "auto". State, not a ref, so
+  // the measured count actually re-renders (a ref left short segments in wide
+  // containers with empty space).
+  const [autoCount, setAutoCount] = useState(4);
 
   // Motion value for translation — never stored in React state
   const baseX = useMotionValue(0);
@@ -13456,10 +15016,11 @@ export default function Marquee({
         ? segment.offsetHeight
         : segment.offsetWidth;
       if (segmentSize > 0) {
-        countRef.current = Math.max(
+        const next = Math.max(
           2,
           Math.ceil((containerSize * 2) / segmentSize) + 1,
         );
+        setAutoCount((current) => (current === next ? current : next));
       }
     }
 
@@ -13471,11 +15032,21 @@ export default function Marquee({
   }, [repeat, isVertical, shouldReduceMotion]);
 
   // Hover handlers
+  // Keyboard focus pauses too, so focusable content inside the strip can be
+  // reached and read.
   const onMouseEnter = () => {
     if (pauseOnHover) isHovered.current = true;
   };
   const onMouseLeave = () => {
     if (pauseOnHover) isHovered.current = false;
+  };
+  const onFocus = () => {
+    if (pauseOnHover) isHovered.current = true;
+  };
+  const onBlur = (event: React.FocusEvent<HTMLElement>) => {
+    if (pauseOnHover && !event.currentTarget.contains(event.relatedTarget)) {
+      isHovered.current = false;
+    }
   };
 
   // Main animation loop — all in motion values, zero React state
@@ -13528,7 +15099,7 @@ export default function Marquee({
     baseX.set(next);
   });
 
-  const copies = repeat !== "auto" ? repeat : countRef.current;
+  const copies = repeat !== "auto" ? repeat : autoCount;
   const items = Array.from({ length: copies });
 
   if (shouldReduceMotion) {
@@ -13566,6 +15137,8 @@ export default function Marquee({
       className={cn("overflow-hidden", containerClassName)}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
+      onFocus={onFocus}
+      onBlur={onBlur}
     >
       {/* The track: a flex row/col of copies, translated as a unit */}
       <MotionTrack
@@ -13583,8 +15156,6 @@ export default function Marquee({
 }
 
 // Split into a separate component to isolate motion subscription
-import { type MotionValue, motion } from "motion/react";
-
 function MotionTrack({
   baseX,
   isVertical,
@@ -13687,6 +15258,7 @@ export default function RippleButton({
   duration = 0.5,
   rippleStyle,
   disabled,
+  type = "button",
   onPointerEnter,
   onPointerDown,
   onPointerUp,
@@ -13720,6 +15292,7 @@ export default function RippleButton({
         className,
       )}
       disabled={disabled}
+      type={type}
       onPointerEnter={(e) => {
         onPointerEnter?.(e);
         if (disabled) return;
@@ -14846,7 +16419,7 @@ export function AnimatedDialogTrigger({
       className={cn(
         "inline-flex items-center justify-center rounded-lg px-4 py-2",
         "bg-foreground text-background text-sm font-medium",
-        "hover:bg-foreground/90 hover:cursor-pointer transition-colors duration-150",
+        "hover:bg-foreground/90 hover:cursor-pointer transition-colors duration-[var(--sona-duration-exit,120ms)]",
         "focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
         className,
       )}
@@ -14949,7 +16522,7 @@ export function AnimatedDialogContent({
                         : motionTransition.enter
                     }
                     className={cn(
-                      "w-full max-w-md overflow-hidden rounded-2xl p-6",
+                      "max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl p-6",
                       "bg-popover text-popover-foreground shadow-2xl",
                       "border border-border/80",
                       className,
@@ -15009,7 +16582,7 @@ export function AnimatedDialogClose({
       className={cn(
         "inline-flex items-center justify-center rounded-lg px-4 py-2",
         "bg-secondary text-secondary-foreground text-sm font-medium",
-        "hover:bg-muted transition-colors duration-150",
+        "hover:bg-muted transition-colors duration-[var(--sona-duration-exit,120ms)]",
         "focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
         className,
       )}
@@ -15077,6 +16650,8 @@ export interface SmartOverflowProps {
   moreLabel?: string;
   /** Whether every action is unavailable. @default false */
   disabled?: boolean;
+  /** Keep \`priority="primary"\` actions visible even when space runs out, so only other actions move into the menu. @default true */
+  pinPrimary?: boolean;
   /** Additional CSS classes for the group container. @default undefined */
   className?: string;
   /** Additional CSS classes applied to each visible action. @default undefined */
@@ -15119,6 +16694,7 @@ export default function SmartOverflow({
   ariaLabel = "Actions",
   moreLabel = "More actions",
   disabled = false,
+  pinPrimary = true,
   className,
   actionClassName,
   moreButtonClassName,
@@ -15174,14 +16750,16 @@ export default function SmartOverflow({
         Math.max(0, itemCount - 1) * gap
       );
     };
-    const removable = [...visible].sort((a, b) => {
-      const priorityDifference =
-        priorityWeight(a.priority) - priorityWeight(b.priority);
-      return (
-        priorityDifference ||
-        layoutActions.indexOf(b) - layoutActions.indexOf(a)
-      );
-    });
+    const removable = visible
+      .filter((action) => !(pinPrimary && action.priority === "primary"))
+      .sort((a, b) => {
+        const priorityDifference =
+          priorityWeight(a.priority) - priorityWeight(b.priority);
+        return (
+          priorityDifference ||
+          layoutActions.indexOf(b) - layoutActions.indexOf(a)
+        );
+      });
 
     while (requiredWidth() > root.clientWidth && removable.length > 0) {
       const next = removable.shift();
@@ -15201,7 +16779,7 @@ export default function SmartOverflow({
         : nextVisibleIds,
     );
     setIsMeasured(true);
-  }, [actions, layoutActions]);
+  }, [actions, layoutActions, pinPrimary]);
 
   useLayoutEffect(() => {
     updateLayout();
@@ -15237,38 +16815,42 @@ export default function SmartOverflow({
         ref={rootRef}
         aria-label={ariaLabel}
         className={cn(
-          "m-0 flex w-full min-w-0 items-center gap-1 border-0 p-0",
+          "relative m-0 flex w-full min-w-0 items-center gap-1 border-0 p-0",
           className,
         )}
       >
+        {/* Off-screen measuring row. Contained and zero-height so its invisible
+            copies of every action can never add page overflow. */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -z-10 flex gap-1 opacity-0"
+          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-0 overflow-hidden opacity-0"
         >
-          {actions.map((action) => (
+          <div className="flex w-max gap-1">
+            {actions.map((action) => (
+              <span
+                key={action.id}
+                ref={(node) => {
+                  if (node) measureRefs.current.set(action.id, node);
+                  else measureRefs.current.delete(action.id);
+                }}
+                className={cn(
+                  "inline-flex h-9 items-center gap-2 whitespace-nowrap rounded-lg px-3 text-sm font-medium",
+                  actionClassName,
+                )}
+              >
+                <ActionContents action={action} />
+              </span>
+            ))}
             <span
-              key={action.id}
-              ref={(node) => {
-                if (node) measureRefs.current.set(action.id, node);
-                else measureRefs.current.delete(action.id);
-              }}
+              ref={moreMeasureRef}
               className={cn(
-                "inline-flex h-9 items-center gap-2 whitespace-nowrap rounded-lg px-3 text-sm font-medium",
-                actionClassName,
+                "grid size-9 place-items-center rounded-lg",
+                moreButtonClassName,
               )}
             >
-              <ActionContents action={action} />
+              <Ellipsis aria-hidden="true" className="size-4" />
             </span>
-          ))}
-          <span
-            ref={moreMeasureRef}
-            className={cn(
-              "grid size-9 place-items-center rounded-lg",
-              moreButtonClassName,
-            )}
-          >
-            <Ellipsis aria-hidden="true" className="size-4" />
-          </span>
+          </div>
         </div>
 
         <div
@@ -15298,7 +16880,7 @@ export default function SmartOverflow({
                 onClick={action.onSelect}
                 className={cn(
                   "inline-flex h-9 min-w-0 shrink-0 items-center gap-2 rounded-lg px-3 text-sm font-medium text-foreground",
-                  "transition-[background-color,transform] duration-150 ease-out hover:bg-accent active:scale-[0.97]",
+                  "transition-[background-color,transform] duration-[var(--sona-duration-exit,120ms)] ease-out hover:bg-accent active:scale-[0.97]",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                   "disabled:pointer-events-none disabled:opacity-45 motion-reduce:transition-none",
                   actionClassName,
@@ -15326,7 +16908,7 @@ export default function SmartOverflow({
                     disabled={disabled}
                     className={cn(
                       "grid size-9 shrink-0 place-items-center rounded-lg text-muted-foreground",
-                      "transition-[background-color,transform] duration-150 ease-out hover:bg-accent hover:text-foreground active:scale-[0.97]",
+                      "transition-[background-color,transform] duration-[var(--sona-duration-exit,120ms)] ease-out hover:bg-accent hover:text-foreground active:scale-[0.97]",
                       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                       "data-[popup-open]:bg-accent data-[popup-open]:text-foreground disabled:pointer-events-none disabled:opacity-45 motion-reduce:transition-none",
                       moreButtonClassName,
@@ -15344,7 +16926,7 @@ export default function SmartOverflow({
                       <Menu.Popup
                         className={cn(
                           "min-w-44 origin-[var(--transform-origin)] rounded-xl border border-border/60 bg-popover p-1 text-popover-foreground shadow-lg",
-                          "transition-[opacity,transform] starting:scale-95 starting:opacity-0 duration-150 motion-reduce:duration-0",
+                          "transition-[opacity,transform] starting:scale-95 starting:opacity-0 data-[ending-style]:scale-95 data-[ending-style]:opacity-0 duration-[var(--sona-duration-enter,180ms)] motion-reduce:duration-0",
                           menuClassName,
                         )}
                       >
@@ -15549,6 +17131,9 @@ export default function SplitText({
         variant,
         mask,
         scrollTrigger,
+        start,
+        autoSplit,
+        markers,
       ],
       scope: containerRef,
       revertOnUpdate: true,
@@ -15750,6 +17335,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       size = "md",
       className,
       disabled,
+      type = "button",
       ...props
     },
     ref,
@@ -15760,6 +17346,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       <motion.button
         ref={ref}
         disabled={disabled}
+        type={type}
         whileTap={disabled || shouldReduceMotion ? undefined : { scale: 0.97 }}
         whileHover={
           disabled || shouldReduceMotion ? undefined : { scale: 1.02 }
@@ -15798,7 +17385,16 @@ import {
   useReducedMotion,
   useTransform,
 } from "motion/react";
-import { type PointerEvent, useEffect, useRef, useState } from "react";
+import {
+  Children,
+  isValidElement,
+  type PointerEvent,
+  type ReactNode,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 
 import { cn } from "@/lib/sona-utils";
 
@@ -15814,8 +17410,10 @@ export interface RadialCardMarqueeItem {
 }
 
 export interface RadialCardMarqueeProps {
-  /** Cards distributed evenly around the circular path. @default [] */
-  items: RadialCardMarqueeItem[];
+  /** Cards distributed evenly around the circular path. Omit when using compound cards. @default [] */
+  items?: RadialCardMarqueeItem[];
+  /** Compound Track and Card children for custom composition. */
+  children?: ReactNode;
   /** Travel speed measured in card positions per second. @default 0.12 */
   speed?: number;
   /** Direction of continuous travel. @default "forward" */
@@ -15829,6 +17427,47 @@ export interface RadialCardMarqueeProps {
 }
 
 const FULL_TURN = Math.PI * 2;
+
+export interface RadialCardMarqueeTrackProps {
+  children: ReactNode;
+}
+
+export interface RadialCardMarqueeCardProps extends RadialCardMarqueeItem {}
+
+export function RadialCardMarqueeTrack({
+  children,
+}: RadialCardMarqueeTrackProps) {
+  return <>{children}</>;
+}
+
+export function RadialCardMarqueeCard(_: RadialCardMarqueeCardProps) {
+  return null;
+}
+
+function getCompoundItems(children: ReactNode): RadialCardMarqueeItem[] {
+  const compoundItems: RadialCardMarqueeItem[] = [];
+
+  Children.forEach(children, (child) => {
+    if (!isValidElement(child)) return;
+
+    if (child.type === RadialCardMarqueeCard) {
+      const { id, image, alt, label } =
+        child.props as RadialCardMarqueeCardProps;
+      compoundItems.push({ id, image, alt, label });
+      return;
+    }
+
+    if (child.type === RadialCardMarqueeTrack) {
+      compoundItems.push(
+        ...getCompoundItems(
+          (child.props as RadialCardMarqueeTrackProps).children,
+        ),
+      );
+    }
+  });
+
+  return compoundItems;
+}
 
 function OrbitCard({
   item,
@@ -15850,37 +17489,38 @@ function OrbitCard({
   radiusY: number;
 }) {
   const baseAngle = (index / itemCount) * FULL_TURN;
-  const angle = useTransform(phase, (value) => baseAngle + value);
-  const depth = useTransform(angle, (value) => Math.cos(value));
-  const x = useTransform(angle, (value) => Math.sin(value) * radiusX);
-  const y = useTransform(
-    angle,
-    (value) => (1 - Math.cos(value)) * radiusY - radiusY * 0.72,
+  const transform = useTransform(phase, (value) => {
+    const angle = baseAngle + value;
+    const depth = Math.cos(angle);
+    const x = Math.sin(angle) * radiusX;
+    const y = (1 - depth) * radiusY - radiusY * 0.72;
+    const rotate = Math.sin(angle) * 14;
+    const scale = 0.91 + (depth + 1) * 0.045;
+
+    return \`translate3d(\${x}px, \${y}px, 0) rotate(\${rotate}deg) scale(\${scale})\`;
+  });
+  const zIndex = useTransform(phase, (value) =>
+    Math.round((Math.cos(baseAngle + value) + 1) * 12),
   );
-  const rotate = useTransform(angle, (value) => Math.sin(value) * 14);
-  const scale = useTransform(depth, [-1, 1], [0.82, 1]);
-  const zIndex = useTransform(depth, (value) => Math.round((value + 1) * 50));
 
   return (
     <motion.article
       suppressHydrationWarning
       aria-label={item.label}
-      className="pointer-events-none absolute left-1/2 top-1/2 origin-center overflow-hidden rounded-[1.35rem] bg-[#f3f2ec] p-2 text-[#252824] shadow-[0_20px_55px_rgba(0,0,0,0.22)] sm:rounded-[1.6rem] sm:p-3"
+      className="pointer-events-none absolute left-1/2 top-1/2 origin-center overflow-hidden rounded-[1.35rem] bg-[#f3f2ec] p-2 text-[#252824] shadow-[0_12px_28px_rgba(0,0,0,0.18)] will-change-transform sm:rounded-[1.6rem] sm:p-3"
       style={{
         width: cardWidth,
         height: cardHeight,
         marginLeft: -cardWidth / 2,
         marginTop: -cardHeight / 2,
-        x,
-        y,
-        rotate,
-        scale,
+        transform,
         zIndex,
       }}
     >
       <img
         src={item.image}
         alt={item.alt}
+        decoding="async"
         draggable={false}
         className="h-[calc(100%-3.5rem)] w-full rounded-[1rem] object-cover sm:rounded-[1.2rem]"
       />
@@ -15893,6 +17533,7 @@ function OrbitCard({
 
 export function RadialCardMarquee({
   items,
+  children,
   speed = 0.12,
   direction = "forward",
   pauseOnHover = true,
@@ -15907,6 +17548,9 @@ export function RadialCardMarquee({
   const speedMultiplierRef = useRef(shouldReduceMotion ? 0 : 1);
   const phase = useMotionValue(0);
   const [viewportWidth, setViewportWidth] = useState(900);
+  const compoundItems = useMemo(() => getCompoundItems(children), [children]);
+  const allItems = compoundItems.length > 0 ? compoundItems : (items ?? []);
+  const visibleItems = viewportWidth < 540 ? allItems.slice(0, 3) : allItems;
 
   useEffect(() => {
     mountedRef.current = true;
@@ -15945,11 +17589,11 @@ export function RadialCardMarquee({
       (targetMultiplier - speedMultiplierRef.current) *
       Math.min(delta / 120, 1);
 
-    if (items.length < 2 || speedMultiplierRef.current < 0.001) return;
+    if (visibleItems.length < 2 || speedMultiplierRef.current < 0.001) return;
 
     const directionSign = direction === "forward" ? 1 : -1;
     const radiansPerMillisecond =
-      (Math.max(speed, 0) * FULL_TURN) / items.length / 1000;
+      (Math.max(speed, 0) * FULL_TURN) / visibleItems.length / 1000;
     let next =
       phase.get() +
       directionSign *
@@ -15962,19 +17606,23 @@ export function RadialCardMarquee({
     phase.set(next);
   });
 
+  const cardGap = viewportWidth < 540 ? 16 : viewportWidth < 820 ? 28 : 44;
+  const orbitSine = Math.sin(Math.PI / Math.max(visibleItems.length, 2));
   const cardWidth =
     viewportWidth < 540
-      ? Math.min(viewportWidth * 0.52, 236)
+      ? Math.min(viewportWidth * 0.52, 286)
       : Math.min(viewportWidth * 0.25, 300);
   const cardHeight = cardWidth * 1.24;
-  const cardGap = viewportWidth < 540 ? 16 : viewportWidth < 820 ? 28 : 44;
   const minimumRadius =
-    items.length > 1
-      ? (cardWidth + cardGap) /
-        (2 * Math.sin(Math.PI / Math.max(items.length, 2)))
-      : 0;
-  const radiusX = Math.max(minimumRadius, cardWidth * 1.05);
-  const radiusY = Math.min(cardHeight * 0.62, radiusX * 0.58);
+    visibleItems.length > 1 ? (cardWidth + cardGap) / (2 * orbitSine) : 0;
+  const radiusX =
+    viewportWidth < 540
+      ? Math.min(cardWidth * 0.4, (viewportWidth - cardWidth) / 2 - 12)
+      : Math.max(minimumRadius, cardWidth * 1.05);
+  const radiusY =
+    viewportWidth < 540
+      ? Math.min(cardHeight * 0.32, radiusX * 0.78)
+      : Math.min(cardHeight * 0.62, radiusX * 0.58);
 
   const handlePointerDown = (event: PointerEvent<HTMLElement>) => {
     pointerDownRef.current = true;
@@ -15988,13 +17636,16 @@ export function RadialCardMarquee({
     }
   };
 
-  if (items.length === 0) return null;
+  if (visibleItems.length === 0) return null;
 
   return (
     <section
       ref={rootRef}
       aria-label="Radial card marquee"
-      className={cn("w-full min-h-[70vh] xl:min-h-[60vh]", className)}
+      className={cn(
+        "relative w-full min-h-[70vh] overflow-x-clip xl:min-h-[60vh]",
+        className,
+      )}
       onPointerEnter={() => {
         pointerOverRef.current = true;
       }}
@@ -16007,12 +17658,12 @@ export function RadialCardMarquee({
       onPointerCancel={handlePointerEnd}
     >
       <div className="absolute inset-0 h-full ">
-        {items.map((item, index) => (
+        {visibleItems.map((item, index) => (
           <OrbitCard
             key={item.id ?? \`\${item.label}-\${item.image}\`}
             item={item}
             index={index}
-            itemCount={items.length}
+            itemCount={visibleItems.length}
             phase={phase}
             cardWidth={cardWidth}
             cardHeight={cardHeight}
@@ -16023,6 +17674,11 @@ export function RadialCardMarquee({
       </div>
     </section>
   );
+}
+
+export namespace RadialCardMarquee {
+  export const Track = RadialCardMarqueeTrack;
+  export const Card = RadialCardMarqueeCard;
 }
 
 export default RadialCardMarquee;
@@ -16436,6 +18092,584 @@ export default function AssignmentCluster({
 `,
       path: "assignment-cluster/assignment-cluster.tsx",
       target: "components/sonaui/assignment-cluster/assignment-cluster.tsx"
+    }
+  ],
+  "physics-scene": [
+    {
+      type: "registry:ui",
+      content: `"use client";
+
+import Matter from "matter-js";
+import {
+  type HTMLAttributes,
+  type ReactNode,
+  type PointerEvent as ReactPointerEvent,
+  useEffect,
+  useRef,
+} from "react";
+
+import { cn } from "@/lib/sona-utils";
+
+type Point = { x: number; y: number };
+type Shape = "circle" | "rectangle" | "polygon";
+
+type PhysicsBodyRecord = {
+  body: Matter.Body;
+  element: HTMLDivElement;
+};
+
+type ActiveDrag = {
+  body: Matter.Body;
+  element: HTMLDivElement;
+  offset: Point;
+  pointerId: number;
+  origin: Point;
+  previous: Point;
+  previousTime: number;
+  moved: boolean;
+};
+
+const WALL_THICKNESS = 96;
+const DRAG_THRESHOLD = 4;
+
+function clamp(value: number, minimum: number, maximum: number) {
+  return Math.min(Math.max(value, minimum), maximum);
+}
+
+/**
+ * A bounded Matter.js simulation surface that lets predefined shape bodies fall,
+ * collide, and respond directly to pointer dragging.
+ */
+export interface PhysicsSceneProps
+  extends Omit<HTMLAttributes<HTMLElement>, "children"> {
+  /** PhysicsBody elements that supply visual content and collision geometry. */
+  children: ReactNode;
+  /** The horizontal and vertical gravity applied to every dynamic body. @default { x: 0, y: 0.8 } */
+  gravity?: Point;
+  /** Default surface friction for bodies that do not set their own friction. @default 0.08 */
+  friction?: number;
+  /** Default collision bounce for bodies that do not set their own restitution. @default 0.32 */
+  restitution?: number;
+  /** Multiplies velocity after a collision. Use 1 for natural Matter.js impact response. @default 1 */
+  collisionForce?: number;
+  /** Pauses the simulation without changing the bodies' current positions. @default false */
+  paused?: boolean;
+  /** Enables direct pointer dragging for non-interactive shape content. @default true */
+  enableDrag?: boolean;
+  /** Allows bodies to rotate from collision and drag momentum. @default true */
+  allowRotation?: boolean;
+  /** Recreates the scene when this value changes. @default undefined */
+  resetKey?: React.Key;
+  /** Accessible label for the simulation region. @default "Physics scene" */
+  ariaLabel?: string;
+}
+
+type SharedPhysicsBodyProps = Omit<
+  HTMLAttributes<HTMLDivElement>,
+  "children"
+> & {
+  /** Optional content displayed inside the physical body. @default undefined */
+  children?: ReactNode;
+  /** Initial body center in pixels, relative to the scene. Omit for a loose falling pile. @default undefined */
+  position?: Point;
+  /** Surface friction for this body. @default undefined */
+  friction?: number;
+  /** Collision bounce for this body. @default undefined */
+  restitution?: number;
+  /** Makes the body immovable. @default false */
+  static?: boolean;
+};
+
+/** A configurable visual body with circle, rectangle, or polygon collision geometry. */
+export interface PhysicsBodyProps extends SharedPhysicsBodyProps {
+  /** Collision geometry used by Matter.js. */
+  shape: Shape;
+  /** Equal width and height in pixels for circle and polygon bodies. @default 96 */
+  size?: number;
+  /** Width of a rectangle body in pixels. @default 152 */
+  width?: number;
+  /** Height of a rectangle body in pixels. @default 96 */
+  height?: number;
+  /** Number of equal sides in the polygon. @default 6 */
+  sides?: number;
+}
+
+/** A round convenience wrapper around PhysicsBody. */
+export interface PhysicsCircleProps extends SharedPhysicsBodyProps {
+  /** Diameter of the circle in pixels. @default 96 */
+  size?: number;
+}
+
+/** A rectangular convenience wrapper around PhysicsBody. */
+export interface PhysicsRectangleProps extends SharedPhysicsBodyProps {
+  /** Width of the rectangle in pixels. @default 152 */
+  width?: number;
+  /** Height of the rectangle in pixels. @default 96 */
+  height?: number;
+}
+
+/** A regular polygon convenience wrapper around PhysicsBody. */
+export interface PhysicsPolygonProps extends SharedPhysicsBodyProps {
+  /** Diameter of the polygon in pixels. @default 104 */
+  size?: number;
+  /** Number of equal sides in the polygon. @default 6 */
+  sides?: number;
+}
+
+function numberAttribute(value: number | undefined) {
+  return value === undefined ? undefined : String(value);
+}
+
+export function PhysicsBody({
+  children,
+  className,
+  shape,
+  size,
+  width: widthProp,
+  height: heightProp,
+  sides,
+  position,
+  friction,
+  restitution,
+  static: isStatic = false,
+  style,
+  ...props
+}: PhysicsBodyProps) {
+  const width = widthProp ?? (shape === "rectangle" ? 152 : (size ?? 96));
+  const height = heightProp ?? (shape === "rectangle" ? 96 : (size ?? 96));
+
+  return (
+    <div
+      {...props}
+      data-physics-body
+      data-physics-friction={numberAttribute(friction)}
+      data-physics-height={height}
+      data-physics-position-x={numberAttribute(position?.x)}
+      data-physics-position-y={numberAttribute(position?.y)}
+      data-physics-restitution={numberAttribute(restitution)}
+      data-physics-shape={shape}
+      data-physics-sides={numberAttribute(sides)}
+      data-physics-static={isStatic || undefined}
+      data-physics-width={width}
+      className={cn(
+        "absolute top-0 left-0 grid touch-none place-items-center select-none opacity-0 will-change-transform",
+        className,
+      )}
+      style={{ ...style, height, width }}
+    >
+      {children}
+    </div>
+  );
+}
+
+export function PhysicsCircle({ size = 96, ...props }: PhysicsCircleProps) {
+  return <PhysicsBody {...props} shape="circle" size={size} />;
+}
+
+export function PhysicsRectangle({
+  width = 152,
+  height = 96,
+  ...props
+}: PhysicsRectangleProps) {
+  return (
+    <PhysicsBody {...props} shape="rectangle" width={width} height={height} />
+  );
+}
+
+export function PhysicsPolygon({
+  size = 104,
+  sides = 6,
+  ...props
+}: PhysicsPolygonProps) {
+  return (
+    <PhysicsBody
+      {...props}
+      shape="polygon"
+      size={size}
+      sides={Math.max(3, Math.round(sides))}
+    />
+  );
+}
+
+function pointFromEvent(element: HTMLElement, event: ReactPointerEvent) {
+  const rect = element.getBoundingClientRect();
+  return { x: event.clientX - rect.left, y: event.clientY - rect.top };
+}
+
+function positionElement(record: PhysicsBodyRecord) {
+  const { body, element } = record;
+  const width = Number(element.dataset.physicsWidth);
+  const height = Number(element.dataset.physicsHeight);
+  element.style.opacity = "1";
+  element.style.transform = \`translate3d(\${body.position.x - width / 2}px, \${body.position.y - height / 2}px, 0) rotate(\${body.angle}rad)\`;
+}
+
+function positionStaticElements(root: HTMLElement) {
+  const elements = Array.from(
+    root.querySelectorAll<HTMLDivElement>("[data-physics-body]"),
+  );
+  const rect = root.getBoundingClientRect();
+  const columns = Math.max(1, Math.floor(rect.width / 144));
+
+  for (const [index, element] of elements.entries()) {
+    const width = Number(element.dataset.physicsWidth);
+    const height = Number(element.dataset.physicsHeight);
+    const column = index % columns;
+    const row = Math.floor(index / columns);
+    const x = Math.max(16, (rect.width - columns * width) / 2) + column * width;
+    const y = 24 + row * (height + 18);
+    element.style.opacity = "1";
+    element.style.transform = \`translate3d(\${x}px, \${y}px, 0)\`;
+  }
+}
+
+function PhysicsScene({
+  children,
+  className,
+  gravity = { x: 0, y: 0.8 },
+  friction = 0.08,
+  restitution = 0.32,
+  collisionForce = 1,
+  paused = false,
+  enableDrag = true,
+  allowRotation = true,
+  resetKey,
+  ariaLabel = "Physics scene",
+  onPointerDown,
+  onPointerMove,
+  onPointerUp,
+  onPointerCancel,
+  onClickCapture,
+  ...props
+}: PhysicsSceneProps) {
+  const rootRef = useRef<HTMLElement>(null);
+  const recordsRef = useRef(new Map<HTMLDivElement, PhysicsBodyRecord>());
+  const pausedRef = useRef(paused);
+  const dragEnabledRef = useRef(enableDrag);
+  const activeDragRef = useRef<ActiveDrag | null>(null);
+  const suppressClickRef = useRef(false);
+
+  pausedRef.current = paused;
+  dragEnabledRef.current = enableDrag;
+
+  useEffect(() => {
+    void resetKey;
+    const root = rootRef.current;
+    if (!root) return;
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (reducedMotion) {
+      positionStaticElements(root);
+      return;
+    }
+
+    const sceneRect = root.getBoundingClientRect();
+    if (sceneRect.width === 0 || sceneRect.height === 0) return;
+
+    const engine = Matter.Engine.create({
+      gravity: { x: gravity.x, y: gravity.y },
+    });
+    const impactMultiplier = clamp(collisionForce, 0, 1.75);
+    const records = recordsRef.current;
+    records.clear();
+
+    const createWalls = (width: number, height: number) => [
+      Matter.Bodies.rectangle(
+        width / 2,
+        -WALL_THICKNESS / 2,
+        width + WALL_THICKNESS * 2,
+        WALL_THICKNESS,
+        {
+          isStatic: true,
+        },
+      ),
+      Matter.Bodies.rectangle(
+        width / 2,
+        height + WALL_THICKNESS / 2,
+        width + WALL_THICKNESS * 2,
+        WALL_THICKNESS,
+        {
+          isStatic: true,
+        },
+      ),
+      Matter.Bodies.rectangle(
+        -WALL_THICKNESS / 2,
+        height / 2,
+        WALL_THICKNESS,
+        height + WALL_THICKNESS * 2,
+        {
+          isStatic: true,
+        },
+      ),
+      Matter.Bodies.rectangle(
+        width + WALL_THICKNESS / 2,
+        height / 2,
+        WALL_THICKNESS,
+        height + WALL_THICKNESS * 2,
+        {
+          isStatic: true,
+        },
+      ),
+    ];
+
+    let walls = createWalls(sceneRect.width, sceneRect.height);
+    Matter.Composite.add(engine.world, walls);
+
+    const elements = Array.from(
+      root.querySelectorAll<HTMLDivElement>("[data-physics-body]"),
+    );
+    const bodies = elements.map((element, index) => {
+      const width = Number(element.dataset.physicsWidth);
+      const height = Number(element.dataset.physicsHeight);
+      const positionX = Number(element.dataset.physicsPositionX);
+      const positionY = Number(element.dataset.physicsPositionY);
+      const bodyFriction = element.dataset.physicsFriction;
+      const bodyRestitution = element.dataset.physicsRestitution;
+      const x = Number.isFinite(positionX)
+        ? positionX
+        : clamp(
+            sceneRect.width * (0.16 + ((index * 0.237) % 0.68)),
+            width / 2 + 16,
+            sceneRect.width - width / 2 - 16,
+          );
+      const y = Number.isFinite(positionY)
+        ? positionY
+        : Math.min(
+            sceneRect.height - height / 2 - 16,
+            height / 2 + 24 + index * (height * 0.35),
+          );
+      const options = {
+        friction: bodyFriction === undefined ? friction : Number(bodyFriction),
+        restitution:
+          bodyRestitution === undefined ? restitution : Number(bodyRestitution),
+        isStatic: element.dataset.physicsStatic === "true",
+      };
+      const shape = element.dataset.physicsShape as Shape;
+      const body =
+        shape === "circle"
+          ? Matter.Bodies.circle(x, y, width / 2, options)
+          : shape === "polygon"
+            ? Matter.Bodies.polygon(
+                x,
+                y,
+                Number(element.dataset.physicsSides) || 6,
+                Math.min(width, height) / 2,
+                options,
+              )
+            : Matter.Bodies.rectangle(x, y, width, height, options);
+
+      if (!allowRotation) Matter.Body.setInertia(body, Infinity);
+      const record = { body, element };
+      records.set(element, record);
+      positionElement(record);
+      return body;
+    });
+
+    Matter.Composite.add(engine.world, bodies);
+
+    const amplifyCollision = (event: Matter.IEventCollision<Matter.Engine>) => {
+      if (impactMultiplier === 1) return;
+      for (const pair of event.pairs) {
+        for (const body of [pair.bodyA, pair.bodyB]) {
+          if (!body.isStatic) {
+            Matter.Body.setVelocity(body, {
+              x: body.velocity.x * impactMultiplier,
+              y: body.velocity.y * impactMultiplier,
+            });
+          }
+        }
+      }
+    };
+    Matter.Events.on(engine, "collisionStart", amplifyCollision);
+
+    let frameId = 0;
+    let previousTime = performance.now();
+    const tick = (now: number) => {
+      if (!pausedRef.current && !document.hidden) {
+        Matter.Engine.update(engine, Math.min(now - previousTime, 1000 / 30));
+        for (const record of records.values()) positionElement(record);
+      }
+      previousTime = now;
+      frameId = requestAnimationFrame(tick);
+    };
+    frameId = requestAnimationFrame(tick);
+
+    const resizeObserver = new ResizeObserver(([entry]) => {
+      if (!entry) return;
+      const { width, height } = entry.contentRect;
+      Matter.Composite.remove(engine.world, walls);
+      walls = createWalls(width, height);
+      Matter.Composite.add(engine.world, walls);
+
+      // Shrinking the scene can leave bodies outside the new walls, where
+      // nothing can bring them back. Pull them inside.
+      for (const record of records.values()) {
+        const bodyWidth = Number(record.element.dataset.physicsWidth);
+        const bodyHeight = Number(record.element.dataset.physicsHeight);
+        Matter.Body.setPosition(record.body, {
+          x: clamp(
+            record.body.position.x,
+            bodyWidth / 2,
+            Math.max(bodyWidth / 2, width - bodyWidth / 2),
+          ),
+          y: clamp(
+            record.body.position.y,
+            bodyHeight / 2,
+            Math.max(bodyHeight / 2, height - bodyHeight / 2),
+          ),
+        });
+        positionElement(record);
+      }
+    });
+    resizeObserver.observe(root);
+
+    return () => {
+      cancelAnimationFrame(frameId);
+      resizeObserver.disconnect();
+      Matter.Events.off(engine, "collisionStart", amplifyCollision);
+      records.clear();
+      Matter.Engine.clear(engine);
+    };
+  }, [
+    allowRotation,
+    collisionForce,
+    friction,
+    gravity.x,
+    gravity.y,
+    resetKey,
+    restitution,
+  ]);
+
+  const finishDrag = (event: ReactPointerEvent<HTMLElement>) => {
+    const activeDrag = activeDragRef.current;
+    if (!activeDrag || activeDrag.pointerId !== event.pointerId) return;
+    const root = rootRef.current;
+    if (root?.hasPointerCapture(event.pointerId)) {
+      root.releasePointerCapture(event.pointerId);
+    }
+    if (activeDrag.moved) suppressClickRef.current = true;
+    activeDragRef.current = null;
+  };
+
+  return (
+    <section
+      {...props}
+      ref={rootRef}
+      aria-label={ariaLabel}
+      className={cn(
+        "relative isolate min-h-64 overflow-hidden rounded-3xl border border-border bg-secondary/40",
+        // Bodies block touch panning so they can be dragged. Without drag,
+        // let the page scroll over them.
+        !enableDrag && "[&_[data-physics-body]]:touch-auto",
+        className,
+      )}
+      onClickCapture={(event) => {
+        if (suppressClickRef.current) {
+          event.preventDefault();
+          event.stopPropagation();
+          suppressClickRef.current = false;
+        }
+        onClickCapture?.(event);
+      }}
+      onPointerCancel={(event) => {
+        finishDrag(event);
+        onPointerCancel?.(event);
+      }}
+      onPointerDown={(event) => {
+        const target = event.target as HTMLElement;
+        const element = target.closest<HTMLDivElement>("[data-physics-body]");
+        const record = element ? recordsRef.current.get(element) : undefined;
+        const isInteractive = target.closest(
+          "a, button, input, select, textarea, [contenteditable='true']",
+        );
+
+        if (
+          event.button === 0 &&
+          dragEnabledRef.current &&
+          record &&
+          !record.body.isStatic &&
+          !isInteractive
+        ) {
+          const point = pointFromEvent(event.currentTarget, event);
+          event.currentTarget.setPointerCapture(event.pointerId);
+          activeDragRef.current = {
+            body: record.body,
+            element: record.element,
+            offset: {
+              x: point.x - record.body.position.x,
+              y: point.y - record.body.position.y,
+            },
+            pointerId: event.pointerId,
+            origin: point,
+            previous: point,
+            previousTime: event.timeStamp,
+            moved: false,
+          };
+        }
+        onPointerDown?.(event);
+      }}
+      onPointerMove={(event) => {
+        const activeDrag = activeDragRef.current;
+        if (activeDrag?.pointerId === event.pointerId) {
+          const point = pointFromEvent(event.currentTarget, event);
+          const distance = Math.hypot(
+            point.x - activeDrag.origin.x,
+            point.y - activeDrag.origin.y,
+          );
+          if (distance > DRAG_THRESHOLD) activeDrag.moved = true;
+
+          if (activeDrag.moved) {
+            event.preventDefault();
+            const elapsed = Math.max(
+              1,
+              event.timeStamp - activeDrag.previousTime,
+            );
+            const width = Number(activeDrag.element.dataset.physicsWidth);
+            const height = Number(activeDrag.element.dataset.physicsHeight);
+            const sceneRect = event.currentTarget.getBoundingClientRect();
+            Matter.Body.setPosition(activeDrag.body, {
+              x: clamp(
+                point.x - activeDrag.offset.x,
+                width / 2,
+                sceneRect.width - width / 2,
+              ),
+              y: clamp(
+                point.y - activeDrag.offset.y,
+                height / 2,
+                sceneRect.height - height / 2,
+              ),
+            });
+            Matter.Body.setVelocity(activeDrag.body, {
+              x: ((point.x - activeDrag.previous.x) / elapsed) * 16.67,
+              y: ((point.y - activeDrag.previous.y) / elapsed) * 16.67,
+            });
+            activeDrag.previous = point;
+            activeDrag.previousTime = event.timeStamp;
+            positionElement({
+              body: activeDrag.body,
+              element: activeDrag.element,
+            });
+          }
+        }
+        onPointerMove?.(event);
+      }}
+      onPointerUp={(event) => {
+        finishDrag(event);
+        onPointerUp?.(event);
+      }}
+    >
+      {children}
+    </section>
+  );
+}
+
+export { PhysicsScene };
+export default PhysicsScene;
+`,
+      path: "physics-scene/physics-scene.tsx",
+      target: "components/sonaui/physics-scene/physics-scene.tsx"
     }
   ],
   "command-palette-preview": [
@@ -17318,6 +19552,7 @@ export default function FluidSlider({
   const direction = useMotionValue(1);
   const press = useMotionValue(0);
   const pressAnimationRef = useRef<ReturnType<typeof animate> | null>(null);
+  const valueEditDoneRef = useRef(false);
 
   useEffect(() => {
     const target = progress / 100;
@@ -17494,10 +19729,15 @@ export default function FluidSlider({
         Math.max(decimalPlaces(step), decimalPlaces(min), decimalPlaces(max)),
       ),
     );
+    valueEditDoneRef.current = false;
     setEditingValue(true);
   };
 
   const finishValueEdit = (commit: boolean) => {
+    // Moving focus below fires blur on the input; ignore that second call so
+    // Escape cancels instead of committing.
+    if (valueEditDoneRef.current) return;
+    valueEditDoneRef.current = true;
     if (commit) {
       const parsed = Number(inputValue);
       if (Number.isFinite(parsed))
@@ -17685,7 +19925,7 @@ export default function FluidSlider({
                 />
               }
               className={cn(
-                "w-full! absolute inset-0 origin-left rounded-(--fluid-slider-border-radius) bg-(--fluid-slider-surface) shadow-[inset_0_1px_0_color-mix(in_oklab,var(--background)_55%,transparent),0_1px_2px_color-mix(in_oklab,var(--foreground)_5%,transparent)] transition-[filter,background-color] duration-150 rtl:origin-right",
+                "w-full! h-full! absolute inset-0 origin-left rounded-(--fluid-slider-border-radius) bg-(--fluid-slider-surface) shadow-[inset_0_1px_0_color-mix(in_oklab,var(--background)_55%,transparent),0_1px_2px_color-mix(in_oklab,var(--foreground)_5%,transparent)] transition-[filter,background-color] duration-[var(--sona-duration-exit,120ms)] rtl:origin-right",
                 surfaceClassName,
               )}
               style={{ insetInlineStart: 0, insetInlineEnd: 0 }}
@@ -17739,7 +19979,7 @@ export default function FluidSlider({
                   disabled={!editableValue || disabled}
                   onClick={startValueEdit}
                   className={cn(
-                    "font-medium text-(--fluid-slider-value) text-sm tabular-nums outline-none transition-colors duration-150 focus-visible:text-(--fluid-slider-label) disabled:cursor-default disabled:pointer-events-none",
+                    "font-medium text-(--fluid-slider-value) text-sm tabular-nums outline-none transition-colors duration-[var(--sona-duration-exit,120ms)] focus-visible:text-(--fluid-slider-label) disabled:cursor-default disabled:pointer-events-none",
                     editableValue &&
                       "cursor-text hover:text-(--fluid-slider-label)",
                     valueClassName,
@@ -17770,7 +20010,7 @@ export default function FluidSlider({
               <span
                 aria-hidden="true"
                 className={cn(
-                  "pointer-events-none absolute top-1/2 start-1/2 h-7 w-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-(--fluid-slider-handle) opacity-90 shadow-[0_0_0_1px_color-mix(in_oklab,var(--background)_30%,transparent)] transition-[height,opacity] duration-150 group-data-[pressed]/fluid-slider-control:h-8 group-data-[pressed]/fluid-slider-control:opacity-100 rtl:translate-x-1/2",
+                  "pointer-events-none absolute top-1/2 start-1/2 h-7 w-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-(--fluid-slider-handle) opacity-90 shadow-[0_0_0_1px_color-mix(in_oklab,var(--background)_30%,transparent)] transition-[height,opacity] duration-[var(--sona-duration-exit,120ms)] group-data-[pressed]/fluid-slider-control:h-8 group-data-[pressed]/fluid-slider-control:opacity-100 rtl:translate-x-1/2",
                   handleClassName,
                 )}
               />
@@ -18037,12 +20277,13 @@ export default function AnimatedSwitch({
             // browsers that suppress that click after movement.
             suppressClickRef.current = true;
 
-            if (nextChecked !== resolvedChecked) {
+            if (!error && nextChecked !== resolvedChecked) {
               setVisualChecked(nextChecked);
               onCheckedChange?.(nextChecked);
             }
 
-            if (nextChecked === resolvedChecked) {
+            if (error || nextChecked === resolvedChecked) {
+              if (error) playBlockedFeedback();
               thumbAnimationRef.current?.stop();
               if (shouldReduceMotion) {
                 thumbX.set(restingX);
@@ -18902,7 +21143,7 @@ const ActivityGraph = forwardRef<HTMLDivElement, ActivityGraphProps>(
                   aria-rowcount={7}
                   aria-colcount={model.weeks.length}
                   data-slot="activity-graph-grid"
-                  className="m-0 grid min-w-0 grid-flow-col border-0 p-0"
+                  className="m-0 grid min-w-0 border-0 p-0"
                   style={{
                     gridTemplateRows:
                       "repeat(7, var(--activity-graph-cell-size))",
@@ -18915,106 +21156,123 @@ const ActivityGraph = forwardRef<HTMLDivElement, ActivityGraphProps>(
                     setTooltipDirection("none");
                   }}
                 >
-                  {model.cells.map((cell, index) => {
-                    const outsideRange =
-                      cell.date < model.rangeStart ||
-                      cell.date > model.rangeEnd;
-                    const isSelected = cell.key === selectedKey;
-                    const label =
-                      cell.item?.label ??
-                      (cell.value === 0
-                        ? emptyLabel
-                        : \`\${cell.value} \${cell.value === 1 ? "activity" : "activities"}\`);
+                  {/* Rows are weekdays and columns are weeks, so the DOM is
+                      weekday-major and each row is a real role="row". This
+                      matches the arrow keys: Left and Right move along a row
+                      (previous and next week), Up and Down move between rows. */}
+                  {weekdayLabels.map((weekday, rowIndex) => (
+                    // biome-ignore lint/a11y/useSemanticElements: the grid uses ARIA grid navigation; display: contents rows keep the layout a single CSS grid
+                    // biome-ignore lint/a11y/useFocusableInteractive: focus lives on the gridcell buttons (roving tabindex), not the row
+                    <div
+                      key={weekday.key}
+                      role="row"
+                      aria-rowindex={rowIndex + 1}
+                      className="contents"
+                    >
+                      {model.weeks.map((_week, weekIndex) => {
+                        const index = weekIndex * 7 + rowIndex;
+                        const cell = model.cells[index];
+                        const outsideRange =
+                          cell.date < model.rangeStart ||
+                          cell.date > model.rangeEnd;
+                        const isSelected = cell.key === selectedKey;
+                        const label =
+                          cell.item?.label ??
+                          (cell.value === 0
+                            ? emptyLabel
+                            : \`\${cell.value} \${cell.value === 1 ? "activity" : "activities"}\`);
 
-                    if (outsideRange) {
-                      return (
-                        <span
-                          key={cell.key}
-                          aria-hidden="true"
-                          data-slot="activity-graph-spacer"
-                        />
-                      );
-                    }
+                        if (outsideRange) {
+                          return (
+                            <span
+                              key={cell.key}
+                              aria-hidden="true"
+                              data-slot="activity-graph-spacer"
+                            />
+                          );
+                        }
 
-                    return (
-                      <Tooltip.Trigger
-                        key={cell.key}
-                        handle={tooltipHandle}
-                        payload={{
-                          date: cell.date,
-                          item: cell.item,
-                          value: cell.value,
-                          level: cell.level,
-                        }}
-                        disabled={!showTooltip}
-                        render={<button type="button" />}
-                        role="gridcell"
-                        aria-rowindex={(index % 7) + 1}
-                        aria-colindex={Math.floor(index / 7) + 1}
-                        aria-label={\`\${dateFormatter.format(cell.date)}: \${label}\`}
-                        aria-current={isSelected ? "date" : undefined}
-                        aria-selected={isSelected}
-                        tabIndex={index === rovingIndex ? 0 : -1}
-                        ref={(node: HTMLButtonElement | null) => {
-                          if (node) cellRefs.current.set(cell.key, node);
-                          else cellRefs.current.delete(cell.key);
-                        }}
-                        data-slot="activity-graph-cell"
-                        data-activity-graph={layoutId}
-                        data-date={cell.key}
-                        onPointerEnter={(event) => {
-                          if (event.pointerType === "touch") return;
-                          const previousIndex = previousHoveredIndex.current;
+                        return (
+                          <Tooltip.Trigger
+                            key={cell.key}
+                            handle={tooltipHandle}
+                            payload={{
+                              date: cell.date,
+                              item: cell.item,
+                              value: cell.value,
+                              level: cell.level,
+                            }}
+                            disabled={!showTooltip}
+                            render={<button type="button" />}
+                            role="gridcell"
+                            aria-rowindex={(index % 7) + 1}
+                            aria-colindex={Math.floor(index / 7) + 1}
+                            aria-label={\`\${dateFormatter.format(cell.date)}: \${label}\`}
+                            aria-selected={isSelected}
+                            tabIndex={index === rovingIndex ? 0 : -1}
+                            ref={(node: HTMLButtonElement | null) => {
+                              if (node) cellRefs.current.set(cell.key, node);
+                              else cellRefs.current.delete(cell.key);
+                            }}
+                            data-slot="activity-graph-cell"
+                            data-activity-graph={layoutId}
+                            data-date={cell.key}
+                            onPointerEnter={(event) => {
+                              if (event.pointerType === "touch") return;
+                              const previousIndex =
+                                previousHoveredIndex.current;
 
-                          if (previousIndex === null) {
-                            setTooltipDirection("none");
-                          } else {
-                            const horizontalDelta =
-                              Math.floor(index / 7) -
-                              Math.floor(previousIndex / 7);
-                            const verticalDelta =
-                              (index % 7) - (previousIndex % 7);
+                              if (previousIndex === null) {
+                                setTooltipDirection("none");
+                              } else {
+                                const horizontalDelta =
+                                  Math.floor(index / 7) -
+                                  Math.floor(previousIndex / 7);
+                                const verticalDelta =
+                                  (index % 7) - (previousIndex % 7);
 
-                            if (
-                              Math.abs(horizontalDelta) >=
-                              Math.abs(verticalDelta)
-                            ) {
-                              setTooltipDirection(
-                                horizontalDelta < 0 ? "left" : "right",
-                              );
-                            } else {
-                              setTooltipDirection(
-                                verticalDelta < 0 ? "up" : "down",
-                              );
-                            }
-                          }
+                                if (
+                                  Math.abs(horizontalDelta) >=
+                                  Math.abs(verticalDelta)
+                                ) {
+                                  setTooltipDirection(
+                                    horizontalDelta < 0 ? "left" : "right",
+                                  );
+                                } else {
+                                  setTooltipDirection(
+                                    verticalDelta < 0 ? "up" : "down",
+                                  );
+                                }
+                              }
 
-                          previousHoveredIndex.current = index;
-                          setKeyboardNavigation(false);
-                          setHoveredKey(cell.key);
-                        }}
-                        onPointerDown={() => setKeyboardNavigation(false)}
-                        onClick={() => selectCell(cell, true)}
-                        onFocus={() => {
-                          setFocusedKey(cell.key);
-                          setLastFocusedKey(cell.key);
-                        }}
-                        onBlur={() => setFocusedKey(null)}
-                        onKeyDown={(event) => handleKeyDown(event, index)}
-                        className={cn(
-                          "relative isolate rounded-[var(--activity-graph-cell-radius)] outline-none transition-[filter,box-shadow] duration-150 before:absolute before:inset-[calc(var(--activity-graph-cell-gap)/-2)] before:content-[''] hover:brightness-110",
-                          "focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-[var(--activity-graph-focus-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-                          "active:scale-[0.96]",
-                          isSelected &&
-                            "z-[1] ring-1 ring-[var(--activity-graph-focus-ring)] ring-offset-1 ring-offset-background",
-                          cell.level === 0
-                            ? "bg-[var(--activity-graph-empty)]"
-                            : levelClasses[cell.level - 1],
-                          cellClassName,
-                        )}
-                      ></Tooltip.Trigger>
-                    );
-                  })}
+                              previousHoveredIndex.current = index;
+                              setKeyboardNavigation(false);
+                              setHoveredKey(cell.key);
+                            }}
+                            onPointerDown={() => setKeyboardNavigation(false)}
+                            onClick={() => selectCell(cell, true)}
+                            onFocus={() => {
+                              setFocusedKey(cell.key);
+                              setLastFocusedKey(cell.key);
+                            }}
+                            onBlur={() => setFocusedKey(null)}
+                            onKeyDown={(event) => handleKeyDown(event, index)}
+                            className={cn(
+                              "relative isolate rounded-[var(--activity-graph-cell-radius)] outline-none transition-[filter,box-shadow] duration-[var(--sona-duration-exit,120ms)] before:absolute before:inset-[calc(var(--activity-graph-cell-gap)/-2)] before:content-[''] hover:brightness-110",
+                              "focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-[var(--activity-graph-focus-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                              "active:scale-[0.96]",
+                              isSelected &&
+                                "z-[1] ring-1 ring-[var(--activity-graph-focus-ring)] ring-offset-1 ring-offset-background",
+                              cell.level === 0
+                                ? "bg-[var(--activity-graph-empty)]"
+                                : levelClasses[cell.level - 1],
+                              cellClassName,
+                            )}
+                          ></Tooltip.Trigger>
+                        );
+                      })}
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
@@ -19433,7 +21691,9 @@ import { ChevronLeft } from "lucide-react";
 import { MotionConfig, motion, useReducedMotion } from "motion/react";
 import {
   type CSSProperties,
+  type KeyboardEvent,
   type ReactNode,
+  useEffect,
   useLayoutEffect,
   useRef,
   useState,
@@ -19515,10 +21775,14 @@ export default function ExpandingAction({
   const shouldReduceMotion = useReducedMotion();
   const isOpen = open ?? internalOpen;
   const previousIsOpen = useRef(isOpen);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const backRef = useRef<HTMLButtonElement>(null);
+  const movedByUserRef = useRef(false);
   const hasEnabledItem = items.some((item) => !item.disabled);
   const widthTransition = shouldReduceMotion ? { duration: 0 } : widthSpring;
 
   const setOpen = (nextOpen: boolean) => {
+    movedByUserRef.current = true;
     if (open === undefined) setInternalOpen(nextOpen);
     onOpenChange?.(nextOpen);
   };
@@ -19530,6 +21794,22 @@ export default function ExpandingAction({
     setIsSurfaceAnimating(true);
   }, [isOpen]);
 
+  // The trigger and the choices are different elements, so move focus with the
+  // swap. Only for user-initiated changes; a controlled prop change must not
+  // steal focus.
+  useEffect(() => {
+    if (!movedByUserRef.current) return;
+    movedByUserRef.current = false;
+    (isOpen ? backRef : triggerRef).current?.focus();
+  }, [isOpen]);
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "Escape" && isOpen) {
+      event.stopPropagation();
+      setOpen(false);
+    }
+  };
+
   return (
     <MotionConfig reducedMotion="user">
       <motion.div
@@ -19537,6 +21817,7 @@ export default function ExpandingAction({
         animate={
           contentBounds.width ? { width: contentBounds.width } : undefined
         }
+        onKeyDown={handleKeyDown}
         onAnimationStart={() => setIsSurfaceAnimating(true)}
         onAnimationComplete={() => setIsSurfaceAnimating(false)}
         className={cn(
@@ -19557,6 +21838,7 @@ export default function ExpandingAction({
         >
           {!isOpen ? (
             <button
+              ref={triggerRef}
               type="button"
               disabled={disabled || !hasEnabledItem}
               onClick={() => setOpen(true)}
@@ -19579,6 +21861,7 @@ export default function ExpandingAction({
           ) : (
             <div className="relative flex items-center gap-1">
               <button
+                ref={backRef}
                 type="button"
                 disabled={disabled}
                 onClick={() => setOpen(false)}
@@ -20498,8 +22781,15 @@ export default RadialCardSlider;
       content: `"use client";
 
 import * as SwipeActionsPrimitive from "@ncdai/react-swipe-actions";
-import type { ComponentProps, ReactNode } from "react";
+import {
+  type ComponentProps,
+  type ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 
+import { Collapse } from "@/lib/sona-collapse";
 import { cn } from "@/lib/sona-utils";
 
 export type SwipeActionRowSide = SwipeActionsPrimitive.SwipeSide;
@@ -20603,7 +22893,7 @@ export function SwipeActionRowAction({
     <SwipeActionsPrimitive.SwipeAction
       className={cn(
         "flex min-w-20 select-none flex-col items-center justify-center gap-1.5 whitespace-nowrap px-4 font-medium text-xs",
-        "bg-secondary text-secondary-foreground transition-[filter] duration-150 ease-[cubic-bezier(0.16,1,0.3,1)]",
+        "bg-secondary text-secondary-foreground transition-[filter] duration-[var(--sona-duration-exit,120ms)] ease-[var(--ease-sona-enter,cubic-bezier(0.23,1,0.32,1))]",
         "focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foreground",
         "data-armed:brightness-90 disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
@@ -20630,12 +22920,158 @@ export function SwipeActionRowContent({
   );
 }
 
+export interface SwipeActionRowSlotProps
+  extends Omit<ComponentProps<"div">, "children"> {
+  /** The row (a SwipeActionRow.Item) that occupies this slot. */
+  children: ReactNode;
+  /** Whether the row has been removed. The consumer owns this state. @default false */
+  removed?: boolean;
+  /**
+   * What replaces the row while it is removed, usually a short message and a
+   * SwipeActionRow.Undo button. Announced politely when it appears.
+   */
+  undo?: ReactNode;
+  /**
+   * Milliseconds the undo placeholder stays before the removal is final. The
+   * timer pauses while focus or the pointer is inside the placeholder and
+   * restarts in full when it leaves. Use 0 to keep it until the consumer
+   * decides. @default 5000
+   */
+  undoDuration?: number;
+  /** Called when the undo window has passed and the removal is final. */
+  onRemovalFinal?: () => void;
+}
+
+const FOCUSABLE =
+  'button:not(:disabled), a[href], input:not(:disabled), [tabindex]:not([tabindex="-1"])';
+
+/**
+ * Holds one row's place in a list. When the row is removed it collapses and an
+ * undo placeholder opens in the same position; undoing restores the row where
+ * it was. The slot never decides that a removal succeeded: the consumer owns
+ * \`removed\` and what "undo" means.
+ */
+export function SwipeActionRowSlot({
+  children,
+  removed = false,
+  undo,
+  undoDuration = 5000,
+  onRemovalFinal,
+  className,
+  ...props
+}: SwipeActionRowSlotProps) {
+  const slotRef = useRef<HTMLDivElement>(null);
+  const rowRef = useRef<HTMLDivElement>(null);
+  const placeholderRef = useRef<HTMLDivElement>(null);
+  const finalRef = useRef(onRemovalFinal);
+  const previousRemoved = useRef(removed);
+  const [engaged, setEngaged] = useState(false);
+
+  useEffect(() => {
+    finalRef.current = onRemovalFinal;
+  });
+
+  // Keep focus from being lost on the element that just collapsed.
+  useEffect(() => {
+    if (previousRemoved.current === removed) return;
+    previousRemoved.current = removed;
+    const focused = document.activeElement;
+    // Only keyboard focus needs rescuing. Moving a pointer user's focus into
+    // the placeholder would also pause the undo timer indefinitely.
+    const keyboardFocus =
+      focused instanceof HTMLElement && focused.matches(":focus-visible");
+    const inRow = keyboardFocus && rowRef.current?.contains(focused);
+    const inPlaceholder =
+      keyboardFocus && placeholderRef.current?.contains(focused);
+    if (removed && inRow) {
+      // Wait for the placeholder to mount.
+      requestAnimationFrame(() =>
+        placeholderRef.current
+          ?.querySelector<HTMLElement>(FOCUSABLE)
+          ?.focus({ preventScroll: true }),
+      );
+    } else if (!removed && inPlaceholder) {
+      requestAnimationFrame(() =>
+        rowRef.current
+          ?.querySelector<HTMLElement>(FOCUSABLE)
+          ?.focus({ preventScroll: true }),
+      );
+    }
+  }, [removed]);
+
+  // The undo window: explicit, paused while the user is engaged with it.
+  useEffect(() => {
+    if (!removed || engaged || undoDuration <= 0) return;
+    const timer = setTimeout(() => finalRef.current?.(), undoDuration);
+    return () => clearTimeout(timer);
+  }, [removed, engaged, undoDuration]);
+
+  // Leaving removed state resets the engagement.
+  useEffect(() => {
+    if (!removed) setEngaged(false);
+  }, [removed]);
+
+  return (
+    <div
+      ref={slotRef}
+      data-slot="swipe-action-row-slot"
+      data-removed={removed || undefined}
+      className={cn("relative", className)}
+      {...props}
+    >
+      <Collapse open={!removed}>
+        <div ref={rowRef}>{children}</div>
+      </Collapse>
+      <Collapse open={removed}>
+        <div
+          ref={placeholderRef}
+          role="status"
+          data-slot="swipe-action-row-undo-slot"
+          onFocus={() => setEngaged(true)}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget))
+              setEngaged(false);
+          }}
+          onPointerEnter={() => setEngaged(true)}
+          onPointerLeave={() => setEngaged(false)}
+          className="flex min-h-12 items-center justify-between gap-3 px-4 text-muted-foreground text-sm"
+        >
+          {undo}
+        </div>
+      </Collapse>
+    </div>
+  );
+}
+
+/** A button for the undo placeholder. The consumer restores the row. */
+export function SwipeActionRowUndo({
+  className,
+  children = "Undo",
+  ...props
+}: ComponentProps<"button">) {
+  return (
+    <button
+      type="button"
+      className={cn(
+        "shrink-0 rounded-md px-2 py-1 font-medium text-foreground text-sm underline-offset-4 hover:cursor-pointer hover:underline",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        className,
+      )}
+      {...props}
+    >
+      {children}
+    </button>
+  );
+}
+
 export const SwipeActionRow = {
   Root: SwipeActionRowRoot,
   Item: SwipeActionRowItem,
   Actions: SwipeActionRowActions,
   Action: SwipeActionRowAction,
   Content: SwipeActionRowContent,
+  Slot: SwipeActionRowSlot,
+  Undo: SwipeActionRowUndo,
 };
 
 export default SwipeActionRow;
@@ -20695,13 +23131,15 @@ export default function StaggerText({
   return (
     <Tag
       className={cn("overflow-clip tracking-wide select-text", className)}
-      aria-label={text}
       onCopy={(e) => {
         e.preventDefault();
         e.clipboardData.setData("text/plain", text);
       }}
       {...props}
     >
+      {/* The animated characters are aria-hidden; this is the accessible text.
+          aria-label would be ignored on a plain span. */}
+      <span className="sr-only">{text}</span>
       {characters.map((char, i) => {
         const delay = Math.abs(activeIndex - i);
         return (
@@ -21664,7 +24102,7 @@ export default function HoldToDeleteButton({
     <motion.button
       type="button"
       className={cn(
-        "relative flex h-12 min-w-48 touch-none cursor-pointer select-none items-center justify-center gap-2 overflow-clip rounded-full bg-destructive/10 px-5 font-medium text-destructive shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--color-destructive)_40%,transparent),0_1px_2px_rgb(0_0_0/0.06)] outline-none transition-[background-color,color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-destructive/50 disabled:cursor-not-allowed disabled:opacity-50",
+        "relative flex h-12 min-w-48 touch-none cursor-pointer select-none items-center justify-center gap-2 overflow-clip rounded-full bg-destructive/10 px-5 font-medium text-destructive shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--color-destructive)_40%,transparent),0_1px_2px_rgb(0_0_0/0.06)] outline-none transition-[background-color,color,box-shadow] duration-[var(--sona-duration-exit,120ms)] focus-visible:ring-2 focus-visible:ring-destructive/50 disabled:cursor-not-allowed disabled:opacity-50",
         isCompleted &&
           "bg-green-600/10 text-green-600 shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--color-green-600)_40%,transparent),0_1px_2px_rgb(0_0_0/0.06)] focus-visible:ring-green-600/50",
         className,
@@ -21674,6 +24112,8 @@ export default function HoldToDeleteButton({
       animate={buttonControls}
       onPointerDown={(event) => {
         if (disabled) return;
+        // Only the primary button starts a hold; ignore right and middle clicks.
+        if (event.pointerType === "mouse" && event.button !== 0) return;
         event.currentTarget.setPointerCapture(event.pointerId);
         handlePointerDown();
       }}
@@ -21691,7 +24131,12 @@ export default function HoldToDeleteButton({
       }}
       onBlur={cancelHold}
     >
-      <span className="relative flex items-center justify-center gap-2">
+      {/* Visual only. The sr-only live region below is the accessible name, so
+          the three hidden state labels are not read together. */}
+      <span
+        aria-hidden="true"
+        className="relative flex items-center justify-center gap-2"
+      >
         {renderVisualContent()}
       </span>
       <motion.span
@@ -22114,6 +24559,25 @@ export const componentMetadata = {
       "tailwind-merge"
     ]
   },
+  "sona-collapse": {
+    "name": "sona-collapse",
+    "type": "registry:lib",
+    "title": "Sona Collapse",
+    "description": "An interruptible height-and-fade collapse with reduced-motion support, shared by components that open and close blocks of content.",
+    "files": [
+      {
+        "path": "registry/sonaui/sona-collapse/sona-collapse.tsx",
+        "type": "registry:lib",
+        "target": "@lib/sona-collapse.tsx"
+      }
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@sona-ui/sona-motion"
+    ]
+  },
   "sona-motion": {
     "name": "sona-motion",
     "type": "registry:lib",
@@ -22140,7 +24604,15 @@ export const componentMetadata = {
     "registryDependencies": [],
     "cssVars": {
       "theme": {
-        "radius-sona": "0.75rem"
+        "radius-sona": "0.75rem",
+        "ease-sona-enter": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "ease-sona-exit": "cubic-bezier(0.4, 0, 1, 1)",
+        "ease-sona-move": "cubic-bezier(0.65, 0, 0.35, 1)",
+        "sona-duration-exit": "120ms",
+        "sona-duration-enter": "180ms",
+        "sona-duration-feedback": "220ms",
+        "sona-duration-spatial": "350ms",
+        "sona-duration-expressive": "400ms"
       },
       "light": {
         "danger": "oklch(0.97 0.04 25)",
@@ -22203,25 +24675,6 @@ export const componentMetadata = {
     "dependencies": [
       "@base-ui/react",
       "motion"
-    ]
-  },
-  "animated-checkbox": {
-    "name": "animated-checkbox",
-    "type": "registry:ui",
-    "title": "Animated Checkbox",
-    "description": "An accessible Base UI checkbox with a drawn checkmark and a restrained animated state change.",
-    "files": [
-      {
-        "path": "registry/sonaui/animated-checkbox/animated-checkbox.tsx",
-        "type": "registry:ui"
-      }
-    ],
-    "dependencies": [
-      "@base-ui/react",
-      "motion"
-    ],
-    "registryDependencies": [
-      "@sona-ui/sona-utils"
     ]
   },
   "morph-surface": {
@@ -22669,6 +25122,22 @@ export const componentMetadata = {
       "motion"
     ]
   },
+  "physics-scene": {
+    "name": "physics-scene",
+    "type": "registry:ui",
+    "title": "Physics Scene",
+    "description": "A bounded Matter.js scene where predefined React shape bodies fall, collide, and respond to direct dragging.",
+    "files": [
+      {
+        "path": "registry/sonaui/physics-scene/physics-scene.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "dependencies": [
+      "matter-js",
+      "@types/matter-js"
+    ]
+  },
   "spotlight-card": {
     "name": "spotlight-card",
     "type": "registry:ui",
@@ -22699,6 +25168,9 @@ export const componentMetadata = {
       "shiki",
       "lucide-react",
       "@icons-pack/react-simple-icons"
+    ],
+    "registryDependencies": [
+      "@sona-ui/animated-dropdown"
     ]
   },
   "hold-to-delete-button": {
@@ -22714,37 +25186,6 @@ export const componentMetadata = {
     ],
     "dependencies": [
       "lucide-react",
-      "motion"
-    ]
-  },
-  "circular-dock-menu": {
-    "name": "circular-dock-menu",
-    "type": "registry:ui",
-    "title": "Circular Dock Menu",
-    "description": "A circular dock menu with controlled state, keyboard dismissal, item callbacks, outside-click handling, and reduced-motion support.",
-    "files": [
-      {
-        "path": "registry/sonaui/circular-dock-menu/circular-dock-menu.tsx",
-        "type": "registry:ui"
-      }
-    ],
-    "dependencies": [
-      "motion",
-      "lucide-react"
-    ]
-  },
-  "fan-view": {
-    "name": "fan-view",
-    "type": "registry:ui",
-    "title": "Fan View",
-    "description": "A fanned card menu with controlled state, item callbacks, keyboard dismissal, outside-click handling, and reduced-motion support.",
-    "files": [
-      {
-        "path": "registry/sonaui/fan-view/fan-view.tsx",
-        "type": "registry:ui"
-      }
-    ],
-    "dependencies": [
       "motion"
     ]
   },
@@ -22802,7 +25243,7 @@ export const componentMetadata = {
     "name": "swipe-action-row",
     "type": "registry:ui",
     "title": "Swipe Action Row",
-    "description": "A coordinated list-row interaction with two-sided actions, keyboard opening, outside dismissal, and action-owned full swipes.",
+    "description": "A coordinated list-row interaction with two-sided actions, keyboard opening, outside dismissal, action-owned full swipes, and a removal slot that collapses the row and leaves an undo placeholder.",
     "files": [
       {
         "path": "registry/sonaui/swipe-action-row/swipe-action-row.tsx",
@@ -22851,14 +25292,52 @@ export const componentMetadata = {
     "name": "stepper",
     "type": "registry:ui",
     "title": "Stepper",
-    "description": "A composable step navigation pattern for guiding people through a small, ordered workflow.",
+    "description": "A composable stepper where a finished step collapses into an editable summary as the next opens, with status, an animated completion mark and progress connector, and deliberate focus handoff.",
     "files": [
       {
         "path": "registry/sonaui/stepper/stepper.tsx",
         "type": "registry:ui"
       }
     ],
-    "dependencies": [],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@sona-ui/sona-utils"
+    ]
+  },
+  "fan-menu": {
+    "name": "fan-menu",
+    "type": "registry:ui",
+    "title": "Fan Menu",
+    "description": "A menu that fans its items out of one trigger in an arc or a fan, with press-slide-release selection, keyboard and outside dismissal, a responsive fallback, and reduced-motion support.",
+    "files": [
+      {
+        "path": "registry/sonaui/fan-menu/fan-menu.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@sona-ui/sona-utils"
+    ]
+  },
+  "arc-carousel": {
+    "name": "arc-carousel",
+    "type": "registry:ui",
+    "title": "Arc Carousel",
+    "description": "A circular focal image with thumbnails on a curved track. Selecting a thumbnail swaps it into focus, with optional autoplay, keyboard navigation and reduced-motion support.",
+    "files": [
+      {
+        "path": "registry/sonaui/arc-carousel/arc-carousel.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "dependencies": [
+      "motion"
+    ],
     "registryDependencies": [
       "@sona-ui/sona-utils"
     ]

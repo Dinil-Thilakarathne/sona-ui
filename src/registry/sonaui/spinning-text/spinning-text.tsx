@@ -10,7 +10,7 @@ import { type CSSProperties, useMemo } from "react";
 
 import { cn } from "@/lib/sona-utils";
 
-type SpinningTextProps = {
+export type SpinningTextProps = {
   /** The text content to be animated. Can be a single string or an array of strings. */
   children: string | string[];
   /** Custom styles for the container. */

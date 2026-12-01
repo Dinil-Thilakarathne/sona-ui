@@ -246,12 +246,13 @@ export default function AnimatedSwitch({
             // browsers that suppress that click after movement.
             suppressClickRef.current = true;
 
-            if (nextChecked !== resolvedChecked) {
+            if (!error && nextChecked !== resolvedChecked) {
               setVisualChecked(nextChecked);
               onCheckedChange?.(nextChecked);
             }
 
-            if (nextChecked === resolvedChecked) {
+            if (error || nextChecked === resolvedChecked) {
+              if (error) playBlockedFeedback();
               thumbAnimationRef.current?.stop();
               if (shouldReduceMotion) {
                 thumbX.set(restingX);

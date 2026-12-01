@@ -1,5 +1,13 @@
 import CodeBlock from "@/registry/sonaui/code-block/code-block";
 
 export default function CodeBlockHighlightExample() {
-  return <CodeBlock language="tsx" filename="button.tsx" showLineNumbers highlightLines={[2, 3]} code={`export function Button() {\n  return <button type="button">Save</button>;\n}`} />;
+  return (
+    <CodeBlock
+      language="tsx"
+      filename="save-button.tsx"
+      showLineNumbers
+      highlightLines="4-7"
+      code={`type SaveButtonProps = {\n  pending?: boolean;\n};\n\nexport function SaveButton({ pending }: SaveButtonProps) {\n  return <button disabled={pending}>{pending ? "Saving…" : "Save"}</button>;\n}`}
+    />
+  );
 }

@@ -11,10 +11,22 @@
         "target": "@lib/sona-utils.ts"
       }
     ],
-    "dependencies": [
-      "clsx",
-      "tailwind-merge"
-    ]
+    "dependencies": ["clsx", "tailwind-merge"]
+  },
+  {
+    "name": "sona-collapse",
+    "type": "registry:lib",
+    "title": "Sona Collapse",
+    "description": "An interruptible height-and-fade collapse with reduced-motion support, shared by components that open and close blocks of content.",
+    "files": [
+      {
+        "path": "registry/sonaui/sona-collapse/sona-collapse.tsx",
+        "type": "registry:lib",
+        "target": "@lib/sona-collapse.tsx"
+      }
+    ],
+    "dependencies": ["motion"],
+    "registryDependencies": ["@sona-ui/sona-motion"]
   },
   {
     "name": "sona-motion",
@@ -28,9 +40,7 @@
         "target": "@lib/sona-motion.ts"
       }
     ],
-    "dependencies": [
-      "motion"
-    ]
+    "dependencies": ["motion"]
   },
   {
     "name": "sona-theme",
@@ -42,7 +52,15 @@
     "registryDependencies": [],
     "cssVars": {
       "theme": {
-        "radius-sona": "0.75rem"
+        "radius-sona": "0.75rem",
+        "ease-sona-enter": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "ease-sona-exit": "cubic-bezier(0.4, 0, 1, 1)",
+        "ease-sona-move": "cubic-bezier(0.65, 0, 0.35, 1)",
+        "sona-duration-exit": "120ms",
+        "sona-duration-enter": "180ms",
+        "sona-duration-feedback": "220ms",
+        "sona-duration-spatial": "350ms",
+        "sona-duration-expressive": "400ms"
       },
       "light": {
         "danger": "oklch(0.97 0.04 25)",
@@ -102,29 +120,7 @@
         "type": "registry:ui"
       }
     ],
-    "dependencies": [
-      "@base-ui/react",
-      "motion"
-    ]
-  },
-  {
-    "name": "animated-checkbox",
-    "type": "registry:ui",
-    "title": "Animated Checkbox",
-    "description": "An accessible Base UI checkbox with a drawn checkmark and a restrained animated state change.",
-    "files": [
-      {
-        "path": "registry/sonaui/animated-checkbox/animated-checkbox.tsx",
-        "type": "registry:ui"
-      }
-    ],
-    "dependencies": [
-      "@base-ui/react",
-      "motion"
-    ],
-    "registryDependencies": [
-      "@sona-ui/sona-utils"
-    ]
+    "dependencies": ["@base-ui/react", "motion"]
   },
   {
     "name": "morph-surface",
@@ -137,14 +133,8 @@
         "type": "registry:ui"
       }
     ],
-    "dependencies": [
-      "motion",
-      "react-use-measure"
-    ],
-    "registryDependencies": [
-      "@sona-ui/sona-motion",
-      "@sona-ui/sona-utils"
-    ]
+    "dependencies": ["motion", "react-use-measure"],
+    "registryDependencies": ["@sona-ui/sona-motion", "@sona-ui/sona-utils"]
   },
   {
     "name": "animated-switch",
@@ -157,10 +147,7 @@
         "type": "registry:ui"
       }
     ],
-    "dependencies": [
-      "@base-ui/react",
-      "motion"
-    ]
+    "dependencies": ["@base-ui/react", "motion"]
   },
   {
     "name": "animated-dialog",
@@ -173,10 +160,7 @@
         "type": "registry:ui"
       }
     ],
-    "dependencies": [
-      "@base-ui/react",
-      "motion"
-    ]
+    "dependencies": ["@base-ui/react", "motion"]
   },
   {
     "name": "button",
@@ -190,10 +174,7 @@
         "target": "@ui/button.tsx"
       }
     ],
-    "dependencies": [
-      "class-variance-authority",
-      "motion"
-    ]
+    "dependencies": ["class-variance-authority", "motion"]
   },
   {
     "name": "dot-orbit-shader",
@@ -206,10 +187,7 @@
         "type": "registry:ui"
       }
     ],
-    "dependencies": [
-      "@paper-design/shaders-react",
-      "motion"
-    ]
+    "dependencies": ["@paper-design/shaders-react", "motion"]
   },
   {
     "name": "mesh-gradient-shader",
@@ -222,10 +200,7 @@
         "type": "registry:ui"
       }
     ],
-    "dependencies": [
-      "@paper-design/shaders-react",
-      "motion"
-    ]
+    "dependencies": ["@paper-design/shaders-react", "motion"]
   },
   {
     "name": "magnetic-button",
@@ -238,9 +213,7 @@
         "type": "registry:ui"
       }
     ],
-    "dependencies": [
-      "motion"
-    ]
+    "dependencies": ["motion"]
   },
   {
     "name": "fluid-tabs",
@@ -253,10 +226,7 @@
         "type": "registry:ui"
       }
     ],
-    "dependencies": [
-      "@base-ui/react",
-      "motion"
-    ]
+    "dependencies": ["@base-ui/react", "motion"]
   },
   {
     "name": "fluid-tooltip",
@@ -269,10 +239,7 @@
         "type": "registry:ui"
       }
     ],
-    "dependencies": [
-      "@base-ui/react",
-      "motion"
-    ]
+    "dependencies": ["@base-ui/react", "motion"]
   },
   {
     "name": "fluid-slider",
@@ -285,10 +252,7 @@
         "type": "registry:ui"
       }
     ],
-    "dependencies": [
-      "@base-ui/react",
-      "motion"
-    ]
+    "dependencies": ["@base-ui/react", "motion"]
   },
   {
     "name": "activity-graph",
@@ -301,13 +265,8 @@
         "type": "registry:ui"
       }
     ],
-    "dependencies": [
-      "@base-ui/react",
-      "motion"
-    ],
-    "registryDependencies": [
-      "@sona-ui/sona-utils"
-    ]
+    "dependencies": ["@base-ui/react", "motion"],
+    "registryDependencies": ["@sona-ui/sona-utils"]
   },
   {
     "name": "animated-tabs",
@@ -320,10 +279,7 @@
         "type": "registry:ui"
       }
     ],
-    "dependencies": [
-      "@base-ui/react",
-      "motion"
-    ]
+    "dependencies": ["@base-ui/react", "motion"]
   },
   {
     "name": "expanding-action",
@@ -336,14 +292,8 @@
         "type": "registry:ui"
       }
     ],
-    "dependencies": [
-      "lucide-react",
-      "motion",
-      "react-use-measure"
-    ],
-    "registryDependencies": [
-      "@sona-ui/sona-utils"
-    ]
+    "dependencies": ["lucide-react", "motion", "react-use-measure"],
+    "registryDependencies": ["@sona-ui/sona-utils"]
   },
   {
     "name": "accordion",
@@ -365,10 +315,7 @@
         "target": "components/ui/accordion/styles.module.css"
       }
     ],
-    "dependencies": [
-      "@base-ui/react",
-      "class-variance-authority"
-    ]
+    "dependencies": ["@base-ui/react", "class-variance-authority"]
   },
   {
     "name": "ripple-button",
@@ -381,9 +328,7 @@
         "type": "registry:ui"
       }
     ],
-    "dependencies": [
-      "motion"
-    ]
+    "dependencies": ["motion"]
   },
   {
     "name": "marquee",
@@ -396,9 +341,7 @@
         "type": "registry:ui"
       }
     ],
-    "dependencies": [
-      "motion"
-    ]
+    "dependencies": ["motion"]
   },
   {
     "name": "spinning-text",
@@ -411,9 +354,7 @@
         "type": "registry:ui"
       }
     ],
-    "dependencies": [
-      "motion"
-    ]
+    "dependencies": ["motion"]
   },
   {
     "name": "stagger-text",
@@ -426,9 +367,7 @@
         "type": "registry:ui"
       }
     ],
-    "dependencies": [
-      "motion"
-    ]
+    "dependencies": ["motion"]
   },
   {
     "name": "link-preview",
@@ -441,11 +380,7 @@
         "type": "registry:ui"
       }
     ],
-    "dependencies": [
-      "motion",
-      "react-icons",
-      "react-use-measure"
-    ]
+    "dependencies": ["motion", "react-icons", "react-use-measure"]
   },
   {
     "name": "bubble-up-button",
@@ -458,9 +393,7 @@
         "type": "registry:ui"
       }
     ],
-    "dependencies": [
-      "motion"
-    ]
+    "dependencies": ["motion"]
   },
   {
     "name": "expandable-tabs",
@@ -473,11 +406,7 @@
         "type": "registry:ui"
       }
     ],
-    "dependencies": [
-      "@base-ui/react",
-      "motion",
-      "react-icons"
-    ]
+    "dependencies": ["@base-ui/react", "motion", "react-icons"]
   },
   {
     "name": "split-text",
@@ -490,10 +419,7 @@
         "type": "registry:ui"
       }
     ],
-    "dependencies": [
-      "gsap",
-      "@gsap/react"
-    ]
+    "dependencies": ["gsap", "@gsap/react"]
   },
   {
     "name": "image-trail",
@@ -506,9 +432,7 @@
         "type": "registry:ui"
       }
     ],
-    "dependencies": [
-      "motion"
-    ]
+    "dependencies": ["motion"]
   },
   {
     "name": "lightbox",
@@ -521,10 +445,7 @@
         "type": "registry:ui"
       }
     ],
-    "dependencies": [
-      "@base-ui/react",
-      "motion"
-    ]
+    "dependencies": ["@base-ui/react", "motion"]
   },
   {
     "name": "avatar-showcase",
@@ -537,9 +458,7 @@
         "type": "registry:ui"
       }
     ],
-    "dependencies": [
-      "motion"
-    ]
+    "dependencies": ["motion"]
   },
   {
     "name": "circular-context-menu",
@@ -552,9 +471,7 @@
         "type": "registry:ui"
       }
     ],
-    "dependencies": [
-      "motion"
-    ]
+    "dependencies": ["motion"]
   },
   {
     "name": "live-activity",
@@ -567,9 +484,20 @@
         "type": "registry:ui"
       }
     ],
-    "dependencies": [
-      "motion"
-    ]
+    "dependencies": ["motion"]
+  },
+  {
+    "name": "physics-scene",
+    "type": "registry:ui",
+    "title": "Physics Scene",
+    "description": "A bounded Matter.js scene where predefined React shape bodies fall, collide, and respond to direct dragging.",
+    "files": [
+      {
+        "path": "registry/sonaui/physics-scene/physics-scene.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "dependencies": ["matter-js", "@types/matter-js"]
   },
   {
     "name": "spotlight-card",
@@ -582,9 +510,7 @@
         "type": "registry:ui"
       }
     ],
-    "dependencies": [
-      "motion"
-    ]
+    "dependencies": ["motion"]
   },
   {
     "name": "code-block",
@@ -597,11 +523,8 @@
         "type": "registry:ui"
       }
     ],
-    "dependencies": [
-      "shiki",
-      "lucide-react",
-      "@icons-pack/react-simple-icons"
-    ]
+    "dependencies": ["shiki", "lucide-react", "@icons-pack/react-simple-icons"],
+    "registryDependencies": ["@sona-ui/animated-dropdown"]
   },
   {
     "name": "hold-to-delete-button",
@@ -614,41 +537,7 @@
         "type": "registry:ui"
       }
     ],
-    "dependencies": [
-      "lucide-react",
-      "motion"
-    ]
-  },
-  {
-    "name": "circular-dock-menu",
-    "type": "registry:ui",
-    "title": "Circular Dock Menu",
-    "description": "A circular dock menu with controlled state, keyboard dismissal, item callbacks, outside-click handling, and reduced-motion support.",
-    "files": [
-      {
-        "path": "registry/sonaui/circular-dock-menu/circular-dock-menu.tsx",
-        "type": "registry:ui"
-      }
-    ],
-    "dependencies": [
-      "motion",
-      "lucide-react"
-    ]
-  },
-  {
-    "name": "fan-view",
-    "type": "registry:ui",
-    "title": "Fan View",
-    "description": "A fanned card menu with controlled state, item callbacks, keyboard dismissal, outside-click handling, and reduced-motion support.",
-    "files": [
-      {
-        "path": "registry/sonaui/fan-view/fan-view.tsx",
-        "type": "registry:ui"
-      }
-    ],
-    "dependencies": [
-      "motion"
-    ]
+    "dependencies": ["lucide-react", "motion"]
   },
   {
     "name": "smart-overflow",
@@ -661,11 +550,7 @@
         "type": "registry:ui"
       }
     ],
-    "dependencies": [
-      "@base-ui/react",
-      "lucide-react",
-      "motion"
-    ]
+    "dependencies": ["@base-ui/react", "lucide-react", "motion"]
   },
   {
     "name": "section-rail",
@@ -678,9 +563,7 @@
         "type": "registry:ui"
       }
     ],
-    "dependencies": [
-      "motion"
-    ]
+    "dependencies": ["motion"]
   },
   {
     "name": "floating-viewer",
@@ -693,31 +576,22 @@
         "type": "registry:ui"
       }
     ],
-    "dependencies": [
-      "motion"
-    ],
-    "registryDependencies": [
-      "@sona-ui/sona-utils"
-    ]
+    "dependencies": ["motion"],
+    "registryDependencies": ["@sona-ui/sona-utils"]
   },
   {
     "name": "swipe-action-row",
     "type": "registry:ui",
     "title": "Swipe Action Row",
-    "description": "A coordinated list-row interaction with two-sided actions, keyboard opening, outside dismissal, and action-owned full swipes.",
+    "description": "A coordinated list-row interaction with two-sided actions, keyboard opening, outside dismissal, action-owned full swipes, and a removal slot that collapses the row and leaves an undo placeholder.",
     "files": [
       {
         "path": "registry/sonaui/swipe-action-row/swipe-action-row.tsx",
         "type": "registry:ui"
       }
     ],
-    "dependencies": [
-      "@ncdai/react-swipe-actions",
-      "motion"
-    ],
-    "registryDependencies": [
-      "@sona-ui/sona-utils"
-    ]
+    "dependencies": ["@ncdai/react-swipe-actions", "motion"],
+    "registryDependencies": ["@sona-ui/sona-utils"]
   },
   {
     "name": "radial-card-marquee",
@@ -730,9 +604,7 @@
         "type": "registry:ui"
       }
     ],
-    "dependencies": [
-      "motion"
-    ]
+    "dependencies": ["motion"]
   },
   {
     "name": "depth-tiles",
@@ -745,24 +617,48 @@
         "type": "registry:ui"
       }
     ],
-    "dependencies": [
-      "motion"
-    ]
+    "dependencies": ["motion"]
   },
   {
     "name": "stepper",
     "type": "registry:ui",
     "title": "Stepper",
-    "description": "A composable step navigation pattern for guiding people through a small, ordered workflow.",
+    "description": "A composable stepper where a finished step collapses into an editable summary as the next opens, with status, an animated completion mark and progress connector, and deliberate focus handoff.",
     "files": [
       {
         "path": "registry/sonaui/stepper/stepper.tsx",
         "type": "registry:ui"
       }
     ],
-    "dependencies": [],
-    "registryDependencies": [
-      "@sona-ui/sona-utils"
-    ]
+    "dependencies": ["motion"],
+    "registryDependencies": ["@sona-ui/sona-utils"]
+  },
+  {
+    "name": "fan-menu",
+    "type": "registry:ui",
+    "title": "Fan Menu",
+    "description": "A menu that fans its items out of one trigger in an arc or a fan, with press-slide-release selection, keyboard and outside dismissal, a responsive fallback, and reduced-motion support.",
+    "files": [
+      {
+        "path": "registry/sonaui/fan-menu/fan-menu.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "dependencies": ["motion"],
+    "registryDependencies": ["@sona-ui/sona-utils"]
+  },
+  {
+    "name": "arc-carousel",
+    "type": "registry:ui",
+    "title": "Arc Carousel",
+    "description": "A circular focal image with thumbnails on a curved track. Selecting a thumbnail swaps it into focus, with optional autoplay, keyboard navigation and reduced-motion support.",
+    "files": [
+      {
+        "path": "registry/sonaui/arc-carousel/arc-carousel.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "dependencies": ["motion"],
+    "registryDependencies": ["@sona-ui/sona-utils"]
   }
 ]

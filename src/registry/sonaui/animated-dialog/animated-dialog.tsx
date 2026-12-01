@@ -101,7 +101,7 @@ export function AnimatedDialogTrigger({
       className={cn(
         "inline-flex items-center justify-center rounded-lg px-4 py-2",
         "bg-foreground text-background text-sm font-medium",
-        "hover:bg-foreground/90 hover:cursor-pointer transition-colors duration-150",
+        "hover:bg-foreground/90 hover:cursor-pointer transition-colors duration-[var(--sona-duration-exit,120ms)]",
         "focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
         className,
       )}
@@ -204,7 +204,7 @@ export function AnimatedDialogContent({
                         : motionTransition.enter
                     }
                     className={cn(
-                      "w-full max-w-md overflow-hidden rounded-2xl p-6",
+                      "max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl p-6",
                       "bg-popover text-popover-foreground shadow-2xl",
                       "border border-border/80",
                       className,
@@ -264,7 +264,7 @@ export function AnimatedDialogClose({
       className={cn(
         "inline-flex items-center justify-center rounded-lg px-4 py-2",
         "bg-secondary text-secondary-foreground text-sm font-medium",
-        "hover:bg-muted transition-colors duration-150",
+        "hover:bg-muted transition-colors duration-[var(--sona-duration-exit,120ms)]",
         "focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
         className,
       )}

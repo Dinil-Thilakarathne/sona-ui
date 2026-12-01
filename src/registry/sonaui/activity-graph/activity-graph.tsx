@@ -759,7 +759,7 @@ const ActivityGraph = forwardRef<HTMLDivElement, ActivityGraphProps>(
                   aria-rowcount={7}
                   aria-colcount={model.weeks.length}
                   data-slot="activity-graph-grid"
-                  className="m-0 grid min-w-0 grid-flow-col border-0 p-0"
+                  className="m-0 grid min-w-0 border-0 p-0"
                   style={{
                     gridTemplateRows:
                       "repeat(7, var(--activity-graph-cell-size))",
@@ -772,106 +772,123 @@ const ActivityGraph = forwardRef<HTMLDivElement, ActivityGraphProps>(
                     setTooltipDirection("none");
                   }}
                 >
-                  {model.cells.map((cell, index) => {
-                    const outsideRange =
-                      cell.date < model.rangeStart ||
-                      cell.date > model.rangeEnd;
-                    const isSelected = cell.key === selectedKey;
-                    const label =
-                      cell.item?.label ??
-                      (cell.value === 0
-                        ? emptyLabel
-                        : `${cell.value} ${cell.value === 1 ? "activity" : "activities"}`);
+                  {/* Rows are weekdays and columns are weeks, so the DOM is
+                      weekday-major and each row is a real role="row". This
+                      matches the arrow keys: Left and Right move along a row
+                      (previous and next week), Up and Down move between rows. */}
+                  {weekdayLabels.map((weekday, rowIndex) => (
+                    // biome-ignore lint/a11y/useSemanticElements: the grid uses ARIA grid navigation; display: contents rows keep the layout a single CSS grid
+                    // biome-ignore lint/a11y/useFocusableInteractive: focus lives on the gridcell buttons (roving tabindex), not the row
+                    <div
+                      key={weekday.key}
+                      role="row"
+                      aria-rowindex={rowIndex + 1}
+                      className="contents"
+                    >
+                      {model.weeks.map((_week, weekIndex) => {
+                        const index = weekIndex * 7 + rowIndex;
+                        const cell = model.cells[index];
+                        const outsideRange =
+                          cell.date < model.rangeStart ||
+                          cell.date > model.rangeEnd;
+                        const isSelected = cell.key === selectedKey;
+                        const label =
+                          cell.item?.label ??
+                          (cell.value === 0
+                            ? emptyLabel
+                            : `${cell.value} ${cell.value === 1 ? "activity" : "activities"}`);
 
-                    if (outsideRange) {
-                      return (
-                        <span
-                          key={cell.key}
-                          aria-hidden="true"
-                          data-slot="activity-graph-spacer"
-                        />
-                      );
-                    }
+                        if (outsideRange) {
+                          return (
+                            <span
+                              key={cell.key}
+                              aria-hidden="true"
+                              data-slot="activity-graph-spacer"
+                            />
+                          );
+                        }
 
-                    return (
-                      <Tooltip.Trigger
-                        key={cell.key}
-                        handle={tooltipHandle}
-                        payload={{
-                          date: cell.date,
-                          item: cell.item,
-                          value: cell.value,
-                          level: cell.level,
-                        }}
-                        disabled={!showTooltip}
-                        render={<button type="button" />}
-                        role="gridcell"
-                        aria-rowindex={(index % 7) + 1}
-                        aria-colindex={Math.floor(index / 7) + 1}
-                        aria-label={`${dateFormatter.format(cell.date)}: ${label}`}
-                        aria-current={isSelected ? "date" : undefined}
-                        aria-selected={isSelected}
-                        tabIndex={index === rovingIndex ? 0 : -1}
-                        ref={(node: HTMLButtonElement | null) => {
-                          if (node) cellRefs.current.set(cell.key, node);
-                          else cellRefs.current.delete(cell.key);
-                        }}
-                        data-slot="activity-graph-cell"
-                        data-activity-graph={layoutId}
-                        data-date={cell.key}
-                        onPointerEnter={(event) => {
-                          if (event.pointerType === "touch") return;
-                          const previousIndex = previousHoveredIndex.current;
+                        return (
+                          <Tooltip.Trigger
+                            key={cell.key}
+                            handle={tooltipHandle}
+                            payload={{
+                              date: cell.date,
+                              item: cell.item,
+                              value: cell.value,
+                              level: cell.level,
+                            }}
+                            disabled={!showTooltip}
+                            render={<button type="button" />}
+                            role="gridcell"
+                            aria-rowindex={(index % 7) + 1}
+                            aria-colindex={Math.floor(index / 7) + 1}
+                            aria-label={`${dateFormatter.format(cell.date)}: ${label}`}
+                            aria-selected={isSelected}
+                            tabIndex={index === rovingIndex ? 0 : -1}
+                            ref={(node: HTMLButtonElement | null) => {
+                              if (node) cellRefs.current.set(cell.key, node);
+                              else cellRefs.current.delete(cell.key);
+                            }}
+                            data-slot="activity-graph-cell"
+                            data-activity-graph={layoutId}
+                            data-date={cell.key}
+                            onPointerEnter={(event) => {
+                              if (event.pointerType === "touch") return;
+                              const previousIndex =
+                                previousHoveredIndex.current;
 
-                          if (previousIndex === null) {
-                            setTooltipDirection("none");
-                          } else {
-                            const horizontalDelta =
-                              Math.floor(index / 7) -
-                              Math.floor(previousIndex / 7);
-                            const verticalDelta =
-                              (index % 7) - (previousIndex % 7);
+                              if (previousIndex === null) {
+                                setTooltipDirection("none");
+                              } else {
+                                const horizontalDelta =
+                                  Math.floor(index / 7) -
+                                  Math.floor(previousIndex / 7);
+                                const verticalDelta =
+                                  (index % 7) - (previousIndex % 7);
 
-                            if (
-                              Math.abs(horizontalDelta) >=
-                              Math.abs(verticalDelta)
-                            ) {
-                              setTooltipDirection(
-                                horizontalDelta < 0 ? "left" : "right",
-                              );
-                            } else {
-                              setTooltipDirection(
-                                verticalDelta < 0 ? "up" : "down",
-                              );
-                            }
-                          }
+                                if (
+                                  Math.abs(horizontalDelta) >=
+                                  Math.abs(verticalDelta)
+                                ) {
+                                  setTooltipDirection(
+                                    horizontalDelta < 0 ? "left" : "right",
+                                  );
+                                } else {
+                                  setTooltipDirection(
+                                    verticalDelta < 0 ? "up" : "down",
+                                  );
+                                }
+                              }
 
-                          previousHoveredIndex.current = index;
-                          setKeyboardNavigation(false);
-                          setHoveredKey(cell.key);
-                        }}
-                        onPointerDown={() => setKeyboardNavigation(false)}
-                        onClick={() => selectCell(cell, true)}
-                        onFocus={() => {
-                          setFocusedKey(cell.key);
-                          setLastFocusedKey(cell.key);
-                        }}
-                        onBlur={() => setFocusedKey(null)}
-                        onKeyDown={(event) => handleKeyDown(event, index)}
-                        className={cn(
-                          "relative isolate rounded-[var(--activity-graph-cell-radius)] outline-none transition-[filter,box-shadow] duration-150 before:absolute before:inset-[calc(var(--activity-graph-cell-gap)/-2)] before:content-[''] hover:brightness-110",
-                          "focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-[var(--activity-graph-focus-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-                          "active:scale-[0.96]",
-                          isSelected &&
-                            "z-[1] ring-1 ring-[var(--activity-graph-focus-ring)] ring-offset-1 ring-offset-background",
-                          cell.level === 0
-                            ? "bg-[var(--activity-graph-empty)]"
-                            : levelClasses[cell.level - 1],
-                          cellClassName,
-                        )}
-                      ></Tooltip.Trigger>
-                    );
-                  })}
+                              previousHoveredIndex.current = index;
+                              setKeyboardNavigation(false);
+                              setHoveredKey(cell.key);
+                            }}
+                            onPointerDown={() => setKeyboardNavigation(false)}
+                            onClick={() => selectCell(cell, true)}
+                            onFocus={() => {
+                              setFocusedKey(cell.key);
+                              setLastFocusedKey(cell.key);
+                            }}
+                            onBlur={() => setFocusedKey(null)}
+                            onKeyDown={(event) => handleKeyDown(event, index)}
+                            className={cn(
+                              "relative isolate rounded-[var(--activity-graph-cell-radius)] outline-none transition-[filter,box-shadow] duration-[var(--sona-duration-exit,120ms)] before:absolute before:inset-[calc(var(--activity-graph-cell-gap)/-2)] before:content-[''] hover:brightness-110",
+                              "focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-[var(--activity-graph-focus-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                              "active:scale-[0.96]",
+                              isSelected &&
+                                "z-[1] ring-1 ring-[var(--activity-graph-focus-ring)] ring-offset-1 ring-offset-background",
+                              cell.level === 0
+                                ? "bg-[var(--activity-graph-empty)]"
+                                : levelClasses[cell.level - 1],
+                              cellClassName,
+                            )}
+                          ></Tooltip.Trigger>
+                        );
+                      })}
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
