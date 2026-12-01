@@ -203,7 +203,7 @@ export default function HoldToDeleteButton({
     <motion.button
       type="button"
       className={cn(
-        "relative flex h-12 min-w-48 touch-none cursor-pointer select-none items-center justify-center gap-2 overflow-clip rounded-full bg-destructive/10 px-5 font-medium text-destructive shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--color-destructive)_40%,transparent),0_1px_2px_rgb(0_0_0/0.06)] outline-none transition-[background-color,color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-destructive/50 disabled:cursor-not-allowed disabled:opacity-50",
+        "relative flex h-12 min-w-48 touch-none cursor-pointer select-none items-center justify-center gap-2 overflow-clip rounded-full bg-destructive/10 px-5 font-medium text-destructive shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--color-destructive)_40%,transparent),0_1px_2px_rgb(0_0_0/0.06)] outline-none transition-[background-color,color,box-shadow] duration-[var(--sona-duration-exit,120ms)] focus-visible:ring-2 focus-visible:ring-destructive/50 disabled:cursor-not-allowed disabled:opacity-50",
         isCompleted &&
           "bg-green-600/10 text-green-600 shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--color-green-600)_40%,transparent),0_1px_2px_rgb(0_0_0/0.06)] focus-visible:ring-green-600/50",
         className,
@@ -213,6 +213,8 @@ export default function HoldToDeleteButton({
       animate={buttonControls}
       onPointerDown={(event) => {
         if (disabled) return;
+        // Only the primary button starts a hold; ignore right and middle clicks.
+        if (event.pointerType === "mouse" && event.button !== 0) return;
         event.currentTarget.setPointerCapture(event.pointerId);
         handlePointerDown();
       }}
@@ -230,7 +232,12 @@ export default function HoldToDeleteButton({
       }}
       onBlur={cancelHold}
     >
-      <span className="relative flex items-center justify-center gap-2">
+      {/* Visual only. The sr-only live region below is the accessible name, so
+          the three hidden state labels are not read together. */}
+      <span
+        aria-hidden="true"
+        className="relative flex items-center justify-center gap-2"
+      >
         {renderVisualContent()}
       </span>
       <motion.span
