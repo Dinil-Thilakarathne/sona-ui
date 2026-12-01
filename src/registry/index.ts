@@ -78,6 +78,7 @@ import mesh_gradient_shader_mesh_gradient_shader_monochrome from "@/registry/exa
 import link_preview_link_preview_demo from "@/registry/examples/link-preview/link-preview-demo";
 import radial_card_slider_radial_card_slider_demo from "@/registry/examples/radial-card-slider/radial-card-slider-demo";
 import swipe_action_row_swipe_action_row_demo from "@/registry/examples/swipe-action-row/swipe-action-row-demo";
+import swipe_action_row_swipe_action_row_undo from "@/registry/examples/swipe-action-row/swipe-action-row-undo";
 import stagger_text_stagger_text_demo from "@/registry/examples/stagger-text/stagger-text-demo";
 import avatar_showcase_avatar_showcase_demo from "@/registry/examples/avatar-showcase/avatar-showcase-demo";
 import floating_viewer_floating_viewer_demo from "@/registry/examples/floating-viewer/floating-viewer-demo";
@@ -7099,6 +7100,180 @@ export default function SwipeActionRowDemo() {
           </button>
         </div>
       )}
+    </div>
+  );
+}`,
+    },
+    {
+      name: "undo",
+      component: swipe_action_row_swipe_action_row_undo,
+      code: `"use client";
+
+import { Archive } from "lucide-react";
+import { useState } from "react";
+
+import SwipeActionRow from "@/components/ui/swipe-action-row/swipe-action-row";
+
+const initialMessages = [
+  { id: 1, sender: "Maya Chen", subject: "Reviewing the motion pass" },
+  { id: 2, sender: "Noah Williams", subject: "Updated project timeline" },
+  { id: 3, sender: "Ava Patel", subject: "Notes from yesterday" },
+];
+
+export default function SwipeActionRowUndo() {
+  const [messages, setMessages] = useState(initialMessages);
+  const [archived, setArchived] = useState<number[]>([]);
+
+  const archive = (id: number) => setArchived((ids) => [...ids, id]);
+  const undo = (id: number) =>
+    setArchived((ids) => ids.filter((value) => value !== id));
+  const finalize = (id: number) => {
+    setMessages((current) => current.filter((message) => message.id !== id));
+    undo(id);
+  };
+
+  return (
+    <div className="w-full max-w-md overflow-clip rounded-2xl border border-border bg-background">
+      <SwipeActionRow.Root render={<div className="divide-y divide-border" />}>
+        {messages.map((message) => (
+          <SwipeActionRow.Slot
+            key={message.id}
+            removed={archived.includes(message.id)}
+            onRemovalFinal={() => finalize(message.id)}
+            undo={
+              <>
+                <span>Archived “{message.subject}”</span>
+                <SwipeActionRow.Undo onClick={() => undo(message.id)} />
+              </>
+            }
+          >
+            <SwipeActionRow.Item closeOnScroll>
+              <SwipeActionRow.Actions side="left">
+                <SwipeActionRow.Action
+                  fullSwipe
+                  className="bg-sky-600 text-white"
+                  onClick={() => archive(message.id)}
+                >
+                  <Archive />
+                  Archive
+                </SwipeActionRow.Action>
+              </SwipeActionRow.Actions>
+              <SwipeActionRow.Content>
+                <div className="flex min-h-20 items-center gap-2 px-4">
+                  <span className="flex min-w-0 flex-1 flex-col text-left">
+                    <span className="font-medium text-sm">
+                      {message.sender}
+                    </span>
+                    <span className="truncate text-muted-foreground text-sm">
+                      {message.subject}
+                    </span>
+                  </span>
+                  {/* The same action without a swipe, for keyboard and pointer users. */}
+                  <button
+                    type="button"
+                    aria-label={\`Archive \${message.subject}\`}
+                    onClick={() => archive(message.id)}
+                    className="grid size-9 shrink-0 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground hover:cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <Archive className="size-4" />
+                  </button>
+                </div>
+              </SwipeActionRow.Content>
+            </SwipeActionRow.Item>
+          </SwipeActionRow.Slot>
+        ))}
+      </SwipeActionRow.Root>
+      {messages.length === 0 ? (
+        <p className="px-4 py-8 text-center text-muted-foreground text-sm">
+          Inbox zero.
+        </p>
+      ) : null}
+    </div>
+  );
+}
+`,
+      imports: ``,
+      anatomy: `"use client";
+
+import { Archive } from "lucide-react";
+import { useState } from "react";
+
+import SwipeActionRow from "@/components/ui/swipe-action-row/swipe-action-row";
+
+const initialMessages = [
+  { id: 1, sender: "Maya Chen", subject: "Reviewing the motion pass" },
+  { id: 2, sender: "Noah Williams", subject: "Updated project timeline" },
+  { id: 3, sender: "Ava Patel", subject: "Notes from yesterday" },
+];
+
+export default function SwipeActionRowUndo() {
+  const [messages, setMessages] = useState(initialMessages);
+  const [archived, setArchived] = useState<number[]>([]);
+
+  const archive = (id: number) => setArchived((ids) => [...ids, id]);
+  const undo = (id: number) =>
+    setArchived((ids) => ids.filter((value) => value !== id));
+  const finalize = (id: number) => {
+    setMessages((current) => current.filter((message) => message.id !== id));
+    undo(id);
+  };
+
+  return (
+    <div className="w-full max-w-md overflow-clip rounded-2xl border border-border bg-background">
+      <SwipeActionRow.Root render={<div className="divide-y divide-border" />}>
+        {messages.map((message) => (
+          <SwipeActionRow.Slot
+            key={message.id}
+            removed={archived.includes(message.id)}
+            onRemovalFinal={() => finalize(message.id)}
+            undo={
+              <>
+                <span>Archived “{message.subject}”</span>
+                <SwipeActionRow.Undo onClick={() => undo(message.id)} />
+              </>
+            }
+          >
+            <SwipeActionRow.Item closeOnScroll>
+              <SwipeActionRow.Actions side="left">
+                <SwipeActionRow.Action
+                  fullSwipe
+                  className="bg-sky-600 text-white"
+                  onClick={() => archive(message.id)}
+                >
+                  <Archive />
+                  Archive
+                </SwipeActionRow.Action>
+              </SwipeActionRow.Actions>
+              <SwipeActionRow.Content>
+                <div className="flex min-h-20 items-center gap-2 px-4">
+                  <span className="flex min-w-0 flex-1 flex-col text-left">
+                    <span className="font-medium text-sm">
+                      {message.sender}
+                    </span>
+                    <span className="truncate text-muted-foreground text-sm">
+                      {message.subject}
+                    </span>
+                  </span>
+                  {/* The same action without a swipe, for keyboard and pointer users. */}
+                  <button
+                    type="button"
+                    aria-label={\`Archive \${message.subject}\`}
+                    onClick={() => archive(message.id)}
+                    className="grid size-9 shrink-0 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground hover:cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <Archive className="size-4" />
+                  </button>
+                </div>
+              </SwipeActionRow.Content>
+            </SwipeActionRow.Item>
+          </SwipeActionRow.Slot>
+        ))}
+      </SwipeActionRow.Root>
+      {messages.length === 0 ? (
+        <p className="px-4 py-8 text-center text-muted-foreground text-sm">
+          Inbox zero.
+        </p>
+      ) : null}
     </div>
   );
 }`,
@@ -22251,8 +22426,15 @@ export default RadialCardSlider;
       content: `"use client";
 
 import * as SwipeActionsPrimitive from "@ncdai/react-swipe-actions";
-import type { ComponentProps, ReactNode } from "react";
+import {
+  type ComponentProps,
+  type ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 
+import { Collapse } from "@/lib/sona-collapse";
 import { cn } from "@/lib/sona-utils";
 
 export type SwipeActionRowSide = SwipeActionsPrimitive.SwipeSide;
@@ -22383,12 +22565,158 @@ export function SwipeActionRowContent({
   );
 }
 
+export interface SwipeActionRowSlotProps
+  extends Omit<ComponentProps<"div">, "children"> {
+  /** The row (a SwipeActionRow.Item) that occupies this slot. */
+  children: ReactNode;
+  /** Whether the row has been removed. The consumer owns this state. @default false */
+  removed?: boolean;
+  /**
+   * What replaces the row while it is removed, usually a short message and a
+   * SwipeActionRow.Undo button. Announced politely when it appears.
+   */
+  undo?: ReactNode;
+  /**
+   * Milliseconds the undo placeholder stays before the removal is final. The
+   * timer pauses while focus or the pointer is inside the placeholder and
+   * restarts in full when it leaves. Use 0 to keep it until the consumer
+   * decides. @default 5000
+   */
+  undoDuration?: number;
+  /** Called when the undo window has passed and the removal is final. */
+  onRemovalFinal?: () => void;
+}
+
+const FOCUSABLE =
+  'button:not(:disabled), a[href], input:not(:disabled), [tabindex]:not([tabindex="-1"])';
+
+/**
+ * Holds one row's place in a list. When the row is removed it collapses and an
+ * undo placeholder opens in the same position; undoing restores the row where
+ * it was. The slot never decides that a removal succeeded: the consumer owns
+ * \`removed\` and what "undo" means.
+ */
+export function SwipeActionRowSlot({
+  children,
+  removed = false,
+  undo,
+  undoDuration = 5000,
+  onRemovalFinal,
+  className,
+  ...props
+}: SwipeActionRowSlotProps) {
+  const slotRef = useRef<HTMLDivElement>(null);
+  const rowRef = useRef<HTMLDivElement>(null);
+  const placeholderRef = useRef<HTMLDivElement>(null);
+  const finalRef = useRef(onRemovalFinal);
+  const previousRemoved = useRef(removed);
+  const [engaged, setEngaged] = useState(false);
+
+  useEffect(() => {
+    finalRef.current = onRemovalFinal;
+  });
+
+  // Keep focus from being lost on the element that just collapsed.
+  useEffect(() => {
+    if (previousRemoved.current === removed) return;
+    previousRemoved.current = removed;
+    const focused = document.activeElement;
+    // Only keyboard focus needs rescuing. Moving a pointer user's focus into
+    // the placeholder would also pause the undo timer indefinitely.
+    const keyboardFocus =
+      focused instanceof HTMLElement && focused.matches(":focus-visible");
+    const inRow = keyboardFocus && rowRef.current?.contains(focused);
+    const inPlaceholder =
+      keyboardFocus && placeholderRef.current?.contains(focused);
+    if (removed && inRow) {
+      // Wait for the placeholder to mount.
+      requestAnimationFrame(() =>
+        placeholderRef.current
+          ?.querySelector<HTMLElement>(FOCUSABLE)
+          ?.focus({ preventScroll: true }),
+      );
+    } else if (!removed && inPlaceholder) {
+      requestAnimationFrame(() =>
+        rowRef.current
+          ?.querySelector<HTMLElement>(FOCUSABLE)
+          ?.focus({ preventScroll: true }),
+      );
+    }
+  }, [removed]);
+
+  // The undo window: explicit, paused while the user is engaged with it.
+  useEffect(() => {
+    if (!removed || engaged || undoDuration <= 0) return;
+    const timer = setTimeout(() => finalRef.current?.(), undoDuration);
+    return () => clearTimeout(timer);
+  }, [removed, engaged, undoDuration]);
+
+  // Leaving removed state resets the engagement.
+  useEffect(() => {
+    if (!removed) setEngaged(false);
+  }, [removed]);
+
+  return (
+    <div
+      ref={slotRef}
+      data-slot="swipe-action-row-slot"
+      data-removed={removed || undefined}
+      className={cn("relative", className)}
+      {...props}
+    >
+      <Collapse open={!removed}>
+        <div ref={rowRef}>{children}</div>
+      </Collapse>
+      <Collapse open={removed}>
+        <div
+          ref={placeholderRef}
+          role="status"
+          data-slot="swipe-action-row-undo-slot"
+          onFocus={() => setEngaged(true)}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget))
+              setEngaged(false);
+          }}
+          onPointerEnter={() => setEngaged(true)}
+          onPointerLeave={() => setEngaged(false)}
+          className="flex min-h-12 items-center justify-between gap-3 px-4 text-muted-foreground text-sm"
+        >
+          {undo}
+        </div>
+      </Collapse>
+    </div>
+  );
+}
+
+/** A button for the undo placeholder. The consumer restores the row. */
+export function SwipeActionRowUndo({
+  className,
+  children = "Undo",
+  ...props
+}: ComponentProps<"button">) {
+  return (
+    <button
+      type="button"
+      className={cn(
+        "shrink-0 rounded-md px-2 py-1 font-medium text-foreground text-sm underline-offset-4 hover:cursor-pointer hover:underline",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        className,
+      )}
+      {...props}
+    >
+      {children}
+    </button>
+  );
+}
+
 export const SwipeActionRow = {
   Root: SwipeActionRowRoot,
   Item: SwipeActionRowItem,
   Actions: SwipeActionRowActions,
   Action: SwipeActionRowAction,
   Content: SwipeActionRowContent,
+  Slot: SwipeActionRowSlot,
+  Undo: SwipeActionRowUndo,
 };
 
 export default SwipeActionRow;
@@ -24610,7 +24938,7 @@ export const componentMetadata = {
     "name": "swipe-action-row",
     "type": "registry:ui",
     "title": "Swipe Action Row",
-    "description": "A coordinated list-row interaction with two-sided actions, keyboard opening, outside dismissal, and action-owned full swipes.",
+    "description": "A coordinated list-row interaction with two-sided actions, keyboard opening, outside dismissal, action-owned full swipes, and a removal slot that collapses the row and leaves an undo placeholder.",
     "files": [
       {
         "path": "registry/sonaui/swipe-action-row/swipe-action-row.tsx",
