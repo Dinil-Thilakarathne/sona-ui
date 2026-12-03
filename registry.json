@@ -153,6 +153,28 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "search-select",
+      "type": "registry:ui",
+      "title": "Search Select",
+      "description": "A single-choice select with a search field in its panel, built on Base UI Combobox. The panel opens at the trigger's width, becomes a bottom sheet on narrow screens, and glides the highlight and remaining items as the list narrows.",
+      "files": [
+        {
+          "path": "registry/sonaui/search-select/search-select.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/search-select/search-select.tsx"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-motion"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "morph-surface",
       "type": "registry:ui",
       "title": "Morph Surface",

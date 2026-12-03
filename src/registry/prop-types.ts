@@ -2298,6 +2298,74 @@ export const componentProps: Record<string, PropMeta[]> = {
       "description": "Message shown when persistence fails."
     }
   ],
+  "search-select": [
+    {
+      "name": "items",
+      "type": "SearchSelectItem[]",
+      "default": "required",
+      "description": "The choices. The consumer owns loading, ordering and persistence."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": "—",
+      "description": "Controlled selected value. Use an empty string for no selection."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": "\"\"",
+      "description": "Initial selected value for uncontrolled usage."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "default": "—",
+      "description": "Called with the chosen item's value."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": "—",
+      "description": "Controlled open state."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": "false",
+      "description": "Initial open state for uncontrolled usage."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "default": "—",
+      "description": "Called when the panel opens or closes."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "description": "Whether the select ignores user interaction."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "default": "—",
+      "description": "Name submitted with a form."
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "default": "false",
+      "description": "Whether a value must be chosen before a form can submit."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": "required",
+      "description": "Compose a `SearchSelectTrigger` and a `SearchSelectContent`."
+    }
+  ],
   "section-rail": [
     {
       "name": "items",
