@@ -45,6 +45,13 @@ export const componentNavigationLinks: ComponentItemsPropsType[] = [
     type: "Navigation & Disclosure",
   },
   {
+    name: "Search Select",
+    slug: "search-select",
+    href: "/docs/search-select",
+    type: "Actions & Inputs",
+    tag: "new",
+  },
+  {
     name: "Animated Switch",
     slug: "animated-switch",
     href: "/docs/animated-switch",
