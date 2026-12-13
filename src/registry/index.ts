@@ -8377,7 +8377,9 @@ export function AnimatedDropdownItem({
         "rounded-lg px-2.5 py-2 text-sm outline-none",
         "transition-colors duration-[var(--sona-duration-exit,120ms)]",
         variant === "danger"
-          ? "text-destructive focus:text-destructive-foreground"
+          ? isActive
+            ? "text-destructive-foreground"
+            : "text-destructive"
           : "text-popover-foreground",
         disabled && "cursor-not-allowed opacity-50",
         className,
@@ -8414,7 +8416,9 @@ export function AnimatedDropdownItem({
           className={cn(
             "relative z-10 shrink-0 [&_svg]:size-4 text-muted-foreground",
             variant === "danger"
-              ? "text-destructive group-focus:text-destructive-foreground"
+              ? isActive
+                ? "text-destructive-foreground"
+                : "text-destructive"
               : "text-popover-foreground",
           )}
         >
