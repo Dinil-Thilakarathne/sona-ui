@@ -21,10 +21,11 @@ import { RevenueDataCard } from "@/registry/examples/expandable-data-card/expand
 import { LiveActivityExample } from "@/registry/examples/live-activity/live-activity-demo";
 import MagneticDockDemo from "@/registry/examples/magnetic-dock/magnetic-dock-demo";
 import NotificationStackDemo from "@/registry/examples/notification-stack/notification-stack-demo";
+import SmartOverflowDemo from "@/registry/examples/smart-overflow/smart-overflow-demo";
+import SwipeActionRowDemo from "@/registry/examples/swipe-action-row/swipe-action-row-demo";
 import FluidTabsPlayground from "@/registry/playground/fluid-tabs-playground";
 import ScheduleChipPlayground from "@/registry/playground/schedule-chip-playground";
 import SectionRailPlayground from "@/registry/playground/section-rail-playground";
-import SwipeActionRowPlayground from "@/registry/playground/swipe-action-row-playground";
 import {
   AccordionItem,
   AccordionItemContent,
@@ -51,13 +52,9 @@ import {
   AnimatedDropdownTrigger,
   AnimatedDropdownTriggerIndicator,
 } from "@/registry/sonaui/animated-dropdown/animated-dropdown";
-import {
-  SearchSelect,
-  SearchSelectContent,
-  SearchSelectTrigger,
-} from "@/registry/sonaui/search-select/search-select";
 import AnimatedSwitch from "@/registry/sonaui/animated-switch/animated-switch";
 import AnimatedTabs from "@/registry/sonaui/animated-tabs/animated-tabs";
+import ArcCarousel from "@/registry/sonaui/arc-carousel/arc-carousel";
 import AssignmentCluster from "@/registry/sonaui/assignment-cluster/assignment-cluster";
 import AvatarShowcase, {
   type AvatarShowcaseItem,
@@ -71,7 +68,6 @@ import DepthTiles from "@/registry/sonaui/depth-tiles/depth-tiles";
 import DotOrbitShader from "@/registry/sonaui/dot-orbit-shader/dot-orbit-shader";
 import ExpandableTabs from "@/registry/sonaui/expandable-tabs/expandable-tabs";
 import ExpandingAction from "@/registry/sonaui/expanding-action/expanding-action";
-import ArcCarousel from "@/registry/sonaui/arc-carousel/arc-carousel";
 import FanMenu from "@/registry/sonaui/fan-menu/fan-menu";
 import FloatingViewer, {
   type FloatingViewerCorner,
@@ -96,10 +92,12 @@ import RadialCardMarquee from "@/registry/sonaui/radial-card-marquee/radial-card
 import RippleButton, {
   RippleButtonText,
 } from "@/registry/sonaui/ripple-button/ripple-button";
+import {
+  SearchSelect,
+  SearchSelectContent,
+  SearchSelectTrigger,
+} from "@/registry/sonaui/search-select/search-select";
 import SmartBreadcrumbs from "@/registry/sonaui/smart-breadcrumbs/smart-breadcrumbs";
-import SmartOverflow, {
-  SmartOverflowAction,
-} from "@/registry/sonaui/smart-overflow/smart-overflow";
 import SpinningText from "@/registry/sonaui/spinning-text/spinning-text";
 import SplitText from "@/registry/sonaui/split-text/split-text";
 import SpotlightCard from "@/registry/sonaui/spotlight-card/spotlight-card";
@@ -513,35 +511,20 @@ export const playgroundRegistry: Record<string, PlaygroundEntry> = {
       {
         type: "select",
         prop: "width",
-        label: "Available width",
+        label: "Starting width",
         options: [
-          { label: "Wide", value: "max-w-xl" },
-          { label: "Medium", value: "max-w-sm" },
-          { label: "Narrow", value: "max-w-56" },
+          { label: "Wide", value: "480" },
+          { label: "Medium", value: "320" },
+          { label: "Narrow", value: "224" },
         ],
-        default: "max-w-sm",
+        default: "480",
       },
     ],
     render: (v) => (
-      <div className={cn("w-full", v.width as string)}>
-        <SmartOverflow>
-          <SmartOverflowAction id="edit" priority="primary">
-            Edit
-          </SmartOverflowAction>
-          <SmartOverflowAction id="preview" priority="primary">
-            Preview
-          </SmartOverflowAction>
-          <SmartOverflowAction id="share" priority="secondary">
-            Share
-          </SmartOverflowAction>
-          <SmartOverflowAction id="duplicate" priority="secondary">
-            Duplicate
-          </SmartOverflowAction>
-          <SmartOverflowAction id="archive" priority="overflow" destructive>
-            Archive
-          </SmartOverflowAction>
-        </SmartOverflow>
-      </div>
+      <SmartOverflowDemo
+        key={v.width as string}
+        initialWidth={Number(v.width)}
+      />
     ),
   },
   "avatar-showcase": {
@@ -2514,7 +2497,7 @@ export const playgroundRegistry: Record<string, PlaygroundEntry> = {
       },
     ],
     render: (v) => (
-      <SwipeActionRowPlayground
+      <SwipeActionRowDemo
         threshold={v.threshold as number}
         disabled={v.disabled as boolean}
       />
