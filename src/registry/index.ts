@@ -1920,7 +1920,7 @@ export default function TestimonialCardDemo() {
       component: search_select_search_select_demo,
       code: `"use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import {
   SearchSelect,
   SearchSelectContent,
@@ -1957,10 +1957,11 @@ const districts = [
 
 export default function SearchSelectDemo() {
   const [district, setDistrict] = useState("");
+  const labelId = useId();
 
   return (
     <div className="flex w-64 flex-col gap-2">
-      <span className="text-xs text-muted-foreground">
+      <span id={labelId} className="text-xs text-muted-foreground">
         Destination district
       </span>
       <SearchSelect
@@ -1968,7 +1969,10 @@ export default function SearchSelectDemo() {
         value={district}
         onValueChange={setDistrict}
       >
-        <SearchSelectTrigger placeholder="Select district" />
+        <SearchSelectTrigger
+          placeholder="Select district"
+          aria-labelledby={labelId}
+        />
         <SearchSelectContent
           searchPlaceholder="Search districts"
           emptyText="No district matches."
@@ -1981,7 +1985,7 @@ export default function SearchSelectDemo() {
       imports: ``,
       anatomy: `"use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import {
   SearchSelect,
   SearchSelectContent,
@@ -2018,10 +2022,11 @@ const districts = [
 
 export default function SearchSelectDemo() {
   const [district, setDistrict] = useState("");
+  const labelId = useId();
 
   return (
     <div className="flex w-64 flex-col gap-2">
-      <span className="text-xs text-muted-foreground">
+      <span id={labelId} className="text-xs text-muted-foreground">
         Destination district
       </span>
       <SearchSelect
@@ -2029,7 +2034,10 @@ export default function SearchSelectDemo() {
         value={district}
         onValueChange={setDistrict}
       >
-        <SearchSelectTrigger placeholder="Select district" />
+        <SearchSelectTrigger
+          placeholder="Select district"
+          aria-labelledby={labelId}
+        />
         <SearchSelectContent
           searchPlaceholder="Search districts"
           emptyText="No district matches."
@@ -10345,6 +10353,12 @@ export function SearchSelectTrigger({
   const { selected } = useSearchSelect();
   return (
     <Combobox.Trigger
+      // A combobox does not take its name from its content, so fall back to the
+      // placeholder when the caller gives neither aria-label nor aria-labelledby.
+      aria-label={
+        props["aria-label"] ??
+        (props["aria-labelledby"] ? undefined : placeholder)
+      }
       {...props}
       className={cn(
         "group flex h-10 w-full items-center justify-between gap-2 rounded-lg",

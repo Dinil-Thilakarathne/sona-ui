@@ -225,6 +225,12 @@ export function SearchSelectTrigger({
   const { selected } = useSearchSelect();
   return (
     <Combobox.Trigger
+      // A combobox does not take its name from its content, so fall back to the
+      // placeholder when the caller gives neither aria-label nor aria-labelledby.
+      aria-label={
+        props["aria-label"] ??
+        (props["aria-labelledby"] ? undefined : placeholder)
+      }
       {...props}
       className={cn(
         "group flex h-10 w-full items-center justify-between gap-2 rounded-lg",

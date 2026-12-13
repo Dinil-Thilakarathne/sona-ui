@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import {
   SearchSelect,
   SearchSelectContent,
@@ -37,10 +37,11 @@ const districts = [
 
 export default function SearchSelectDemo() {
   const [district, setDistrict] = useState("");
+  const labelId = useId();
 
   return (
     <div className="flex w-64 flex-col gap-2">
-      <span className="text-xs text-muted-foreground">
+      <span id={labelId} className="text-xs text-muted-foreground">
         Destination district
       </span>
       <SearchSelect
@@ -48,7 +49,10 @@ export default function SearchSelectDemo() {
         value={district}
         onValueChange={setDistrict}
       >
-        <SearchSelectTrigger placeholder="Select district" />
+        <SearchSelectTrigger
+          placeholder="Select district"
+          aria-labelledby={labelId}
+        />
         <SearchSelectContent
           searchPlaceholder="Search districts"
           emptyText="No district matches."

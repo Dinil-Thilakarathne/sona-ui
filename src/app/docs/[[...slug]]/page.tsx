@@ -13,7 +13,9 @@ import { getDocDescription } from "@/lib/docs-metadata";
 import DocClient from "./DocClient";
 
 export function generateStaticParams() {
-  return allDocs.map((doc: Doc) => ({ slug: doc.slug.split("/") }));
+  return allDocs
+    .filter((doc: Doc) => !retiredComponentSlugs.has(doc.slug))
+    .map((doc: Doc) => ({ slug: doc.slug.split("/") }));
 }
 
 async function readGitHubContributionsSource() {
@@ -48,7 +50,10 @@ async function getDocFromParams({
   // Find the document by slug
   const doc = allDocs.find((doc: Doc) => doc.slug === slugPath);
 
-  if (!doc) {
+  // Retired and hidden components keep their source and docs files in the
+  // repo, but their pages are not served: the install command no longer
+  // resolves. Remove a slug from retired-components.ts to bring one back.
+  if (!doc || retiredComponentSlugs.has(doc.slug)) {
     notFound();
   }
 
@@ -73,11 +78,6 @@ export async function generateMetadata({
   return {
     title: doc.title,
     description,
-    // Retired components keep their page but must not be indexed: their
-    // install commands no longer resolve.
-    robots: retiredComponentSlugs.has(doc.slug)
-      ? { index: false, follow: true }
-      : undefined,
     alternates: {
       canonical: `${SITE_METADATA.siteLink}/docs/${doc.slug}`,
     },

@@ -1,5 +1,6 @@
 import { allDocs, type Doc } from "content-collections";
 import { type NextRequest, NextResponse } from "next/server";
+import { retiredComponentSlugs } from "@/config/retired-components";
 import { homeMarkdown, notFoundMarkdown } from "@/lib/agent-markdown";
 
 const markdownHeaders = {
@@ -26,7 +27,7 @@ export function proxy(request: NextRequest) {
     const slug = pathname.slice("/docs/".length);
     if (slug.includes("/")) return NextResponse.next();
     const doc = allDocs.find((item: Doc) => item.slug === slug);
-    return doc
+    return doc && !retiredComponentSlugs.has(doc.slug)
       ? markdownResponse(doc.body.raw)
       : markdownResponse(notFoundMarkdown(pathname), 404);
   }

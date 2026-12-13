@@ -1,5 +1,6 @@
 import { allDocs, type Doc } from "content-collections";
 import { NextResponse } from "next/server";
+import { retiredComponentSlugs } from "@/config/retired-components";
 import { apiError } from "@/lib/api-error";
 
 const DOCUMENTATION_CACHE_CONTROL =
@@ -21,7 +22,7 @@ export async function GET(request: Request) {
 
   const doc = allDocs.find((d: Doc) => d.slug === slug);
 
-  if (!doc) {
+  if (!doc || retiredComponentSlugs.has(doc.slug)) {
     return apiError({
       code: "NOT_FOUND",
       message: `No documentation was found for '${slug}'.`,
