@@ -1,9 +1,9 @@
 /**
  * Components that were retired from the public registry and agent catalog
- * (commit 02d02b8, 2026-09-29) but whose source and docs pages still exist.
+ * (commit 02d02b8, 2026-09-29) but whose source and docs files still exist.
  *
- * They are excluded from the sitemap, marked noindex, and never published as
- * agent resources. Delete a slug here only when the component is re-registered.
+ * Their docs pages return 404, they are excluded from the sitemap, and they
+ * are never published as agent resources. Delete a slug here only when the component is re-registered.
  */
 export const retiredComponentSlugs: ReadonlySet<string> = new Set([
   "schedule-chip",
