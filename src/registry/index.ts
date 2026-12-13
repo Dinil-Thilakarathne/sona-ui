@@ -11466,6 +11466,9 @@ export default function FluidTabs({
                 <motion.span
                   aria-hidden="true"
                   layoutId={\`\${layoutId}-active\`}
+                  // Only animate when the active tab changes, not when the whole
+                  // component moves (a sibling resizing shifts it sideways).
+                  layoutDependency={activeValue}
                   className={cn(
                     "pointer-events-none absolute",
                     variant === "capsule" &&

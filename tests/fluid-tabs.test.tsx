@@ -8,7 +8,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 // `keyboardSelectionRef.current`, so the record captured on the activation
 // render equals the value framer-motion would receive.
 const motionMock = vi.hoisted(() => ({
-  transitions: [] as Array<{ layoutId: unknown; transition: unknown }>,
+  transitions: [] as Array<{
+    layoutId: unknown;
+    layoutDependency: unknown;
+    transition: unknown;
+  }>,
   reduceMotion: false,
 }));
 
@@ -20,6 +24,7 @@ vi.mock("motion/react", async () => {
   ) {
     motionMock.transitions.push({
       layoutId: props.layoutId,
+      layoutDependency: props.layoutDependency,
       transition: props.transition,
     });
     return React.createElement("span", {
@@ -130,5 +135,19 @@ describe("FluidTabs — keyboard vs pointer indicator motion", () => {
 
     expect(tab("Activity")).toHaveAttribute("aria-selected", "true");
     expect(lastTransition()).toEqual(SPRING);
+  });
+});
+
+describe("FluidTabs — indicator only animates on tab changes", () => {
+  it("keys the indicator layout animation to the active tab", async () => {
+    const user = userEvent.setup();
+    render(<FluidTabs tabs={tabs} defaultValue="overview" />);
+    const indicator = () =>
+      motionMock.transitions.filter((entry) =>
+        String(entry.layoutId).endsWith("-active"),
+      );
+    expect(indicator().at(-1)?.layoutDependency).toBe("overview");
+    await user.click(tab("Activity"));
+    expect(indicator().at(-1)?.layoutDependency).toBe("activity");
   });
 });
