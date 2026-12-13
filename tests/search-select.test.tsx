@@ -65,6 +65,22 @@ afterEach(() => {
 });
 
 describe("search-select", () => {
+  it("names the trigger from the placeholder unless a label is given", () => {
+    setup();
+    expect(trigger()).toHaveAccessibleName("Pick one");
+    cleanup();
+    render(
+      <>
+        <span id="where">Destination</span>
+        <SearchSelect items={items}>
+          <SearchSelectTrigger placeholder="Pick one" aria-labelledby="where" />
+          <SearchSelectContent />
+        </SearchSelect>
+      </>,
+    );
+    expect(trigger()).toHaveAccessibleName("Destination");
+  });
+
   it("shows the placeholder, then opens a panel with a search field", async () => {
     const user = userEvent.setup();
     setup();
