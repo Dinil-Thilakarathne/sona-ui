@@ -7,7 +7,9 @@ import SmartOverflow, {
   SmartOverflowAction,
 } from "@/registry/sonaui/smart-overflow/smart-overflow";
 
-const MIN_WIDTH = 140;
+// Narrowest width where the one pinned primary action (Edit) and the "more"
+// button still fit; pinned primaries never collapse into the menu.
+const MIN_WIDTH = 176;
 const MAX_WIDTH = 480;
 
 export default function SmartOverflowDemo({
@@ -64,7 +66,7 @@ export default function SmartOverflowDemo({
             <SmartOverflowAction
               id="preview"
               icon={<Eye />}
-              priority="primary"
+              priority="secondary"
               onSelect={() => setLastAction("Preview selected")}
             >
               Preview
