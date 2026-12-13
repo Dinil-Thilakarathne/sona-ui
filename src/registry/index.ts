@@ -5377,7 +5377,7 @@ export default function AnimatedDialogToast() {
       code: `"use client";
 
 import { Archive, Copy, Eye, Pencil, Share2 } from "lucide-react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import SmartOverflow, {
   SmartOverflowAction,
@@ -5393,20 +5393,34 @@ export default function SmartOverflowDemo({
 }) {
   const [lastAction, setLastAction] = useState("No action selected");
   const [width, setWidth] = useState(initialWidth);
+  const [shownWidth, setShownWidth] = useState(initialWidth);
+  const card = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; width: number } | null>(null);
   const clamp = (value: number) =>
     Math.min(MAX_WIDTH, Math.max(MIN_WIDTH, Math.round(value)));
 
+  // The card never grows past its container, so read back the real width.
+  useEffect(() => {
+    const node = card.current;
+    if (!node) return;
+    const observer = new ResizeObserver(() =>
+      setShownWidth(Math.round(node.getBoundingClientRect().width)),
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="flex w-full flex-col items-center gap-3">
-      <div className="flex w-full max-w-[480px] items-center justify-between text-muted-foreground text-xs">
+    <div className="w-full max-w-[520px]">
+      <div className="mb-2 flex items-center justify-between gap-2 text-muted-foreground text-xs">
         <span>Drag the handle to resize</span>
-        <span className="tabular-nums">{width}px</span>
+        <span className="shrink-0 tabular-nums">{shownWidth}px</span>
       </div>
-      <div className="flex w-full max-w-[480px] items-stretch">
+      <div className="flex items-stretch overflow-hidden rounded-2xl border border-border border-dashed bg-muted/40 p-2">
         <div
-          style={{ width }}
-          className="min-w-0 rounded-xl border border-border bg-card p-3 text-card-foreground shadow-sm"
+          ref={card}
+          style={{ width, maxWidth: "calc(100% - 1.25rem)" }}
+          className="min-w-0 rounded-xl border border-border bg-background p-3 text-foreground shadow-sm"
         >
           <div className="mb-4">
             <p className="font-medium text-sm">Quarterly product update</p>
@@ -5468,12 +5482,15 @@ export default function SmartOverflowDemo({
           aria-orientation="horizontal"
           aria-valuemin={MIN_WIDTH}
           aria-valuemax={MAX_WIDTH}
-          aria-valuenow={width}
-          aria-valuetext={\`\${width} pixels\`}
+          aria-valuenow={shownWidth}
+          aria-valuetext={\`\${shownWidth} pixels\`}
           className="group flex w-5 shrink-0 cursor-ew-resize touch-none items-center justify-center outline-none"
           onPointerDown={(event) => {
             event.currentTarget.setPointerCapture(event.pointerId);
-            drag.current = { x: event.clientX, width };
+            drag.current = {
+              x: event.clientX,
+              width: card.current?.getBoundingClientRect().width ?? width,
+            };
           }}
           onPointerMove={(event) => {
             if (drag.current)
@@ -5489,9 +5506,9 @@ export default function SmartOverflowDemo({
           }}
           onKeyDown={(event) => {
             const step = event.shiftKey ? 40 : 10;
-            if (event.key === "ArrowRight") setWidth((w) => clamp(w + step));
+            if (event.key === "ArrowRight") setWidth(clamp(shownWidth + step));
             else if (event.key === "ArrowLeft")
-              setWidth((w) => clamp(w - step));
+              setWidth(clamp(shownWidth - step));
             else if (event.key === "Home") setWidth(MIN_WIDTH);
             else if (event.key === "End") setWidth(MAX_WIDTH);
             else return;
@@ -5509,7 +5526,7 @@ export default function SmartOverflowDemo({
       anatomy: `"use client";
 
 import { Archive, Copy, Eye, Pencil, Share2 } from "lucide-react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import SmartOverflow, {
   SmartOverflowAction,
@@ -5525,20 +5542,34 @@ export default function SmartOverflowDemo({
 }) {
   const [lastAction, setLastAction] = useState("No action selected");
   const [width, setWidth] = useState(initialWidth);
+  const [shownWidth, setShownWidth] = useState(initialWidth);
+  const card = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; width: number } | null>(null);
   const clamp = (value: number) =>
     Math.min(MAX_WIDTH, Math.max(MIN_WIDTH, Math.round(value)));
 
+  // The card never grows past its container, so read back the real width.
+  useEffect(() => {
+    const node = card.current;
+    if (!node) return;
+    const observer = new ResizeObserver(() =>
+      setShownWidth(Math.round(node.getBoundingClientRect().width)),
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="flex w-full flex-col items-center gap-3">
-      <div className="flex w-full max-w-[480px] items-center justify-between text-muted-foreground text-xs">
+    <div className="w-full max-w-[520px]">
+      <div className="mb-2 flex items-center justify-between gap-2 text-muted-foreground text-xs">
         <span>Drag the handle to resize</span>
-        <span className="tabular-nums">{width}px</span>
+        <span className="shrink-0 tabular-nums">{shownWidth}px</span>
       </div>
-      <div className="flex w-full max-w-[480px] items-stretch">
+      <div className="flex items-stretch overflow-hidden rounded-2xl border border-border border-dashed bg-muted/40 p-2">
         <div
-          style={{ width }}
-          className="min-w-0 rounded-xl border border-border bg-card p-3 text-card-foreground shadow-sm"
+          ref={card}
+          style={{ width, maxWidth: "calc(100% - 1.25rem)" }}
+          className="min-w-0 rounded-xl border border-border bg-background p-3 text-foreground shadow-sm"
         >
           <div className="mb-4">
             <p className="font-medium text-sm">Quarterly product update</p>
@@ -5600,12 +5631,15 @@ export default function SmartOverflowDemo({
           aria-orientation="horizontal"
           aria-valuemin={MIN_WIDTH}
           aria-valuemax={MAX_WIDTH}
-          aria-valuenow={width}
-          aria-valuetext={\`\${width} pixels\`}
+          aria-valuenow={shownWidth}
+          aria-valuetext={\`\${shownWidth} pixels\`}
           className="group flex w-5 shrink-0 cursor-ew-resize touch-none items-center justify-center outline-none"
           onPointerDown={(event) => {
             event.currentTarget.setPointerCapture(event.pointerId);
-            drag.current = { x: event.clientX, width };
+            drag.current = {
+              x: event.clientX,
+              width: card.current?.getBoundingClientRect().width ?? width,
+            };
           }}
           onPointerMove={(event) => {
             if (drag.current)
@@ -5621,9 +5655,9 @@ export default function SmartOverflowDemo({
           }}
           onKeyDown={(event) => {
             const step = event.shiftKey ? 40 : 10;
-            if (event.key === "ArrowRight") setWidth((w) => clamp(w + step));
+            if (event.key === "ArrowRight") setWidth(clamp(shownWidth + step));
             else if (event.key === "ArrowLeft")
-              setWidth((w) => clamp(w - step));
+              setWidth(clamp(shownWidth - step));
             else if (event.key === "Home") setWidth(MIN_WIDTH);
             else if (event.key === "End") setWidth(MAX_WIDTH);
             else return;
@@ -7284,7 +7318,13 @@ const initialMessages = [
   },
 ];
 
-export default function SwipeActionRowDemo() {
+export default function SwipeActionRowDemo({
+  threshold,
+  disabled,
+}: {
+  threshold?: number;
+  disabled?: boolean;
+}) {
   const [messages, setMessages] = useState(initialMessages);
   const shouldReduceMotion = useReducedMotion();
 
@@ -7305,6 +7345,8 @@ export default function SwipeActionRowDemo() {
           {messages.map((message) => (
             <SwipeActionRow.Item
               key={message.id}
+              threshold={threshold}
+              disabled={disabled}
               closeOnScroll
               render={
                 <motion.li
@@ -7421,7 +7463,13 @@ const initialMessages = [
   },
 ];
 
-export default function SwipeActionRowDemo() {
+export default function SwipeActionRowDemo({
+  threshold,
+  disabled,
+}: {
+  threshold?: number;
+  disabled?: boolean;
+}) {
   const [messages, setMessages] = useState(initialMessages);
   const shouldReduceMotion = useReducedMotion();
 
@@ -7442,6 +7490,8 @@ export default function SwipeActionRowDemo() {
           {messages.map((message) => (
             <SwipeActionRow.Item
               key={message.id}
+              threshold={threshold}
+              disabled={disabled}
               closeOnScroll
               render={
                 <motion.li

@@ -30,7 +30,13 @@ const initialMessages = [
   },
 ];
 
-export default function SwipeActionRowDemo() {
+export default function SwipeActionRowDemo({
+  threshold,
+  disabled,
+}: {
+  threshold?: number;
+  disabled?: boolean;
+}) {
   const [messages, setMessages] = useState(initialMessages);
   const shouldReduceMotion = useReducedMotion();
 
@@ -51,6 +57,8 @@ export default function SwipeActionRowDemo() {
           {messages.map((message) => (
             <SwipeActionRow.Item
               key={message.id}
+              threshold={threshold}
+              disabled={disabled}
               closeOnScroll
               render={
                 <motion.li
