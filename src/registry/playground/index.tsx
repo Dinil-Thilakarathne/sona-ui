@@ -97,9 +97,7 @@ import RippleButton, {
   RippleButtonText,
 } from "@/registry/sonaui/ripple-button/ripple-button";
 import SmartBreadcrumbs from "@/registry/sonaui/smart-breadcrumbs/smart-breadcrumbs";
-import SmartOverflow, {
-  SmartOverflowAction,
-} from "@/registry/sonaui/smart-overflow/smart-overflow";
+import SmartOverflowDemo from "@/registry/examples/smart-overflow/smart-overflow-demo";
 import SpinningText from "@/registry/sonaui/spinning-text/spinning-text";
 import SplitText from "@/registry/sonaui/split-text/split-text";
 import SpotlightCard from "@/registry/sonaui/spotlight-card/spotlight-card";
@@ -513,35 +511,20 @@ export const playgroundRegistry: Record<string, PlaygroundEntry> = {
       {
         type: "select",
         prop: "width",
-        label: "Available width",
+        label: "Starting width",
         options: [
-          { label: "Wide", value: "max-w-xl" },
-          { label: "Medium", value: "max-w-sm" },
-          { label: "Narrow", value: "max-w-56" },
+          { label: "Wide", value: "480" },
+          { label: "Medium", value: "320" },
+          { label: "Narrow", value: "224" },
         ],
-        default: "max-w-sm",
+        default: "480",
       },
     ],
     render: (v) => (
-      <div className={cn("w-full", v.width as string)}>
-        <SmartOverflow>
-          <SmartOverflowAction id="edit" priority="primary">
-            Edit
-          </SmartOverflowAction>
-          <SmartOverflowAction id="preview" priority="primary">
-            Preview
-          </SmartOverflowAction>
-          <SmartOverflowAction id="share" priority="secondary">
-            Share
-          </SmartOverflowAction>
-          <SmartOverflowAction id="duplicate" priority="secondary">
-            Duplicate
-          </SmartOverflowAction>
-          <SmartOverflowAction id="archive" priority="overflow" destructive>
-            Archive
-          </SmartOverflowAction>
-        </SmartOverflow>
-      </div>
+      <SmartOverflowDemo
+        key={v.width as string}
+        initialWidth={Number(v.width)}
+      />
     ),
   },
   "avatar-showcase": {

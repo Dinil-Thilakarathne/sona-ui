@@ -5386,9 +5386,13 @@ import SmartOverflow, {
 const MIN_WIDTH = 140;
 const MAX_WIDTH = 480;
 
-export default function SmartOverflowDemo() {
+export default function SmartOverflowDemo({
+  initialWidth = MAX_WIDTH,
+}: {
+  initialWidth?: number;
+}) {
   const [lastAction, setLastAction] = useState("No action selected");
-  const [width, setWidth] = useState(MAX_WIDTH);
+  const [width, setWidth] = useState(initialWidth);
   const drag = useRef<{ x: number; width: number } | null>(null);
   const clamp = (value: number) =>
     Math.min(MAX_WIDTH, Math.max(MIN_WIDTH, Math.round(value)));
@@ -5514,9 +5518,13 @@ import SmartOverflow, {
 const MIN_WIDTH = 140;
 const MAX_WIDTH = 480;
 
-export default function SmartOverflowDemo() {
+export default function SmartOverflowDemo({
+  initialWidth = MAX_WIDTH,
+}: {
+  initialWidth?: number;
+}) {
   const [lastAction, setLastAction] = useState("No action selected");
-  const [width, setWidth] = useState(MAX_WIDTH);
+  const [width, setWidth] = useState(initialWidth);
   const drag = useRef<{ x: number; width: number } | null>(null);
   const clamp = (value: number) =>
     Math.min(MAX_WIDTH, Math.max(MIN_WIDTH, Math.round(value)));
