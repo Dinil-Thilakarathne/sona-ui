@@ -158,14 +158,6 @@ export const landingComponents: LandingComponent[] = [
     preview: "effect",
   },
   {
-    name: "Fan Menu",
-    slug: "fan-menu",
-    category: "Effects",
-    description:
-      "A menu that fans out of one trigger, chosen in a single press-slide-release gesture.",
-    preview: "effect",
-  },
-  {
     name: "Mesh Gradient",
     slug: "mesh-gradient-shader",
     category: "Shaders",

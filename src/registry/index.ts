@@ -25509,25 +25509,6 @@ export const componentMetadata = {
       "motion"
     ]
   },
-  "activity-graph": {
-    "name": "activity-graph",
-    "type": "registry:ui",
-    "title": "Activity Graph",
-    "description": "A keyboard-accessible calendar heatmap with normalized intensity levels and an interruptible shared focus surface.",
-    "files": [
-      {
-        "path": "registry/sonaui/activity-graph/activity-graph.tsx",
-        "type": "registry:ui"
-      }
-    ],
-    "dependencies": [
-      "@base-ui/react",
-      "motion"
-    ],
-    "registryDependencies": [
-      "@sona-ui/sona-utils"
-    ]
-  },
   "animated-tabs": {
     "name": "animated-tabs",
     "type": "registry:ui",
@@ -25775,21 +25756,6 @@ export const componentMetadata = {
       "motion"
     ]
   },
-  "live-activity": {
-    "name": "live-activity",
-    "type": "registry:ui",
-    "title": "Live Activity",
-    "description": "A composable activity surface with shared-element transitions, consumer-defined views, and touch expansion gestures.",
-    "files": [
-      {
-        "path": "registry/sonaui/live-activity/live-activity.tsx",
-        "type": "registry:ui"
-      }
-    ],
-    "dependencies": [
-      "motion"
-    ]
-  },
   "physics-scene": {
     "name": "physics-scene",
     "type": "registry:ui",
@@ -25954,60 +25920,6 @@ export const componentMetadata = {
     ],
     "dependencies": [
       "motion"
-    ]
-  },
-  "stepper": {
-    "name": "stepper",
-    "type": "registry:ui",
-    "title": "Stepper",
-    "description": "A composable stepper where a finished step collapses into an editable summary as the next opens, with status, an animated completion mark and progress connector, and deliberate focus handoff.",
-    "files": [
-      {
-        "path": "registry/sonaui/stepper/stepper.tsx",
-        "type": "registry:ui"
-      }
-    ],
-    "dependencies": [
-      "motion"
-    ],
-    "registryDependencies": [
-      "@sona-ui/sona-utils"
-    ]
-  },
-  "fan-menu": {
-    "name": "fan-menu",
-    "type": "registry:ui",
-    "title": "Fan Menu",
-    "description": "A menu that fans its items out of one trigger in an arc or a fan, with press-slide-release selection, keyboard and outside dismissal, a responsive fallback, and reduced-motion support.",
-    "files": [
-      {
-        "path": "registry/sonaui/fan-menu/fan-menu.tsx",
-        "type": "registry:ui"
-      }
-    ],
-    "dependencies": [
-      "motion"
-    ],
-    "registryDependencies": [
-      "@sona-ui/sona-utils"
-    ]
-  },
-  "arc-carousel": {
-    "name": "arc-carousel",
-    "type": "registry:ui",
-    "title": "Arc Carousel",
-    "description": "A circular focal image with thumbnails on a curved track. Selecting a thumbnail swaps it into focus, with optional autoplay, keyboard navigation and reduced-motion support.",
-    "files": [
-      {
-        "path": "registry/sonaui/arc-carousel/arc-carousel.tsx",
-        "type": "registry:ui"
-      }
-    ],
-    "dependencies": [
-      "motion"
-    ],
-    "registryDependencies": [
-      "@sona-ui/sona-utils"
     ]
   }
 };

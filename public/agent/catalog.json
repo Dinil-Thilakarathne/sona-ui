@@ -47,28 +47,6 @@
       ]
     },
     {
-      "name": "live-activity",
-      "title": "Live Activity",
-      "category": "components",
-      "status": "preview",
-      "summary": "A composable ongoing activity surface with compact and expanded views, shared visual identities, and touch gestures.",
-      "keywords": [
-        "activity",
-        "progress",
-        "upload",
-        "export",
-        "recording",
-        "shared element",
-        "touch"
-      ],
-      "docs": "https://sonaui.com/docs/live-activity",
-      "registryItem": "https://sonaui.com/r/live-activity.json",
-      "detail": "https://sonaui.com/agent/components/live-activity.json",
-      "dependencies": [
-        "motion"
-      ]
-    },
-    {
       "name": "fluid-tabs",
       "title": "Fluid Tabs",
       "category": "components",
@@ -264,26 +242,6 @@
         "lucide-react",
         "motion",
         "react-use-measure"
-      ]
-    },
-    {
-      "name": "activity-graph",
-      "title": "Activity Graph",
-      "category": "components",
-      "status": "stable",
-      "summary": "A keyboard-accessible calendar heatmap with normalized intensity levels and an interruptible shared focus surface.",
-      "keywords": [
-        "activity",
-        "calendar",
-        "heatmap",
-        "contributions"
-      ],
-      "docs": "https://sonaui.com/docs/activity-graph",
-      "registryItem": "https://sonaui.com/r/activity-graph.json",
-      "detail": "https://sonaui.com/agent/components/activity-graph.json",
-      "dependencies": [
-        "@base-ui/react",
-        "motion"
       ]
     },
     {
@@ -692,46 +650,6 @@
       ]
     },
     {
-      "name": "fan-menu",
-      "title": "Fan Menu",
-      "category": "components",
-      "status": "stable",
-      "summary": "A menu that fans a small set of related actions out of one trigger in an arc or a fan, with press-slide-release selection.",
-      "keywords": [
-        "menu",
-        "radial",
-        "fan",
-        "gesture",
-        "actions"
-      ],
-      "docs": "https://sonaui.com/docs/fan-menu",
-      "registryItem": "https://sonaui.com/r/fan-menu.json",
-      "detail": "https://sonaui.com/agent/components/fan-menu.json",
-      "dependencies": [
-        "motion"
-      ]
-    },
-    {
-      "name": "arc-carousel",
-      "title": "Arc Carousel",
-      "category": "components",
-      "status": "stable",
-      "summary": "A circular focal image with thumbnails on a curved track; choosing one swaps it into focus, with optional autoplay.",
-      "keywords": [
-        "carousel",
-        "arc",
-        "gallery",
-        "selection",
-        "autoplay"
-      ],
-      "docs": "https://sonaui.com/docs/arc-carousel",
-      "registryItem": "https://sonaui.com/r/arc-carousel.json",
-      "detail": "https://sonaui.com/agent/components/arc-carousel.json",
-      "dependencies": [
-        "motion"
-      ]
-    },
-    {
       "name": "radial-card-marquee",
       "title": "Circular Card Marquee",
       "category": "effects",
@@ -810,26 +728,6 @@
       "docs": "https://sonaui.com/docs/circular-context-menu",
       "registryItem": "https://sonaui.com/r/circular-context-menu.json",
       "detail": "https://sonaui.com/agent/components/circular-context-menu.json",
-      "dependencies": [
-        "motion"
-      ]
-    },
-    {
-      "name": "stepper",
-      "title": "Stepper",
-      "category": "components",
-      "status": "stable",
-      "summary": "A composable, accessible progression control for a small ordered workflow with linked step navigation and content panels.",
-      "keywords": [
-        "stepper",
-        "steps",
-        "workflow",
-        "progress",
-        "installation"
-      ],
-      "docs": "https://sonaui.com/docs/stepper",
-      "registryItem": "https://sonaui.com/r/stepper.json",
-      "detail": "https://sonaui.com/agent/components/stepper.json",
       "dependencies": [
         "motion"
       ]
