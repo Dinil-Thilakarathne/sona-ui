@@ -51,6 +51,11 @@ import {
   AnimatedDropdownTrigger,
   AnimatedDropdownTriggerIndicator,
 } from "@/registry/sonaui/animated-dropdown/animated-dropdown";
+import {
+  SearchSelect,
+  SearchSelectContent,
+  SearchSelectTrigger,
+} from "@/registry/sonaui/search-select/search-select";
 import AnimatedSwitch from "@/registry/sonaui/animated-switch/animated-switch";
 import AnimatedTabs from "@/registry/sonaui/animated-tabs/animated-tabs";
 import AssignmentCluster from "@/registry/sonaui/assignment-cluster/assignment-cluster";
@@ -1182,6 +1187,82 @@ export const playgroundRegistry: Record<string, PlaygroundEntry> = {
           </AnimatedDropdownItem>
         </AnimatedDropdownContent>
       </AnimatedDropdown>
+    ),
+  },
+  "search-select": {
+    controls: [
+      {
+        type: "select",
+        prop: "side",
+        label: "Side",
+        options: [
+          { label: "Bottom", value: "bottom" },
+          { label: "Top", value: "top" },
+        ],
+        default: "bottom",
+      },
+      {
+        type: "select",
+        prop: "align",
+        label: "Align",
+        options: [
+          { label: "Start", value: "start" },
+          { label: "Center", value: "center" },
+          { label: "End", value: "end" },
+        ],
+        default: "start",
+      },
+      {
+        type: "select",
+        prop: "width",
+        label: "Width",
+        options: [
+          { label: "Match trigger", value: "trigger" },
+          { label: "Fit content", value: "auto" },
+        ],
+        default: "trigger",
+      },
+      {
+        type: "slider",
+        prop: "sheetBreakpoint",
+        label: "Sheet below (px)",
+        min: 0,
+        max: 1024,
+        step: 64,
+        default: 640,
+      },
+      {
+        type: "toggle",
+        prop: "disabled",
+        label: "Disabled",
+        default: false,
+      },
+    ],
+    render: (v) => (
+      <div className="w-64">
+        <SearchSelect
+          disabled={v.disabled as boolean}
+          items={[
+            { value: "colombo", label: "Colombo" },
+            { value: "galle", label: "Galle" },
+            { value: "gampaha", label: "Gampaha" },
+            { value: "jaffna", label: "Jaffna" },
+            { value: "kandy", label: "Kandy" },
+            { value: "kurunegala", label: "Kurunegala" },
+            { value: "matara", label: "Matara" },
+            { value: "trincomalee", label: "Trincomalee" },
+          ]}
+        >
+          <SearchSelectTrigger placeholder="Select district" />
+          <SearchSelectContent
+            side={v.side as "bottom" | "top"}
+            align={v.align as "start" | "center" | "end"}
+            width={v.width as "trigger" | "auto"}
+            sheetBreakpoint={v.sheetBreakpoint as number}
+            searchPlaceholder="Search districts"
+          />
+        </SearchSelect>
+      </div>
     ),
   },
   "animated-switch": {

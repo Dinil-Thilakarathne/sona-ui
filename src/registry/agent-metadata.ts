@@ -507,6 +507,43 @@ Object.assign(allAgentResourceMetadata, {
         "Update the focus state immediately without spatial interpolation.",
     },
   },
+  "search-select": {
+    name: "search-select",
+    title: "Search Select",
+    category: "components",
+    status: "preview",
+    summary:
+      "A single-choice select with a search field in its panel, built on Base UI Combobox, with a trigger-width popover, a bottom sheet on narrow screens, and an interruptible shared highlight.",
+    docsSlug: "search-select",
+    keywords: ["select", "combobox", "search", "dropdown", "picker", "form"],
+    useWhen: [
+      "One value must be chosen from a list long enough that scanning it is slow, such as districts, people or countries.",
+      "The same control must work with a pointer, a keyboard and a thumb on a phone.",
+    ],
+    avoidWhen: [
+      "There are only a few choices that are better shown all at once as radios or tabs.",
+      "More than one value must be chosen, or free text must be accepted.",
+    ],
+    capabilities: [
+      "Search field inside the panel with live filtering",
+      "Controlled and uncontrolled value and open state",
+      "Panel width matches the trigger and can be overridden",
+      "Bottom sheet below a configurable breakpoint",
+      "Disabled items and an empty state",
+    ],
+    accessibility: [
+      "Uses Base UI Combobox semantics: combobox input, listbox, options and active descendant.",
+      "Arrow keys move, Enter chooses, Escape closes and returns focus to the trigger.",
+      "Options reach a 44px target on coarse pointers and the search field stays 16px on phones to avoid zoom.",
+    ],
+    motion: {
+      purpose:
+        "Open the panel from the trigger, glide one highlight between options, and let the remaining options settle as the search narrows the list.",
+      reducedMotion:
+        "Skip scaling, sliding and layout glides; the panel and highlight change state immediately.",
+    },
+    related: ["animated-dropdown", "fluid-tabs"],
+  },
   "avatar-showcase": {
     name: "avatar-showcase",
     title: "Avatar Showcase",

@@ -287,6 +287,28 @@
       ]
     },
     {
+      "name": "search-select",
+      "title": "Search Select",
+      "category": "components",
+      "status": "preview",
+      "summary": "A single-choice select with a search field in its panel, built on Base UI Combobox, with a trigger-width popover, a bottom sheet on narrow screens, and an interruptible shared highlight.",
+      "keywords": [
+        "select",
+        "combobox",
+        "search",
+        "dropdown",
+        "picker",
+        "form"
+      ],
+      "docs": "https://sonaui.com/docs/search-select",
+      "registryItem": "https://sonaui.com/r/search-select.json",
+      "detail": "https://sonaui.com/agent/components/search-select.json",
+      "dependencies": [
+        "@base-ui/react",
+        "motion"
+      ]
+    },
+    {
       "name": "avatar-showcase",
       "title": "Avatar Showcase",
       "category": "effects",

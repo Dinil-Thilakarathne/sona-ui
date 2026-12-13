@@ -1,0 +1,99 @@
+---
+title: Search Select
+slug: search-select
+component: search-select
+tags: ["UI", "Select", "Combobox", "Search", "Form", "Component"]
+---
+
+Use Search Select when one value must be chosen from a list that is too long to scan, such as districts, people or countries. A search field sits at the top of the panel, and the list narrows as you type.
+
+It is built on Base UI Combobox, so the roles, keyboard handling and focus are correct by default. On a phone the panel becomes a bottom sheet that is easy to reach with a thumb.
+
+## Preview
+
+<ComponentPreview component="search-select" name="default" />
+
+## Playground
+
+<ComponentPlayground component="search-select" />
+
+## Installation
+
+<ComponentInstallation component="search-select" />
+
+## Basic usage
+
+<CodeBlockWrapper
+  language="tsx"
+  filename="my-select.tsx"
+  code={`import {
+  SearchSelect,
+  SearchSelectContent,
+  SearchSelectTrigger,
+} from "@/components/ui/search-select";
+
+const districts = [
+  { value: "colombo", label: "Colombo" },
+  { value: "kandy", label: "Kandy" },
+  { value: "galle", label: "Galle" },
+];
+
+export function DistrictSelect() {
+  const [district, setDistrict] = useState("");
+
+  return (
+    <SearchSelect items={districts} value={district} onValueChange={setDistrict}>
+      <SearchSelectTrigger placeholder="Select district" />
+      <SearchSelectContent searchPlaceholder="Search districts" />
+    </SearchSelect>
+  );
+}`}
+/>
+
+## Examples
+
+### Wider panel and a disabled choice
+
+The panel matches the trigger's width by default. Pass a width class to give a narrow trigger a roomier panel, and mark an item `disabled` when it cannot be chosen right now.
+
+<ComponentPreview component="search-select" name="wide" />
+
+### Bottom sheet on narrow screens
+
+Below `sheetBreakpoint` (640px by default) the panel opens from the bottom edge with a backdrop. Set it to `0` to always use the popover.
+
+<CodeBlockWrapper
+  language="tsx"
+  filename="sheet.tsx"
+  code={`<SearchSelectContent sheetBreakpoint={768} />`}
+/>
+
+## Usage
+
+<ComponentUsage component="search-select" />
+
+## API
+
+<PropTable component="search-select" />
+
+## Accessibility
+
+The component uses Base UI Combobox semantics. The search field is the combobox, the list is a listbox, and the highlighted option is exposed as the active descendant. Arrow keys move through the list, Enter chooses, and Escape closes and returns focus to the trigger.
+
+Options grow to a 44px target on coarse pointers, and the search field uses a 16px font on phones so the page does not zoom. Reduced-motion preferences remove scaling, sliding and layout glides.
+
+## Styling
+
+Use `className` on the trigger or the content to adapt the surface. `width="trigger"` ties the panel to the trigger through Base UI's anchor width; override it with a class such as `w-80`, or use `width="auto"` to size to content.
+
+## Credit
+
+Adapted from the searchable district and helper picker in the SML Fleet Hub driver app prototype, then rebuilt on Base UI Combobox with Sona motion.
+
+## Contact
+
+Found a bug or need help using this component? [Open an issue on GitHub](https://github.com/Dinil-Thilakarathne/sona-ui/issues).
+
+## License & Usage
+
+Sona UI is available under the MIT license. You may use, modify, and distribute this component in personal and commercial projects.
