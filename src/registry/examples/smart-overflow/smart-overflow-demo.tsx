@@ -1,69 +1,126 @@
 "use client";
 
 import { Archive, Copy, Eye, Pencil, Share2 } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import SmartOverflow, {
   SmartOverflowAction,
 } from "@/registry/sonaui/smart-overflow/smart-overflow";
 
+const MIN_WIDTH = 140;
+const MAX_WIDTH = 480;
+
 export default function SmartOverflowDemo() {
   const [lastAction, setLastAction] = useState("No action selected");
+  const [width, setWidth] = useState(MAX_WIDTH);
+  const drag = useRef<{ x: number; width: number } | null>(null);
+  const clamp = (value: number) =>
+    Math.min(MAX_WIDTH, Math.max(MIN_WIDTH, Math.round(value)));
 
   return (
-    <div className="w-full min-w-[240px] rounded-xl border border-border bg-card p-3 text-card-foreground shadow-sm resize-x overflow-auto">
-      <div className="mb-4">
-        <p className="font-medium text-sm">Quarterly product update</p>
-        <p className="mt-1 text-muted-foreground text-xs">
-          Draft · Updated 2m ago
-        </p>
+    <div className="flex w-full flex-col items-center gap-3">
+      <div className="flex w-full max-w-[480px] items-center justify-between text-muted-foreground text-xs">
+        <span>Drag the handle to resize</span>
+        <span className="tabular-nums">{width}px</span>
       </div>
-      <SmartOverflow>
-        <SmartOverflowAction
-          id="edit"
-          icon={<Pencil />}
-          priority="primary"
-          onSelect={() => setLastAction("Edit selected")}
+      <div className="flex w-full max-w-[480px] items-stretch">
+        <div
+          style={{ width }}
+          className="min-w-0 rounded-xl border border-border bg-card p-3 text-card-foreground shadow-sm"
         >
-          Edit
-        </SmartOverflowAction>
-        <SmartOverflowAction
-          id="preview"
-          icon={<Eye />}
-          priority="primary"
-          onSelect={() => setLastAction("Preview selected")}
+          <div className="mb-4">
+            <p className="font-medium text-sm">Quarterly product update</p>
+            <p className="mt-1 text-muted-foreground text-xs">
+              Draft · Updated 2m ago
+            </p>
+          </div>
+          <SmartOverflow>
+            <SmartOverflowAction
+              id="edit"
+              icon={<Pencil />}
+              priority="primary"
+              onSelect={() => setLastAction("Edit selected")}
+            >
+              Edit
+            </SmartOverflowAction>
+            <SmartOverflowAction
+              id="preview"
+              icon={<Eye />}
+              priority="primary"
+              onSelect={() => setLastAction("Preview selected")}
+            >
+              Preview
+            </SmartOverflowAction>
+            <SmartOverflowAction
+              id="share"
+              icon={<Share2 />}
+              priority="secondary"
+              onSelect={() => setLastAction("Share selected")}
+            >
+              Share
+            </SmartOverflowAction>
+            <SmartOverflowAction
+              id="duplicate"
+              icon={<Copy />}
+              priority="secondary"
+              onSelect={() => setLastAction("Duplicate selected")}
+            >
+              Duplicate
+            </SmartOverflowAction>
+            <SmartOverflowAction
+              id="archive"
+              icon={<Archive />}
+              priority="overflow"
+              destructive
+              onSelect={() => setLastAction("Archive selected")}
+            >
+              Archive
+            </SmartOverflowAction>
+          </SmartOverflow>
+          <p aria-live="polite" className="mt-3 text-muted-foreground text-xs">
+            {lastAction}
+          </p>
+        </div>
+        <div
+          role="slider"
+          tabIndex={0}
+          aria-label="Container width"
+          aria-orientation="horizontal"
+          aria-valuemin={MIN_WIDTH}
+          aria-valuemax={MAX_WIDTH}
+          aria-valuenow={width}
+          aria-valuetext={`${width} pixels`}
+          className="group flex w-5 shrink-0 cursor-ew-resize touch-none items-center justify-center outline-none"
+          onPointerDown={(event) => {
+            event.currentTarget.setPointerCapture(event.pointerId);
+            drag.current = { x: event.clientX, width };
+          }}
+          onPointerMove={(event) => {
+            if (drag.current)
+              setWidth(
+                clamp(drag.current.width + event.clientX - drag.current.x),
+              );
+          }}
+          onPointerUp={() => {
+            drag.current = null;
+          }}
+          onPointerCancel={() => {
+            drag.current = null;
+          }}
+          onKeyDown={(event) => {
+            const step = event.shiftKey ? 40 : 10;
+            if (event.key === "ArrowRight") setWidth((w) => clamp(w + step));
+            else if (event.key === "ArrowLeft")
+              setWidth((w) => clamp(w - step));
+            else if (event.key === "Home") setWidth(MIN_WIDTH);
+            else if (event.key === "End") setWidth(MAX_WIDTH);
+            else return;
+            event.preventDefault();
+          }}
         >
-          Preview
-        </SmartOverflowAction>
-        <SmartOverflowAction
-          id="share"
-          icon={<Share2 />}
-          priority="secondary"
-          onSelect={() => setLastAction("Share selected")}
-        >
-          Share
-        </SmartOverflowAction>
-        <SmartOverflowAction
-          id="duplicate"
-          icon={<Copy />}
-          priority="secondary"
-          onSelect={() => setLastAction("Duplicate selected")}
-        >
-          Duplicate
-        </SmartOverflowAction>
-        <SmartOverflowAction
-          id="archive"
-          icon={<Archive />}
-          priority="overflow"
-          destructive
-          onSelect={() => setLastAction("Archive selected")}
-        >
-          Archive
-        </SmartOverflowAction>
-      </SmartOverflow>
-      <p aria-live="polite" className="mt-3 text-muted-foreground text-xs">
-        {lastAction}
-      </p>
+          <span className="h-10 w-1.5 rounded-full bg-border transition-colors group-hover:bg-muted-foreground group-focus-visible:bg-ring" />
+        </div>
+      </div>
     </div>
   );
 }
