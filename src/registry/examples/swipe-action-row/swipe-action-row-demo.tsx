@@ -85,7 +85,6 @@ export default function SwipeActionRowDemo({
 
               <SwipeActionRow.Actions side="right">
                 <SwipeActionRow.Action
-                  fullSwipe
                   className="bg-amber-500 text-white"
                   onClick={() => toggleFlag(message.id)}
                 >
@@ -93,6 +92,7 @@ export default function SwipeActionRowDemo({
                   {message.flagged ? "Unflag" : "Flag"}
                 </SwipeActionRow.Action>
                 <SwipeActionRow.Action
+                  fullSwipe
                   variant="destructive"
                   onClick={() => removeMessage(message.id)}
                 >
