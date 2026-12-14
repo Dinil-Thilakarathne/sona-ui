@@ -60,12 +60,15 @@ The panel matches the trigger's width by default. Pass a width class to give a n
 
 ### Bottom sheet on narrow screens
 
-Below `sheetBreakpoint` (640px by default) the panel opens from the bottom edge with a backdrop. Set it to `0` to always use the popover.
+Below `sheetBreakpoint` (640px by default, set on `SearchSelect`) the panel opens as a bottom sheet with a backdrop. Drag it down, or swipe the list down from its top, to dismiss it. Set it to `0` to always use the popover.
 
 <CodeBlockWrapper
   language="tsx"
   filename="sheet.tsx"
-  code={`<SearchSelectContent sheetBreakpoint={768} />`}
+  code={`<SearchSelect items={items} sheetBreakpoint={768}>
+  <SearchSelectTrigger />
+  <SearchSelectContent />
+</SearchSelect>`}
 />
 
 ## Usage

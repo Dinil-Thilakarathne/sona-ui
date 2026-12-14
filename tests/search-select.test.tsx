@@ -187,6 +187,103 @@ describe("search-select", () => {
     expect(document.querySelector('[class*="rounded-t-2xl"]')).not.toBeNull();
   });
 
+  describe("bottom sheet", () => {
+    it("is a modal dialog drawer holding the search field and options", async () => {
+      setNarrow(true);
+      const user = userEvent.setup();
+      setup();
+      await user.click(screen.getByText("Pick one"));
+      const dialog = await screen.findByRole("dialog");
+      expect(dialog).toContainElement(
+        await screen.findByPlaceholderText("Search places"),
+      );
+      expect(await screen.findAllByRole("option")).toHaveLength(items.length);
+    });
+
+    it("filters, chooses with a click and closes", async () => {
+      setNarrow(true);
+      const user = userEvent.setup();
+      const { onValueChange } = setup();
+      await user.click(screen.getByText("Pick one"));
+      await user.type(
+        await screen.findByPlaceholderText("Search places"),
+        "gal",
+      );
+      expect(await screen.findAllByRole("option")).toHaveLength(1);
+      await user.click(screen.getByRole("option", { name: "Galle" }));
+      expect(onValueChange).toHaveBeenCalledWith("galle");
+      await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+      expect(screen.getByText("Galle")).toBeInTheDocument();
+    });
+
+    it("closes on Escape and returns focus to the trigger", async () => {
+      setNarrow(true);
+      const user = userEvent.setup();
+      setup();
+      await user.click(screen.getByText("Pick one"));
+      await screen.findByRole("dialog");
+      await user.keyboard("{Escape}");
+      await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+      await waitFor(() => expect(trigger()).toHaveFocus());
+    });
+
+    it("reopens with an empty search", async () => {
+      setNarrow(true);
+      const user = userEvent.setup();
+      setup();
+      await user.click(screen.getByText("Pick one"));
+      await user.type(
+        await screen.findByPlaceholderText("Search places"),
+        "kan",
+      );
+      await user.keyboard("{Escape}");
+      await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+      await user.click(screen.getByText("Pick one"));
+      expect(await screen.findByPlaceholderText("Search places")).toHaveValue(
+        "",
+      );
+    });
+
+    it("follows a controlled open state and reports changes", async () => {
+      setNarrow(true);
+      const onOpenChange = vi.fn();
+      const user = userEvent.setup();
+      const { rerender } = render(
+        <SearchSelect items={items} open={false} onOpenChange={onOpenChange}>
+          <SearchSelectTrigger placeholder="Pick one" />
+          <SearchSelectContent searchPlaceholder="Search places" />
+        </SearchSelect>,
+      );
+      await user.click(screen.getByText("Pick one"));
+      expect(onOpenChange).toHaveBeenCalledWith(true);
+      expect(screen.queryByRole("dialog")).toBeNull();
+      rerender(
+        <SearchSelect items={items} open onOpenChange={onOpenChange}>
+          <SearchSelectTrigger placeholder="Pick one" />
+          <SearchSelectContent searchPlaceholder="Search places" />
+        </SearchSelect>,
+      );
+      expect(await screen.findByRole("dialog")).toBeInTheDocument();
+    });
+
+    it("does not open when disabled", async () => {
+      setNarrow(true);
+      const user = userEvent.setup();
+      setup({ disabled: true });
+      await user.click(screen.getByText("Pick one"));
+      expect(screen.queryByRole("dialog")).toBeNull();
+    });
+
+    it("uses the popover again when the breakpoint is 0", async () => {
+      setNarrow(true);
+      const user = userEvent.setup();
+      setup({ sheetBreakpoint: 0 });
+      await user.click(screen.getByText("Pick one"));
+      await screen.findByPlaceholderText("Search places");
+      expect(document.querySelector('[class*="rounded-t-2xl"]')).toBeNull();
+    });
+  });
+
   it("keeps the popover on wide screens", async () => {
     const user = userEvent.setup();
     setup();
