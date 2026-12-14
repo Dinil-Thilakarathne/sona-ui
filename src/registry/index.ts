@@ -5911,9 +5911,31 @@ export default function AssignmentClusterDemo() {
   PhysicsScene,
 } from "@/components/ui/physics-scene/physics-scene";
 
-export default function PhysicsSceneDemo() {
+export default function PhysicsSceneDemo({
+  gravityY = 0.72,
+  restitution,
+  collisionForce,
+  friction,
+  paused,
+}: {
+  gravityY?: number;
+  restitution?: number;
+  collisionForce?: number;
+  friction?: number;
+  paused?: boolean;
+}) {
   return (
-    <PhysicsScene className="h-96 w-full" gravity={{ x: 0, y: 0.72 }}>
+    <PhysicsScene
+      className="h-96 w-full"
+      gravity={{ x: 0, y: gravityY }}
+      restitution={restitution}
+      collisionForce={collisionForce}
+      friction={friction}
+      paused={paused}
+      // The sizes and positions below are laid out for a scene about this wide;
+      // narrower scenes scale them down so the stickers fit on a phone.
+      referenceWidth={420}
+    >
       <PhysicsBody
         aria-hidden="true"
         shape="circle"
@@ -6013,9 +6035,31 @@ export default function PhysicsSceneDemo() {
   PhysicsBody,
   PhysicsScene,
 } from "@/components/ui/physics-scene/physics-scene";`,
-      anatomy: `export default function PhysicsSceneDemo() {
+      anatomy: `export default function PhysicsSceneDemo({
+  gravityY = 0.72,
+  restitution,
+  collisionForce,
+  friction,
+  paused,
+}: {
+  gravityY?: number;
+  restitution?: number;
+  collisionForce?: number;
+  friction?: number;
+  paused?: boolean;
+}) {
   return (
-    <PhysicsScene className="h-96 w-full" gravity={{ x: 0, y: 0.72 }}>
+    <PhysicsScene
+      className="h-96 w-full"
+      gravity={{ x: 0, y: gravityY }}
+      restitution={restitution}
+      collisionForce={collisionForce}
+      friction={friction}
+      paused={paused}
+      // The sizes and positions below are laid out for a scene about this wide;
+      // narrower scenes scale them down so the stickers fit on a phone.
+      referenceWidth={420}
+    >
       <PhysicsBody
         aria-hidden="true"
         shape="circle"
@@ -10129,6 +10173,7 @@ export default function TestimonialCard({
       content: `"use client";
 
 import { Combobox } from "@base-ui/react/combobox";
+import { Drawer } from "@base-ui/react/drawer";
 import { LayoutGroup, motion, useReducedMotion } from "motion/react";
 import {
   createContext,
@@ -10189,6 +10234,11 @@ export interface SearchSelectProps {
    * @default false
    */
   required?: boolean;
+  /**
+   * Below this viewport width in px the panel opens as a bottom sheet you can swipe down to dismiss. Use 0 to always use a popover.
+   * @default 640
+   */
+  sheetBreakpoint?: number;
   /** Compose a \`SearchSelectTrigger\` and a \`SearchSelectContent\`. */
   children: ReactNode;
 }
@@ -10238,11 +10288,6 @@ export interface SearchSelectContentProps {
    * @default "No matches."
    */
   emptyText?: string;
-  /**
-   * Below this viewport width in px the panel opens as a bottom sheet. Use 0 to always use a popover.
-   * @default 640
-   */
-  sheetBreakpoint?: number;
 }
 
 // ─── Context ──────────────────────────────────────────────────────────────────
@@ -10253,6 +10298,9 @@ interface SearchSelectContextValue {
   highlighted: string | null;
   /** Scopes the shared highlight to this select. */
   layoutId: string;
+  /** True when the panel is a bottom sheet instead of a popover. */
+  sheet: boolean;
+  disabled: boolean;
 }
 
 const SearchSelectContext = createContext<SearchSelectContextValue | null>(
@@ -10269,137 +10317,6 @@ function useSearchSelect() {
 }
 
 // ─── Root ─────────────────────────────────────────────────────────────────────
-
-/**
- * Root of a single-choice select with a search field in its panel.
- * Wrap \`SearchSelectTrigger\` and \`SearchSelectContent\` inside this.
- */
-export function SearchSelect({
-  items,
-  value,
-  defaultValue = "",
-  onValueChange,
-  open,
-  defaultOpen,
-  onOpenChange,
-  disabled = false,
-  name,
-  required = false,
-  children,
-}: SearchSelectProps) {
-  const layoutId = useId();
-  const [inner, setInner] = useState(defaultValue);
-  const [query, setQuery] = useState("");
-  const [highlighted, setHighlighted] = useState<string | null>(null);
-  const current = value ?? inner;
-  const selected = items.find((item) => item.value === current) ?? null;
-
-  return (
-    <SearchSelectContext.Provider value={{ selected, highlighted, layoutId }}>
-      <LayoutGroup id={layoutId}>
-        <Combobox.Root
-          items={items}
-          value={selected}
-          onValueChange={(item: SearchSelectItem | null) => {
-            const next = item?.value ?? "";
-            if (value === undefined) setInner(next);
-            onValueChange?.(next);
-          }}
-          isItemEqualToValue={(a: SearchSelectItem, b: SearchSelectItem) =>
-            a.value === b.value
-          }
-          itemToStringLabel={(item: SearchSelectItem) => item.label}
-          open={open}
-          defaultOpen={defaultOpen}
-          onOpenChange={(next) => {
-            // every opening starts with an empty search
-            if (next) setQuery("");
-            else setHighlighted(null);
-            onOpenChange?.(next);
-          }}
-          inputValue={query}
-          onInputValueChange={(next, details) => {
-            // choosing an item also reports its label; only typing belongs in the search field
-            if (
-              details.reason === "input-change" ||
-              details.reason === "input-clear"
-            )
-              setQuery(next);
-          }}
-          onItemHighlighted={(item: SearchSelectItem | undefined) =>
-            setHighlighted(item?.value ?? null)
-          }
-          autoHighlight
-          disabled={disabled}
-          name={name}
-          required={required}
-        >
-          {children}
-        </Combobox.Root>
-      </LayoutGroup>
-    </SearchSelectContext.Provider>
-  );
-}
-
-// ─── Trigger ──────────────────────────────────────────────────────────────────
-
-/** The button that opens the panel. Shows the chosen label, or the placeholder. */
-export function SearchSelectTrigger({
-  placeholder = "Select",
-  className,
-  children,
-  ...props
-}: SearchSelectTriggerProps) {
-  const { selected } = useSearchSelect();
-  return (
-    <Combobox.Trigger
-      // A combobox does not take its name from its content, so fall back to the
-      // placeholder when the caller gives neither aria-label nor aria-labelledby.
-      aria-label={
-        props["aria-label"] ??
-        (props["aria-labelledby"] ? undefined : placeholder)
-      }
-      {...props}
-      className={cn(
-        "group flex h-10 w-full items-center justify-between gap-2 rounded-lg",
-        "border border-border/60 bg-secondary px-3 text-left text-sm text-secondary-foreground",
-        "hover:cursor-pointer hover:bg-popover",
-        "transition-colors duration-[var(--sona-duration-exit,120ms)]",
-        "focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
-        "data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
-        className,
-      )}
-    >
-      {children ?? (
-        <>
-          <span
-            className={cn("truncate", !selected && "text-muted-foreground")}
-          >
-            {selected?.label ?? placeholder}
-          </span>
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className={cn(
-              "size-4 shrink-0 text-muted-foreground",
-              "transition-transform duration-[var(--sona-duration-enter,180ms)] ease-[var(--ease-sona-enter,cubic-bezier(0.23,1,0.32,1))]",
-              "group-data-[popup-open]:rotate-180 motion-reduce:transition-none",
-            )}
-          >
-            <path d="m6 9 6 6 6-6" />
-          </svg>
-        </>
-      )}
-    </Combobox.Trigger>
-  );
-}
-
-// ─── Content ──────────────────────────────────────────────────────────────────
 
 /** True below \`breakpoint\` px. Always false on the server and when \`breakpoint\` is 0. */
 function useBelow(breakpoint: number) {
@@ -10421,8 +10338,229 @@ function useBelow(breakpoint: number) {
 }
 
 /**
+ * Root of a single-choice select with a search field in its panel.
+ * Wrap \`SearchSelectTrigger\` and \`SearchSelectContent\` inside this.
+ */
+export function SearchSelect({
+  items,
+  value,
+  defaultValue = "",
+  onValueChange,
+  open,
+  defaultOpen = false,
+  onOpenChange,
+  disabled = false,
+  name,
+  required = false,
+  sheetBreakpoint = 640,
+  children,
+}: SearchSelectProps) {
+  const layoutId = useId();
+  const sheet = useBelow(sheetBreakpoint);
+  const [inner, setInner] = useState(defaultValue);
+  const [innerOpen, setInnerOpen] = useState(defaultOpen);
+  const [query, setQuery] = useState("");
+  const [highlighted, setHighlighted] = useState<string | null>(null);
+  const current = value ?? inner;
+  const selected = items.find((item) => item.value === current) ?? null;
+  const isOpen = open ?? innerOpen;
+
+  const changeOpen = (next: boolean) => {
+    if (open === undefined) setInnerOpen(next);
+    // every opening starts with an empty search
+    if (next) setQuery("");
+    else setHighlighted(null);
+    onOpenChange?.(next);
+  };
+
+  const combobox = (
+    <Combobox.Root
+      items={items}
+      value={selected}
+      onValueChange={(item: SearchSelectItem | null) => {
+        const next = item?.value ?? "";
+        if (value === undefined) setInner(next);
+        onValueChange?.(next);
+        // the sheet is an inline list inside a drawer, so the drawer closes it
+        if (sheet) changeOpen(false);
+      }}
+      isItemEqualToValue={(a: SearchSelectItem, b: SearchSelectItem) =>
+        a.value === b.value
+      }
+      itemToStringLabel={(item: SearchSelectItem) => item.label}
+      // Base UI's inline + dialog setup: the combobox renders its list in place
+      // and the drawer owns the open state.
+      inline={sheet}
+      open={isOpen}
+      onOpenChange={sheet ? undefined : changeOpen}
+      inputValue={query}
+      onInputValueChange={(next, details) => {
+        // choosing an item also reports its label; only typing belongs in the search field
+        if (
+          details.reason === "input-change" ||
+          details.reason === "input-clear"
+        )
+          setQuery(next);
+      }}
+      onItemHighlighted={(item: SearchSelectItem | undefined) =>
+        setHighlighted(item?.value ?? null)
+      }
+      autoHighlight
+      disabled={disabled}
+      name={name}
+      required={required}
+    >
+      {children}
+    </Combobox.Root>
+  );
+
+  return (
+    <SearchSelectContext.Provider
+      value={{ selected, highlighted, layoutId, sheet, disabled }}
+    >
+      <LayoutGroup id={layoutId}>
+        {sheet ? (
+          <Drawer.Root
+            open={isOpen}
+            onOpenChange={changeOpen}
+            swipeDirection="down"
+          >
+            {combobox}
+          </Drawer.Root>
+        ) : (
+          combobox
+        )}
+      </LayoutGroup>
+    </SearchSelectContext.Provider>
+  );
+}
+
+// ─── Trigger ──────────────────────────────────────────────────────────────────
+
+/** The button that opens the panel. Shows the chosen label, or the placeholder. */
+export function SearchSelectTrigger({
+  placeholder = "Select",
+  className,
+  children,
+  ...props
+}: SearchSelectTriggerProps) {
+  const { selected, sheet, disabled } = useSearchSelect();
+  const shared = {
+    // A combobox does not take its name from its content, so fall back to the
+    // placeholder when the caller gives neither aria-label nor aria-labelledby.
+    "aria-label":
+      props["aria-label"] ??
+      (props["aria-labelledby"] ? undefined : placeholder),
+    className: cn(
+      "group flex h-10 w-full items-center justify-between gap-2 rounded-lg",
+      "border border-border/60 bg-secondary px-3 text-left text-sm text-secondary-foreground",
+      "hover:cursor-pointer hover:bg-popover",
+      "transition-colors duration-[var(--sona-duration-exit,120ms)]",
+      "focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+      "data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
+      className,
+    ),
+  };
+  const contents = children ?? (
+    <>
+      <span className={cn("truncate", !selected && "text-muted-foreground")}>
+        {selected?.label ?? placeholder}
+      </span>
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={cn(
+          "size-4 shrink-0 text-muted-foreground",
+          "transition-transform duration-[var(--sona-duration-enter,180ms)] ease-[var(--ease-sona-enter,cubic-bezier(0.23,1,0.32,1))]",
+          "group-aria-expanded:rotate-180 motion-reduce:transition-none",
+        )}
+      >
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    </>
+  );
+
+  // In sheet mode the drawer owns the open state, so the trigger is the drawer's.
+  if (sheet)
+    return (
+      <Drawer.Trigger
+        {...(props as Drawer.Trigger.Props)}
+        role="combobox"
+        disabled={disabled || props.disabled}
+        {...shared}
+      >
+        {contents}
+      </Drawer.Trigger>
+    );
+
+  return (
+    <Combobox.Trigger {...props} {...shared}>
+      {contents}
+    </Combobox.Trigger>
+  );
+}
+
+// ─── Content ──────────────────────────────────────────────────────────────────
+
+function SearchField({ placeholder }: { placeholder: string }) {
+  return (
+    <div className="flex h-11 shrink-0 items-center gap-2 border-b border-border/60 px-3 text-muted-foreground">
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="size-4 shrink-0"
+      >
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-3.5-3.5" />
+      </svg>
+      <Combobox.Input
+        placeholder={placeholder}
+        aria-label={placeholder}
+        className="min-w-0 flex-1 bg-transparent text-base text-popover-foreground outline-none placeholder:text-muted-foreground sm:text-sm"
+      />
+    </div>
+  );
+}
+
+function OptionList({
+  emptyText,
+  className,
+}: {
+  emptyText: string;
+  className?: string;
+}) {
+  return (
+    <>
+      <Combobox.Empty className="px-3 py-6 text-center text-sm text-muted-foreground empty:hidden">
+        {emptyText}
+      </Combobox.Empty>
+      <Combobox.List
+        className={cn(
+          "min-h-0 flex-1 overflow-y-auto overscroll-contain p-1 empty:p-0",
+          className,
+        )}
+      >
+        {(item: SearchSelectItem) => (
+          <SearchSelectOption key={item.value} item={item} />
+        )}
+      </Combobox.List>
+    </>
+  );
+}
+
+/**
  * The panel: a search field above the filtered list. It opens from the trigger at the trigger's width,
- * or as a bottom sheet on narrow screens. Remaining items glide up as the search narrows the list.
+ * or as a bottom sheet you can swipe down on narrow screens. Remaining items glide up as the search narrows the list.
  */
 export function SearchSelectContent({
   className,
@@ -10432,34 +10570,71 @@ export function SearchSelectContent({
   width = "trigger",
   searchPlaceholder = "Search",
   emptyText = "No matches.",
-  sheetBreakpoint = 640,
 }: SearchSelectContentProps) {
   const reduce = useReducedMotion();
-  const sheet = useBelow(sheetBreakpoint);
+  const { sheet } = useSearchSelect();
+
+  if (sheet) {
+    return (
+      <Drawer.VirtualKeyboardProvider>
+        <Drawer.Portal>
+          <Drawer.Backdrop
+            className={cn(
+              "fixed inset-0 z-50 min-h-dvh bg-foreground/20",
+              "opacity-[calc(1-var(--drawer-swipe-progress,0))] transition-opacity",
+              "data-swiping:duration-0 data-starting-style:opacity-0 data-ending-style:opacity-0",
+              "data-ending-style:duration-[calc(var(--drawer-swipe-strength,1)*400ms)]",
+              "supports-[-webkit-touch-callout:none]:absolute",
+              reduce
+                ? "duration-0"
+                : "duration-[450ms] ease-[cubic-bezier(0.32,0.72,0,1)]",
+            )}
+          />
+          <Drawer.Viewport className="fixed inset-0 z-50 flex items-end justify-center touch-none">
+            <Drawer.Popup
+              className={cn(
+                "flex max-h-[75dvh] w-full flex-col overflow-hidden rounded-t-2xl border border-b-0 border-border/60",
+                "bg-popover text-popover-foreground shadow-lg outline-none touch-none",
+                "pb-[env(safe-area-inset-bottom)]",
+                "[transform:translateY(var(--drawer-swipe-movement-y,0px))] transition-transform",
+                "data-swiping:select-none",
+                "data-starting-style:[transform:translateY(calc(100%+2px))] data-ending-style:[transform:translateY(calc(100%+2px))]",
+                "data-ending-style:duration-[calc(var(--drawer-swipe-strength,1)*400ms)]",
+                reduce
+                  ? "duration-0"
+                  : "duration-[450ms] ease-[cubic-bezier(0.32,0.72,0,1)]",
+                className,
+              )}
+            >
+              {/* the whole popup swipes; the bar shows where to grab */}
+              <div className="flex h-5 shrink-0 cursor-grab items-end justify-center active:cursor-grabbing">
+                <span
+                  aria-hidden="true"
+                  className="h-1 w-9 rounded-full bg-border"
+                />
+              </div>
+              <Drawer.Title className="sr-only">
+                {searchPlaceholder}
+              </Drawer.Title>
+              <SearchField placeholder={searchPlaceholder} />
+              {/* the list scrolls on its own; Base UI only starts a swipe from its top edge */}
+              <Drawer.Content className="flex min-h-0 flex-1 flex-col touch-auto">
+                <OptionList emptyText={emptyText} className="touch-auto" />
+              </Drawer.Content>
+            </Drawer.Popup>
+          </Drawer.Viewport>
+        </Drawer.Portal>
+      </Drawer.VirtualKeyboardProvider>
+    );
+  }
 
   return (
     <Combobox.Portal>
-      {sheet && (
-        <Combobox.Backdrop
-          className={cn(
-            "fixed inset-0 z-50 bg-foreground/20",
-            "transition-opacity data-[ending-style]:opacity-0 starting:opacity-0",
-            reduce
-              ? "duration-0"
-              : "duration-[var(--sona-duration-enter,180ms)]",
-          )}
-        />
-      )}
       <Combobox.Positioner
         side={side}
         align={align}
         sideOffset={sideOffset}
-        className={cn(
-          "z-50",
-          // the sheet ignores the anchor position and sits on the bottom edge
-          sheet &&
-            "fixed! inset-x-0! bottom-0! top-auto! left-0! w-full! transform-none!",
-        )}
+        className="z-50"
       >
         <Combobox.Popup
           className={cn(
@@ -10468,54 +10643,14 @@ export function SearchSelectContent({
             reduce
               ? "duration-0"
               : "duration-[var(--sona-duration-enter,180ms)] ease-[var(--ease-sona-enter,cubic-bezier(0.23,1,0.32,1))]",
-            sheet
-              ? [
-                  "max-h-[75dvh] w-full rounded-t-2xl border-b-0 pb-[env(safe-area-inset-bottom)]",
-                  !reduce &&
-                    "starting:translate-y-full data-[ending-style]:translate-y-full",
-                ]
-              : [
-                  "max-h-(--available-height) rounded-xl origin-(--transform-origin)",
-                  width === "trigger" ? "w-(--anchor-width)" : "min-w-48",
-                  !reduce && "starting:scale-95 data-[ending-style]:scale-95",
-                ],
+            "max-h-(--available-height) rounded-xl origin-(--transform-origin)",
+            width === "trigger" ? "w-(--anchor-width)" : "min-w-48",
+            !reduce && "starting:scale-95 data-[ending-style]:scale-95",
             className,
           )}
         >
-          {sheet && (
-            <span
-              aria-hidden="true"
-              className="mx-auto mt-2 h-1 w-9 shrink-0 rounded-full bg-border"
-            />
-          )}
-          <div className="flex h-11 shrink-0 items-center gap-2 border-b border-border/60 px-3 text-muted-foreground">
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="size-4 shrink-0"
-            >
-              <circle cx="11" cy="11" r="7" />
-              <path d="m20 20-3.5-3.5" />
-            </svg>
-            <Combobox.Input
-              placeholder={searchPlaceholder}
-              aria-label={searchPlaceholder}
-              className="min-w-0 flex-1 bg-transparent text-base text-popover-foreground outline-none placeholder:text-muted-foreground sm:text-sm"
-            />
-          </div>
-          <Combobox.Empty className="px-3 py-6 text-center text-sm text-muted-foreground empty:hidden">
-            {emptyText}
-          </Combobox.Empty>
-          <Combobox.List className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-1 empty:p-0">
-            {(item: SearchSelectItem) => (
-              <SearchSelectOption key={item.value} item={item} />
-            )}
-          </Combobox.List>
+          <SearchField placeholder={searchPlaceholder} />
+          <OptionList emptyText={emptyText} />
         </Combobox.Popup>
       </Combobox.Positioner>
     </Combobox.Portal>
@@ -18961,11 +19096,16 @@ type Shape = "circle" | "rectangle" | "polygon";
 type PhysicsBodyRecord = {
   body: Matter.Body;
   element: HTMLDivElement;
+  /** Rendered size after \`referenceWidth\` scaling. */
+  width: number;
+  height: number;
 };
 
 type ActiveDrag = {
   body: Matter.Body;
   element: HTMLDivElement;
+  width: number;
+  height: number;
   offset: Point;
   pointerId: number;
   origin: Point;
@@ -18979,6 +19119,12 @@ const DRAG_THRESHOLD = 4;
 
 function clamp(value: number, minimum: number, maximum: number) {
   return Math.min(Math.max(value, minimum), maximum);
+}
+
+/** Scene width over \`referenceWidth\`, never above 1: bodies shrink to fit but are not enlarged. */
+function sceneScale(sceneWidth: number, referenceWidth: number | undefined) {
+  if (!referenceWidth || referenceWidth <= 0 || sceneWidth <= 0) return 1;
+  return Math.min(1, sceneWidth / referenceWidth);
 }
 
 /**
@@ -19005,6 +19151,11 @@ export interface PhysicsSceneProps
   allowRotation?: boolean;
   /** Recreates the scene when this value changes. @default undefined */
   resetKey?: React.Key;
+  /**
+   * The scene width in pixels that body sizes and positions are authored for. When the scene is narrower at start, both are scaled down by the ratio; they are never scaled up. Omit to use the authored values as they are.
+   * @default undefined
+   */
+  referenceWidth?: number;
   /** Accessible label for the simulation region. @default "Physics scene" */
   ariaLabel?: string;
 }
@@ -19142,26 +19293,30 @@ function pointFromEvent(element: HTMLElement, event: ReactPointerEvent) {
 }
 
 function positionElement(record: PhysicsBodyRecord) {
-  const { body, element } = record;
-  const width = Number(element.dataset.physicsWidth);
-  const height = Number(element.dataset.physicsHeight);
+  const { body, element, width, height } = record;
   element.style.opacity = "1";
   element.style.transform = \`translate3d(\${body.position.x - width / 2}px, \${body.position.y - height / 2}px, 0) rotate(\${body.angle}rad)\`;
 }
 
-function positionStaticElements(root: HTMLElement) {
+function positionStaticElements(
+  root: HTMLElement,
+  size: { width: number },
+  referenceWidth: number | undefined,
+) {
   const elements = Array.from(
     root.querySelectorAll<HTMLDivElement>("[data-physics-body]"),
   );
-  const rect = root.getBoundingClientRect();
-  const columns = Math.max(1, Math.floor(rect.width / 144));
+  const scale = sceneScale(size.width, referenceWidth);
+  const columns = Math.max(1, Math.floor(size.width / (144 * scale)));
 
   for (const [index, element] of elements.entries()) {
-    const width = Number(element.dataset.physicsWidth);
-    const height = Number(element.dataset.physicsHeight);
+    const width = Number(element.dataset.physicsWidth) * scale;
+    const height = Number(element.dataset.physicsHeight) * scale;
+    element.style.width = \`\${width}px\`;
+    element.style.height = \`\${height}px\`;
     const column = index % columns;
     const row = Math.floor(index / columns);
-    const x = Math.max(16, (rect.width - columns * width) / 2) + column * width;
+    const x = Math.max(16, (size.width - columns * width) / 2) + column * width;
     const y = 24 + row * (height + 18);
     element.style.opacity = "1";
     element.style.transform = \`translate3d(\${x}px, \${y}px, 0)\`;
@@ -19179,6 +19334,7 @@ function PhysicsScene({
   enableDrag = true,
   allowRotation = true,
   resetKey,
+  referenceWidth,
   ariaLabel = "Physics scene",
   onPointerDown,
   onPointerMove,
@@ -19205,177 +19361,204 @@ function PhysicsScene({
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    if (reducedMotion) {
-      positionStaticElements(root);
-      return;
-    }
 
-    const sceneRect = root.getBoundingClientRect();
-    if (sceneRect.width === 0 || sceneRect.height === 0) return;
-
-    const engine = Matter.Engine.create({
-      gravity: { x: gravity.x, y: gravity.y },
-    });
-    const impactMultiplier = clamp(collisionForce, 0, 1.75);
-    const records = recordsRef.current;
-    records.clear();
-
-    const createWalls = (width: number, height: number) => [
-      Matter.Bodies.rectangle(
-        width / 2,
-        -WALL_THICKNESS / 2,
-        width + WALL_THICKNESS * 2,
-        WALL_THICKNESS,
-        {
-          isStatic: true,
-        },
-      ),
-      Matter.Bodies.rectangle(
-        width / 2,
-        height + WALL_THICKNESS / 2,
-        width + WALL_THICKNESS * 2,
-        WALL_THICKNESS,
-        {
-          isStatic: true,
-        },
-      ),
-      Matter.Bodies.rectangle(
-        -WALL_THICKNESS / 2,
-        height / 2,
-        WALL_THICKNESS,
-        height + WALL_THICKNESS * 2,
-        {
-          isStatic: true,
-        },
-      ),
-      Matter.Bodies.rectangle(
-        width + WALL_THICKNESS / 2,
-        height / 2,
-        WALL_THICKNESS,
-        height + WALL_THICKNESS * 2,
-        {
-          isStatic: true,
-        },
-      ),
-    ];
-
-    let walls = createWalls(sceneRect.width, sceneRect.height);
-    Matter.Composite.add(engine.world, walls);
-
-    const elements = Array.from(
-      root.querySelectorAll<HTMLDivElement>("[data-physics-body]"),
-    );
-    const bodies = elements.map((element, index) => {
-      const width = Number(element.dataset.physicsWidth);
-      const height = Number(element.dataset.physicsHeight);
-      const positionX = Number(element.dataset.physicsPositionX);
-      const positionY = Number(element.dataset.physicsPositionY);
-      const bodyFriction = element.dataset.physicsFriction;
-      const bodyRestitution = element.dataset.physicsRestitution;
-      const x = Number.isFinite(positionX)
-        ? positionX
-        : clamp(
-            sceneRect.width * (0.16 + ((index * 0.237) % 0.68)),
-            width / 2 + 16,
-            sceneRect.width - width / 2 - 16,
-          );
-      const y = Number.isFinite(positionY)
-        ? positionY
-        : Math.min(
-            sceneRect.height - height / 2 - 16,
-            height / 2 + 24 + index * (height * 0.35),
-          );
-      const options = {
-        friction: bodyFriction === undefined ? friction : Number(bodyFriction),
-        restitution:
-          bodyRestitution === undefined ? restitution : Number(bodyRestitution),
-        isStatic: element.dataset.physicsStatic === "true",
-      };
-      const shape = element.dataset.physicsShape as Shape;
-      const body =
-        shape === "circle"
-          ? Matter.Bodies.circle(x, y, width / 2, options)
-          : shape === "polygon"
-            ? Matter.Bodies.polygon(
-                x,
-                y,
-                Number(element.dataset.physicsSides) || 6,
-                Math.min(width, height) / 2,
-                options,
-              )
-            : Matter.Bodies.rectangle(x, y, width, height, options);
-
-      if (!allowRotation) Matter.Body.setInertia(body, Infinity);
-      const record = { body, element };
-      records.set(element, record);
-      positionElement(record);
-      return body;
-    });
-
-    Matter.Composite.add(engine.world, bodies);
-
-    const amplifyCollision = (event: Matter.IEventCollision<Matter.Engine>) => {
-      if (impactMultiplier === 1) return;
-      for (const pair of event.pairs) {
-        for (const body of [pair.bodyA, pair.bodyB]) {
-          if (!body.isStatic) {
-            Matter.Body.setVelocity(body, {
-              x: body.velocity.x * impactMultiplier,
-              y: body.velocity.y * impactMultiplier,
-            });
-          }
-        }
+    const start = (sceneRect: { width: number; height: number }) => {
+      if (reducedMotion) {
+        positionStaticElements(root, sceneRect, referenceWidth);
+        return () => {};
       }
-    };
-    Matter.Events.on(engine, "collisionStart", amplifyCollision);
+      const scale = sceneScale(sceneRect.width, referenceWidth);
+      const engine = Matter.Engine.create({
+        gravity: { x: gravity.x, y: gravity.y },
+      });
+      const impactMultiplier = clamp(collisionForce, 0, 1.75);
+      const records = recordsRef.current;
+      records.clear();
 
-    let frameId = 0;
-    let previousTime = performance.now();
-    const tick = (now: number) => {
-      if (!pausedRef.current && !document.hidden) {
-        Matter.Engine.update(engine, Math.min(now - previousTime, 1000 / 30));
-        for (const record of records.values()) positionElement(record);
-      }
-      previousTime = now;
-      frameId = requestAnimationFrame(tick);
-    };
-    frameId = requestAnimationFrame(tick);
+      const createWalls = (width: number, height: number) => [
+        Matter.Bodies.rectangle(
+          width / 2,
+          -WALL_THICKNESS / 2,
+          width + WALL_THICKNESS * 2,
+          WALL_THICKNESS,
+          {
+            isStatic: true,
+          },
+        ),
+        Matter.Bodies.rectangle(
+          width / 2,
+          height + WALL_THICKNESS / 2,
+          width + WALL_THICKNESS * 2,
+          WALL_THICKNESS,
+          {
+            isStatic: true,
+          },
+        ),
+        Matter.Bodies.rectangle(
+          -WALL_THICKNESS / 2,
+          height / 2,
+          WALL_THICKNESS,
+          height + WALL_THICKNESS * 2,
+          {
+            isStatic: true,
+          },
+        ),
+        Matter.Bodies.rectangle(
+          width + WALL_THICKNESS / 2,
+          height / 2,
+          WALL_THICKNESS,
+          height + WALL_THICKNESS * 2,
+          {
+            isStatic: true,
+          },
+        ),
+      ];
 
-    const resizeObserver = new ResizeObserver(([entry]) => {
-      if (!entry) return;
-      const { width, height } = entry.contentRect;
-      Matter.Composite.remove(engine.world, walls);
-      walls = createWalls(width, height);
+      let walls = createWalls(sceneRect.width, sceneRect.height);
       Matter.Composite.add(engine.world, walls);
 
-      // Shrinking the scene can leave bodies outside the new walls, where
-      // nothing can bring them back. Pull them inside.
-      for (const record of records.values()) {
-        const bodyWidth = Number(record.element.dataset.physicsWidth);
-        const bodyHeight = Number(record.element.dataset.physicsHeight);
-        Matter.Body.setPosition(record.body, {
-          x: clamp(
-            record.body.position.x,
-            bodyWidth / 2,
-            Math.max(bodyWidth / 2, width - bodyWidth / 2),
-          ),
-          y: clamp(
-            record.body.position.y,
-            bodyHeight / 2,
-            Math.max(bodyHeight / 2, height - bodyHeight / 2),
-          ),
-        });
-        positionElement(record);
-      }
-    });
-    resizeObserver.observe(root);
+      const elements = Array.from(
+        root.querySelectorAll<HTMLDivElement>("[data-physics-body]"),
+      );
+      const bodies = elements.map((element, index) => {
+        const width = Number(element.dataset.physicsWidth) * scale;
+        const height = Number(element.dataset.physicsHeight) * scale;
+        element.style.width = \`\${width}px\`;
+        element.style.height = \`\${height}px\`;
+        const positionX = Number(element.dataset.physicsPositionX) * scale;
+        const positionY = Number(element.dataset.physicsPositionY) * scale;
+        const bodyFriction = element.dataset.physicsFriction;
+        const bodyRestitution = element.dataset.physicsRestitution;
+        const x = Number.isFinite(positionX)
+          ? positionX
+          : clamp(
+              sceneRect.width * (0.16 + ((index * 0.237) % 0.68)),
+              width / 2 + 16,
+              sceneRect.width - width / 2 - 16,
+            );
+        const y = Number.isFinite(positionY)
+          ? positionY
+          : Math.min(
+              sceneRect.height - height / 2 - 16,
+              height / 2 + 24 + index * (height * 0.35),
+            );
+        const options = {
+          friction:
+            bodyFriction === undefined ? friction : Number(bodyFriction),
+          restitution:
+            bodyRestitution === undefined
+              ? restitution
+              : Number(bodyRestitution),
+          isStatic: element.dataset.physicsStatic === "true",
+        };
+        const shape = element.dataset.physicsShape as Shape;
+        const body =
+          shape === "circle"
+            ? Matter.Bodies.circle(x, y, width / 2, options)
+            : shape === "polygon"
+              ? Matter.Bodies.polygon(
+                  x,
+                  y,
+                  Number(element.dataset.physicsSides) || 6,
+                  Math.min(width, height) / 2,
+                  options,
+                )
+              : Matter.Bodies.rectangle(x, y, width, height, options);
 
+        if (!allowRotation) Matter.Body.setInertia(body, Infinity);
+        const record = { body, element, width, height };
+        records.set(element, record);
+        positionElement(record);
+        return body;
+      });
+
+      Matter.Composite.add(engine.world, bodies);
+
+      const amplifyCollision = (
+        event: Matter.IEventCollision<Matter.Engine>,
+      ) => {
+        if (impactMultiplier === 1) return;
+        for (const pair of event.pairs) {
+          for (const body of [pair.bodyA, pair.bodyB]) {
+            if (!body.isStatic) {
+              Matter.Body.setVelocity(body, {
+                x: body.velocity.x * impactMultiplier,
+                y: body.velocity.y * impactMultiplier,
+              });
+            }
+          }
+        }
+      };
+      Matter.Events.on(engine, "collisionStart", amplifyCollision);
+
+      let frameId = 0;
+      let previousTime = performance.now();
+      const tick = (now: number) => {
+        if (!pausedRef.current && !document.hidden) {
+          Matter.Engine.update(engine, Math.min(now - previousTime, 1000 / 30));
+          for (const record of records.values()) positionElement(record);
+        }
+        previousTime = now;
+        frameId = requestAnimationFrame(tick);
+      };
+      frameId = requestAnimationFrame(tick);
+
+      const resizeObserver = new ResizeObserver(([entry]) => {
+        if (!entry) return;
+        const { width, height } = entry.contentRect;
+        Matter.Composite.remove(engine.world, walls);
+        walls = createWalls(width, height);
+        Matter.Composite.add(engine.world, walls);
+
+        // Shrinking the scene can leave bodies outside the new walls, where
+        // nothing can bring them back. Pull them inside.
+        for (const record of records.values()) {
+          const bodyWidth = record.width;
+          const bodyHeight = record.height;
+          Matter.Body.setPosition(record.body, {
+            x: clamp(
+              record.body.position.x,
+              bodyWidth / 2,
+              Math.max(bodyWidth / 2, width - bodyWidth / 2),
+            ),
+            y: clamp(
+              record.body.position.y,
+              bodyHeight / 2,
+              Math.max(bodyHeight / 2, height - bodyHeight / 2),
+            ),
+          });
+          positionElement(record);
+        }
+      });
+      resizeObserver.observe(root);
+
+      return () => {
+        cancelAnimationFrame(frameId);
+        resizeObserver.disconnect();
+        Matter.Events.off(engine, "collisionStart", amplifyCollision);
+        records.clear();
+        Matter.Engine.clear(engine);
+      };
+    };
+
+    // A scene can mount with no size yet (hidden tab, collapsed parent, a card
+    // still laying out). Start as soon as it reports one instead of staying empty.
+    const initial = root.getBoundingClientRect();
+    if (initial.width > 0 && initial.height > 0) {
+      const stop = start(initial);
+      return stop;
+    }
+    let stop: (() => void) | undefined;
+    const waiter = new ResizeObserver(([entry]) => {
+      const size = entry?.contentRect;
+      if (!size || size.width === 0 || size.height === 0) return;
+      waiter.disconnect();
+      stop = start(size);
+    });
+    waiter.observe(root);
     return () => {
-      cancelAnimationFrame(frameId);
-      resizeObserver.disconnect();
-      Matter.Events.off(engine, "collisionStart", amplifyCollision);
-      records.clear();
-      Matter.Engine.clear(engine);
+      waiter.disconnect();
+      stop?.();
     };
   }, [
     allowRotation,
@@ -19383,6 +19566,7 @@ function PhysicsScene({
     friction,
     gravity.x,
     gravity.y,
+    referenceWidth,
     resetKey,
     restitution,
   ]);
@@ -19442,6 +19626,8 @@ function PhysicsScene({
           activeDragRef.current = {
             body: record.body,
             element: record.element,
+            width: record.width,
+            height: record.height,
             offset: {
               x: point.x - record.body.position.x,
               y: point.y - record.body.position.y,
@@ -19471,8 +19657,7 @@ function PhysicsScene({
               1,
               event.timeStamp - activeDrag.previousTime,
             );
-            const width = Number(activeDrag.element.dataset.physicsWidth);
-            const height = Number(activeDrag.element.dataset.physicsHeight);
+            const { width, height } = activeDrag;
             const sceneRect = event.currentTarget.getBoundingClientRect();
             Matter.Body.setPosition(activeDrag.body, {
               x: clamp(
@@ -19492,10 +19677,11 @@ function PhysicsScene({
             });
             activeDrag.previous = point;
             activeDrag.previousTime = event.timeStamp;
-            positionElement({
-              body: activeDrag.body,
-              element: activeDrag.element,
-            });
+            positionElement(
+              recordsRef.current.get(activeDrag.element) ?? {
+                ...activeDrag,
+              },
+            );
           }
         }
         onPointerMove?.(event);
