@@ -19,7 +19,7 @@ export default function AnimatedPlusMinusButton({
           y2="12"
           stroke="currentColor"
           strokeWidth="1"
-          className="origin-center transition-opacity duration-200 group-data-panel-open:opacity-0 motion-reduce:transition-none"
+          className="origin-center transition-opacity duration-[var(--sona-duration-feedback,220ms)] group-data-panel-open:opacity-0 motion-reduce:transition-none"
         />
         <line
           x1="12"
@@ -28,7 +28,7 @@ export default function AnimatedPlusMinusButton({
           y2="23"
           stroke="currentColor"
           strokeWidth="1"
-          className="origin-center transition-transform duration-200 group-data-panel-open:rotate-90 motion-reduce:transition-none"
+          className="origin-center transition-transform duration-[var(--sona-duration-feedback,220ms)] group-data-panel-open:rotate-90 motion-reduce:transition-none"
         />
       </svg>
     </span>

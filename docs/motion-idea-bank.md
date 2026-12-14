@@ -1150,6 +1150,140 @@ For any selected idea, write a focused implementation brief before changing sour
 6. Run appropriate static checks, then separately verify real keyboard, pointer, touch, responsive, and reduced-motion behavior. Static checks alone do not verify motion quality.
 7. Promote only after the interaction is approved. Follow the repository's current component, registry, documentation, and agent-resource workflows at that time.
 
+## Active exploration: four focused briefs
+
+Selected for further work on 2026-09-06: Assignment Cluster, Schedule Chip,
+Alternative Shelf, and Step Handoff. The layouts below are proposals awaiting
+user agreement, not approved implementations. Start with Assignment Cluster,
+then Schedule Chip, Alternative Shelf, and Step Handoff.
+
+### Assignment Cluster: edit responsibility
+
+- **Contexts:** Task owners, document reviewers, and event participants.
+- **Demo:** A design handoff with two reviewers. Add a third, remove one, search
+  for someone, then save. Include an empty assignment and five-person overflow.
+- **Proposed geometry:** A compact avatar row with a named Edit reviewers
+  trigger. Open a panel below the trigger on desktop, aligned to its leading
+  edge and flipped when space is insufficient. On narrow screens, use a modal
+  dialog constrained to the viewport. Keep selected people above search results.
+- **Motion:** Selected avatars reflow within the draft summary; the same summary
+  contracts into the trigger after successful save. Do not animate a duplicate
+  interactive person between the results and summary.
+- **State contract:** Committed IDs and local draft IDs are separate. Apply calls
+  consumer persistence; success commits, failure retains the draft and error.
+  Cancel or Escape discards the draft. Disable repeated Apply while pending.
+  External membership changes invalidate the draft and offer reload rather than
+  silently overwriting newer assignments.
+- **Access:** Use named checkboxes and removal buttons, a labelled search field,
+  and explicit Apply/Cancel actions. Restore focus to the trigger on close.
+  Removing a focused selection moves focus to its next sibling or search.
+- **Boundary:** Avatar Showcase is a presentation animation, not membership
+  editing. Reuse visual conventions, but keep assignment state independent.
+  Consumer owns directory search, permissions, and persistence.
+- **Evidence required:** Search with no matches, unavailable people, image
+  failures, duplicate IDs, long names, failed save, keyboard-only removal, and
+  rapid open/close. Reduced motion updates geometry immediately.
+
+### Schedule Chip: edit a readable date
+
+- **Contexts:** Reminders, scheduled publishing, and appointments.
+- **Demo:** Change Tomorrow, 9 AM to another date and time, review the timezone,
+  then apply or cancel. Clearing the schedule is an explicit action.
+- **Proposed geometry:** A text chip opens an anchored panel below on desktop;
+  use a viewport-constrained modal dialog on narrow screens. Keep a date summary
+  at the top, followed by presets, date/time fields, timezone, and actions.
+- **Motion:** Keep the date summary identifiable through expansion. Update its
+  text without stretching glyphs; contract only after confirmed save.
+- **State contract:** Separate committed and draft values. Consumer supplies
+  timezone interpretation, allowed dates, and validation. Invalid or ambiguous
+  local times need explicit correction. Do not guess daylight-saving offsets.
+  Failure retains the editor; cancellation restores the original summary.
+- **Access:** Label date, time, and timezone separately. Associate validation
+  text with the relevant field; focus the first invalid field after Apply.
+  Escape cancels and returns focus to the chip.
+- **Boundary:** Compose existing date/time inputs. This is a schedule editing
+  transaction, not a calendar engine or another generic expanding button.
+- **Evidence required:** Past-date rejection, cleared value, timezone changes,
+  midnight, long localized summaries, failed save, and reduced motion.
+
+### Alternative Shelf: preview without losing the original
+
+- **Contexts:** Document covers, theme choices, and layout presets.
+- **Demo:** Try three document covers, cancel back to the original, then reopen
+  and apply a different cover. Include one failed preview.
+- **Proposed geometry:** An inline shelf below the preview, with a wrapping grid
+  of candidates and persistent Apply/Cancel actions. Use the same arrangement
+  on mobile with fewer columns. Avoid making horizontal dragging necessary.
+- **Motion:** The shelf expands below a stable preview frame. Crossfade cover
+  content without changing aspect ratio; move a selection indicator between
+  choices. Closing preserves the applied or restored preview.
+- **State contract:** Track original, previewed, and committed IDs separately.
+  A new preview cancels or supersedes earlier requests. Apply is unavailable
+  until the current preview succeeds. Failed commit retains the candidate;
+  Cancel restores the original. If the consumer changes the original externally,
+  invalidate the editing session and make the new baseline explicit.
+- **Access:** Use a named radio group for candidate choice, separate from Apply.
+  Focus alone does not select. Announce preview failures and expose candidate
+  names independently of their images. Return focus to the opener on close.
+- **Boundary:** Consumer supplies candidates and reversible preview behavior.
+  A radio group alone does not handle preview rollback or stale async results.
+- **Evidence required:** Rapid switching with out-of-order responses, failed
+  image loading, cancellation during loading, long labels, and reduced motion.
+
+### Step Handoff: preserve completed decisions
+
+- **Contexts:** Appointment booking, onboarding, and checkout.
+- **Demo:** Choose an appointment, enter contact details, then review. Edit the
+  appointment from its summary without losing the contact draft.
+- **Proposed geometry:** A vertical sequence with one expanded step. Completed
+  steps remain above as compact summaries with Edit buttons. Keep that layout
+  on mobile; use natural page scrolling rather than a fixed-height container.
+- **Motion:** The outgoing form contracts into its summary while the next form
+  opens. Preserve headings and avoid scaling inputs or text. Focus the new
+  heading after deliberate navigation, without waiting for decorative motion.
+- **State contract:** Consumer owns active step, values, validation, and completion.
+  Continue advances only after validation succeeds. Editing an earlier decision
+  lets the consumer invalidate dependent steps explicitly. Preserve unaffected
+  values. Submission failure leaves review and correction available.
+- **Access:** Use ordered sections and headings, named Edit actions, and a
+  current-step indicator. Collapsed form controls must leave the tab order.
+  Validation focuses the first error; Back does not erase values.
+- **Boundary:** The current accordion-multistep example is ordinary disclosure.
+  Step Handoff must add workflow summaries and navigation coordination, while
+  leaving form state and business rules with the consumer.
+- **Evidence required:** Invalid Continue, backtracking, dependent-step
+  invalidation, async failure, long summaries, keyboard navigation, and reduced
+  motion. No automatic progression triggered by typing.
+
+### Shared implementation gate
+
+Confirm the proposed placements before source work. Then implement and review
+each candidate separately with realistic demos, keyboard and responsive checks,
+interruption testing, and reduced motion. Public registration follows interaction
+approval and the full component workflow; these briefs do not publish components.
+
+## Raw ideas captured on 2026-09-12
+
+### Hover Card
+
+A compound component that behaves like a tooltip trigger and hover card. The
+consumer can provide any content for the card, and the trigger can be text or
+any other component. Unlike a typical tooltip, the card follows the cursor's
+movement while the cursor moves within the trigger. Explore cursor movement,
+velocity, and possible rotation effects later.
+
+### Looping Image Stack
+
+A card stack for showing a group of images, especially portfolio work. Each
+image has a slight random rotation so the stack reads as layered images. When
+the user clicks the top image, it moves to the bottom and the loop continues.
+
+### Lightbox
+
+A lightbox component for viewing images in an expanded presentation. There is
+already a lightbox implementation in the portfolio that can be used as a
+reference later.
+
 ## Decisions still open
 
 - No component from this document has been approved for implementation.

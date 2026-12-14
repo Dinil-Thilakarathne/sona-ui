@@ -37,6 +37,7 @@
       "@icons-pack/react-simple-icons"
     ],
     "registryDependencies": [
+      "@sona-ui/animated-dropdown",
       "@sona-ui/sona-utils"
     ]
   },

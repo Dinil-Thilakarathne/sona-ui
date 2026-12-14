@@ -126,6 +126,15 @@ function buildResources() {
 
   fs.writeFileSync(catalogPath, `${JSON.stringify(catalog, null, 2)}\n`);
 
+  // Prune detail files for components that are no longer published, so retired
+  // components stop being served as agent resources.
+  const publishedNames = new Set(metadata.map((item) => item.name));
+  for (const file of fs.readdirSync(detailsPath)) {
+    if (file.endsWith(".json") && !publishedNames.has(file.slice(0, -5))) {
+      fs.rmSync(path.join(detailsPath, file));
+    }
+  }
+
   for (const item of metadata) {
     const registryItem = getResolvedRegistryItem(item.name);
     const doc = readDocTitle(item.docsSlug);

@@ -24,6 +24,26 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "sona-collapse",
+      "type": "registry:lib",
+      "title": "Sona Collapse",
+      "description": "An interruptible height-and-fade collapse with reduced-motion support, shared by components that open and close blocks of content.",
+      "files": [
+        {
+          "path": "registry/sonaui/sona-collapse/sona-collapse.tsx",
+          "type": "registry:lib",
+          "target": "@lib/sona-collapse.tsx"
+        }
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@sona-ui/sona-motion"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "sona-motion",
       "type": "registry:lib",
       "title": "Sona Motion",
@@ -51,7 +71,15 @@
       "registryDependencies": [],
       "cssVars": {
         "theme": {
-          "radius-sona": "0.75rem"
+          "radius-sona": "0.75rem",
+          "ease-sona-enter": "cubic-bezier(0.23, 1, 0.32, 1)",
+          "ease-sona-exit": "cubic-bezier(0.4, 0, 1, 1)",
+          "ease-sona-move": "cubic-bezier(0.65, 0, 0.35, 1)",
+          "sona-duration-exit": "120ms",
+          "sona-duration-enter": "180ms",
+          "sona-duration-feedback": "220ms",
+          "sona-duration-spatial": "350ms",
+          "sona-duration-expressive": "400ms"
         },
         "light": {
           "danger": "oklch(0.97 0.04 25)",
@@ -125,15 +153,15 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "animated-checkbox",
+      "name": "search-select",
       "type": "registry:ui",
-      "title": "Animated Checkbox",
-      "description": "An accessible Base UI checkbox with a drawn checkmark and a restrained animated state change.",
+      "title": "Search Select",
+      "description": "A single-choice select with a search field in its panel, built on Base UI Combobox. The panel opens at the trigger's width, becomes a bottom sheet on narrow screens, and glides the highlight and remaining items as the list narrows.",
       "files": [
         {
-          "path": "registry/sonaui/animated-checkbox/animated-checkbox.tsx",
+          "path": "registry/sonaui/search-select/search-select.tsx",
           "type": "registry:ui",
-          "target": "components/ui/animated-checkbox/animated-checkbox.tsx"
+          "target": "components/ui/search-select/search-select.tsx"
         }
       ],
       "dependencies": [
@@ -141,7 +169,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-motion"
       ]
     },
     {
@@ -347,27 +376,6 @@
           "path": "registry/sonaui/fluid-slider/fluid-slider.tsx",
           "type": "registry:ui",
           "target": "components/ui/fluid-slider/fluid-slider.tsx"
-        }
-      ],
-      "dependencies": [
-        "@base-ui/react",
-        "motion"
-      ],
-      "registryDependencies": [
-        "@sona-ui/sona-utils"
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "activity-graph",
-      "type": "registry:ui",
-      "title": "Activity Graph",
-      "description": "A keyboard-accessible calendar heatmap with normalized intensity levels and an interruptible shared focus surface.",
-      "files": [
-        {
-          "path": "registry/sonaui/activity-graph/activity-graph.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/activity-graph/activity-graph.tsx"
         }
       ],
       "dependencies": [
@@ -704,19 +712,20 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "live-activity",
+      "name": "physics-scene",
       "type": "registry:ui",
-      "title": "Live Activity",
-      "description": "A composable activity surface with shared-element transitions, consumer-defined views, and touch expansion gestures.",
+      "title": "Physics Scene",
+      "description": "A bounded Matter.js scene where predefined React shape bodies fall, collide, and respond to direct dragging.",
       "files": [
         {
-          "path": "registry/sonaui/live-activity/live-activity.tsx",
+          "path": "registry/sonaui/physics-scene/physics-scene.tsx",
           "type": "registry:ui",
-          "target": "components/ui/live-activity/live-activity.tsx"
+          "target": "components/ui/physics-scene/physics-scene.tsx"
         }
       ],
       "dependencies": [
-        "motion"
+        "matter-js",
+        "@types/matter-js"
       ],
       "registryDependencies": [
         "@sona-ui/sona-utils"
@@ -761,6 +770,7 @@
         "@icons-pack/react-simple-icons"
       ],
       "registryDependencies": [
+        "@sona-ui/animated-dropdown",
         "@sona-ui/sona-utils"
       ]
     },
@@ -779,47 +789,6 @@
       ],
       "dependencies": [
         "lucide-react",
-        "motion"
-      ],
-      "registryDependencies": [
-        "@sona-ui/sona-utils"
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "circular-dock-menu",
-      "type": "registry:ui",
-      "title": "Circular Dock Menu",
-      "description": "A circular dock menu with controlled state, keyboard dismissal, item callbacks, outside-click handling, and reduced-motion support.",
-      "files": [
-        {
-          "path": "registry/sonaui/circular-dock-menu/circular-dock-menu.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/circular-dock-menu/circular-dock-menu.tsx"
-        }
-      ],
-      "dependencies": [
-        "motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "@sona-ui/sona-utils"
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "fan-view",
-      "type": "registry:ui",
-      "title": "Fan View",
-      "description": "A fanned card menu with controlled state, item callbacks, keyboard dismissal, outside-click handling, and reduced-motion support.",
-      "files": [
-        {
-          "path": "registry/sonaui/fan-view/fan-view.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/fan-view/fan-view.tsx"
-        }
-      ],
-      "dependencies": [
         "motion"
       ],
       "registryDependencies": [
@@ -893,7 +862,7 @@
       "name": "swipe-action-row",
       "type": "registry:ui",
       "title": "Swipe Action Row",
-      "description": "A coordinated list-row interaction with two-sided actions, keyboard opening, outside dismissal, and action-owned full swipes.",
+      "description": "A coordinated list-row interaction with two-sided actions, keyboard opening, outside dismissal, action-owned full swipes, and a removal slot that collapses the row and leaves an undo placeholder.",
       "files": [
         {
           "path": "registry/sonaui/swipe-action-row/swipe-action-row.tsx",
@@ -906,7 +875,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-collapse"
       ]
     },
     {
@@ -945,24 +915,6 @@
       "dependencies": [
         "motion"
       ],
-      "registryDependencies": [
-        "@sona-ui/sona-utils"
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "stepper",
-      "type": "registry:ui",
-      "title": "Stepper",
-      "description": "A composable step navigation pattern for guiding people through a small, ordered workflow.",
-      "files": [
-        {
-          "path": "registry/sonaui/stepper/stepper.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/stepper/stepper.tsx"
-        }
-      ],
-      "dependencies": [],
       "registryDependencies": [
         "@sona-ui/sona-utils"
       ]

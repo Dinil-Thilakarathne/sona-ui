@@ -113,8 +113,9 @@ export default function ImageTrail({
   const prefersReducedMotion = useReducedMotion();
   const [trail, setTrail] = useState<TrailItem[]>([]);
 
+  // Last spawn position in client coordinates, so the container rect is only
+  // read when an image spawns and never goes stale while the page scrolls.
   const lastPos = useRef<{ x: number; y: number } | null>(null);
-  const containerRect = useRef<DOMRect | null>(null);
   const imageIndex = useRef(0);
   const idCounter = useRef(0);
   const timers = useRef<Set<ReturnType<typeof setTimeout>>>(new Set());
@@ -142,6 +143,7 @@ export default function ImageTrail({
 
   const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
     if (prefersReducedMotion || event.pointerType !== "mouse") return;
+    if (images.length === 0) return;
 
     // Over interactive UI: stop spawning and fast-clear live images so they
     // don't obstruct it. Their exit animation still plays via AnimatePresence.
@@ -153,15 +155,17 @@ export default function ImageTrail({
       return;
     }
 
-    const rect =
-      containerRect.current ?? event.currentTarget.getBoundingClientRect();
-    containerRect.current = rect;
+    const last = lastPos.current;
+    if (
+      last &&
+      Math.hypot(event.clientX - last.x, event.clientY - last.y) < threshold
+    )
+      return;
+    lastPos.current = { x: event.clientX, y: event.clientY };
+
+    const rect = event.currentTarget.getBoundingClientRect();
     const x = event.clientX - rect.left;
     const y = event.clientY - rect.top;
-
-    const last = lastPos.current;
-    if (last && Math.hypot(x - last.x, y - last.y) < threshold) return;
-    lastPos.current = { x, y };
 
     const src = images[imageIndex.current % images.length];
     imageIndex.current += 1;
@@ -187,12 +191,8 @@ export default function ImageTrail({
   return (
     <div
       onPointerMove={handlePointerMove}
-      onPointerEnter={(event) => {
-        containerRect.current = event.currentTarget.getBoundingClientRect();
-      }}
       onPointerLeave={() => {
         lastPos.current = null;
-        containerRect.current = null;
       }}
       className={cn("relative overflow-hidden", className)}
     >

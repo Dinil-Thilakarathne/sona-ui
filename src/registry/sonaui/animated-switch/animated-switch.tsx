@@ -246,22 +246,24 @@ export default function AnimatedSwitch({
             // browsers that suppress that click after movement.
             suppressClickRef.current = true;
 
-            if (nextChecked !== resolvedChecked) {
+            if (!error && nextChecked !== resolvedChecked) {
               setVisualChecked(nextChecked);
               onCheckedChange?.(nextChecked);
             }
 
-            if (nextChecked === resolvedChecked) {
-              thumbAnimationRef.current?.stop();
-              if (shouldReduceMotion) {
-                thumbX.set(restingX);
-              } else {
-                thumbAnimationRef.current = animate(
-                  thumbX,
-                  restingX,
-                  motionTransition.feedback,
-                );
-              }
+            // Always settle on the committed position. If the parent applies
+            // the change, the restingX effect retargets this animation; if it
+            // does not, the thumb still returns to match `checked`.
+            if (error) playBlockedFeedback();
+            thumbAnimationRef.current?.stop();
+            if (shouldReduceMotion) {
+              thumbX.set(restingX);
+            } else {
+              thumbAnimationRef.current = animate(
+                thumbX,
+                restingX,
+                motionTransition.feedback,
+              );
             }
           }
           resetPointerState();

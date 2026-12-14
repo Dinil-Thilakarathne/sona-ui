@@ -198,6 +198,7 @@ export default function FluidSlider({
   const direction = useMotionValue(1);
   const press = useMotionValue(0);
   const pressAnimationRef = useRef<ReturnType<typeof animate> | null>(null);
+  const valueEditDoneRef = useRef(false);
 
   useEffect(() => {
     const target = progress / 100;
@@ -374,10 +375,15 @@ export default function FluidSlider({
         Math.max(decimalPlaces(step), decimalPlaces(min), decimalPlaces(max)),
       ),
     );
+    valueEditDoneRef.current = false;
     setEditingValue(true);
   };
 
   const finishValueEdit = (commit: boolean) => {
+    // Moving focus below fires blur on the input; ignore that second call so
+    // Escape cancels instead of committing.
+    if (valueEditDoneRef.current) return;
+    valueEditDoneRef.current = true;
     if (commit) {
       const parsed = Number(inputValue);
       if (Number.isFinite(parsed))
@@ -565,7 +571,7 @@ export default function FluidSlider({
                 />
               }
               className={cn(
-                "w-full! absolute inset-0 origin-left rounded-(--fluid-slider-border-radius) bg-(--fluid-slider-surface) shadow-[inset_0_1px_0_color-mix(in_oklab,var(--background)_55%,transparent),0_1px_2px_color-mix(in_oklab,var(--foreground)_5%,transparent)] transition-[filter,background-color] duration-150 rtl:origin-right",
+                "w-full! h-full! absolute inset-0 origin-left rounded-(--fluid-slider-border-radius) bg-(--fluid-slider-surface) shadow-[inset_0_1px_0_color-mix(in_oklab,var(--background)_55%,transparent),0_1px_2px_color-mix(in_oklab,var(--foreground)_5%,transparent)] transition-[filter,background-color] duration-[var(--sona-duration-exit,120ms)] rtl:origin-right",
                 surfaceClassName,
               )}
               style={{ insetInlineStart: 0, insetInlineEnd: 0 }}
@@ -619,7 +625,7 @@ export default function FluidSlider({
                   disabled={!editableValue || disabled}
                   onClick={startValueEdit}
                   className={cn(
-                    "font-medium text-(--fluid-slider-value) text-sm tabular-nums outline-none transition-colors duration-150 focus-visible:text-(--fluid-slider-label) disabled:cursor-default disabled:pointer-events-none",
+                    "font-medium text-(--fluid-slider-value) text-sm tabular-nums outline-none transition-colors duration-[var(--sona-duration-exit,120ms)] focus-visible:text-(--fluid-slider-label) disabled:cursor-default disabled:pointer-events-none",
                     editableValue &&
                       "cursor-text hover:text-(--fluid-slider-label)",
                     valueClassName,
@@ -650,7 +656,7 @@ export default function FluidSlider({
               <span
                 aria-hidden="true"
                 className={cn(
-                  "pointer-events-none absolute top-1/2 start-1/2 h-7 w-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-(--fluid-slider-handle) opacity-90 shadow-[0_0_0_1px_color-mix(in_oklab,var(--background)_30%,transparent)] transition-[height,opacity] duration-150 group-data-[pressed]/fluid-slider-control:h-8 group-data-[pressed]/fluid-slider-control:opacity-100 rtl:translate-x-1/2",
+                  "pointer-events-none absolute top-1/2 start-1/2 h-7 w-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-(--fluid-slider-handle) opacity-90 shadow-[0_0_0_1px_color-mix(in_oklab,var(--background)_30%,transparent)] transition-[height,opacity] duration-[var(--sona-duration-exit,120ms)] group-data-[pressed]/fluid-slider-control:h-8 group-data-[pressed]/fluid-slider-control:opacity-100 rtl:translate-x-1/2",
                   handleClassName,
                 )}
               />

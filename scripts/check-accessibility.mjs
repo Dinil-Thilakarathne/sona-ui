@@ -17,8 +17,7 @@ const defaultSlugs = [
   "ripple-button",
   "hold-to-delete-button",
   "magnetic-button",
-  "circular-dock-menu",
-  "fan-view",
+  "search-select",
 ];
 
 const slugs =

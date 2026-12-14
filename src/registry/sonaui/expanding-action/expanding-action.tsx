@@ -4,7 +4,9 @@ import { ChevronLeft } from "lucide-react";
 import { MotionConfig, motion, useReducedMotion } from "motion/react";
 import {
   type CSSProperties,
+  type KeyboardEvent,
   type ReactNode,
+  useEffect,
   useLayoutEffect,
   useRef,
   useState,
@@ -86,10 +88,14 @@ export default function ExpandingAction({
   const shouldReduceMotion = useReducedMotion();
   const isOpen = open ?? internalOpen;
   const previousIsOpen = useRef(isOpen);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const backRef = useRef<HTMLButtonElement>(null);
+  const movedByUserRef = useRef(false);
   const hasEnabledItem = items.some((item) => !item.disabled);
   const widthTransition = shouldReduceMotion ? { duration: 0 } : widthSpring;
 
   const setOpen = (nextOpen: boolean) => {
+    movedByUserRef.current = true;
     if (open === undefined) setInternalOpen(nextOpen);
     onOpenChange?.(nextOpen);
   };
@@ -101,6 +107,22 @@ export default function ExpandingAction({
     setIsSurfaceAnimating(true);
   }, [isOpen]);
 
+  // The trigger and the choices are different elements, so move focus with the
+  // swap. Only for user-initiated changes; a controlled prop change must not
+  // steal focus.
+  useEffect(() => {
+    if (!movedByUserRef.current) return;
+    movedByUserRef.current = false;
+    (isOpen ? backRef : triggerRef).current?.focus();
+  }, [isOpen]);
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "Escape" && isOpen) {
+      event.stopPropagation();
+      setOpen(false);
+    }
+  };
+
   return (
     <MotionConfig reducedMotion="user">
       <motion.div
@@ -108,6 +130,7 @@ export default function ExpandingAction({
         animate={
           contentBounds.width ? { width: contentBounds.width } : undefined
         }
+        onKeyDown={handleKeyDown}
         onAnimationStart={() => setIsSurfaceAnimating(true)}
         onAnimationComplete={() => setIsSurfaceAnimating(false)}
         className={cn(
@@ -128,6 +151,7 @@ export default function ExpandingAction({
         >
           {!isOpen ? (
             <button
+              ref={triggerRef}
               type="button"
               disabled={disabled || !hasEnabledItem}
               onClick={() => setOpen(true)}
@@ -150,6 +174,7 @@ export default function ExpandingAction({
           ) : (
             <div className="relative flex items-center gap-1">
               <button
+                ref={backRef}
                 type="button"
                 disabled={disabled}
                 onClick={() => setOpen(false)}

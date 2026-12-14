@@ -1,0 +1,61 @@
+---
+title: Arc Carousel
+slug: arc-carousel
+component: arc-carousel
+tags: ["UI", "Carousel", "Animation", "Gallery", "Component"]
+---
+
+Use Arc Carousel to feature one item and offer a few alternates: product variants, destinations, team members or a short gallery. The focused item fills a large circle while the others sit on a curved track beside it. Choosing a thumbnail swaps it into focus and the rest slide along the track.
+
+It is selection-first. Autoplay is optional and never runs under reduced motion.
+
+## Preview
+
+<ComponentPreview component="arc-carousel" name="default" />
+
+## Installation
+
+<ComponentInstallation component="arc-carousel" />
+
+## Autoplay
+
+Set `autoplay` to advance on a timer. It pauses while the pointer or focus is inside, restarts its timer after any manual choice, and shows a Pause button so it can always be stopped.
+
+<ComponentPreview component="arc-carousel" name="autoplay" />
+
+## Basic usage
+
+<CodeBlockWrapper language="tsx" filename="stories.tsx" code={`import ArcCarousel from "@/components/ui/arc-carousel/arc-carousel";
+
+const items = [
+  { alt: "A hiker looking over misty hills", image: "/hiker.jpg" },
+  { alt: "A cyclist on a coastal road", image: "/cyclist.jpg" },
+];
+
+export function Stories() {
+  return <ArcCarousel items={items} label="Outdoor stories" />;
+}`} />
+
+## Usage
+
+<ComponentUsage component="arc-carousel" />
+
+## API
+
+<PropTable component="arc-carousel" />
+
+## Accessibility
+
+- The root is a labelled carousel. Every item is a button named by its `label`, or its `alt` text, and the focused one has `aria-current`.
+- Arrow keys move the focus along the track; Home and End jump to the ends. Focus follows the newly focused item.
+- A live region announces the focused item when autoplay is off.
+- Autoplay pauses on hover and focus and has a Pause button. Under reduced motion it never starts and items swap without travelling.
+- `onValueChange` reports every change, so you can keep captions and content in sync.
+
+## Contact
+
+Found a bug or need help using this component? [Open an issue on GitHub](https://github.com/Dinil-Thilakarathne/sona-ui/issues).
+
+## License & Usage
+
+Sona UI is available under the MIT license. You may use, modify, and distribute this component in personal and commercial projects.

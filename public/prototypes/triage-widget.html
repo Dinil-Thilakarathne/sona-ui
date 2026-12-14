@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Triage widget motion study | Sona UI</title>
+    <style>
+      :root {
+        font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: #25252c;
+        background: #e9e7e1;
+        font-synthesis: none;
+      }
+
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; }
+      button { font: inherit; }
+      button:focus-visible { outline: 3px solid #7860dd; outline-offset: 3px; }
+
+      .stage {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 36px 20px 72px;
+        background:
+          radial-gradient(ellipse 52% 48% at 76% 8%, #fbf8ed 0%, transparent 100%),
+          radial-gradient(ellipse 50% 50% at 5% 100%, #ded9e9 0%, transparent 100%),
+          #e9e7e1;
+      }
+
+      .stack { width: min(100%, 520px); }
+      .eyebrow {
+        margin: 0 0 17px 5px;
+        color: #716c79;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+      }
+
+      .widget {
+        overflow: hidden;
+        border: 1px solid rgba(76, 70, 98, .1);
+        border-radius: 27px;
+        background: #fff;
+        box-shadow: 0 3px 5px rgba(30, 24, 48, .025), 0 26px 70px rgba(42, 34, 57, .12);
+      }
+
+      .widget-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 25px 25px 22px;
+      }
+
+      .mark {
+        display: grid;
+        width: 39px;
+        height: 39px;
+        place-items: center;
+        flex: none;
+        border-radius: 13px;
+        background: #eeeaff;
+        color: #705bd7;
+      }
+      .mark svg { width: 19px; height: 19px; }
+      h1 { margin: 0; font-size: 20px; line-height: 1.2; letter-spacing: -.035em; }
+      .subtitle { margin: 3px 0 0; color: #8a8d96; font-size: 12px; }
+      .count {
+        margin-left: auto;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: #f1f0f6;
+        color: #686577;
+        font-size: 12px;
+        font-weight: 650;
+        white-space: nowrap;
+      }
+      .divider { height: 1px; margin: 0 24px; background: #ececf0; }
+      .queue { display: grid; gap: 10px; padding: 17px 23px 16px; }
+
+      .item {
+        overflow: hidden;
+        border: 1px solid transparent;
+        border-radius: 19px;
+        background: #f8f8fa;
+        transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+      }
+      .item[data-open="true"] {
+        border-color: #e4dff5;
+        background: #f9f8fc;
+        box-shadow: 0 8px 18px rgba(60, 43, 91, .045);
+      }
+      .item[data-status="accepted"] { background: #f4faf6; }
+      .item[data-status="snoozed"] { background: #f8f7f3; }
+
+      .item-trigger {
+        display: flex;
+        width: 100%;
+        min-height: 90px;
+        align-items: center;
+        gap: 13px;
+        padding: 13px 16px;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        text-align: left;
+        cursor: pointer;
+        transition: transform 120ms ease;
+      }
+      .item-trigger:active { transform: scale(.988); }
+      .avatar {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        place-items: center;
+        flex: none;
+        border-radius: 50%;
+        color: #fff;
+        font-size: 15px;
+        font-weight: 700;
+      }
+      .avatar.c { background: #7970da; }
+      .avatar.e { background: #d9875d; }
+      .avatar.i { background: #5fada1; }
+      .item-copy { min-width: 0; flex: 1; }
+      .item-title {
+        display: block;
+        overflow: hidden;
+        color: #26272e;
+        font-size: 14px;
+        font-weight: 650;
+        line-height: 1.35;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .item-meta { display: block; margin-top: 5px; color: #888b94; font-size: 11px; line-height: 1.3; }
+      .badge {
+        padding: 6px 9px;
+        border-radius: 999px;
+        background: #fff0df;
+        color: #a96b2e;
+        font-size: 10px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .badge.accepted { background: #dff3e6; color: #347b55; }
+      .badge.snoozed { background: #efede7; color: #82775f; }
+      .chevron { width: 15px; height: 15px; flex: none; color: #91939c; transition: transform 230ms ease; }
+      .item[data-open="true"] .chevron { transform: rotate(180deg); }
+
+      .details {
+        height: 0;
+        overflow: hidden;
+        opacity: 0;
+        will-change: height;
+      }
+      .details-inner { padding: 0 16px 15px; }
+      .detail-rule { height: 1px; background: #e8e7ec; }
+      .description { margin: 17px 0 12px; color: #575963; font-size: 12px; line-height: 1.6; }
+      .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+      .chip { padding: 6px 9px; border-radius: 999px; background: #ebe7fb; color: #6f57c7; font-size: 10px; font-weight: 650; }
+      .chip.neutral { background: #eceef2; color: #727783; }
+      .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 17px 0 13px; padding-top: 15px; border-top: 1px solid #e8e7ec; }
+      .field-label { display: block; color: #92949d; font-size: 10px; }
+      .field-value { display: block; margin-top: 5px; color: #303139; font-size: 12px; font-weight: 600; }
+      .field-value.high { color: #a96b2e; }
+      .actions { display: grid; grid-template-columns: 1fr 112px; gap: 8px; }
+      .action { min-height: 36px; border-radius: 10px; font-size: 11px; font-weight: 650; cursor: pointer; transition: transform 120ms ease, background-color 160ms ease; }
+      .action:active { transform: scale(.97); }
+      .action.primary { border: 1px solid #705bd7; background: #705bd7; color: #fff; }
+      .action.primary:hover { background: #634dcb; }
+      .action.secondary { border: 1px solid #e2e3e8; background: #fff; color: #696b74; }
+      .action.secondary:hover { background: #f3f2f7; }
+      .footer { display: grid; height: 49px; place-items: center; margin: 0 24px; border-top: 1px solid #ececf0; }
+      .footer span { color: #8b8b97; font-size: 11px; font-weight: 550; }
+
+      .toast {
+        display: flex;
+        min-height: 44px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 14px 5px 0;
+        padding: 10px 12px 10px 15px;
+        border: 1px solid #e7e3f3;
+        border-radius: 13px;
+        background: rgba(255,255,255,.94);
+        box-shadow: 0 12px 30px rgba(43,36,57,.07);
+        color: #5c586b;
+        font-size: 11px;
+      }
+      .toast[hidden] { display: none; }
+      .toast button { border: 0; background: none; color: #705bd7; font-size: 11px; font-weight: 700; cursor: pointer; }
+      .hint { margin: 18px 5px 0; color: #79757f; font-size: 11px; line-height: 1.5; }
+
+      @media (max-width: 540px) {
+        .stage { padding: 18px 12px 48px; align-items: start; }
+        .widget { border-radius: 22px; }
+        .widget-header { padding: 21px 19px 19px; }
+        .queue { padding: 14px 13px 15px; }
+        .item-trigger { padding: 12px; gap: 10px; }
+        .item-title { font-size: 12px; }
+        .badge { display: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .item, .item-trigger, .chevron, .action { transition-duration: 0ms; }
+        .details { will-change: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="stage">
+      <div class="stack">
+        <p class="eyebrow">Sona UI / Widget study 01</p>
+        <section class="widget" aria-labelledby="widget-title">
+          <header class="widget-header">
+            <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><title>Triage</title><path d="M5 7h14M5 12h11M5 17h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            <div><h1 id="widget-title">Triage</h1><p class="subtitle">Review what needs a decision</p></div>
+            <span class="count" id="count">3 new</span>
+          </header>
+          <div class="divider"></div>
+          <div class="queue" id="queue"></div>
+          <div class="footer"><span>Showing 3 requests</span></div>
+        </section>
+        <div class="toast" id="toast" role="status" hidden><span id="toast-message"></span><button id="undo" type="button">Undo</button></div>
+        <p class="hint">Select a request to reveal its context. Open and close it quickly to feel the interruptible spring.</p>
+      </div>
+    </main>
+    <script>
+      const requests = [
+        { id: 'c', title: 'Checkout drops address on retry', meta: 'Customer report · 4 min ago', priority: 'High', description: 'A returning customer loses their saved address after retrying a failed payment. Reproduced twice today.', area: 'Checkout', kind: 'Customer report' },
+        { id: 'e', title: 'Export fails for large reports', meta: 'Bug report · 22 min ago', priority: 'Medium', description: 'The export stops when a report contains more than 10,000 rows. The request remains open with no error message.', area: 'Reports', kind: 'Bug report' },
+        { id: 'i', title: 'Invite email never arrives', meta: 'Support request · 1 hr ago', priority: 'Normal', description: 'A workspace admin invited two teammates, but neither received an email. Both addresses are valid.', area: 'Invites', kind: 'Support request' },
+      ];
+
+      const queue = document.querySelector('#queue');
+      const toast = document.querySelector('#toast');
+      const toastMessage = document.querySelector('#toast-message');
+      const count = document.querySelector('#count');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let openId = null;
+      let lastAction = null;
+      const springs = new Map();
+
+      function markup(item) {
+        return `<article class="item" data-id="${item.id}" data-status="new" data-open="false">
+          <button class="item-trigger" type="button" aria-expanded="false" aria-controls="details-${item.id}">
+            <span class="avatar ${item.id}" aria-hidden="true">${item.id.toUpperCase()}</span>
+            <span class="item-copy"><span class="item-title">${item.title}</span><span class="item-meta">${item.meta}</span></span>
+            <span class="badge">${item.priority}</span>
+            <svg class="chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="details" id="details-${item.id}" inert>
+            <div class="details-inner">
+              <div class="detail-rule"></div>
+              <p class="description">${item.description}</p>
+              <div class="chips"><span class="chip">${item.area}</span><span class="chip neutral">${item.kind}</span></div>
+              <div class="fields"><div><span class="field-label">Owner</span><span class="field-value">Unassigned</span></div><div><span class="field-label">Priority</span><span class="field-value ${item.priority === 'High' ? 'high' : ''}">${item.priority}</span></div></div>
+              <div class="actions"><button class="action primary" type="button" data-action="accept">Assign &amp; accept</button><button class="action secondary" type="button" data-action="snooze">Snooze</button></div>
+            </div>
+          </div>
+        </article>`;
+      }
+
+      queue.innerHTML = requests.map(markup).join('');
+
+      function animateHeight(panel, target) {
+        let spring = springs.get(panel);
+        if (!spring) {
+          spring = { value: panel.getBoundingClientRect().height, velocity: 0, target, raf: 0, last: 0 };
+          springs.set(panel, spring);
+        }
+        spring.target = target;
+        if (reducedMotion.matches) {
+          cancelAnimationFrame(spring.raf);
+          spring.raf = 0;
+          spring.value = target;
+          spring.velocity = 0;
+          panel.style.height = `${target}px`;
+          panel.style.opacity = target ? '1' : '0';
+          if (!target) panel.inert = true;
+          return;
+        }
+        if (spring.raf) return;
+        spring.last = performance.now();
+        function tick(now) {
+          const elapsed = Math.min((now - spring.last) / 1000, .04);
+          spring.last = now;
+          const steps = Math.max(1, Math.ceil(elapsed / .008));
+          const dt = elapsed / steps;
+          for (let i = 0; i < steps; i++) {
+            const acceleration = 390 * (spring.target - spring.value) - 39 * spring.velocity;
+            spring.velocity += acceleration * dt;
+            spring.value += spring.velocity * dt;
+          }
+          panel.style.height = `${Math.max(0, spring.value)}px`;
+          panel.style.opacity = String(Math.min(1, Math.max(0, spring.value / 60)));
+          if (Math.abs(spring.target - spring.value) < .4 && Math.abs(spring.velocity) < 2) {
+            spring.value = spring.target;
+            spring.velocity = 0;
+            spring.raf = 0;
+            panel.style.height = `${spring.target}px`;
+            panel.style.opacity = spring.target ? '1' : '0';
+            if (!spring.target) panel.inert = true;
+            return;
+          }
+          spring.raf = requestAnimationFrame(tick);
+        }
+        spring.raf = requestAnimationFrame(tick);
+      }
+
+      function setOpen(id) {
+        openId = id;
+        for (const card of queue.querySelectorAll('.item')) {
+          const isOpen = card.dataset.id === id;
+          const panel = card.querySelector('.details');
+          const trigger = card.querySelector('.item-trigger');
+          if (!isOpen && card.contains(document.activeElement) && document.activeElement !== trigger) trigger.focus();
+          card.dataset.open = String(isOpen);
+          trigger.setAttribute('aria-expanded', String(isOpen));
+          if (isOpen) panel.inert = false;
+          animateHeight(panel, isOpen ? panel.firstElementChild.scrollHeight : 0);
+        }
+      }
+
+      function updateCount() {
+        const remaining = [...queue.querySelectorAll('.item')].filter(card => card.dataset.status === 'new').length;
+        count.textContent = `${remaining} new`;
+      }
+
+      queue.addEventListener('click', event => {
+        const card = event.target.closest('.item');
+        if (!card) return;
+        const action = event.target.closest('[data-action]');
+        if (action) {
+          const previous = card.dataset.status;
+          const status = action.dataset.action === 'accept' ? 'accepted' : 'snoozed';
+          card.dataset.status = status;
+          card.querySelector('.badge').textContent = status === 'accepted' ? 'Accepted' : 'Snoozed';
+          card.querySelector('.badge').className = `badge ${status}`;
+          card.querySelector('.item-meta').textContent = status === 'accepted' ? 'Assigned to Maya Chen · just now' : 'Returns tomorrow · just now';
+          lastAction = { card, previous, originalMeta: requests.find(item => item.id === card.dataset.id).meta, originalPriority: requests.find(item => item.id === card.dataset.id).priority };
+          setOpen(null);
+          updateCount();
+          toastMessage.textContent = status === 'accepted' ? 'Assigned to Maya Chen' : 'Snoozed until tomorrow';
+          toast.hidden = false;
+          card.querySelector('.item-trigger').focus();
+          return;
+        }
+        if (event.target.closest('.item-trigger')) {
+          toast.hidden = true;
+          setOpen(openId === card.dataset.id ? null : card.dataset.id);
+        }
+      });
+
+      document.querySelector('#undo').addEventListener('click', () => {
+        if (!lastAction) return;
+        const { card, previous, originalMeta, originalPriority } = lastAction;
+        card.dataset.status = previous;
+        card.querySelector('.badge').className = 'badge';
+        card.querySelector('.badge').textContent = originalPriority;
+        card.querySelector('.item-meta').textContent = originalMeta;
+        toast.hidden = true;
+        updateCount();
+        card.querySelector('.item-trigger').focus();
+        lastAction = null;
+      });
+
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && openId) {
+          const trigger = queue.querySelector(`[data-id="${openId}"] .item-trigger`);
+          setOpen(null);
+          trigger.focus();
+        }
+      });
+      reducedMotion.addEventListener('change', () => {
+        for (const card of queue.querySelectorAll('.item')) {
+          const panel = card.querySelector('.details');
+          animateHeight(panel, card.dataset.open === 'true' ? panel.firstElementChild.scrollHeight : 0);
+        }
+      });
+    </script>
+  </body>
+</html>

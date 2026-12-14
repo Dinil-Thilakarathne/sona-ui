@@ -55,6 +55,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       size = "md",
       className,
       disabled,
+      type = "button",
       ...props
     },
     ref,
@@ -65,6 +66,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       <motion.button
         ref={ref}
         disabled={disabled}
+        type={type}
         whileTap={disabled || shouldReduceMotion ? undefined : { scale: 0.97 }}
         whileHover={
           disabled || shouldReduceMotion ? undefined : { scale: 1.02 }

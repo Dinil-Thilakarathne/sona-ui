@@ -22,12 +22,15 @@ export function ComponentPreviewServer({ name, component }: Props) {
       );
     }
 
+    const isTunablePreview = component !== "code-block" && name === "default";
+
     return (
       <ComponentPreview
         component={<example.component />}
         code={example.code}
-        tunableComponent={component}
+        tunableComponent={isTunablePreview ? component : undefined}
         recordingPreview={name === "default"}
+        showPreviewControls={component !== "code-block"}
       />
     );
   }

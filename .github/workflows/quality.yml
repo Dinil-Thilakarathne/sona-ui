@@ -52,6 +52,9 @@ jobs:
       - name: Verify generated consumers
         run: bun run check:registry-consumers
 
+      - name: Verify copy-and-use dependency closure
+        run: bun run check:registry-closure
+
       - name: Typecheck
         run: bun run typecheck
 

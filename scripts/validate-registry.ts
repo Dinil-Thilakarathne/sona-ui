@@ -28,6 +28,7 @@ const importPattern =
 const foundationAliases = new Map([
   ["@/lib/sona-utils", "sona-utils"],
   ["@/lib/sona-motion", "sona-motion"],
+  ["@/lib/sona-collapse", "sona-collapse"],
 ]);
 const forbiddenThemeDependency = "@sona-ui/sona-theme";
 const forbiddenRegistryTokens = [

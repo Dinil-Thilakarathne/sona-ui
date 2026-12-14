@@ -47,28 +47,6 @@
       ]
     },
     {
-      "name": "live-activity",
-      "title": "Live Activity",
-      "category": "components",
-      "status": "preview",
-      "summary": "A composable ongoing activity surface with compact and expanded views, shared visual identities, and touch gestures.",
-      "keywords": [
-        "activity",
-        "progress",
-        "upload",
-        "export",
-        "recording",
-        "shared element",
-        "touch"
-      ],
-      "docs": "https://sonaui.com/docs/live-activity",
-      "registryItem": "https://sonaui.com/r/live-activity.json",
-      "detail": "https://sonaui.com/agent/components/live-activity.json",
-      "dependencies": [
-        "motion"
-      ]
-    },
-    {
       "name": "fluid-tabs",
       "title": "Fluid Tabs",
       "category": "components",
@@ -171,26 +149,6 @@
       ]
     },
     {
-      "name": "animated-checkbox",
-      "title": "Animated Checkbox",
-      "category": "components",
-      "status": "stable",
-      "summary": "An accessible checkbox with a restrained animated checkmark and clear checked state.",
-      "keywords": [
-        "checkbox",
-        "form control",
-        "boolean setting",
-        "checkmark"
-      ],
-      "docs": "https://sonaui.com/docs/animated-checkbox",
-      "registryItem": "https://sonaui.com/r/animated-checkbox.json",
-      "detail": "https://sonaui.com/agent/components/animated-checkbox.json",
-      "dependencies": [
-        "@base-ui/react",
-        "motion"
-      ]
-    },
-    {
       "name": "button",
       "title": "Button",
       "category": "components",
@@ -287,20 +245,22 @@
       ]
     },
     {
-      "name": "activity-graph",
-      "title": "Activity Graph",
+      "name": "search-select",
+      "title": "Search Select",
       "category": "components",
-      "status": "stable",
-      "summary": "A keyboard-accessible calendar heatmap with normalized intensity levels and an interruptible shared focus surface.",
+      "status": "preview",
+      "summary": "A single-choice select with a search field in its panel, built on Base UI Combobox, with a trigger-width popover, a bottom sheet on narrow screens, and an interruptible shared highlight.",
       "keywords": [
-        "activity",
-        "calendar",
-        "heatmap",
-        "contributions"
+        "select",
+        "combobox",
+        "search",
+        "dropdown",
+        "picker",
+        "form"
       ],
-      "docs": "https://sonaui.com/docs/activity-graph",
-      "registryItem": "https://sonaui.com/r/activity-graph.json",
-      "detail": "https://sonaui.com/agent/components/activity-graph.json",
+      "docs": "https://sonaui.com/docs/search-select",
+      "registryItem": "https://sonaui.com/r/search-select.json",
+      "detail": "https://sonaui.com/agent/components/search-select.json",
       "dependencies": [
         "@base-ui/react",
         "motion"
@@ -650,6 +610,27 @@
       ]
     },
     {
+      "name": "physics-scene",
+      "title": "Physics Scene",
+      "category": "components",
+      "status": "preview",
+      "summary": "A bounded Matter.js scene that gives predefined React shape bodies direct dragging, gravity, and collision behavior.",
+      "keywords": [
+        "physics",
+        "matter.js",
+        "drag",
+        "collision",
+        "shapes"
+      ],
+      "docs": "https://sonaui.com/docs/physics-scene",
+      "registryItem": "https://sonaui.com/r/physics-scene.json",
+      "detail": "https://sonaui.com/agent/components/physics-scene.json",
+      "dependencies": [
+        "matter-js",
+        "@types/matter-js"
+      ]
+    },
+    {
       "name": "hold-to-delete-button",
       "title": "Hold To Delete Button",
       "category": "components",
@@ -665,43 +646,6 @@
       "detail": "https://sonaui.com/agent/components/hold-to-delete-button.json",
       "dependencies": [
         "lucide-react",
-        "motion"
-      ]
-    },
-    {
-      "name": "circular-dock-menu",
-      "title": "Circular Dock Menu",
-      "category": "components",
-      "status": "stable",
-      "summary": "A radial action menu for a small set of spatially related actions.",
-      "keywords": [
-        "menu",
-        "radial",
-        "dock"
-      ],
-      "docs": "https://sonaui.com/docs/circular-dock-menu",
-      "registryItem": "https://sonaui.com/r/circular-dock-menu.json",
-      "detail": "https://sonaui.com/agent/components/circular-dock-menu.json",
-      "dependencies": [
-        "motion",
-        "lucide-react"
-      ]
-    },
-    {
-      "name": "fan-view",
-      "title": "Fan View",
-      "category": "effects",
-      "status": "stable",
-      "summary": "A fan-like arrangement for browsing a small set of layered visual items.",
-      "keywords": [
-        "gallery",
-        "fan",
-        "cards"
-      ],
-      "docs": "https://sonaui.com/docs/fan-view",
-      "registryItem": "https://sonaui.com/r/fan-view.json",
-      "detail": "https://sonaui.com/agent/components/fan-view.json",
-      "dependencies": [
         "motion"
       ]
     },
@@ -787,24 +731,6 @@
       "dependencies": [
         "motion"
       ]
-    },
-    {
-      "name": "stepper",
-      "title": "Stepper",
-      "category": "components",
-      "status": "stable",
-      "summary": "A composable, accessible progression control for a small ordered workflow with linked step navigation and content panels.",
-      "keywords": [
-        "stepper",
-        "steps",
-        "workflow",
-        "progress",
-        "installation"
-      ],
-      "docs": "https://sonaui.com/docs/stepper",
-      "registryItem": "https://sonaui.com/r/stepper.json",
-      "detail": "https://sonaui.com/agent/components/stepper.json",
-      "dependencies": []
     }
   ]
 }

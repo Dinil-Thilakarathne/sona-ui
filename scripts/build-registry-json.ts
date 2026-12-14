@@ -30,6 +30,7 @@ const publicRegistryPath = path.join(process.cwd(), "public/r");
 const foundationImports = {
   "@/lib/sona-utils": "sona-utils",
   "@/lib/sona-motion": "sona-motion",
+  "@/lib/sona-collapse": "sona-collapse",
 } as const;
 
 function ensureDir(dir: string) {

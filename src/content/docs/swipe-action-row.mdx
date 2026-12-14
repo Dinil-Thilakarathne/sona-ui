@@ -5,7 +5,9 @@ component: swipe-action-row
 tags: ["UI", "Gesture", "Action", "Component"]
 ---
 
-Use Swipe Action Row to reveal contextual actions on either side of a list item. It coordinates sibling rows, supports pointer, touch, and keyboard input, and lets a safe action take over after a decisive full swipe.
+Use Swipe Action Row to reveal contextual actions on either side of a list item. It coordinates sibling rows, supports pointer, touch, and keyboard input, and lets a safe action take over after a decisive full swipe. When a row is removed it can collapse and leave an undo placeholder in the same position.
+
+The swipe gesture and its physics come from [`@ncdai/react-swipe-actions`](https://www.npmjs.com/package/@ncdai/react-swipe-actions), which this component builds on. What Sona UI adds is the styling and tokens, the composition, and the removal and undo flow described below.
 
 ## Preview
 
@@ -47,6 +49,18 @@ export function Inbox() {
 ## Examples
 
 Swipe right to reveal the left actions or left to reveal the right actions. A focused row also responds to the left and right arrow keys. Put `fullSwipe` on one safe action per side when a decisive gesture should run it immediately.
+
+## Removal and undo
+
+Wrap a row in `SwipeActionRow.Slot` to hold its place in the list. When you set `removed`, the row collapses and the `undo` content opens in the same position; undoing restores the row where it was.
+
+<ComponentPreview component="swipe-action-row" name="undo" />
+
+- **You own the state.** The slot never decides that a removal succeeded. You set `removed`, restore it on undo, and delete the data in `onRemovalFinal`.
+- **Explicit timing.** The undo window is `undoDuration` milliseconds (default 5000, `0` to keep it until you decide). It pauses while focus or the pointer is inside the placeholder and restarts in full when they leave.
+- **Announced politely.** The placeholder is a polite live region, so the removal is announced once and never every tick.
+- **Keyboard focus is kept.** If a keyboard user removes a row, focus moves to the Undo control instead of being lost on the collapsing row. Pointer users keep their focus where it is.
+- **Offer the same action without a swipe.** Swiping is not available to everyone, so give the row a visible control for the action, as the demo does.
 
 ## Usage
 

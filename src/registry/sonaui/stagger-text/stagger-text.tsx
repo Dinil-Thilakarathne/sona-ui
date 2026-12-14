@@ -46,13 +46,15 @@ export default function StaggerText({
   return (
     <Tag
       className={cn("overflow-clip tracking-wide select-text", className)}
-      aria-label={text}
       onCopy={(e) => {
         e.preventDefault();
         e.clipboardData.setData("text/plain", text);
       }}
       {...props}
     >
+      {/* The animated characters are aria-hidden; this is the accessible text.
+          aria-label would be ignored on a plain span. */}
+      <span className="sr-only">{text}</span>
       {characters.map((char, i) => {
         const delay = Math.abs(activeIndex - i);
         return (

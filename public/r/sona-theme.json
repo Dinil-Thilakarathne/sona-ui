@@ -9,7 +9,15 @@
   "registryDependencies": [],
   "cssVars": {
     "theme": {
-      "radius-sona": "0.75rem"
+      "radius-sona": "0.75rem",
+      "ease-sona-enter": "cubic-bezier(0.23, 1, 0.32, 1)",
+      "ease-sona-exit": "cubic-bezier(0.4, 0, 1, 1)",
+      "ease-sona-move": "cubic-bezier(0.65, 0, 0.35, 1)",
+      "sona-duration-exit": "120ms",
+      "sona-duration-enter": "180ms",
+      "sona-duration-feedback": "220ms",
+      "sona-duration-spatial": "350ms",
+      "sona-duration-expressive": "400ms"
     },
     "light": {
       "danger": "oklch(0.97 0.04 25)",

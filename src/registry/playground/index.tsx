@@ -14,17 +14,18 @@ import {
   User,
 } from "lucide-react";
 import type * as React from "react";
-import { cn } from "@/lib/sona-utils";
 import AnimatedSegmentedControlDemo from "@/registry/examples/animated-segmented-control/animated-segmented-control-demo";
 import CommandPalettePreviewDemo from "@/registry/examples/command-palette-preview/command-palette-preview-demo";
 import { RevenueDataCard } from "@/registry/examples/expandable-data-card/expandable-data-card-demo";
 import { LiveActivityExample } from "@/registry/examples/live-activity/live-activity-demo";
 import MagneticDockDemo from "@/registry/examples/magnetic-dock/magnetic-dock-demo";
 import NotificationStackDemo from "@/registry/examples/notification-stack/notification-stack-demo";
+import PhysicsSceneDemo from "@/registry/examples/physics-scene/physics-scene-demo";
+import SmartOverflowDemo from "@/registry/examples/smart-overflow/smart-overflow-demo";
+import SwipeActionRowDemo from "@/registry/examples/swipe-action-row/swipe-action-row-demo";
 import FluidTabsPlayground from "@/registry/playground/fluid-tabs-playground";
 import ScheduleChipPlayground from "@/registry/playground/schedule-chip-playground";
 import SectionRailPlayground from "@/registry/playground/section-rail-playground";
-import SwipeActionRowPlayground from "@/registry/playground/swipe-action-row-playground";
 import {
   AccordionItem,
   AccordionItemContent,
@@ -53,6 +54,7 @@ import {
 } from "@/registry/sonaui/animated-dropdown/animated-dropdown";
 import AnimatedSwitch from "@/registry/sonaui/animated-switch/animated-switch";
 import AnimatedTabs from "@/registry/sonaui/animated-tabs/animated-tabs";
+import ArcCarousel from "@/registry/sonaui/arc-carousel/arc-carousel";
 import AssignmentCluster from "@/registry/sonaui/assignment-cluster/assignment-cluster";
 import AvatarShowcase, {
   type AvatarShowcaseItem,
@@ -60,14 +62,13 @@ import AvatarShowcase, {
 import Button from "@/registry/sonaui/button/button";
 import Chip from "@/registry/sonaui/chip/chip";
 import CircularContextMenu from "@/registry/sonaui/circular-context-menu/circular-context-menu";
-import CircularDockMenu from "@/registry/sonaui/circular-dock-menu/circular-dock-menu";
 import CodeBlock from "@/registry/sonaui/code-block/code-block";
 import CursorHoverCard from "@/registry/sonaui/cursor-hover-card/cursor-hover-card";
 import DepthTiles from "@/registry/sonaui/depth-tiles/depth-tiles";
 import DotOrbitShader from "@/registry/sonaui/dot-orbit-shader/dot-orbit-shader";
 import ExpandableTabs from "@/registry/sonaui/expandable-tabs/expandable-tabs";
 import ExpandingAction from "@/registry/sonaui/expanding-action/expanding-action";
-import FanView from "@/registry/sonaui/fan-view/fan-view";
+import FanMenu from "@/registry/sonaui/fan-menu/fan-menu";
 import FloatingViewer, {
   type FloatingViewerCorner,
 } from "@/registry/sonaui/floating-viewer/floating-viewer";
@@ -88,10 +89,12 @@ import RadialCardMarquee from "@/registry/sonaui/radial-card-marquee/radial-card
 import RippleButton, {
   RippleButtonText,
 } from "@/registry/sonaui/ripple-button/ripple-button";
+import {
+  SearchSelect,
+  SearchSelectContent,
+  SearchSelectTrigger,
+} from "@/registry/sonaui/search-select/search-select";
 import SmartBreadcrumbs from "@/registry/sonaui/smart-breadcrumbs/smart-breadcrumbs";
-import SmartOverflow, {
-  SmartOverflowAction,
-} from "@/registry/sonaui/smart-overflow/smart-overflow";
 import SpinningText from "@/registry/sonaui/spinning-text/spinning-text";
 import SplitText from "@/registry/sonaui/split-text/split-text";
 import SpotlightCard from "@/registry/sonaui/spotlight-card/spotlight-card";
@@ -505,35 +508,20 @@ export const playgroundRegistry: Record<string, PlaygroundEntry> = {
       {
         type: "select",
         prop: "width",
-        label: "Available width",
+        label: "Starting width",
         options: [
-          { label: "Wide", value: "max-w-xl" },
-          { label: "Medium", value: "max-w-sm" },
-          { label: "Narrow", value: "max-w-56" },
+          { label: "Wide", value: "480" },
+          { label: "Medium", value: "320" },
+          { label: "Narrow", value: "224" },
         ],
-        default: "max-w-sm",
+        default: "480",
       },
     ],
     render: (v) => (
-      <div className={cn("w-full", v.width as string)}>
-        <SmartOverflow>
-          <SmartOverflowAction id="edit" priority="primary">
-            Edit
-          </SmartOverflowAction>
-          <SmartOverflowAction id="preview" priority="primary">
-            Preview
-          </SmartOverflowAction>
-          <SmartOverflowAction id="share" priority="secondary">
-            Share
-          </SmartOverflowAction>
-          <SmartOverflowAction id="duplicate" priority="secondary">
-            Duplicate
-          </SmartOverflowAction>
-          <SmartOverflowAction id="archive" priority="overflow" destructive>
-            Archive
-          </SmartOverflowAction>
-        </SmartOverflow>
-      </div>
+      <SmartOverflowDemo
+        key={v.width as string}
+        initialWidth={Number(v.width)}
+      />
     ),
   },
   "avatar-showcase": {
@@ -1181,6 +1169,82 @@ export const playgroundRegistry: Record<string, PlaygroundEntry> = {
       </AnimatedDropdown>
     ),
   },
+  "search-select": {
+    controls: [
+      {
+        type: "select",
+        prop: "side",
+        label: "Side",
+        options: [
+          { label: "Bottom", value: "bottom" },
+          { label: "Top", value: "top" },
+        ],
+        default: "bottom",
+      },
+      {
+        type: "select",
+        prop: "align",
+        label: "Align",
+        options: [
+          { label: "Start", value: "start" },
+          { label: "Center", value: "center" },
+          { label: "End", value: "end" },
+        ],
+        default: "start",
+      },
+      {
+        type: "select",
+        prop: "width",
+        label: "Width",
+        options: [
+          { label: "Match trigger", value: "trigger" },
+          { label: "Fit content", value: "auto" },
+        ],
+        default: "trigger",
+      },
+      {
+        type: "slider",
+        prop: "sheetBreakpoint",
+        label: "Sheet below (px)",
+        min: 0,
+        max: 1024,
+        step: 64,
+        default: 640,
+      },
+      {
+        type: "toggle",
+        prop: "disabled",
+        label: "Disabled",
+        default: false,
+      },
+    ],
+    render: (v) => (
+      <div className="w-64">
+        <SearchSelect
+          disabled={v.disabled as boolean}
+          sheetBreakpoint={v.sheetBreakpoint as number}
+          items={[
+            { value: "colombo", label: "Colombo" },
+            { value: "galle", label: "Galle" },
+            { value: "gampaha", label: "Gampaha" },
+            { value: "jaffna", label: "Jaffna" },
+            { value: "kandy", label: "Kandy" },
+            { value: "kurunegala", label: "Kurunegala" },
+            { value: "matara", label: "Matara" },
+            { value: "trincomalee", label: "Trincomalee" },
+          ]}
+        >
+          <SearchSelectTrigger placeholder="Select district" />
+          <SearchSelectContent
+            side={v.side as "bottom" | "top"}
+            align={v.align as "start" | "center" | "end"}
+            width={v.width as "trigger" | "auto"}
+            searchPlaceholder="Search districts"
+          />
+        </SearchSelect>
+      </div>
+    ),
+  },
   "animated-switch": {
     controls: [
       {
@@ -1589,10 +1653,22 @@ export const playgroundRegistry: Record<string, PlaygroundEntry> = {
     ],
     render: (v) => (
       <CodeBlock
-        code={`export function Greeting() {\n  return <h1>Hello, world!</h1>;\n}`}
-        language="tsx"
-        filename="greeting.tsx"
-        showLineNumbers={v.showLineNumbers as boolean}
+        files={[
+          {
+            id: "typescript",
+            label: "TypeScript",
+            language: "tsx",
+            code: `export function greet(name: string) {\n  return "Hello, " + name;\n}`,
+            showLineNumbers: v.showLineNumbers as boolean,
+          },
+          {
+            id: "javascript",
+            label: "JavaScript",
+            language: "jsx",
+            code: `export function greet(name) {\n  return "Hello, " + name;\n}`,
+            showLineNumbers: v.showLineNumbers as boolean,
+          },
+        ]}
       />
     ),
   },
@@ -1634,6 +1710,61 @@ export const playgroundRegistry: Record<string, PlaygroundEntry> = {
           Move your cursor across the card to reveal the spotlight.
         </p>
       </SpotlightCard>
+    ),
+  },
+  "physics-scene": {
+    controls: [
+      {
+        type: "slider",
+        prop: "gravityY",
+        label: "Gravity",
+        min: 0.1,
+        max: 1.4,
+        step: 0.05,
+        default: 0.72,
+      },
+      {
+        type: "slider",
+        prop: "restitution",
+        label: "Bounce",
+        min: 0,
+        max: 0.9,
+        step: 0.05,
+        default: 0.32,
+      },
+      {
+        type: "slider",
+        prop: "collisionForce",
+        label: "Impact force",
+        min: 0,
+        max: 1.75,
+        step: 0.05,
+        default: 1,
+      },
+      {
+        type: "slider",
+        prop: "friction",
+        label: "Friction",
+        min: 0,
+        max: 0.3,
+        step: 0.01,
+        default: 0.08,
+      },
+      {
+        type: "toggle",
+        prop: "paused",
+        label: "Pause physics",
+        default: false,
+      },
+    ],
+    render: (v) => (
+      <PhysicsSceneDemo
+        collisionForce={v.collisionForce as number}
+        friction={v.friction as number}
+        gravityY={v.gravityY as number}
+        paused={v.paused as boolean}
+        restitution={v.restitution as number}
+      />
     ),
   },
   "magnetic-dock": {
@@ -1906,8 +2037,24 @@ export const playgroundRegistry: Record<string, PlaygroundEntry> = {
     ),
   },
 
-  "circular-dock-menu": {
+  "fan-menu": {
     controls: [
+      {
+        type: "select",
+        prop: "layout",
+        label: "Layout",
+        options: [
+          { label: "Arc", value: "arc" },
+          { label: "Fan", value: "fan" },
+        ],
+        default: "arc",
+      },
+      {
+        type: "toggle",
+        prop: "pressToSelect",
+        label: "Press, slide, release",
+        default: true,
+      },
       {
         type: "slider",
         prop: "stiffness",
@@ -1928,51 +2075,102 @@ export const playgroundRegistry: Record<string, PlaygroundEntry> = {
       },
     ],
     render: (v) => (
-      <CircularDockMenu
+      <FanMenu
+        layout={v.layout as "arc" | "fan"}
+        pressToSelect={v.pressToSelect as boolean}
         stiffness={v.stiffness as number}
         damping={v.damping as number}
         items={[
-          { label: "Document", icon: FileText },
-          { label: "Learning", icon: BookOpen },
-          { label: "Music", icon: Music },
-          { label: "Video", icon: Clapperboard },
-          { label: "Image", icon: ImageIcon },
+          { label: "Document", icon: FileText, width: 196 },
+          { label: "Learning", icon: BookOpen, width: 180 },
+          { label: "Music", icon: Music, width: 164 },
+          { label: "Video", icon: Clapperboard, width: 160 },
+          { label: "Image", icon: ImageIcon, width: 156 },
         ]}
       />
     ),
   },
 
-  "fan-view": {
+  "arc-carousel": {
     controls: [
+      { type: "toggle", prop: "autoplay", label: "Autoplay", default: false },
+      {
+        type: "slider",
+        prop: "interval",
+        label: "Interval (ms)",
+        min: 1500,
+        max: 8000,
+        step: 250,
+        default: 3500,
+      },
+      {
+        type: "slider",
+        prop: "visibleCount",
+        label: "Thumbnails on arc",
+        min: 1,
+        max: 4,
+        step: 1,
+        default: 3,
+      },
+      {
+        type: "select",
+        prop: "side",
+        label: "Arc side",
+        options: [
+          { label: "Right", value: "right" },
+          { label: "Left", value: "left" },
+        ],
+        default: "right",
+      },
       {
         type: "slider",
         prop: "stiffness",
         label: "Spring stiffness",
-        min: 100,
-        max: 800,
-        step: 20,
-        default: 540,
+        min: 60,
+        max: 400,
+        step: 10,
+        default: 170,
       },
       {
         type: "slider",
         prop: "damping",
         label: "Spring damping",
         min: 10,
-        max: 60,
-        step: 2,
-        default: 28,
+        max: 50,
+        step: 1,
+        default: 26,
       },
     ],
     render: (v) => (
-      <FanView
+      <ArcCarousel
+        autoplay={v.autoplay as boolean}
+        interval={v.interval as number}
+        visibleCount={v.visibleCount as number}
+        side={v.side as "left" | "right"}
         stiffness={v.stiffness as number}
         damping={v.damping as number}
+        label="Outdoor stories"
         items={[
-          { label: "Music", width: 164 },
-          { label: "Video", width: 160 },
-          { label: "Image", width: 156 },
-          { label: "Learning", width: 180 },
-          { label: "Document", width: 196 },
+          {
+            alt: "A hiker in a blue rain jacket looking over misty hills",
+            image:
+              "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=900&q=85",
+          },
+          {
+            alt: "Warm light over a foggy mountain ridge",
+            image:
+              "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85",
+          },
+          {
+            alt: "A cyclist riding along a coastal road",
+            image:
+              "https://images.unsplash.com/photo-1541625602330-2277a4c46182?auto=format&fit=crop&w=900&q=85",
+          },
+          {
+            alt: "A lake reflecting snowy peaks at dawn",
+            image:
+              "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=900&q=85",
+          },
         ]}
       />
     ),
@@ -2203,7 +2401,7 @@ export const playgroundRegistry: Record<string, PlaygroundEntry> = {
       },
     ],
     render: (v) => (
-      <SwipeActionRowPlayground
+      <SwipeActionRowDemo
         threshold={v.threshold as number}
         disabled={v.disabled as boolean}
       />

@@ -1,5 +1,6 @@
 import { allDocs, type Doc } from "content-collections";
 import type { MetadataRoute } from "next";
+import { retiredComponentSlugs } from "@/config/retired-components";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = "https://sonaui.com";
@@ -22,7 +23,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const docPages = allDocs
-    .filter((doc: Doc) => doc.slug !== "home")
+    .filter(
+      (doc: Doc) => doc.slug !== "home" && !retiredComponentSlugs.has(doc.slug),
+    )
     .map((doc: Doc) => ({
       url: `${siteUrl}/docs/${doc.slug}`,
       changeFrequency: "weekly" as const,

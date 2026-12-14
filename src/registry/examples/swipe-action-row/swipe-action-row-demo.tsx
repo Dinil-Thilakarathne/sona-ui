@@ -30,7 +30,13 @@ const initialMessages = [
   },
 ];
 
-export default function SwipeActionRowDemo() {
+export default function SwipeActionRowDemo({
+  threshold,
+  disabled,
+}: {
+  threshold?: number;
+  disabled?: boolean;
+}) {
   const [messages, setMessages] = useState(initialMessages);
   const shouldReduceMotion = useReducedMotion();
 
@@ -51,6 +57,8 @@ export default function SwipeActionRowDemo() {
           {messages.map((message) => (
             <SwipeActionRow.Item
               key={message.id}
+              threshold={threshold}
+              disabled={disabled}
               closeOnScroll
               render={
                 <motion.li
@@ -77,7 +85,6 @@ export default function SwipeActionRowDemo() {
 
               <SwipeActionRow.Actions side="right">
                 <SwipeActionRow.Action
-                  fullSwipe
                   className="bg-amber-500 text-white"
                   onClick={() => toggleFlag(message.id)}
                 >
@@ -85,6 +92,7 @@ export default function SwipeActionRowDemo() {
                   {message.flagged ? "Unflag" : "Flag"}
                 </SwipeActionRow.Action>
                 <SwipeActionRow.Action
+                  fullSwipe
                   variant="destructive"
                   onClick={() => removeMessage(message.id)}
                 >

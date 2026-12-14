@@ -270,10 +270,7 @@ html::-webkit-scrollbar-thumb:hover {
         oklch(0.6532 0.2328 25.89),
         oklch(0.6623 0.2243 25.06)
     );
-    --destructive-foreground: light-dark(
-        oklch(0.58 0.1782 28.13),
-        oklch(0.98 0 0)
-    );
+    --destructive-foreground: light-dark(oklch(0.98 0 0), oklch(0.98 0 0));
     --danger: var(--destructive);
     --danger-foreground: var(--destructive-foreground);
     --danger-border: light-dark(oklch(0.49 0.17 28.97), oklch(0.7 0.14 28.13));
@@ -1310,4 +1307,16 @@ main.zen-mode [data-recording-preview] [data-component-preview] {
 main.zen-mode [data-recording-preview] [data-preview-inspector-layer],
 main.zen-mode [data-recording-preview] [data-preview-controls] {
     display: none;
+}
+
+/* Sona motion tokens. Keep in sync with sona-theme and sona-motion.ts. */
+@theme {
+    --ease-sona-enter: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-sona-exit: cubic-bezier(0.4, 0, 1, 1);
+    --ease-sona-move: cubic-bezier(0.65, 0, 0.35, 1);
+    --sona-duration-exit: 120ms;
+    --sona-duration-enter: 180ms;
+    --sona-duration-feedback: 220ms;
+    --sona-duration-spatial: 350ms;
+    --sona-duration-expressive: 400ms;
 }

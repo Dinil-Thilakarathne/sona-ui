@@ -6,6 +6,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { cookies } from "next/headers";
 import FeaturedBar from "@/components/common/featured-bar";
 import { ThemeProvider } from "@/components/common/theme-provider";
 import { TracwellProvider } from "@/components/common/tracwell-provider";
@@ -34,22 +35,6 @@ const structuredDataJson = JSON.stringify(structuredData).replace(
   "\\u003c",
 );
 
-const themeInitializationScript = `
-  (() => {
-    try {
-      const savedTheme = window.localStorage.getItem("theme");
-      const theme =
-        savedTheme === "light" || savedTheme === "dark"
-          ? savedTheme
-          : window.matchMedia("(prefers-color-scheme: dark)").matches
-            ? "dark"
-            : "light";
-      const root = document.documentElement;
-      root.dataset.theme = theme;
-      root.style.colorScheme = theme;
-    } catch {}
-  })();
-`;
 export const metadata: Metadata = siteMetaData;
 
 const geistSans = Geist({
@@ -64,18 +49,18 @@ const geistMono = Geist_Mono({
 
 import { Toaster } from "sonner";
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: ReactNode;
 }>) {
+  const cookieStore = await cookies();
+  const savedTheme = cookieStore.get("theme")?.value;
+  const initialTheme = savedTheme === "dark" ? "dark" : "light";
+
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-theme={initialTheme} suppressHydrationWarning>
       <head>
-        <script
-          // biome-ignore lint/security/noDangerouslySetInnerHtml: static theme bootstrap script
-          dangerouslySetInnerHTML={{ __html: themeInitializationScript }}
-        />
         <script
           type="application/ld+json"
           // biome-ignore lint/security/noDangerouslySetInnerHtml: serialized static site metadata
@@ -86,7 +71,7 @@ export default function RootLayout({
         className={`${geistMono.variable} ${geistSans.variable} ${clashDisplay.variable} ${HelveticaNeue.variable} bg-background text-foreground antialiased relative`}
       >
         <TracwellProvider>
-          <ThemeProvider>
+          <ThemeProvider initialTheme={initialTheme}>
             {FEATURE_FLAG && <FeaturedBar />}
             <Header />
             {children}

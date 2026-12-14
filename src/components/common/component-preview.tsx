@@ -31,6 +31,7 @@ interface ComponentPreviewProps {
   code: string;
   tunableComponent?: string;
   recordingPreview?: boolean;
+  showPreviewControls?: boolean;
 }
 
 function PreviewInspector({
@@ -257,6 +258,7 @@ const ComponentPreview: React.FC<ComponentPreviewProps> = ({
   code,
   tunableComponent,
   recordingPreview = false,
+  showPreviewControls = true,
 }) => {
   const previewRef = useRef<HTMLDivElement>(null);
   const inspectionRootRef = useRef<HTMLDivElement>(null);
@@ -290,52 +292,54 @@ const ComponentPreview: React.FC<ComponentPreviewProps> = ({
         className="flex items-center justify-center min-h-[350px]"
       >
         <div ref={previewRef} className="relative w-full">
-          <div
-            data-preview-controls
-            className="mb-2 flex mobile:flex-col mobile:items-end md:items-center justify-end gap-4 text-xs absolute right-0 mobile:-translate-y-full mobile:-top-2 md:-top-6"
-          >
-            <div className="inline-flex items-center gap-1 text-muted-foreground">
-              Reduce motion:
-              <span className="min-w-[3ch]">
-                {motionMode === "reduced" ? "On" : "Off"}
-              </span>
-              <AnimatedSwitch
-                size="sm"
-                checked={motionMode === "reduced"}
-                onCheckedChange={(checked) =>
-                  setMotionMode(checked ? "reduced" : "normal")
-                }
-                aria-label="Toggle reduced motion"
-              />
-            </div>
-            {tunableComponent && (
-              <DocsTuningToggle>
-                {({ open, onOpenChange }) => (
-                  <div className="inline-flex items-center gap-1 text-muted-foreground">
-                    Tune:
-                    <span className="min-w-[3ch]">{open ? "On" : "Off"}</span>
-                    <AnimatedSwitch
-                      size="sm"
-                      checked={open}
-                      onCheckedChange={onOpenChange}
-                      aria-label="Toggle component tuning"
-                    />
-                  </div>
-                )}
-              </DocsTuningToggle>
-            )}
-            {!isMobile && (
+          {showPreviewControls && (
+            <div
+              data-preview-controls
+              className="mb-2 flex mobile:flex-col mobile:items-end md:items-center justify-end gap-4 text-xs absolute right-0 mobile:-translate-y-full mobile:-top-2 md:-top-6"
+            >
               <div className="inline-flex items-center gap-1 text-muted-foreground">
-                Inspect
+                Reduce motion:
+                <span className="min-w-[3ch]">
+                  {motionMode === "reduced" ? "On" : "Off"}
+                </span>
                 <AnimatedSwitch
                   size="sm"
-                  checked={inspectionEnabled}
-                  onCheckedChange={setInspectionEnabled}
-                  aria-label="Toggle inspection mode"
+                  checked={motionMode === "reduced"}
+                  onCheckedChange={(checked) =>
+                    setMotionMode(checked ? "reduced" : "normal")
+                  }
+                  aria-label="Toggle reduced motion"
                 />
               </div>
-            )}
-          </div>
+              {tunableComponent && (
+                <DocsTuningToggle>
+                  {({ open, onOpenChange }) => (
+                    <div className="inline-flex items-center gap-1 text-muted-foreground">
+                      Tune:
+                      <span className="min-w-[3ch]">{open ? "On" : "Off"}</span>
+                      <AnimatedSwitch
+                        size="sm"
+                        checked={open}
+                        onCheckedChange={onOpenChange}
+                        aria-label="Toggle component tuning"
+                      />
+                    </div>
+                  )}
+                </DocsTuningToggle>
+              )}
+              {!isMobile && (
+                <div className="inline-flex items-center gap-1 text-muted-foreground">
+                  Inspect
+                  <AnimatedSwitch
+                    size="sm"
+                    checked={inspectionEnabled}
+                    onCheckedChange={setInspectionEnabled}
+                    aria-label="Toggle inspection mode"
+                  />
+                </div>
+              )}
+            </div>
+          )}
           <div
             ref={(node) => {
               inspectionRootRef.current = node;

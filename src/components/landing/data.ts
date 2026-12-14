@@ -158,20 +158,6 @@ export const landingComponents: LandingComponent[] = [
     preview: "effect",
   },
   {
-    name: "Fan View",
-    slug: "fan-view",
-    category: "Effects",
-    description: "A layered spatial arrangement for visual collections.",
-    preview: "effect",
-  },
-  {
-    name: "Circular Dock Menu",
-    slug: "circular-dock-menu",
-    category: "Effects",
-    description: "A radial action surface with a deliberate interaction model.",
-    preview: "effect",
-  },
-  {
     name: "Mesh Gradient",
     slug: "mesh-gradient-shader",
     category: "Shaders",

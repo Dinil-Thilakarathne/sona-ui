@@ -1,3 +1,5 @@
+import { retiredComponentSlugs } from "../config/retired-components";
+
 export type AgentResourceCategory =
   | "components"
   | "effects"
@@ -409,13 +411,6 @@ Object.assign(allAgentResourceMetadata, {
     "An iOS-inspired switch for immediate binary settings with tactile press feedback, blocked-state cues, and optional thumb drag.",
     ["switch", "toggle", "boolean setting", "drag interaction", "error state"],
   ),
-  "animated-checkbox": catalogEntry(
-    "animated-checkbox",
-    "Animated Checkbox",
-    "components",
-    "An accessible checkbox with a restrained animated checkmark and clear checked state.",
-    ["checkbox", "form control", "boolean setting", "checkmark"],
-  ),
   button: catalogEntry(
     "button",
     "Button",
@@ -511,6 +506,43 @@ Object.assign(allAgentResourceMetadata, {
       reducedMotion:
         "Update the focus state immediately without spatial interpolation.",
     },
+  },
+  "search-select": {
+    name: "search-select",
+    title: "Search Select",
+    category: "components",
+    status: "preview",
+    summary:
+      "A single-choice select with a search field in its panel, built on Base UI Combobox, with a trigger-width popover, a bottom sheet on narrow screens, and an interruptible shared highlight.",
+    docsSlug: "search-select",
+    keywords: ["select", "combobox", "search", "dropdown", "picker", "form"],
+    useWhen: [
+      "One value must be chosen from a list long enough that scanning it is slow, such as districts, people or countries.",
+      "The same control must work with a pointer, a keyboard and a thumb on a phone.",
+    ],
+    avoidWhen: [
+      "There are only a few choices that are better shown all at once as radios or tabs.",
+      "More than one value must be chosen, or free text must be accepted.",
+    ],
+    capabilities: [
+      "Search field inside the panel with live filtering",
+      "Controlled and uncontrolled value and open state",
+      "Panel width matches the trigger and can be overridden",
+      "Bottom sheet below a configurable breakpoint",
+      "Disabled items and an empty state",
+    ],
+    accessibility: [
+      "Uses Base UI Combobox semantics: combobox input, listbox, options and active descendant.",
+      "Arrow keys move, Enter chooses, Escape closes and returns focus to the trigger.",
+      "Options reach a 44px target on coarse pointers and the search field stays 16px on phones to avoid zoom.",
+    ],
+    motion: {
+      purpose:
+        "Open the panel from the trigger, glide one highlight between options, and let the remaining options settle as the search narrows the list.",
+      reducedMotion:
+        "Skip scaling, sliding and layout glides; the panel and highlight change state immediately.",
+    },
+    related: ["animated-dropdown", "fluid-tabs"],
   },
   "avatar-showcase": {
     name: "avatar-showcase",
@@ -842,6 +874,46 @@ Object.assign(allAgentResourceMetadata, {
     "A card that reveals localized pointer lighting while keeping content and hierarchy stable.",
     ["card", "spotlight", "hover"],
   ),
+  "physics-scene": {
+    name: "physics-scene",
+    title: "Physics Scene",
+    category: "components",
+    status: "preview",
+    summary:
+      "A bounded Matter.js scene that gives predefined React shape bodies direct dragging, gravity, and collision behavior.",
+    docsSlug: "physics-scene",
+    keywords: ["physics", "matter.js", "drag", "collision", "shapes"],
+    useWhen: [
+      "A small, playful cluster of visual content should feel tactile and respond to direct manipulation.",
+      "Circles, rectangles, or regular polygons are enough collision geometry for the intended visual treatment.",
+    ],
+    avoidWhen: [
+      "The content is a primary task flow, form, navigation surface, or other interface that needs exact stable placement.",
+      "The design requires custom collision outlines, dynamic body creation, or a game-scale number of bodies.",
+    ],
+    capabilities: [
+      "Contained gravity and collision simulation",
+      "One PhysicsBody API with circle, rectangle, and regular polygon collision geometry",
+      "Consumer-owned React content and styling",
+      "Direct pointer drag with release velocity",
+      "Per-body and scene-level friction and bounce",
+      "Configurable collision impact force",
+      "Pause and reset-key support",
+    ],
+    accessibility: [
+      "Labels the simulation as a region.",
+      "Respects prefers-reduced-motion by arranging bodies into a stable grid.",
+      "Interactive descendants retain native behavior and do not begin a drag.",
+      "Consumers should not put essential actions inside moving bodies.",
+    ],
+    motion: {
+      purpose:
+        "Make a small collection of visual objects feel tactile through immediate gravity, collision, and direct manipulation.",
+      reducedMotion:
+        "Replace continuous simulation with a stable, visible grid of the same body content.",
+    },
+    related: ["magnetic-button", "depth-tiles", "radial-card-marquee"],
+  },
   "magnetic-dock": {
     name: "magnetic-dock",
     title: "Magnetic Dock",
@@ -878,7 +950,7 @@ Object.assign(allAgentResourceMetadata, {
       reducedMotion:
         "Keep all targets and labels available while removing pointer-driven magnification.",
     },
-    related: ["magnetic-button", "circular-dock-menu", "fluid-tabs"],
+    related: ["magnetic-button", "fan-menu", "fluid-tabs"],
   },
   "notification-stack": {
     name: "notification-stack",
@@ -1147,19 +1219,19 @@ Object.assign(allAgentResourceMetadata, {
     "A deliberate destructive action that requires sustained input before completing deletion.",
     ["delete", "destructive action", "hold"],
   ),
-  "circular-dock-menu": catalogEntry(
-    "circular-dock-menu",
-    "Circular Dock Menu",
+  "fan-menu": catalogEntry(
+    "fan-menu",
+    "Fan Menu",
     "components",
-    "A radial action menu for a small set of spatially related actions.",
-    ["menu", "radial", "dock"],
+    "A menu that fans a small set of related actions out of one trigger in an arc or a fan, with press-slide-release selection.",
+    ["menu", "radial", "fan", "gesture", "actions"],
   ),
-  "fan-view": catalogEntry(
-    "fan-view",
-    "Fan View",
-    "effects",
-    "A fan-like arrangement for browsing a small set of layered visual items.",
-    ["gallery", "fan", "cards"],
+  "arc-carousel": catalogEntry(
+    "arc-carousel",
+    "Arc Carousel",
+    "components",
+    "A circular focal image with thumbnails on a curved track; choosing one swaps it into focus, with optional autoplay.",
+    ["carousel", "arc", "gallery", "selection", "autoplay"],
   ),
   "radial-card-marquee": catalogEntry(
     "radial-card-marquee",
@@ -1254,7 +1326,7 @@ Object.assign(allAgentResourceMetadata, {
       reducedMotion:
         "Open and close actions without spring travel, blur, hover scaling, or press scaling.",
     },
-    related: ["circular-dock-menu", "animated-dropdown", "smart-overflow"],
+    related: ["fan-menu", "animated-dropdown", "smart-overflow"],
   },
   stepper: catalogEntry(
     "stepper",
@@ -1265,22 +1337,7 @@ Object.assign(allAgentResourceMetadata, {
   ),
 });
 
-const retiredAgentResourceNames = new Set([
-  "schedule-chip",
-  "chip",
-  "assignment-cluster",
-  "cursor-hover-card",
-  "magnetic-dock",
-  "notification-stack",
-  "command-palette-preview",
-  "animated-segmented-control",
-  "smart-breadcrumbs",
-  "expandable-data-card",
-  "github-star-history",
-  "testimonial-card",
-  "text-highlight",
-  "radial-card-slider",
-]);
+const retiredAgentResourceNames = retiredComponentSlugs;
 
 export const agentResourceMetadata = Object.fromEntries(
   Object.entries(allAgentResourceMetadata)

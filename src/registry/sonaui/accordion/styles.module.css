@@ -66,3 +66,14 @@
   border-bottom-left-radius: 1rem;
   border-bottom-right-radius: 1rem;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .animated {
+    transition-duration: 0.01ms;
+  }
+
+  .animated:has(~ .animated[data-open]),
+  .animated[data-open] ~ .animated {
+    transform: none;
+  }
+}

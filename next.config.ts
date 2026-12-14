@@ -5,6 +5,27 @@ const STATIC_PAGE_CACHE_CONTROL =
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Circular Dock Menu and Fan View were merged into Fan Menu.
+  async redirects() {
+    return [
+      {
+        source: "/docs/circular-dock-menu",
+        destination: "/docs/fan-menu",
+        permanent: true,
+      },
+      {
+        source: "/docs/fan-view",
+        destination: "/docs/fan-menu",
+        permanent: true,
+      },
+      // Animated Checkbox was retired as a standalone component.
+      {
+        source: "/docs/animated-checkbox",
+        destination: "/components",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

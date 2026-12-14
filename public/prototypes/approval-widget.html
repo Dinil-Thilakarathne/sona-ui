@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Smart approval widget</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eeece9;color:#28242f;font-family:Inter,Arial,sans-serif}.import-stage{display:flex;align-items:flex-start;gap:48px;padding:48px;min-height:760px}.study-state{width:520px;flex:none}.state-label{margin:0 0 16px;font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#7a7484}.widget{width:520px;border:1px solid #e5e1e9;border-radius:28px;background:#fff;padding:24px;box-shadow:0 18px 40px rgba(50,40,78,.08)}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.eyebrow{font-size:13px;font-weight:700;color:#7866a7;letter-spacing:.04em}.icon{display:flex;width:36px;height:36px;align-items:center;justify-content:center;border-radius:12px;background:#f0ebff;color:#7855d9;font-size:18px}.heading{font-size:25px;font-weight:700;letter-spacing:-.04em;margin:0 0 8px}.sub{font-size:15px;color:#77717d;line-height:1.45;margin:0 0 22px}.request{border:1px solid #e8e4ec;border-radius:18px;background:#fcfbfd;padding:16px;margin-bottom:18px}.request-top{display:flex;align-items:center;gap:12px}.avatar{width:38px;height:38px;border-radius:50%;background:#d6c5ff;color:#4c2c95;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}.who{font-size:15px;font-weight:650}.role{font-size:13px;color:#89828e;margin-top:3px}.tag{margin-left:auto;border-radius:99px;background:#eee9fa;color:#6f5b9d;font-size:12px;font-weight:650;padding:6px 9px}.divider{height:1px;background:#ece8ef;margin:16px 0}.meta{display:flex;gap:18px;color:#706a76;font-size:13px}.meta b{color:#413b47;font-weight:650}.row{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:14px}.check{width:20px;height:20px;border:1.5px solid #c9c2d1;border-radius:7px;background:white}.row span:last-child{margin-left:auto;color:#706a7e;font-size:13px}.actions{display:flex;gap:10px;margin-top:20px}.button{height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;padding:0 16px}.secondary{border:1px solid #ded8e4;background:#fff;color:#5d5565}.primary{background:#6f4ddb;color:#fff;min-width:132px}.actions .secondary{flex:1}.summary{display:flex;align-items:center;gap:12px;padding:14px 0 2px}.avatars{display:flex}.mini{width:25px;height:25px;border:2px solid white;border-radius:50%;background:#edc8c0;margin-right:-7px}.mini:nth-child(2){background:#a9d9cf}.mini:nth-child(3){background:#c7b2f0}.summary p{margin:0;color:#77717d;font-size:13px}.summary b{color:#403847}
+</style>
+</head>
+<body>
+<div class="import-stage">
+  <div class="study-state">
+    <p class="state-label">Approval / pending</p>
+    <section class="widget">
+      <div class="top"><div class="eyebrow">APPROVAL REQUEST</div><div class="icon">✓</div></div>
+      <h1 class="heading">Launch checklist</h1>
+      <p class="sub">Aisha Malik needs your decision before the release moves forward.</p>
+      <div class="request"><div class="request-top"><div class="avatar">AM</div><div><div class="who">Aisha Malik</div><div class="role">Product Designer</div></div><div class="tag">Due today</div></div><div class="divider"></div><div class="meta"><span><b>3</b> items</span><span><b>2</b> reviewers</span><span>Updated 8m ago</span></div></div>
+      <div class="summary"><div class="avatars"><div class="mini"></div><div class="mini"></div><div class="mini"></div></div><p>Ready for your review</p></div>
+      <div class="actions"><div class="button secondary">Review request</div></div>
+    </section>
+  </div>
+  <div class="study-state">
+    <p class="state-label">Approval / expanded</p>
+    <section class="widget">
+      <div class="top"><div class="eyebrow">APPROVAL REQUEST</div><div class="icon">✓</div></div>
+      <h1 class="heading">Launch checklist</h1>
+      <p class="sub">Aisha Malik needs your decision before the release moves forward.</p>
+      <div class="request"><div class="request-top"><div class="avatar">AM</div><div><div class="who">Aisha Malik</div><div class="role">Product Designer</div></div><div class="tag">Due today</div></div><div class="divider"></div><div class="meta"><span><b>3</b> items</span><span><b>2</b> reviewers</span><span>Updated 8m ago</span></div></div>
+      <div class="row"><div class="check"></div><div>Final design QA</div><span>Complete</span></div>
+      <div class="row"><div class="check"></div><div>Release notes reviewed</div><span>Complete</span></div>
+      <div class="row"><div class="check"></div><div>Customer announcement</div><span>Ready</span></div>
+      <div class="summary"><div class="avatars"><div class="mini"></div><div class="mini"></div><div class="mini"></div></div><p><b>Jon</b> and <b>Rina</b> have approved</p></div>
+      <div class="actions"><div class="button secondary">Request changes</div><div class="button primary">Approve launch</div></div>
+    </section>
+  </div>
+</div>
+</body>
+</html>

@@ -20,6 +20,7 @@ type ThemeContextValue = {
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 const THEME_STORAGE_KEY = "theme";
+const THEME_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 
 function getSystemTheme(): ResolvedTheme {
   return window.matchMedia("(prefers-color-scheme: dark)").matches
@@ -43,17 +44,24 @@ function saveTheme(theme: Theme) {
   try {
     window.localStorage.setItem(THEME_STORAGE_KEY, theme);
   } catch {
-    // Theme switching should still work when storage is unavailable.
+    // The cookie remains available when storage is unavailable.
   }
+
+  const secure = window.location.protocol === "https:" ? "; Secure" : "";
+  // biome-ignore lint/suspicious/noDocumentCookie: this client-side preference must be available to the next server render.
+  document.cookie = `${THEME_STORAGE_KEY}=${theme}; Path=/; Max-Age=${THEME_COOKIE_MAX_AGE}; SameSite=Lax${secure}`;
 }
 
-export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>(() => {
-    if (typeof window === "undefined") return "system";
-    return getStoredTheme() ?? "system";
-  });
+export function ThemeProvider({
+  children,
+  initialTheme,
+}: {
+  children: ReactNode;
+  initialTheme: ResolvedTheme;
+}) {
+  const [theme, setThemeState] = useState<Theme>(initialTheme);
   const [systemTheme, setSystemTheme] = useState<ResolvedTheme>(() => {
-    if (typeof window === "undefined") return "light";
+    if (typeof window === "undefined") return initialTheme;
     return getSystemTheme();
   });
   const resolvedTheme = theme === "system" ? systemTheme : theme;
