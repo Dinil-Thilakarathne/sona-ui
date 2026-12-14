@@ -2122,6 +2122,12 @@ export const componentProps: Record<string, PropMeta[]> = {
       "description": "Recreates the scene when this value changes."
     },
     {
+      "name": "referenceWidth",
+      "type": "number",
+      "default": "undefined",
+      "description": "The scene width in pixels that body sizes and positions are authored for. When the scene is narrower at start, both are scaled down by the ratio; they are never scaled up. Omit to use the authored values as they are."
+    },
+    {
       "name": "ariaLabel",
       "type": "string",
       "default": "\"Physics scene\"",
@@ -2358,6 +2364,12 @@ export const componentProps: Record<string, PropMeta[]> = {
       "type": "boolean",
       "default": "false",
       "description": "Whether a value must be chosen before a form can submit."
+    },
+    {
+      "name": "sheetBreakpoint",
+      "type": "number",
+      "default": "640",
+      "description": "Below this viewport width in px the panel opens as a bottom sheet you can swipe down to dismiss. Use 0 to always use a popover."
     },
     {
       "name": "children",

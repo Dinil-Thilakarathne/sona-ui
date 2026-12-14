@@ -3,9 +3,31 @@ import {
   PhysicsScene,
 } from "@/registry/sonaui/physics-scene/physics-scene";
 
-export default function PhysicsSceneDemo() {
+export default function PhysicsSceneDemo({
+  gravityY = 0.72,
+  restitution,
+  collisionForce,
+  friction,
+  paused,
+}: {
+  gravityY?: number;
+  restitution?: number;
+  collisionForce?: number;
+  friction?: number;
+  paused?: boolean;
+}) {
   return (
-    <PhysicsScene className="h-96 w-full" gravity={{ x: 0, y: 0.72 }}>
+    <PhysicsScene
+      className="h-96 w-full"
+      gravity={{ x: 0, y: gravityY }}
+      restitution={restitution}
+      collisionForce={collisionForce}
+      friction={friction}
+      paused={paused}
+      // The sizes and positions below are laid out for a scene about this wide;
+      // narrower scenes scale them down so the stickers fit on a phone.
+      referenceWidth={420}
+    >
       <PhysicsBody
         aria-hidden="true"
         shape="circle"

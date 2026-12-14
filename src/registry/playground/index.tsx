@@ -14,13 +14,13 @@ import {
   User,
 } from "lucide-react";
 import type * as React from "react";
-import { cn } from "@/lib/sona-utils";
 import AnimatedSegmentedControlDemo from "@/registry/examples/animated-segmented-control/animated-segmented-control-demo";
 import CommandPalettePreviewDemo from "@/registry/examples/command-palette-preview/command-palette-preview-demo";
 import { RevenueDataCard } from "@/registry/examples/expandable-data-card/expandable-data-card-demo";
 import { LiveActivityExample } from "@/registry/examples/live-activity/live-activity-demo";
 import MagneticDockDemo from "@/registry/examples/magnetic-dock/magnetic-dock-demo";
 import NotificationStackDemo from "@/registry/examples/notification-stack/notification-stack-demo";
+import PhysicsSceneDemo from "@/registry/examples/physics-scene/physics-scene-demo";
 import SmartOverflowDemo from "@/registry/examples/smart-overflow/smart-overflow-demo";
 import SwipeActionRowDemo from "@/registry/examples/swipe-action-row/swipe-action-row-demo";
 import FluidTabsPlayground from "@/registry/playground/fluid-tabs-playground";
@@ -85,9 +85,6 @@ import MorphSurface, {
   type MorphSurfaceOrigin,
   type MorphSurfaceReducedMotion,
 } from "@/registry/sonaui/morph-surface/morph-surface";
-import PhysicsScene, {
-  PhysicsBody,
-} from "@/registry/sonaui/physics-scene/physics-scene";
 import RadialCardMarquee from "@/registry/sonaui/radial-card-marquee/radial-card-marquee";
 import RippleButton, {
   RippleButtonText,
@@ -1225,6 +1222,7 @@ export const playgroundRegistry: Record<string, PlaygroundEntry> = {
       <div className="w-64">
         <SearchSelect
           disabled={v.disabled as boolean}
+          sheetBreakpoint={v.sheetBreakpoint as number}
           items={[
             { value: "colombo", label: "Colombo" },
             { value: "galle", label: "Galle" },
@@ -1241,7 +1239,6 @@ export const playgroundRegistry: Record<string, PlaygroundEntry> = {
             side={v.side as "bottom" | "top"}
             align={v.align as "start" | "center" | "end"}
             width={v.width as "trigger" | "auto"}
-            sheetBreakpoint={v.sheetBreakpoint as number}
             searchPlaceholder="Search districts"
           />
         </SearchSelect>
@@ -1761,106 +1758,13 @@ export const playgroundRegistry: Record<string, PlaygroundEntry> = {
       },
     ],
     render: (v) => (
-      <PhysicsScene
-        className="h-96 w-full"
+      <PhysicsSceneDemo
         collisionForce={v.collisionForce as number}
         friction={v.friction as number}
-        gravity={{ x: 0, y: v.gravityY as number }}
+        gravityY={v.gravityY as number}
         paused={v.paused as boolean}
         restitution={v.restitution as number}
-      >
-        <PhysicsBody
-          aria-hidden="true"
-          shape="circle"
-          size={110}
-          position={{ x: 64, y: 66 }}
-          className="bg-contain bg-center bg-no-repeat"
-          style={{
-            backgroundImage:
-              "url('/assets/physics-scence/OSS%20Sticker%20Next%20Dark.svg')",
-          }}
-        />
-        <PhysicsBody
-          aria-hidden="true"
-          shape="circle"
-          size={114}
-          position={{ x: 176, y: 64 }}
-          className="bg-contain bg-center bg-no-repeat"
-          style={{
-            backgroundImage:
-              "url('/assets/physics-scence/OSS%20Sticker%20Nitro.svg')",
-          }}
-        />
-        <PhysicsBody
-          aria-hidden="true"
-          shape="rectangle"
-          width={138}
-          height={100}
-          position={{ x: 286, y: 64 }}
-          className="bg-contain bg-center bg-no-repeat"
-          style={{
-            backgroundImage:
-              "url('/assets/physics-scence/OSS%20Sticker%20Nuxt.svg')",
-          }}
-        />
-        <PhysicsBody
-          aria-hidden="true"
-          shape="circle"
-          size={110}
-          position={{ x: 74, y: 182 }}
-          className="bg-contain bg-center bg-no-repeat"
-          style={{
-            backgroundImage:
-              "url('/assets/physics-scence/OSS%20Sticker%20Next%20Dark.svg')",
-          }}
-        />
-        <PhysicsBody
-          aria-hidden="true"
-          shape="rectangle"
-          width={93}
-          height={112}
-          position={{ x: 188, y: 180 }}
-          className="bg-contain bg-center bg-no-repeat"
-          style={{
-            backgroundImage:
-              "url('/assets/physics-scence/OSS%20Sticker%20Svelte.svg')",
-          }}
-        />
-        <PhysicsBody
-          aria-hidden="true"
-          shape="circle"
-          size={114}
-          position={{ x: 294, y: 180 }}
-          className="bg-contain bg-center bg-no-repeat"
-          style={{
-            backgroundImage:
-              "url('/assets/physics-scence/OSS%20Sticker%20Nitro.svg')",
-          }}
-        />
-        <PhysicsBody
-          aria-hidden="true"
-          shape="rectangle"
-          width={138}
-          height={100}
-          position={{ x: 118, y: 292 }}
-          className="bg-contain bg-center bg-no-repeat"
-          style={{
-            backgroundImage:
-              "url('/assets/physics-scence/OSS%20Sticker%20Nuxt.svg')",
-          }}
-        />
-        <PhysicsBody
-          aria-hidden="true"
-          shape="polygon"
-          size={118}
-          position={{ x: 256, y: 292 }}
-          className="bg-contain bg-center bg-no-repeat"
-          style={{
-            backgroundImage:
-              "url('/assets/physics-scence/OSS%20Sticker%20Turborepo.svg')",
-          }}
-        />
-      </PhysicsScene>
+      />
     ),
   },
   "magnetic-dock": {

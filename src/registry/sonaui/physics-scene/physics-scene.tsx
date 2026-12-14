@@ -17,11 +17,16 @@ type Shape = "circle" | "rectangle" | "polygon";
 type PhysicsBodyRecord = {
   body: Matter.Body;
   element: HTMLDivElement;
+  /** Rendered size after `referenceWidth` scaling. */
+  width: number;
+  height: number;
 };
 
 type ActiveDrag = {
   body: Matter.Body;
   element: HTMLDivElement;
+  width: number;
+  height: number;
   offset: Point;
   pointerId: number;
   origin: Point;
@@ -35,6 +40,12 @@ const DRAG_THRESHOLD = 4;
 
 function clamp(value: number, minimum: number, maximum: number) {
   return Math.min(Math.max(value, minimum), maximum);
+}
+
+/** Scene width over `referenceWidth`, never above 1: bodies shrink to fit but are not enlarged. */
+function sceneScale(sceneWidth: number, referenceWidth: number | undefined) {
+  if (!referenceWidth || referenceWidth <= 0 || sceneWidth <= 0) return 1;
+  return Math.min(1, sceneWidth / referenceWidth);
 }
 
 /**
@@ -61,6 +72,11 @@ export interface PhysicsSceneProps
   allowRotation?: boolean;
   /** Recreates the scene when this value changes. @default undefined */
   resetKey?: React.Key;
+  /**
+   * The scene width in pixels that body sizes and positions are authored for. When the scene is narrower at start, both are scaled down by the ratio; they are never scaled up. Omit to use the authored values as they are.
+   * @default undefined
+   */
+  referenceWidth?: number;
   /** Accessible label for the simulation region. @default "Physics scene" */
   ariaLabel?: string;
 }
@@ -198,26 +214,30 @@ function pointFromEvent(element: HTMLElement, event: ReactPointerEvent) {
 }
 
 function positionElement(record: PhysicsBodyRecord) {
-  const { body, element } = record;
-  const width = Number(element.dataset.physicsWidth);
-  const height = Number(element.dataset.physicsHeight);
+  const { body, element, width, height } = record;
   element.style.opacity = "1";
   element.style.transform = `translate3d(${body.position.x - width / 2}px, ${body.position.y - height / 2}px, 0) rotate(${body.angle}rad)`;
 }
 
-function positionStaticElements(root: HTMLElement) {
+function positionStaticElements(
+  root: HTMLElement,
+  size: { width: number },
+  referenceWidth: number | undefined,
+) {
   const elements = Array.from(
     root.querySelectorAll<HTMLDivElement>("[data-physics-body]"),
   );
-  const rect = root.getBoundingClientRect();
-  const columns = Math.max(1, Math.floor(rect.width / 144));
+  const scale = sceneScale(size.width, referenceWidth);
+  const columns = Math.max(1, Math.floor(size.width / (144 * scale)));
 
   for (const [index, element] of elements.entries()) {
-    const width = Number(element.dataset.physicsWidth);
-    const height = Number(element.dataset.physicsHeight);
+    const width = Number(element.dataset.physicsWidth) * scale;
+    const height = Number(element.dataset.physicsHeight) * scale;
+    element.style.width = `${width}px`;
+    element.style.height = `${height}px`;
     const column = index % columns;
     const row = Math.floor(index / columns);
-    const x = Math.max(16, (rect.width - columns * width) / 2) + column * width;
+    const x = Math.max(16, (size.width - columns * width) / 2) + column * width;
     const y = 24 + row * (height + 18);
     element.style.opacity = "1";
     element.style.transform = `translate3d(${x}px, ${y}px, 0)`;
@@ -235,6 +255,7 @@ function PhysicsScene({
   enableDrag = true,
   allowRotation = true,
   resetKey,
+  referenceWidth,
   ariaLabel = "Physics scene",
   onPointerDown,
   onPointerMove,
@@ -261,177 +282,204 @@ function PhysicsScene({
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    if (reducedMotion) {
-      positionStaticElements(root);
-      return;
-    }
 
-    const sceneRect = root.getBoundingClientRect();
-    if (sceneRect.width === 0 || sceneRect.height === 0) return;
-
-    const engine = Matter.Engine.create({
-      gravity: { x: gravity.x, y: gravity.y },
-    });
-    const impactMultiplier = clamp(collisionForce, 0, 1.75);
-    const records = recordsRef.current;
-    records.clear();
-
-    const createWalls = (width: number, height: number) => [
-      Matter.Bodies.rectangle(
-        width / 2,
-        -WALL_THICKNESS / 2,
-        width + WALL_THICKNESS * 2,
-        WALL_THICKNESS,
-        {
-          isStatic: true,
-        },
-      ),
-      Matter.Bodies.rectangle(
-        width / 2,
-        height + WALL_THICKNESS / 2,
-        width + WALL_THICKNESS * 2,
-        WALL_THICKNESS,
-        {
-          isStatic: true,
-        },
-      ),
-      Matter.Bodies.rectangle(
-        -WALL_THICKNESS / 2,
-        height / 2,
-        WALL_THICKNESS,
-        height + WALL_THICKNESS * 2,
-        {
-          isStatic: true,
-        },
-      ),
-      Matter.Bodies.rectangle(
-        width + WALL_THICKNESS / 2,
-        height / 2,
-        WALL_THICKNESS,
-        height + WALL_THICKNESS * 2,
-        {
-          isStatic: true,
-        },
-      ),
-    ];
-
-    let walls = createWalls(sceneRect.width, sceneRect.height);
-    Matter.Composite.add(engine.world, walls);
-
-    const elements = Array.from(
-      root.querySelectorAll<HTMLDivElement>("[data-physics-body]"),
-    );
-    const bodies = elements.map((element, index) => {
-      const width = Number(element.dataset.physicsWidth);
-      const height = Number(element.dataset.physicsHeight);
-      const positionX = Number(element.dataset.physicsPositionX);
-      const positionY = Number(element.dataset.physicsPositionY);
-      const bodyFriction = element.dataset.physicsFriction;
-      const bodyRestitution = element.dataset.physicsRestitution;
-      const x = Number.isFinite(positionX)
-        ? positionX
-        : clamp(
-            sceneRect.width * (0.16 + ((index * 0.237) % 0.68)),
-            width / 2 + 16,
-            sceneRect.width - width / 2 - 16,
-          );
-      const y = Number.isFinite(positionY)
-        ? positionY
-        : Math.min(
-            sceneRect.height - height / 2 - 16,
-            height / 2 + 24 + index * (height * 0.35),
-          );
-      const options = {
-        friction: bodyFriction === undefined ? friction : Number(bodyFriction),
-        restitution:
-          bodyRestitution === undefined ? restitution : Number(bodyRestitution),
-        isStatic: element.dataset.physicsStatic === "true",
-      };
-      const shape = element.dataset.physicsShape as Shape;
-      const body =
-        shape === "circle"
-          ? Matter.Bodies.circle(x, y, width / 2, options)
-          : shape === "polygon"
-            ? Matter.Bodies.polygon(
-                x,
-                y,
-                Number(element.dataset.physicsSides) || 6,
-                Math.min(width, height) / 2,
-                options,
-              )
-            : Matter.Bodies.rectangle(x, y, width, height, options);
-
-      if (!allowRotation) Matter.Body.setInertia(body, Infinity);
-      const record = { body, element };
-      records.set(element, record);
-      positionElement(record);
-      return body;
-    });
-
-    Matter.Composite.add(engine.world, bodies);
-
-    const amplifyCollision = (event: Matter.IEventCollision<Matter.Engine>) => {
-      if (impactMultiplier === 1) return;
-      for (const pair of event.pairs) {
-        for (const body of [pair.bodyA, pair.bodyB]) {
-          if (!body.isStatic) {
-            Matter.Body.setVelocity(body, {
-              x: body.velocity.x * impactMultiplier,
-              y: body.velocity.y * impactMultiplier,
-            });
-          }
-        }
+    const start = (sceneRect: { width: number; height: number }) => {
+      if (reducedMotion) {
+        positionStaticElements(root, sceneRect, referenceWidth);
+        return () => {};
       }
-    };
-    Matter.Events.on(engine, "collisionStart", amplifyCollision);
+      const scale = sceneScale(sceneRect.width, referenceWidth);
+      const engine = Matter.Engine.create({
+        gravity: { x: gravity.x, y: gravity.y },
+      });
+      const impactMultiplier = clamp(collisionForce, 0, 1.75);
+      const records = recordsRef.current;
+      records.clear();
 
-    let frameId = 0;
-    let previousTime = performance.now();
-    const tick = (now: number) => {
-      if (!pausedRef.current && !document.hidden) {
-        Matter.Engine.update(engine, Math.min(now - previousTime, 1000 / 30));
-        for (const record of records.values()) positionElement(record);
-      }
-      previousTime = now;
-      frameId = requestAnimationFrame(tick);
-    };
-    frameId = requestAnimationFrame(tick);
+      const createWalls = (width: number, height: number) => [
+        Matter.Bodies.rectangle(
+          width / 2,
+          -WALL_THICKNESS / 2,
+          width + WALL_THICKNESS * 2,
+          WALL_THICKNESS,
+          {
+            isStatic: true,
+          },
+        ),
+        Matter.Bodies.rectangle(
+          width / 2,
+          height + WALL_THICKNESS / 2,
+          width + WALL_THICKNESS * 2,
+          WALL_THICKNESS,
+          {
+            isStatic: true,
+          },
+        ),
+        Matter.Bodies.rectangle(
+          -WALL_THICKNESS / 2,
+          height / 2,
+          WALL_THICKNESS,
+          height + WALL_THICKNESS * 2,
+          {
+            isStatic: true,
+          },
+        ),
+        Matter.Bodies.rectangle(
+          width + WALL_THICKNESS / 2,
+          height / 2,
+          WALL_THICKNESS,
+          height + WALL_THICKNESS * 2,
+          {
+            isStatic: true,
+          },
+        ),
+      ];
 
-    const resizeObserver = new ResizeObserver(([entry]) => {
-      if (!entry) return;
-      const { width, height } = entry.contentRect;
-      Matter.Composite.remove(engine.world, walls);
-      walls = createWalls(width, height);
+      let walls = createWalls(sceneRect.width, sceneRect.height);
       Matter.Composite.add(engine.world, walls);
 
-      // Shrinking the scene can leave bodies outside the new walls, where
-      // nothing can bring them back. Pull them inside.
-      for (const record of records.values()) {
-        const bodyWidth = Number(record.element.dataset.physicsWidth);
-        const bodyHeight = Number(record.element.dataset.physicsHeight);
-        Matter.Body.setPosition(record.body, {
-          x: clamp(
-            record.body.position.x,
-            bodyWidth / 2,
-            Math.max(bodyWidth / 2, width - bodyWidth / 2),
-          ),
-          y: clamp(
-            record.body.position.y,
-            bodyHeight / 2,
-            Math.max(bodyHeight / 2, height - bodyHeight / 2),
-          ),
-        });
-        positionElement(record);
-      }
-    });
-    resizeObserver.observe(root);
+      const elements = Array.from(
+        root.querySelectorAll<HTMLDivElement>("[data-physics-body]"),
+      );
+      const bodies = elements.map((element, index) => {
+        const width = Number(element.dataset.physicsWidth) * scale;
+        const height = Number(element.dataset.physicsHeight) * scale;
+        element.style.width = `${width}px`;
+        element.style.height = `${height}px`;
+        const positionX = Number(element.dataset.physicsPositionX) * scale;
+        const positionY = Number(element.dataset.physicsPositionY) * scale;
+        const bodyFriction = element.dataset.physicsFriction;
+        const bodyRestitution = element.dataset.physicsRestitution;
+        const x = Number.isFinite(positionX)
+          ? positionX
+          : clamp(
+              sceneRect.width * (0.16 + ((index * 0.237) % 0.68)),
+              width / 2 + 16,
+              sceneRect.width - width / 2 - 16,
+            );
+        const y = Number.isFinite(positionY)
+          ? positionY
+          : Math.min(
+              sceneRect.height - height / 2 - 16,
+              height / 2 + 24 + index * (height * 0.35),
+            );
+        const options = {
+          friction:
+            bodyFriction === undefined ? friction : Number(bodyFriction),
+          restitution:
+            bodyRestitution === undefined
+              ? restitution
+              : Number(bodyRestitution),
+          isStatic: element.dataset.physicsStatic === "true",
+        };
+        const shape = element.dataset.physicsShape as Shape;
+        const body =
+          shape === "circle"
+            ? Matter.Bodies.circle(x, y, width / 2, options)
+            : shape === "polygon"
+              ? Matter.Bodies.polygon(
+                  x,
+                  y,
+                  Number(element.dataset.physicsSides) || 6,
+                  Math.min(width, height) / 2,
+                  options,
+                )
+              : Matter.Bodies.rectangle(x, y, width, height, options);
 
+        if (!allowRotation) Matter.Body.setInertia(body, Infinity);
+        const record = { body, element, width, height };
+        records.set(element, record);
+        positionElement(record);
+        return body;
+      });
+
+      Matter.Composite.add(engine.world, bodies);
+
+      const amplifyCollision = (
+        event: Matter.IEventCollision<Matter.Engine>,
+      ) => {
+        if (impactMultiplier === 1) return;
+        for (const pair of event.pairs) {
+          for (const body of [pair.bodyA, pair.bodyB]) {
+            if (!body.isStatic) {
+              Matter.Body.setVelocity(body, {
+                x: body.velocity.x * impactMultiplier,
+                y: body.velocity.y * impactMultiplier,
+              });
+            }
+          }
+        }
+      };
+      Matter.Events.on(engine, "collisionStart", amplifyCollision);
+
+      let frameId = 0;
+      let previousTime = performance.now();
+      const tick = (now: number) => {
+        if (!pausedRef.current && !document.hidden) {
+          Matter.Engine.update(engine, Math.min(now - previousTime, 1000 / 30));
+          for (const record of records.values()) positionElement(record);
+        }
+        previousTime = now;
+        frameId = requestAnimationFrame(tick);
+      };
+      frameId = requestAnimationFrame(tick);
+
+      const resizeObserver = new ResizeObserver(([entry]) => {
+        if (!entry) return;
+        const { width, height } = entry.contentRect;
+        Matter.Composite.remove(engine.world, walls);
+        walls = createWalls(width, height);
+        Matter.Composite.add(engine.world, walls);
+
+        // Shrinking the scene can leave bodies outside the new walls, where
+        // nothing can bring them back. Pull them inside.
+        for (const record of records.values()) {
+          const bodyWidth = record.width;
+          const bodyHeight = record.height;
+          Matter.Body.setPosition(record.body, {
+            x: clamp(
+              record.body.position.x,
+              bodyWidth / 2,
+              Math.max(bodyWidth / 2, width - bodyWidth / 2),
+            ),
+            y: clamp(
+              record.body.position.y,
+              bodyHeight / 2,
+              Math.max(bodyHeight / 2, height - bodyHeight / 2),
+            ),
+          });
+          positionElement(record);
+        }
+      });
+      resizeObserver.observe(root);
+
+      return () => {
+        cancelAnimationFrame(frameId);
+        resizeObserver.disconnect();
+        Matter.Events.off(engine, "collisionStart", amplifyCollision);
+        records.clear();
+        Matter.Engine.clear(engine);
+      };
+    };
+
+    // A scene can mount with no size yet (hidden tab, collapsed parent, a card
+    // still laying out). Start as soon as it reports one instead of staying empty.
+    const initial = root.getBoundingClientRect();
+    if (initial.width > 0 && initial.height > 0) {
+      const stop = start(initial);
+      return stop;
+    }
+    let stop: (() => void) | undefined;
+    const waiter = new ResizeObserver(([entry]) => {
+      const size = entry?.contentRect;
+      if (!size || size.width === 0 || size.height === 0) return;
+      waiter.disconnect();
+      stop = start(size);
+    });
+    waiter.observe(root);
     return () => {
-      cancelAnimationFrame(frameId);
-      resizeObserver.disconnect();
-      Matter.Events.off(engine, "collisionStart", amplifyCollision);
-      records.clear();
-      Matter.Engine.clear(engine);
+      waiter.disconnect();
+      stop?.();
     };
   }, [
     allowRotation,
@@ -439,6 +487,7 @@ function PhysicsScene({
     friction,
     gravity.x,
     gravity.y,
+    referenceWidth,
     resetKey,
     restitution,
   ]);
@@ -498,6 +547,8 @@ function PhysicsScene({
           activeDragRef.current = {
             body: record.body,
             element: record.element,
+            width: record.width,
+            height: record.height,
             offset: {
               x: point.x - record.body.position.x,
               y: point.y - record.body.position.y,
@@ -527,8 +578,7 @@ function PhysicsScene({
               1,
               event.timeStamp - activeDrag.previousTime,
             );
-            const width = Number(activeDrag.element.dataset.physicsWidth);
-            const height = Number(activeDrag.element.dataset.physicsHeight);
+            const { width, height } = activeDrag;
             const sceneRect = event.currentTarget.getBoundingClientRect();
             Matter.Body.setPosition(activeDrag.body, {
               x: clamp(
@@ -548,10 +598,11 @@ function PhysicsScene({
             });
             activeDrag.previous = point;
             activeDrag.previousTime = event.timeStamp;
-            positionElement({
-              body: activeDrag.body,
-              element: activeDrag.element,
-            });
+            positionElement(
+              recordsRef.current.get(activeDrag.element) ?? {
+                ...activeDrag,
+              },
+            );
           }
         }
         onPointerMove?.(event);
