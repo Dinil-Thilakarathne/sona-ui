@@ -1,3 +1,86 @@
+# [3.0.0](https://github.com/Dinil-Thilakarathne/sona-ui/compare/v2.28.0...v3.0.0) (2026-12-14)
+
+
+* refactor!: remove circular-dock-menu and fan-view, merged into fan-menu ([e3e52bf](https://github.com/Dinil-Thilakarathne/sona-ui/commit/e3e52bf4363ac14cf4f86d99eea511732b34c3dd))
+* refactor!: retire animated-checkbox as a standalone component ([5f5d4b5](https://github.com/Dinil-Thilakarathne/sona-ui/commit/5f5d4b57f0511e83cf9a16a4fb4bdab90da9cec9))
+
+
+### Bug Fixes
+
+* **accordion:** respect reduced motion in item and sibling shifts ([fc85ccc](https://github.com/Dinil-Thilakarathne/sona-ui/commit/fc85cccf0eceb83623881ad573570941128c958b))
+* **activity-graph:** render a weekday-major grid with real rows ([bfa0571](https://github.com/Dinil-Thilakarathne/sona-ui/commit/bfa05713a451004e154e869bae54d37072ab2ce2))
+* **activity-graph:** stop marking the selected date as aria-current ([f30dcbb](https://github.com/Dinil-Thilakarathne/sona-ui/commit/f30dcbb9199cffc23c213d16b4fce1f50370148f))
+* **agent:** prune stale detail files for retired components ([45d858c](https://github.com/Dinil-Thilakarathne/sona-ui/commit/45d858c649a2e990c9af8617f2a1e47ad5f2167c))
+* **animated-checkbox:** animate the checkmark on every toggle, add disabled styling and a demo ([d0eb992](https://github.com/Dinil-Thilakarathne/sona-ui/commit/d0eb99298e2831c91359ffa48e22caa5dd369224))
+* **animated-dialog:** scroll tall content instead of clipping ([f0116d9](https://github.com/Dinil-Thilakarathne/sona-ui/commit/f0116d9b059edfb8981f3adf9deb90fce8e06d59))
+* **animated-dropdown:** add exit animation and forward trigger props ([a9eab6d](https://github.com/Dinil-Thilakarathne/sona-ui/commit/a9eab6ddf09a81192168cc05dc1c5cffe8009614))
+* **bubble-up-button:** compose hover and focus handlers and export props type ([33063f3](https://github.com/Dinil-Thilakarathne/sona-ui/commit/33063f3973421185b116b0ff873e06e9fd2adea5))
+* **bubble-up-button:** ignore touch hover and narrow motionControls type ([839856e](https://github.com/Dinil-Thilakarathne/sona-ui/commit/839856e7291325636d3aade5646b6a88b434f50f))
+* **button:** default to type=button ([81243af](https://github.com/Dinil-Thilakarathne/sona-ui/commit/81243afabe71381bf4c2c55e77b0255e1b53667e))
+* **circular-dock-menu,fan-view:** tab from trigger into items and close on Escape from anywhere ([febf876](https://github.com/Dinil-Thilakarathne/sona-ui/commit/febf87656cc80346189c51ba412cbc79b468921c))
+* **expanding-action:** manage focus on expand and collapse, close on Escape ([2922986](https://github.com/Dinil-Thilakarathne/sona-ui/commit/29229863077096fd19ce753d2d7601e551702c09))
+* **fluid-slider:** Escape cancels the value edit instead of committing it ([48c770a](https://github.com/Dinil-Thilakarathne/sona-ui/commit/48c770ace0c417d47bf5d284b3f6553c71d54f00))
+* **fluid-tabs:** fall back to standard tokens so it works outside this site ([5510ccd](https://github.com/Dinil-Thilakarathne/sona-ui/commit/5510ccd14df674b2ba2aa9ec50a547a5ac14fe6f))
+* **fluid-tabs:** only animate the indicator when the active tab changes ([0266c12](https://github.com/Dinil-Thilakarathne/sona-ui/commit/0266c1205563d8c0009fc472685f47e1c81be52b))
+* **hold-to-delete-button:** single accessible name and primary-button-only hold ([ed981a5](https://github.com/Dinil-Thilakarathne/sona-ui/commit/ed981a592fbf0e05eac4ced73cb1828534fc5fab))
+* **image-trail:** ignore empty images and use a fresh container rect ([f90b45d](https://github.com/Dinil-Thilakarathne/sona-ui/commit/f90b45d00caf03fdf46a88f605b1ef8594311e6a))
+* **live-activity:** do not report aria-expanded on the Close action ([4410bf6](https://github.com/Dinil-Thilakarathne/sona-ui/commit/4410bf6b99eb27d4a19562b420d8ad75ca8f7a4f))
+* make danger menu items readable when highlighted ([bd0f426](https://github.com/Dinil-Thilakarathne/sona-ui/commit/bd0f4264ec99aa4d29028768152996028403631f))
+* **marquee:** render the measured copy count and pause on focus ([8a35f4c](https://github.com/Dinil-Thilakarathne/sona-ui/commit/8a35f4c5afee6524f4dbfa1dbf2025b4e1ca1d58))
+* **physics-scene:** keep bodies inside on resize and allow touch scroll without drag ([88a5ae7](https://github.com/Dinil-Thilakarathne/sona-ui/commit/88a5ae7bcc23340c540f2eb416e07b8fb59c98ac))
+* render real demos in the smart-overflow and swipe-action-row playgrounds ([1f7dd0d](https://github.com/Dinil-Thilakarathne/sona-ui/commit/1f7dd0dc971dbd2df0bdbeec9fdd99e7bf9413e3))
+* render saved theme on the server via cookie ([ed41212](https://github.com/Dinil-Thilakarathne/sona-ui/commit/ed412121b99a1acd6939fd2ffe5abd1a73dacb51))
+* return 404 for hidden component docs on every route ([bdff68e](https://github.com/Dinil-Thilakarathne/sona-ui/commit/bdff68eaef451c4f23b6b4207dd219e20c19df08))
+* return animated switch thumb to resting position after drag ([0800bf9](https://github.com/Dinil-Thilakarathne/sona-ui/commit/0800bf9a73b16237b7a25354bc2648a9aba22611))
+* **ripple-button:** default to type=button ([ec652dd](https://github.com/Dinil-Thilakarathne/sona-ui/commit/ec652dd50a724e3337a6714cdbe617d36b0d6ed3))
+* **search-select:** name the trigger and scan it in the a11y check ([3d2d181](https://github.com/Dinil-Thilakarathne/sona-ui/commit/3d2d1812b5ba82469fce260e7e7577d4d4628fb2))
+* **seo:** drop retired component docs from the sitemap and mark them noindex ([f21ee25](https://github.com/Dinil-Thilakarathne/sona-ui/commit/f21ee253d424d2a0676221868eee5cd401d155a3))
+* **showcase:** card previews for swipe-action-row and physics-scene ([2de8b73](https://github.com/Dinil-Thilakarathne/sona-ui/commit/2de8b733e81475ee86314641e88daa60097491c1))
+* **smart-overflow:** contain the measuring row and add a menu exit animation ([1ec110d](https://github.com/Dinil-Thilakarathne/sona-ui/commit/1ec110d38139f1d9cfa07fad65260b03eb92577c))
+* **smart-overflow:** give the demo a draggable, keyboard-resizable container ([cdf4f07](https://github.com/Dinil-Thilakarathne/sona-ui/commit/cdf4f078e513e1a650917227173311de65fe831c))
+* **smart-overflow:** keep the demo from resizing below its pinned action ([5ec9c0e](https://github.com/Dinil-Thilakarathne/sona-ui/commit/5ec9c0e6629cf13c0fbf989d09fbd6329ba4db6e))
+* **smart-overflow:** pin primary actions so they never move into the menu ([83dd1ec](https://github.com/Dinil-Thilakarathne/sona-ui/commit/83dd1ecf6f4645796749c0f0dfbfa7a0e3c12a05))
+* **smart-overflow:** render the resizable demo in the docs playground ([42d04e5](https://github.com/Dinil-Thilakarathne/sona-ui/commit/42d04e515051c2585d2e5c23dc8700b0c2bb03e8))
+* **spinning-text:** export SpinningTextProps ([750c965](https://github.com/Dinil-Thilakarathne/sona-ui/commit/750c965cab364c8e47cb77156ec233948a6fa7bc))
+* **split-text:** re-run when start, autoSplit or markers change ([6e77658](https://github.com/Dinil-Thilakarathne/sona-ui/commit/6e776588c09f056bd41290ecf0c2199399c667cb))
+* **stagger-text:** expose text with sr-only content instead of aria-label ([2dcc880](https://github.com/Dinil-Thilakarathne/sona-ui/commit/2dcc880fc333fe6b8118487624272e006cd737b8))
+* **stepper:** restore forceMount as always-visible and add keepMounted for hidden state ([d26d0fa](https://github.com/Dinil-Thilakarathne/sona-ui/commit/d26d0fac4d45e1685cae0046c1505d5630748a35))
+* **stepper:** use aria-current only and hide force-mounted inactive content ([a5fe5f5](https://github.com/Dinil-Thilakarathne/sona-ui/commit/a5fe5f548e20bc5cb7ac7738f79c016cfbc234a3))
+* **swipe-action-row:** full swipe left deletes instead of flagging ([477d679](https://github.com/Dinil-Thilakarathne/sona-ui/commit/477d67906e6ead8e18a2b61c1cbc9fd467bff31d))
+
+
+### Features
+
+* add copy-and-use dependency closure check ([b16a3e5](https://github.com/Dinil-Thilakarathne/sona-ui/commit/b16a3e5df51a5e2aa63db96ecabbf59eb8064ffd))
+* add fan-menu with press-slide-release selection and a responsive fallback ([0fd47a4](https://github.com/Dinil-Thilakarathne/sona-ui/commit/0fd47a4d3ef67ae937007dcfd47c00d4a9bf9a01))
+* Add Matter.js Physics Scene and widget interaction prototypes ([a460b1f](https://github.com/Dinil-Thilakarathne/sona-ui/commit/a460b1f763b252ef7f36a48eab30210b38d56c06))
+* add reel studio and render script ([68bb718](https://github.com/Dinil-Thilakarathne/sona-ui/commit/68bb71818d03b9fadff9cdaf4671241e2145f97d))
+* add Search Select, a searchable single select on Base UI Combobox ([c2cb64b](https://github.com/Dinil-Thilakarathne/sona-ui/commit/c2cb64b756cfeca051026af5ef1830a14652e82a))
+* add sona-collapse, a shared interruptible height collapse ([d8e4b17](https://github.com/Dinil-Thilakarathne/sona-ui/commit/d8e4b17f40219f496cd7ed1dc64c744ba3570763))
+* **arc-carousel:** add a focal-circle carousel with thumbnails on a curved track ([9789d50](https://github.com/Dinil-Thilakarathne/sona-ui/commit/9789d509599ceb4e1209ce78fa9e128459d59426))
+* flag undefined CSS variables in the closure check ([a49ff55](https://github.com/Dinil-Thilakarathne/sona-ui/commit/a49ff553afcb5a9f0fa00cb4222028e3336f9b18))
+* list activity-graph, smart-overflow and live-activity ([9031e71](https://github.com/Dinil-Thilakarathne/sona-ui/commit/9031e716500542b41c260be49ed2635f8a372039))
+* list animated-checkbox, swipe-action-row, circular-dock-menu, fan-view and stepper ([1ed0e59](https://github.com/Dinil-Thilakarathne/sona-ui/commit/1ed0e59180fac1eeb1c46cc3ec7e04141187b025))
+* **physics-scene:** add positioned bodies to demo and playground ([564cf30](https://github.com/Dinil-Thilakarathne/sona-ui/commit/564cf3059b2da7b35e89b9b0e0ed50cac3df5e37))
+* **physics-scene:** referenceWidth scaling and start once a size is reported ([ac94727](https://github.com/Dinil-Thilakarathne/sona-ui/commit/ac9472788d4f1ab384dbfadb514add2272986ea0))
+* **radial-card-marquee:** add compound Track and Card API ([73ed8bf](https://github.com/Dinil-Thilakarathne/sona-ui/commit/73ed8bfd15b966a897c92b21a64fe5ead879c2ff))
+* **search-select:** swipe-to-dismiss bottom sheet on Base UI drawer ([16c05c3](https://github.com/Dinil-Thilakarathne/sona-ui/commit/16c05c31f41c6dc2d25e2100421f342399522991))
+* **sona-theme:** add motion tokens with drift test ([517e593](https://github.com/Dinil-Thilakarathne/sona-ui/commit/517e593943cf58c252533486545d3b2e88e1feb9))
+* **stepper:** step handoff with status, collapsing summaries and focus handoff ([a95fb42](https://github.com/Dinil-Thilakarathne/sona-ui/commit/a95fb42292e121297f8940534bb00d7ad8b8b494))
+* **swipe-action-row:** removal slot that collapses the row and leaves an undo placeholder ([7891b48](https://github.com/Dinil-Thilakarathne/sona-ui/commit/7891b48b35866ca79599c9ae4e2f636a2a65de6c))
+
+
+### BREAKING CHANGES
+
+* animated-checkbox is removed. It was a 79-line wrapper over Base UI Checkbox with a drawn checkmark, in a space with many equivalents. Existing copies keep working; the registry entry no longer resolves for new installs. The stepper has its own drawn mark.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01Aft2TyH7sS3ECFvVLCStSC
+* circular-dock-menu and fan-view are replaced by fan-menu. The old arc is layout="arc" (default) and the old fan is layout="fan". Registry entries for the old names no longer resolve for new installs; existing copies keep working.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01Aft2TyH7sS3ECFvVLCStSC
+
 # [2.28.0](https://github.com/Dinil-Thilakarathne/sona-ui/compare/v2.27.1...v2.28.0) (2026-09-29)
 
 
