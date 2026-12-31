@@ -1,0 +1,251 @@
+/*
+ * Lighting for the switch. The component keeps its own geometry and motion;
+ * the film only replaces its surface. Lengths are pre-zoom, so 0.04px is
+ * roughly one world pixel.
+ */
+.rig [role="switch"] {
+  transition: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgb(8 20 74 / calc(var(--lit) * 0.55)) 0%,
+      transparent 42%
+    ),
+    radial-gradient(
+      90% 130% at calc(var(--sweep) * 100%) 112%,
+      rgb(150 205 255 / var(--lit)),
+      transparent 62%
+    ),
+    linear-gradient(
+      100deg,
+      rgb(38 76 255 / var(--lit)),
+      rgb(74 140 255 / var(--lit))
+    ),
+    radial-gradient(
+      70% 150% at calc(var(--sweep) * 100%) -30%,
+      #4a4f5c,
+      transparent 70%
+    ),
+    linear-gradient(180deg, #08090c, #1b1d24);
+  box-shadow:
+    inset 0 0.7px 1.6px rgb(0 0 0 / 0.75),
+    inset 0 -0.09px 0.12px rgb(255 255 255 / 0.55),
+    inset 0 0.05px 0.08px rgb(255 255 255 / 0.16),
+    0 0 0 0.05px rgb(255 255 255 / 0.12);
+}
+
+.rig [role="switch"] > span {
+  background:
+    radial-gradient(
+      58% 70% at calc(var(--sweep) * 100%) 4%,
+      #fff,
+      transparent 72%
+    ),
+    linear-gradient(180deg, #f4f5f8 0%, #dcdfe6 52%, #a9afbd 100%);
+  box-shadow:
+    inset 0 0.12px 0.1px rgb(255 255 255 / 0.95),
+    inset 0 -0.6px 1.1px rgb(48 58 92 / 0.4),
+    0 0.5px 0.6px rgb(0 0 0 / 0.4),
+    0 1.6px 3.4px rgb(0 0 0 / 0.55);
+}
+
+/* Dark surfaces matching SURFACE in stage.tsx. */
+.tabs,
+.item {
+  background: linear-gradient(180deg, #1c1e26, #101116);
+  box-shadow:
+    inset 0 0.5px 0 rgb(255 255 255 / 0.14),
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.05);
+}
+
+.item {
+  color: #fff;
+}
+
+.tabs {
+  --fluid-tabs-label: rgb(255 255 255 / 0.55);
+  --fluid-tabs-label-active: #0c0e14;
+
+  width: 500px;
+  border-radius: 14px;
+}
+
+.tabs button {
+  flex: 1;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+
+.indicator {
+  border: 0;
+  border-radius: 10px;
+  background:
+    radial-gradient(58% 80% at 60% 0%, #fff, transparent 75%),
+    linear-gradient(180deg, #f4f5f8, #b9bfcc);
+  box-shadow:
+    inset 0 -2px 4px rgb(48 58 92 / 0.28),
+    0 3px 8px rgb(0 0 0 / 0.5);
+}
+
+.slider {
+  --background: #14161d;
+  --primary: #3d6bff;
+  --foreground: #fff;
+}
+
+.slider [data-fluid-slider-control] {
+  --fluid-slider-surface: linear-gradient(100deg, #264cff, #5a92ff);
+  --fluid-slider-handle: #fff;
+  --fluid-slider-value: rgb(255 255 255 / 0.9);
+}
+
+.slider [data-fluid-slider-control] [style*="clip-path"] {
+  background: linear-gradient(100deg, #264cff, #5a92ff);
+}
+
+.pill {
+  border-radius: 999px;
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.dark {
+  background: linear-gradient(180deg, #2a2d38, #15171e);
+  box-shadow:
+    inset 0 1.5px 0 rgb(255 255 255 / 0.2),
+    inset 0 0 0 1px rgb(255 255 255 / 0.07);
+}
+
+.white {
+  color: #0c0e14;
+  background: linear-gradient(180deg, #fff, #b9bfcc);
+}
+
+.blue {
+  background: linear-gradient(180deg, #5a88ff, #2447f2);
+  box-shadow: inset 0 1.5px 0 rgb(255 255 255 / 0.4);
+}
+
+.morph {
+  color: #fff;
+  border-radius: 30px;
+  background: linear-gradient(180deg, #1c1e26, #101116);
+  box-shadow:
+    inset 0 0.5px 0 rgb(255 255 255 / 0.16),
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.07),
+    0 24px 60px rgb(0 0 0 / 0.6);
+}
+
+.outline {
+  color: transparent;
+  -webkit-text-stroke: 3px rgb(255 255 255 / 0.4);
+}
+
+/* Light surfaces for the assembly scene. */
+.lightSwitch {
+  background: #d5dbe6;
+  box-shadow: inset 0 1px 3px rgb(40 55 90 / 0.28);
+}
+
+.lightSwitch[data-checked] {
+  background: linear-gradient(100deg, #ff7a3d, #ffa256);
+}
+
+.lightSwitch > * {
+  background: linear-gradient(180deg, #fff, #eceff5);
+  box-shadow:
+    inset 0 -1px 1px rgb(60 75 110 / 0.2),
+    0 2px 5px rgb(40 50 80 / 0.35);
+}
+
+.lightTabs {
+  --fluid-tabs-label: #6d7689;
+  --fluid-tabs-label-active: #14161d;
+
+  width: 492px;
+  height: 60px;
+  padding: 6px;
+  border-radius: 20px;
+  background: #e4e9f2;
+}
+
+.lightTabs button {
+  flex: 1;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+
+.lightIndicator {
+  border: 0;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(40 55 90 / 0.18);
+}
+
+.lightSlider {
+  --background: #e4e9f2;
+  --primary: #ff7a3d;
+  --foreground: #14161d;
+}
+
+.lightSlider [data-fluid-slider-control] {
+  --fluid-slider-surface: linear-gradient(100deg, #ff7a3d, #ffa256);
+  --fluid-slider-handle: #fff;
+}
+
+.lightSlider [data-fluid-slider-control] [style*="clip-path"] {
+  background: linear-gradient(100deg, #ff7a3d, #ffa256);
+}
+
+/* The journey scene. */
+.wideTabs {
+  --fluid-tabs-label: #6d7689;
+  --fluid-tabs-label-active: #fff;
+
+  width: 500px;
+  height: 60px;
+  padding: 6px;
+  border-radius: 20px;
+  background: transparent;
+}
+
+.wideTabs button {
+  flex: 1;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+
+.warmIndicator {
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(100deg, #ff7a3d, #ff9a56);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.45),
+    0 4px 12px rgb(255 122 61 / 0.4);
+}
+
+.lightMorph {
+  color: #14161d;
+  border-radius: 32px;
+  background: linear-gradient(160deg, #fff, #eff3f9);
+  box-shadow:
+    inset 0 0 0 1px #fff,
+    0 1px 0 #cfd7e5,
+    0 2px 0 #c3ccdc,
+    0 4px 0 #b4bed1,
+    0 30px 60px rgb(58 76 118 / 0.3);
+}
+
+/* The button is flat; stacked shadows give it a body. */
+.holdBody {
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow:
+    0 1px 0 #f3d5da,
+    0 2px 0 #ecc5cc,
+    0 3px 0 #e4b6bf,
+    0 18px 30px rgb(58 76 118 / 0.28);
+}
