@@ -1,3 +1,20 @@
+# [3.1.0](https://github.com/Dinil-Thilakarathne/sona-ui/compare/v3.0.0...v3.1.0) (2027-01-01)
+
+
+### Bug Fixes
+
+* **motion:** follow reduced motion changes live across components ([1ad554c](https://github.com/Dinil-Thilakarathne/sona-ui/commit/1ad554cd45f88179cb98f2d59076f8a72b3b939b))
+* **styles:** name Geist fonts directly in theme tokens ([e3bce32](https://github.com/Dinil-Thilakarathne/sona-ui/commit/e3bce326cb3331368b6a5a5c13cf42e662cf8ea4))
+* **styles:** separate surface, hover and focus colors from their backgrounds ([2f054fb](https://github.com/Dinil-Thilakarathne/sona-ui/commit/2f054fb15d4e6295c86390ae4f3d8a4403734ebc))
+
+
+### Features
+
+* **blog:** add blog with four posts, RSS and structured data ([3802c62](https://github.com/Dinil-Thilakarathne/sona-ui/commit/3802c62354ce7eb618ae6e040cdc188bf6ae9a2f))
+* **recap:** add the 2026 year in review at /2026 ([2b2f5e1](https://github.com/Dinil-Thilakarathne/sona-ui/commit/2b2f5e15e66177c927a430db0d2a89769f54cf6c))
+* **registry:** add eight workflow components, publish stepper and live-activity ([c907489](https://github.com/Dinil-Thilakarathne/sona-ui/commit/c90748948cb7ee768a06cbd00dda951f08742dfc))
+* **studio:** add product film pages, renderer and score ([6172c3b](https://github.com/Dinil-Thilakarathne/sona-ui/commit/6172c3bb45c53c7a9087f6662fc4d10db27fb565))
+
 # [3.0.0](https://github.com/Dinil-Thilakarathne/sona-ui/compare/v2.28.0...v3.0.0) (2026-12-14)
 
 
