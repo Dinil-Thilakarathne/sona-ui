@@ -1,7 +1,8 @@
 "use client";
 
-import { motion, useReducedMotionConfig } from "motion/react";
+import { motion } from "motion/react";
 import { useId, useState } from "react";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface AnimatedSegmentedControlItem {
@@ -36,7 +37,7 @@ export default function AnimatedSegmentedControl({
     (items.some((item) => item.value === internalValue && !item.disabled)
       ? internalValue
       : items.find((item) => !item.disabled)?.value);
-  const shouldReduceMotion = useReducedMotionConfig() || keyboard;
+  const shouldReduceMotion = useReducedMotion() || keyboard;
   const layoutId = useId();
   return (
     <fieldset

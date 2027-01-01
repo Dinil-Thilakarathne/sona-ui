@@ -1,8 +1,8 @@
 "use client";
 
 import { DotOrbit } from "@paper-design/shaders-react";
-import { useReducedMotion } from "motion/react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface DotOrbitShaderProps

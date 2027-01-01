@@ -1,10 +1,11 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useState, useSyncExternalStore } from "react";
 import { FaArrowUpRightFromSquare } from "react-icons/fa6";
 import useMeasure from "react-use-measure";
 import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 function useMediaQuery(query: string) {

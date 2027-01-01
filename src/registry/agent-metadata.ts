@@ -1335,6 +1335,339 @@ Object.assign(allAgentResourceMetadata, {
     "A composable, accessible progression control for a small ordered workflow with linked step navigation and content panels.",
     ["stepper", "steps", "workflow", "progress", "installation"],
   ),
+  toast: {
+    name: "toast",
+    title: "Toast",
+    category: "components",
+    status: "preview",
+    summary:
+      "A notification stack built on Base UI Toast that tucks older messages behind the newest and opens into a list on hover or focus, with actions, promise states and swipe to dismiss.",
+    docsSlug: "toast",
+    keywords: [
+      "toast",
+      "notification",
+      "snackbar",
+      "feedback",
+      "undo",
+      "promise",
+    ],
+    useWhen: [
+      "An action has finished and people need a short confirmation, a result or a chance to undo.",
+      "A background task should report loading, success and failure in one place.",
+    ],
+    avoidWhen: [
+      "The message must be read or answered before continuing; use a dialog.",
+      "The message belongs to one field or section; show it inline there.",
+    ],
+    capabilities: [
+      "Collapsed stack that expands on hover or focus",
+      "Undo and other actions",
+      "One toast that updates from loading to success or error",
+      "Adding toasts from outside React",
+    ],
+    accessibility: [
+      "Toasts are announced politely by default, or urgently with priority high.",
+      "F6 moves focus to the stack, and timers pause while it is hovered or focused.",
+      "Dismiss is a labelled button, so swiping is never required.",
+    ],
+    motion: {
+      purpose:
+        "Show where a message came from and how several messages relate, by tucking older ones behind the newest.",
+      reducedMotion:
+        "Toasts fade without sliding, and the stack changes state immediately.",
+    },
+    related: ["save-dock", "live-activity"],
+  },
+  "reorder-list": {
+    name: "reorder-list",
+    title: "Reorder List",
+    category: "components",
+    status: "preview",
+    summary:
+      "A vertical list whose items can be dragged by a handle or moved with the keyboard into a new order, with neighbours making room and one commit when the item is dropped.",
+    docsSlug: "reorder-list",
+    keywords: [
+      "reorder",
+      "sortable",
+      "drag and drop",
+      "list",
+      "priority",
+      "keyboard",
+    ],
+    useWhen: [
+      "People decide the order of a short list, such as task priority, playlist order or navigation links.",
+      "The same reordering must work with a pointer, touch and a keyboard.",
+    ],
+    avoidWhen: [
+      "Items move between several lists or columns.",
+      "The list is long enough to need virtualization, or its order is computed by sorting.",
+    ],
+    capabilities: [
+      "Drag handle that leaves the row free to scroll and select",
+      "Keyboard lift, move, drop and cancel",
+      "One commit per completed move",
+      "Items that cannot be picked up",
+    ],
+    accessibility: [
+      "The handle is a named button with instructions and a pressed state.",
+      "Space lifts and drops, arrow keys, Home and End move, and Escape puts the item back.",
+      "Every lift, move, drop and cancel is announced with the position.",
+    ],
+    motion: {
+      purpose:
+        "Lift the item and let its neighbours make room, so its destination is clear before it is dropped.",
+      reducedMotion: "Items change places immediately, without layout travel.",
+    },
+    related: ["swipe-action-row", "selection-toolbar"],
+  },
+  "selection-toolbar": {
+    name: "selection-toolbar",
+    title: "Selection Toolbar",
+    category: "components",
+    status: "preview",
+    summary:
+      "A list toolbar that turns into batch actions in the same place while items are selected, with a rolling count, shared actions that keep their identity, and Escape to clear.",
+    docsSlug: "selection-toolbar",
+    keywords: [
+      "selection",
+      "bulk actions",
+      "batch",
+      "toolbar",
+      "multi select",
+      "table",
+    ],
+    useWhen: [
+      "A list, table or grid lets people select several items and act on them together.",
+      "The toolbar above the list has browsing controls that do not apply to a selection.",
+    ],
+    avoidWhen: [
+      "Only one item can be selected at a time.",
+      "There are too many batch actions to fit one row; combine it with Smart Overflow or a menu.",
+    ],
+    capabilities: [
+      "Browsing and batch controls in one fixed-height row",
+      "Count that rolls up and down",
+      "Shared actions that glide between states",
+      "Escape to clear",
+    ],
+    accessibility: [
+      "The selected count is announced politely.",
+      "Selecting an item never moves focus away from the list.",
+      "Escape clears the selection and focus stays in the toolbar.",
+    ],
+    motion: {
+      purpose:
+        "Show that the same toolbar now acts on the selection, without moving the list below it.",
+      reducedMotion: "The controls and the count switch immediately.",
+    },
+    related: ["smart-overflow", "reorder-list"],
+  },
+  "save-dock": {
+    name: "save-dock",
+    title: "Save Dock",
+    category: "components",
+    status: "preview",
+    summary:
+      "A floating bar for explicit saving that appears with unsaved changes and stays one object through saving, saved and failed, with discard and retry.",
+    docsSlug: "save-dock",
+    keywords: [
+      "save",
+      "unsaved changes",
+      "form",
+      "settings",
+      "discard",
+      "retry",
+    ],
+    useWhen: [
+      "A settings page, profile or editor has changes that are saved on purpose.",
+      "A failed save must be recoverable without losing edits.",
+    ],
+    avoidWhen: [
+      "Changes are saved automatically.",
+      "The form is short enough that its own submit button is always visible.",
+    ],
+    capabilities: [
+      "Unsaved, saving, saved and failed states",
+      "Optional discard",
+      "Retry after a failure",
+      "Fixed to the window or to a container",
+    ],
+    accessibility: [
+      "Each state is announced politely.",
+      "The save button keeps focus while saving and ignores repeat presses.",
+      "When the dock leaves, focus returns to the field it came from.",
+    ],
+    motion: {
+      purpose:
+        "Keep one object on screen from the first edit to the result, so the outcome is clearly tied to the save.",
+      reducedMotion: "The dock and its states appear and change immediately.",
+    },
+    related: ["toast", "stepper"],
+  },
+  "upload-surface": {
+    name: "upload-surface",
+    title: "Upload Surface",
+    category: "components",
+    status: "preview",
+    summary:
+      "One surface for choosing, dropping and following files: the drop area shrinks to a slim row as the list grows, with progress, inline errors, retry and removal.",
+    docsSlug: "upload-surface",
+    keywords: [
+      "upload",
+      "file",
+      "dropzone",
+      "drag and drop",
+      "progress",
+      "retry",
+      "attachment",
+    ],
+    useWhen: [
+      "People attach one or more files and need to see each upload succeed or fail.",
+      "A failed file should be retried without choosing the others again.",
+    ],
+    avoidWhen: [
+      "A plain file input inside a short form is enough.",
+      "Uploads continue in the background after leaving the page; use Live Activity for that.",
+    ],
+    capabilities: [
+      "File picker and drag and drop",
+      "Type, size and count checks that also apply to drops",
+      "Known and unknown progress",
+      "Retry and removal per file",
+    ],
+    accessibility: [
+      "The drop area is also a button that opens the file picker.",
+      "Finished and failed files are announced; percentages are not.",
+      "Removing a file moves focus to a neighbour, or back to the picker.",
+    ],
+    motion: {
+      purpose:
+        "Shrink the drop area as the list grows, so choosing files and following them stay one task.",
+      reducedMotion:
+        "The drop area, rows and progress change size immediately.",
+    },
+    related: ["live-activity", "toast"],
+  },
+  "search-tokens": {
+    name: "search-tokens",
+    title: "Search Tokens",
+    category: "components",
+    status: "preview",
+    summary:
+      "A search field that turns structured choices into tokens beside the free text, with suggestions while typing and tokens that can be edited in place without losing the query.",
+    docsSlug: "search-tokens",
+    keywords: ["search", "filter", "tokens", "chips", "combobox", "query"],
+    useWhen: [
+      "A list is searched by text and by a few known filters, such as status and assignee.",
+      "Active filters must stay visible and editable inside the search field.",
+    ],
+    avoidWhen: [
+      "There is only free text, or only one filter.",
+      "Filters need ranges, comparisons or nesting.",
+    ],
+    capabilities: [
+      "Suggestions by filter name or value",
+      "Editing a token in place",
+      "Free text kept apart from tokens",
+      "Keyboard movement and removal",
+    ],
+    accessibility: [
+      "The input is a combobox with a listbox of suggestions, and each token opens a menu of radio items.",
+      "Backspace at the start selects the last token, and pressing it again removes it.",
+      "Added and removed filters are announced.",
+    ],
+    motion: {
+      purpose:
+        "Show typed text becoming a filter, and let the remaining tokens close the gap when one leaves.",
+      reducedMotion: "Tokens and popups appear and move immediately.",
+    },
+    related: ["search-select", "selection-toolbar"],
+  },
+  "snap-sheet": {
+    name: "snap-sheet",
+    title: "Snap Sheet",
+    category: "components",
+    status: "preview",
+    summary:
+      "A bottom sheet built on Base UI Drawer that rests at the heights you choose, follows the finger between them, and can be stepped through with a button.",
+    docsSlug: "snap-sheet",
+    keywords: [
+      "sheet",
+      "bottom sheet",
+      "drawer",
+      "snap points",
+      "mobile",
+      "details",
+    ],
+    useWhen: [
+      "Secondary detail should be available in stages, such as a place summary that opens into full details.",
+      "A map or list behind the sheet should stay visible, or usable with modal off.",
+    ],
+    avoidWhen: [
+      "The content is a short decision; use Animated Dialog.",
+      "The content is the main task and deserves its own page.",
+    ],
+    capabilities: [
+      "Any number of resting heights",
+      "Dragging that respects scrolling content",
+      "Modal or non-modal",
+      "Controlled height and open state",
+    ],
+    accessibility: [
+      "The sheet is a dialog named by its title.",
+      "The handle is a button that steps through the heights, so dragging is never required.",
+      "Escape closes the sheet and focus returns to the trigger.",
+    ],
+    motion: {
+      purpose:
+        "Let the sheet follow the finger and settle at a height, so the amount of detail feels chosen.",
+      reducedMotion:
+        "The sheet still follows the finger, then changes height and closes immediately.",
+    },
+    related: ["search-select", "animated-dialog"],
+  },
+  "rule-sentence": {
+    name: "rule-sentence",
+    title: "Rule Sentence",
+    category: "components",
+    status: "preview",
+    summary:
+      "A rule that reads as a plain sentence whose phrases open into editors in place, with choices, validated numbers and text that slides along as phrases change length.",
+    docsSlug: "rule-sentence",
+    keywords: [
+      "rule",
+      "automation",
+      "alert",
+      "sentence",
+      "inline edit",
+      "condition",
+    ],
+    useWhen: [
+      "People set up an alert, automation or notification rule from a small, fixed set of parts.",
+      "The rule should be readable at a glance and editable without opening a form.",
+    ],
+    avoidWhen: [
+      "Rules need nesting, groups or an open-ended number of conditions; use a query builder.",
+      "People should write free text that is then interpreted.",
+    ],
+    capabilities: [
+      "Phrases chosen from a list",
+      "Numbers edited in place with limits",
+      "Sentence order controlled by the children, for translation",
+      "Values stored as a flat object",
+    ],
+    accessibility: [
+      "Every phrase is a control named by what it decides and its current value.",
+      "Enter keeps a number, Escape restores it, and focus returns to the phrase.",
+      "An invalid number stays open and its message is announced.",
+    ],
+    motion: {
+      purpose:
+        "Open one phrase without losing the sentence around it, and let the words slide along as it changes length.",
+      reducedMotion: "Phrases and the surrounding words change immediately.",
+    },
+    related: ["search-tokens", "stepper"],
+  },
 });
 
 const retiredAgentResourceNames = retiredComponentSlugs;

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sona-reduced-motion",
+  "type": "registry:lib",
+  "title": "Sona Reduced Motion",
+  "description": "A hook that follows the visitor's reduced motion setting as it changes, and a parent MotionConfig that always reduces motion.",
+  "files": [
+    {
+      "path": "registry/sonaui/sona-reduced-motion/sona-reduced-motion.ts",
+      "type": "registry:lib",
+      "target": "@lib/sona-reduced-motion.ts",
+      "content": "\"use client\";\n\nimport { MotionConfigContext } from \"motion/react\";\nimport { useContext, useSyncExternalStore } from \"react\";\n\nconst QUERY = \"(prefers-reduced-motion: reduce)\";\n\nfunction subscribe(onChange: () => void) {\n  const list = window.matchMedia(QUERY);\n  list.addEventListener(\"change\", onChange);\n  return () => list.removeEventListener(\"change\", onChange);\n}\n\nconst getSnapshot = () => window.matchMedia(QUERY).matches;\n\n/** The server cannot know the setting, so hydration starts with motion on. */\nconst getServerSnapshot = () => false;\n\n/**\n * Whether to reduce motion. True when the visitor's system asks for it, or when\n * a parent `<MotionConfig reducedMotion=\"always\">` does.\n *\n * Unlike Motion's own `useReducedMotion`, it updates when the setting changes\n * and renders the same markup on the server and during hydration.\n *\n * `reducedMotion=\"never\"` does not turn motion back on: it is also Motion's\n * default, so it cannot be told apart from having no `MotionConfig` at all.\n */\nexport function useReducedMotion() {\n  const system = useSyncExternalStore(\n    subscribe,\n    getSnapshot,\n    getServerSnapshot,\n  );\n  return useContext(MotionConfigContext).reducedMotion === \"always\" || system;\n}\n"
+    }
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": []
+}

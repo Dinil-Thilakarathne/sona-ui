@@ -41,6 +41,7 @@
     "reducedMotion": "Apply the active view and its dimensions immediately without a layout transition."
   },
   "related": [
+    "live-activity",
     "expanding-action"
   ],
   "registry": {
@@ -52,7 +53,8 @@
     ],
     "registryDependencies": [
       "@sona-ui/sona-motion",
-      "@sona-ui/sona-utils"
+      "@sona-ui/sona-utils",
+      "@sona-ui/sona-reduced-motion"
     ]
   },
   "docs": {

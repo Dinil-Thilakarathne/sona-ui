@@ -1,9 +1,10 @@
 "use client";
 
 import { Dialog } from "@base-ui/react/dialog";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { createContext, type ReactNode, useContext, useState } from "react";
 import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 // ─── Context ─────────────────────────────────────────────────────────────────
@@ -264,7 +265,7 @@ export function AnimatedDialogClose({
       className={cn(
         "inline-flex items-center justify-center rounded-lg px-4 py-2",
         "bg-secondary text-secondary-foreground text-sm font-medium",
-        "hover:bg-muted transition-colors duration-[var(--sona-duration-exit,120ms)]",
+        "hover:bg-accent transition-colors duration-[var(--sona-duration-exit,120ms)]",
         "focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
         className,
       )}

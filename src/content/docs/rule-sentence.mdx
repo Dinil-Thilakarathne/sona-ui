@@ -1,0 +1,73 @@
+---
+title: Rule Sentence
+slug: rule-sentence
+component: rule-sentence
+tags: ["UI", "Form", "Automation", "Component"]
+---
+
+Use Rule Sentence for alerts, automations and notification settings built from a small, fixed set of parts. The rule reads as plain language, and each highlighted phrase opens into an editor where it stands.
+
+You own the rule as a flat object, and what it means. The component does not interpret language or run anything.
+
+## Preview
+
+<ComponentPreview component="rule-sentence" name="default" />
+
+## Playground
+
+<ComponentPlayground component="rule-sentence" />
+
+## Installation
+
+<ComponentInstallation component="rule-sentence" />
+
+## Basic usage
+
+<CodeBlockWrapper
+  language="tsx"
+  filename="stock-alert.tsx"
+  code={`<RuleSentence value={rule} onValueChange={setRule} aria-label="Stock alert">
+  Notify me when stock{" "}
+  <RuleSentenceChoice
+    name="operator"
+    label="Condition"
+    options={[
+      { value: "below", label: "falls below" },
+      { value: "above", label: "rises above" },
+    ]}
+  />{" "}
+  <RuleSentenceNumber name="threshold" label="Threshold" min={1} max={500} />.
+</RuleSentence>`}
+/>
+
+## Writing phrases
+
+Word each option so that it completes the sentence: "falls below", not "Less than". Use `format` on a number to add its unit, including the singular.
+
+## Translation
+
+The order of the children is the order of the sentence, so render a different arrangement for each language. The `name` of each phrase keeps the stored rule the same.
+
+## Usage
+
+<ComponentUsage component="rule-sentence" />
+
+## API
+
+<PropTable component="rule-sentence" />
+
+## Accessibility
+
+Each phrase is named by its `label` and current value, for example "Condition: falls below". In a number, Enter or leaving the field keeps a valid value and Escape restores the previous one. An invalid number stays open after Enter with an announced message, and leaving it restores the previous value.
+
+When a phrase changes length, the words after it slide along on the same line, and words that wrap to another line fade in there. [Fix text overlap when animating width in React](/blog/react-text-overlap-animating-width) explains how it works.
+
+Under reduced motion: phrases and the surrounding words change immediately.
+
+## Contact
+
+Found a bug or need help using this component? [Open an issue on GitHub](https://github.com/Dinil-Thilakarathne/sona-ui/issues).
+
+## License & Usage
+
+Sona UI is available under the MIT license. You may use, modify, and distribute this component in personal and commercial projects.

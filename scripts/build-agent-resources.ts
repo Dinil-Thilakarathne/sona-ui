@@ -51,6 +51,30 @@ function readDocTitle(slug: string) {
   return { filePath, title: title ?? slug };
 }
 
+/** Blog posts for llms.txt, by file name so the output stays stable. */
+function readPosts() {
+  const postsPath = path.join(root, "src/content/blog");
+  return fs
+    .readdirSync(postsPath)
+    .filter((file) => file.endsWith(".mdx"))
+    .sort()
+    .map((file) => {
+      const source = fs.readFileSync(path.join(postsPath, file), "utf8");
+      const field = (name: string) => {
+        const value = source.match(
+          new RegExp(`^${name}:\\s*"(.+)"\\s*$`, "m"),
+        )?.[1];
+        if (!value) throw new Error(`blog/${file}: missing quoted ${name}`);
+        return value;
+      };
+      return {
+        slug: file.slice(0, -".mdx".length),
+        title: field("title"),
+        description: field("description"),
+      };
+    });
+}
+
 function buildResources() {
   const registry = readJson<RegistryItem[]>(sourceRegistryPath);
   const registryByName = new Map(registry.map((item) => [item.name, item]));
@@ -181,6 +205,13 @@ function buildResources() {
     `- [Component catalog](${siteBaseUrl}/agent/catalog.json): Searchable component summaries and links to detailed metadata.`,
     `- [Registry index](${siteBaseUrl}/r/registry.json): Installable registry items.`,
     `- [OpenAPI description](${siteBaseUrl}/openapi.json): Machine-readable API endpoints.`,
+    "",
+    "## Guides",
+    "",
+    ...readPosts().map(
+      (post) =>
+        `- [${post.title}](${siteBaseUrl}/blog/${post.slug}): ${post.description}`,
+    ),
     "",
     "## Optional",
     "",

@@ -19,6 +19,13 @@ When network access is unavailable, treat any installed or downloaded component 
 - [Registry index](https://sonaui.com/r/registry.json): Installable registry items.
 - [OpenAPI description](https://sonaui.com/openapi.json): Machine-readable API endpoints.
 
+## Guides
+
+- [Install components from a third-party shadcn registry](https://sonaui.com/blog/install-third-party-shadcn-registry): How to add components from a third-party shadcn registry: preview the files first, install them, check for updates later, and avoid common mistakes.
+- [Fix text overlap when animating width in React](https://sonaui.com/blog/react-text-overlap-animating-width): Text overlaps when a box resizes and its neighbours move at different speeds. Here is why it happens and a small React hook that moves them together.
+- [Reduced motion in React: what to remove, what to keep](https://sonaui.com/blog/reduced-motion-react): Respecting prefers-reduced-motion does not mean turning every animation off. A practical guide for React, with examples from five real components.
+- [Why shadcn/ui components blend into the background](https://sonaui.com/blog/shadcn-colors-blend-into-background): Several shadcn/ui color tokens share the same value by default, so cards, hovers and focus rings can disappear. Here is how to find and fix them.
+
 ## Optional
 
 - [Component gallery](https://sonaui.com/components): Visual examples of available components.

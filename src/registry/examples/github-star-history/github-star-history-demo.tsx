@@ -62,7 +62,7 @@ export default function GitHubStarHistoryDemo() {
   if (state.status === "loading") {
     return (
       <div
-        className="w-full max-w-3xl rounded-xl border border-border bg-muted/30 p-6 text-sm text-muted-foreground"
+        className="w-full max-w-3xl rounded-xl border border-border bg-muted p-6 text-sm text-muted-foreground"
         role="status"
       >
         Loading repository star history…
@@ -72,7 +72,7 @@ export default function GitHubStarHistoryDemo() {
 
   if (state.status === "error") {
     return (
-      <div className="w-full max-w-3xl rounded-xl border border-border bg-muted/30 p-6 text-sm">
+      <div className="w-full max-w-3xl rounded-xl border border-border bg-muted p-6 text-sm">
         <p className="font-medium text-foreground">
           GitHub star history is unavailable
         </p>

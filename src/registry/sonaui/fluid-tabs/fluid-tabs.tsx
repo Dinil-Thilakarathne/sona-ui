@@ -1,7 +1,7 @@
 "use client";
 
 import { Tabs } from "@base-ui/react/tabs";
-import { LayoutGroup, motion, useReducedMotion } from "motion/react";
+import { LayoutGroup, motion } from "motion/react";
 import {
   type CSSProperties,
   type ReactNode,
@@ -11,6 +11,7 @@ import {
   useState,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface FluidTabItem {
@@ -65,7 +66,7 @@ const tokenStyle = {
     "var(--tabs-indicator-border, var(--border))",
   "--fluid-tabs-label": "var(--muted-foreground)",
   "--fluid-tabs-label-active": "var(--foreground)",
-  "--fluid-tabs-hover": "color-mix(in oklab, var(--accent) 35%, transparent)",
+  "--fluid-tabs-hover": "var(--accent)",
   "--fluid-tabs-focus-ring": "var(--ring)",
   "--fluid-tabs-border": "var(--border)",
   "--fluid-tabs-capsule-border-radius": "var(--radius-lg)",

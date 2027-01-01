@@ -12,6 +12,7 @@ import { ThemeProvider } from "@/components/common/theme-provider";
 import { TracwellProvider } from "@/components/common/tracwell-provider";
 import Header from "@/components/header";
 import { siteMetaData } from "@/config/metadata";
+import { SITE_METADATA } from "@/config/site";
 import { clashDisplay, HelveticaNeue } from "@/fonts";
 import { FEATURE_FLAG } from "@/lib/constants";
 import { DevelopmentGuideframe } from "./development-guideframe";
@@ -19,8 +20,8 @@ import { DevelopmentGuideframe } from "./development-guideframe";
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: siteMetaData.title,
-  description: siteMetaData.description,
+  name: SITE_METADATA.siteName,
+  description: SITE_METADATA.description,
   url: "https://sonaui.com",
   applicationCategory: "DeveloperApplication",
   operatingSystem: "Web",

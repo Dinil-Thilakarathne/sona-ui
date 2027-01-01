@@ -1,12 +1,7 @@
 "use client";
 
 import { Menu } from "@base-ui/react/menu";
-import {
-  AnimatePresence,
-  LayoutGroup,
-  motion,
-  useReducedMotion,
-} from "motion/react";
+import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import {
   createContext,
   type ReactNode,
@@ -15,6 +10,7 @@ import {
   useState,
 } from "react";
 import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 // ─── Context ─────────────────────────────────────────────────────────────────
@@ -154,7 +150,7 @@ export function AnimatedDropdownTrigger({
       className={cn(
         "group inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5",
         "bg-secondary text-secondary-foreground text-sm font-medium",
-        "hover:cursor-pointer hover:bg-popover transition-colors duration-[var(--sona-duration-exit,120ms)]",
+        "hover:cursor-pointer hover:bg-accent transition-colors duration-[var(--sona-duration-exit,120ms)]",
         "focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
         className,
       )}

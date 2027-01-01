@@ -157,7 +157,7 @@ export default function LiveActivityRecording() {
                         current === "paused" ? "recording" : "paused",
                       )
                     }
-                    className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-muted text-sm font-medium hover:bg-muted/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.98] motion-reduce:transform-none"
+                    className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-muted text-sm font-medium hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.98] motion-reduce:transform-none"
                   >
                     {status === "paused" ? (
                       <Play

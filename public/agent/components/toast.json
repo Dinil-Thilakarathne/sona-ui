@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "name": "toast",
+  "title": "Toast",
+  "category": "components",
+  "status": "preview",
+  "summary": "A notification stack built on Base UI Toast that tucks older messages behind the newest and opens into a list on hover or focus, with actions, promise states and swipe to dismiss.",
+  "docsSlug": "toast",
+  "keywords": [
+    "toast",
+    "notification",
+    "snackbar",
+    "feedback",
+    "undo",
+    "promise"
+  ],
+  "useWhen": [
+    "An action has finished and people need a short confirmation, a result or a chance to undo.",
+    "A background task should report loading, success and failure in one place."
+  ],
+  "avoidWhen": [
+    "The message must be read or answered before continuing; use a dialog.",
+    "The message belongs to one field or section; show it inline there."
+  ],
+  "capabilities": [
+    "Collapsed stack that expands on hover or focus",
+    "Undo and other actions",
+    "One toast that updates from loading to success or error",
+    "Adding toasts from outside React"
+  ],
+  "accessibility": [
+    "Toasts are announced politely by default, or urgently with priority high.",
+    "F6 moves focus to the stack, and timers pause while it is hovered or focused.",
+    "Dismiss is a labelled button, so swiping is never required."
+  ],
+  "motion": {
+    "purpose": "Show where a message came from and how several messages relate, by tucking older ones behind the newest.",
+    "reducedMotion": "Toasts fade without sliding, and the stack changes state immediately."
+  },
+  "related": [
+    "save-dock",
+    "live-activity"
+  ],
+  "registry": {
+    "url": "https://sonaui.com/r/toast.json",
+    "type": "registry:ui",
+    "dependencies": [
+      "@base-ui/react"
+    ],
+    "registryDependencies": [
+      "@sona-ui/sona-utils"
+    ]
+  },
+  "docs": {
+    "url": "https://sonaui.com/docs/toast",
+    "rawUrl": "https://sonaui.com/docs/toast/raw.md",
+    "sourceTitle": "toast"
+  }
+}

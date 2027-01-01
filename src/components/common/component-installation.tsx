@@ -1,6 +1,5 @@
 "use client";
 
-import { useReducedMotion } from "motion/react";
 import { useState, ViewTransition } from "react";
 import { TextMorph } from "torph/react";
 import {
@@ -18,6 +17,7 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/components/tabs/tabs";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/utils";
 import {
   Stepper,

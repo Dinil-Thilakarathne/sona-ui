@@ -78,11 +78,15 @@ Define semantic values in the Tailwind CSS entry file. The example below is a co
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
+  --color-popover: var(--popover);
   --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
+  --color-input: var(--input);
   --color-ring: var(--ring);
   --radius-lg: var(--radius);
 }
@@ -92,26 +96,36 @@ Define semantic values in the Tailwind CSS entry file. The example below is a co
   --background: oklch(0.98 0 0);
   --foreground: oklch(0.18 0 0);
   --card: oklch(1 0 0);
-  --primary: oklch(0.6 0.2 250);
+  --popover: oklch(1 0 0);
+  --primary: oklch(0.18 0 0);
+  --secondary: oklch(0.95 0 0);
   --muted: oklch(0.95 0 0);
-  --accent: oklch(0.91 0 0);
-  --destructive: oklch(0.53 0.19 25);
+  --accent: oklch(0.915 0 0);
+  --destructive: oklch(0.53 0.215 27.3);
+  --destructive-foreground: oklch(0.98 0 0);
   --border: oklch(0 0 0 / 8%);
-  --ring: oklch(0.55 0.2 250);
+  --input: oklch(0 0 0 / 14%);
+  --ring: oklch(0.55 0 0);
 }
 
 .dark {
-  --background: oklch(0.19 0 0);
+  --background: oklch(0.145 0 0);
   --foreground: oklch(0.94 0 0);
-  --card: oklch(0.21 0 0);
-  --primary: oklch(0.7 0.16 250);
-  --muted: oklch(0.26 0 0);
-  --accent: oklch(0.31 0 0);
-  --destructive: oklch(0.5 0.22 25);
+  --card: oklch(0.22 0 0);
+  --popover: oklch(0.31 0 0);
+  --primary: oklch(0.94 0 0);
+  --secondary: oklch(0.275 0 0);
+  --muted: oklch(0.265 0 0);
+  --accent: oklch(0.35 0 0);
+  --destructive: oklch(0.704 0.191 22.2);
+  --destructive-foreground: oklch(0.145 0 0);
   --border: oklch(1 0 0 / 10%);
-  --ring: oklch(0.7 0.16 250);
+  --input: oklch(1 0 0 / 18%);
+  --ring: oklch(0.65 0 0);
 }`}
 />
+
+Keep each surface visibly different from the one it sits on. `accent` is the hover and selected color, so it needs to stand apart from `background`, `card`, `popover`, `secondary` and `muted`. Give `ring` a solid color, because focus outlines disappear when it matches `border`. [Why shadcn/ui components blend into the background](/blog/shadcn-colors-blend-into-background) explains how to find tokens that are too close.
 
 When the provider uses the class attribute, define both root and dark values explicitly. This keeps theme changes controlled by the class rather than the browser color-scheme setting.
 

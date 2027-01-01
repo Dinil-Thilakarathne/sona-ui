@@ -22,8 +22,6 @@ export const retiredComponentSlugs: ReadonlySet<string> = new Set([
   "radial-card-slider",
   // Hidden from v3.0.0 until they are ready; source and docs stay in the repo.
   "fan-menu",
-  "stepper",
   "arc-carousel",
   "activity-graph",
-  "live-activity",
 ]);

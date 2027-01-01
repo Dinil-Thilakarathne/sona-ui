@@ -4,11 +4,11 @@ import {
   AnimatePresence,
   motion,
   type TargetAndTransition,
-  useReducedMotion,
 } from "motion/react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 type ImageTrailVariant = "scale" | "fade" | "blur" | "rise" | "tilt";

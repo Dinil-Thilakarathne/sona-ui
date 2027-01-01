@@ -37,7 +37,7 @@ Place a `StepperSummary` inside a `StepperItem` to show the collapsed form of a 
 
 ## Accessibility
 
-The step navigation is labeled and each trigger is a native button with current-step state. When a step is handed off from a control inside another step (for example a Continue button), focus moves to the newly opened content so it is not lost on the collapsing one. Focus on a trigger stays on the trigger. Keep step titles concise and preserve a logical reading order.
+The step navigation is labeled and each trigger is a native button with current-step state. When a step is opened from a control that is about to collapse (a Continue button in another step, or Edit in its summary), focus moves to the newly opened content so it is not lost on the collapsing one. Focus on a trigger stays on the trigger. Keep step titles concise and preserve a logical reading order.
 
 `StepperContent` also accepts `forceMount` (always visible, used by the install guide) and `keepMounted` (mounted but hidden when inactive, so its state is preserved).
 

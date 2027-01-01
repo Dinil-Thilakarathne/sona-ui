@@ -1,0 +1,144 @@
+/* Entrances that must run before hydration, and the card's light. */
+
+.rise {
+  animation: rise 900ms var(--recap-enter) backwards;
+  animation-delay: calc(var(--i, 0) * 70ms + 80ms);
+}
+
+.spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spark 1300ms var(--recap-enter) 380ms backwards;
+}
+
+.rise,
+.spark,
+.star,
+.line,
+.chapter {
+  --recap-enter: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.22em) scale(0.97);
+  }
+}
+
+@keyframes spark {
+  from {
+    opacity: 0;
+    transform: rotate(-180deg) scale(0);
+  }
+}
+
+/* A headline line that slides out from behind its own edge. The padding keeps
+   descenders inside the clip. */
+.mask {
+  display: block;
+  overflow: clip;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.line {
+  display: block;
+  transform: translateY(125%);
+  transition: transform 900ms var(--recap-enter);
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+
+[data-shown="true"] .line {
+  transform: none;
+}
+
+/* Each star appears in place, in the order it was given. */
+.star {
+  transform: scale(0) rotate(-90deg);
+  transition: transform 700ms var(--recap-enter);
+  transition-delay: calc(var(--i) * 9ms);
+}
+
+[data-lit="true"] .star {
+  transform: none;
+}
+
+/* Chapters hand over in the direction of travel, and can be reversed midway. */
+.chapter {
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(0.9em);
+  transition:
+    opacity 260ms var(--recap-enter),
+    filter 420ms var(--recap-enter),
+    transform 420ms var(--recap-enter);
+}
+
+.chapter[data-state="past"] {
+  transform: translateY(-0.9em);
+}
+
+.chapter[data-state="current"] {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+
+.commits {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 38%,
+    black 62%,
+    transparent
+  );
+}
+
+.commit {
+  opacity: 0.38;
+  transition: opacity 220ms ease-out;
+}
+
+.commit[data-current="true"] {
+  opacity: 1;
+}
+
+.glare {
+  opacity: 0;
+  background: radial-gradient(
+    circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgb(255 255 255 / 0.34),
+    transparent 46%
+  );
+  transition: opacity 400ms ease-out;
+}
+
+[data-tilting="true"] .glare {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .spark {
+    animation: none;
+  }
+
+  .line,
+  .star,
+  .chapter,
+  .chapter[data-state] {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+  }
+
+  .commits {
+    mask-image: none;
+  }
+
+  .commit {
+    opacity: 1;
+  }
+}

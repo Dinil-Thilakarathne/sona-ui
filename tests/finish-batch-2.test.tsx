@@ -137,6 +137,31 @@ describe("live-activity", () => {
     expect(close?.hasAttribute("aria-controls")).toBe(false);
     expect(trigger?.getAttribute("aria-expanded")).toBe("true");
   });
+
+  it("keeps a consumer id on Expanded and points its controls at it", () => {
+    render(
+      <LiveActivity.Root defaultExpanded>
+        <LiveActivity.Surface>
+          <LiveActivity.Compact>
+            <LiveActivity.Trigger>Open</LiveActivity.Trigger>
+          </LiveActivity.Compact>
+          <LiveActivity.Expanded id="export-details">
+            <LiveActivity.Close />
+          </LiveActivity.Expanded>
+        </LiveActivity.Surface>
+      </LiveActivity.Root>,
+    );
+    expect(
+      document
+        .querySelector('[data-slot="live-activity-expanded"]')
+        ?.getAttribute("id"),
+    ).toBe("export-details");
+    expect(
+      document
+        .querySelector('[data-slot="live-activity-trigger"]')
+        ?.getAttribute("aria-controls"),
+    ).toBe("export-details");
+  });
 });
 
 describe("activity-graph", () => {

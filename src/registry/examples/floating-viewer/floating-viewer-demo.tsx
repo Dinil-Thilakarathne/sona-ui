@@ -22,7 +22,7 @@ export default function FloatingViewerDemo() {
       </div>
 
       <form
-        className="space-y-4 rounded-2xl bg-muted/45 p-5"
+        className="space-y-4 rounded-2xl bg-muted p-5"
         onSubmit={(event) => event.preventDefault()}
       >
         <div>

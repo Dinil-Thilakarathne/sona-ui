@@ -1,9 +1,10 @@
 "use client";
 
 import { Archive, Flag, RotateCcw, Trash2 } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import SwipeActionRow from "@/registry/sonaui/swipe-action-row/swipe-action-row";
 
 const initialMessages = [
@@ -75,7 +76,7 @@ export default function SwipeActionRowDemo({
               <SwipeActionRow.Actions side="left">
                 <SwipeActionRow.Action
                   fullSwipe
-                  className="bg-sky-600 text-white"
+                  className="bg-sky-700 text-white"
                   onClick={() => removeMessage(message.id)}
                 >
                   <Archive />
@@ -85,7 +86,7 @@ export default function SwipeActionRowDemo({
 
               <SwipeActionRow.Actions side="right">
                 <SwipeActionRow.Action
-                  className="bg-amber-500 text-white"
+                  className="bg-amber-500 text-amber-950"
                   onClick={() => toggleFlag(message.id)}
                 >
                   <Flag />

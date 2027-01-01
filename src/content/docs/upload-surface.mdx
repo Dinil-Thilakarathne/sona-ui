@@ -1,0 +1,69 @@
+---
+title: Upload Surface
+slug: upload-surface
+component: upload-surface
+tags: ["UI", "Upload", "File", "Form", "Component"]
+---
+
+Use Upload Surface when people attach files and need to see each one succeed or fail. The large drop area shrinks to a slim row once files are added, and the list grows beneath it in the same surface.
+
+You own the uploading. The component checks files, reports the accepted ones, and shows the list you pass back.
+
+## Preview
+
+<ComponentPreview component="upload-surface" name="default" />
+
+## Playground
+
+<ComponentPlayground component="upload-surface" />
+
+## Installation
+
+<ComponentInstallation component="upload-surface" />
+
+## Basic usage
+
+<CodeBlockWrapper
+  language="tsx"
+  filename="attachments.tsx"
+  code={`<UploadSurface
+  files={files}
+  accept="image/*,.pdf"
+  maxSize={10_000_000}
+  hint="Images or PDF, up to 10 MB"
+  onAdd={startUploads}
+  onRemove={cancelUpload}
+  onRetry={retryUpload}
+  onReject={(rejected) => showReasons(rejected)}
+/>`}
+/>
+
+## File status
+
+Each file is `queued`, `uploading`, `done` or `error`. Pass `progress` from 0 to 100 when you know it, and leave it out when you do not. An `error` replaces the size in the row, next to a retry button.
+
+## Checking files
+
+Browsers apply `accept` to the file picker but not to dropped files, so the component checks both. Files that fail `accept`, `maxSize` or `multiple` go to `onReject` with the reason. These checks help people; they are not security, so validate again on the server.
+
+## Usage
+
+<ComponentUsage component="upload-surface" />
+
+## API
+
+<PropTable component="upload-surface" />
+
+## Accessibility
+
+The drop area is a button that opens the file picker, so dragging is never required. Added, finished and failed files are announced, and percentages are not. Removing a file moves focus to its neighbour, or to the picker when the list is empty.
+
+Under reduced motion: the drop area, rows and progress change size immediately.
+
+## Contact
+
+Found a bug or need help using this component? [Open an issue on GitHub](https://github.com/Dinil-Thilakarathne/sona-ui/issues).
+
+## License & Usage
+
+Sona UI is available under the MIT license. You may use, modify, and distribute this component in personal and commercial projects.

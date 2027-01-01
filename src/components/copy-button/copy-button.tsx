@@ -3,11 +3,12 @@
 import { Button } from "@base-ui/react/button";
 import { Copy01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import type { TracwellClient } from "tracwell";
 import { trackTracwellEvent } from "@/components/common/tracwell-provider";
 import { copyToClipboard } from "@/components/copy-button/lib/copy-to-clipboard";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/utils";
 
 export function useCopyToClipboard(

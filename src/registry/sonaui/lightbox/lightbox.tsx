@@ -1,14 +1,10 @@
 "use client";
 
 import { Dialog } from "@base-ui/react/dialog";
-import {
-  AnimatePresence,
-  LayoutGroup,
-  motion,
-  useReducedMotion,
-} from "motion/react";
+import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import { useId, useState } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface LightboxProps {
@@ -87,7 +83,7 @@ export default function Lightbox({
             transition={{ type: "spring", bounce: 0, duration: 0.38 }}
           />
           <span className="absolute inset-0 rounded-2xl bg-gradient-to-t from-black/28 via-transparent to-transparent opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100" />
-          <span className="absolute right-3 bottom-3 inline-flex size-9 translate-y-1 items-center justify-center rounded-full bg-black/52 text-white opacity-0 shadow-sm backdrop-blur-md transition-[opacity,transform] duration-200 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+          <span className="absolute right-3 bottom-3 inline-flex size-9 motion-safe:translate-y-1 items-center justify-center rounded-full bg-black/52 text-white opacity-0 shadow-sm backdrop-blur-md transition-[opacity,transform] duration-200 ease-out motion-safe:group-hover:translate-y-0 group-hover:opacity-100 motion-safe:group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
             <svg
               aria-hidden="true"
               className="size-4"

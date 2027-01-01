@@ -95,7 +95,7 @@ export function LiveActivityExample({
                 <span className="block text-sm font-semibold tabular-nums">
                   {copy.eta}
                 </span>
-                <span className="mt-0.5 block text-[0.625rem] font-medium uppercase tracking-[0.12em] text-zinc-500">
+                <span className="mt-0.5 block text-[0.625rem] font-medium uppercase tracking-[0.12em] text-zinc-400">
                   {delivered ? "status" : "away"}
                 </span>
               </LiveActivity.Shared>
@@ -128,11 +128,11 @@ export function LiveActivityExample({
                 <span className="block text-sm font-semibold tabular-nums">
                   {copy.eta}
                 </span>
-                <span className="mt-0.5 block text-[0.625rem] font-medium uppercase tracking-[0.12em] text-zinc-500">
+                <span className="mt-0.5 block text-[0.625rem] font-medium uppercase tracking-[0.12em] text-zinc-400">
                   {delivered ? "status" : "away"}
                 </span>
               </LiveActivity.Shared>
-              <LiveActivity.Close className="flex size-9 shrink-0 items-center justify-center rounded-full text-lg text-zinc-500 hover:bg-white/10 hover:text-white" />
+              <LiveActivity.Close className="flex size-9 shrink-0 items-center justify-center rounded-full text-lg text-zinc-400 hover:bg-white/10 hover:text-white" />
             </div>
 
             <div className="relative mt-4 overflow-hidden rounded-2xl bg-zinc-900 px-4 py-5">
@@ -182,7 +182,7 @@ export function LiveActivityExample({
                 Track order
               </button>
             </div>
-            <LiveActivity.Handle className="mt-1 text-zinc-500 hover:text-zinc-300" />
+            <LiveActivity.Handle className="mt-1 text-zinc-400 hover:text-zinc-300" />
           </LiveActivity.Expanded>
         </LiveActivity.Surface>
       </LiveActivity.Root>
@@ -191,7 +191,7 @@ export function LiveActivityExample({
         <button
           type="button"
           onClick={advanceDelivery}
-          className="rounded-full bg-muted px-4 py-2 text-xs font-medium text-foreground transition-colors hover:bg-muted/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          className="rounded-full bg-muted px-4 py-2 text-xs font-medium text-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           {delivered ? "Restart delivery" : "Advance delivery"}
         </button>

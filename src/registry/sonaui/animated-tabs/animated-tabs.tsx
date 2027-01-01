@@ -1,10 +1,11 @@
 "use client";
 
 import { Tabs } from "@base-ui/react/tabs";
-import { LayoutGroup, motion, useReducedMotion } from "motion/react";
+import { LayoutGroup, motion } from "motion/react";
 import { type ReactNode, useId, useState } from "react";
 
 import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface AnimatedTabItem {
@@ -94,7 +95,9 @@ export default function AnimatedTabs({
               {activeValue === tab.value && (
                 <motion.span
                   aria-hidden="true"
-                  layoutId={`${layoutId}-active`}
+                  layoutId={
+                    shouldReduceMotion ? undefined : `${layoutId}-active`
+                  }
                   className={cn(
                     "pointer-events-none absolute inset-0 rounded-xl",
                     indicatorClassName,

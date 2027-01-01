@@ -1,15 +1,11 @@
 "use client";
 
 import { Switch } from "@base-ui/react/switch";
-import {
-  animate,
-  motion,
-  useMotionValue,
-  useReducedMotion,
-} from "motion/react";
+import { animate, motion, useMotionValue } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
 import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface AnimatedSwitchProps
@@ -167,7 +163,7 @@ export default function AnimatedSwitch({
         {...props}
         checked={resolvedChecked}
         disabled={disabled}
-        aria-disabled={error || undefined}
+        aria-disabled={disabled || error || undefined}
         aria-invalid={error || undefined}
         aria-label={accessibleLabel}
         onCheckedChange={(nextChecked) => {

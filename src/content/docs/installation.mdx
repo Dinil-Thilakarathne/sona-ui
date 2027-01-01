@@ -39,7 +39,7 @@ Install the component you need from the Sona UI namespace.
 
 <CodeBlockWrapper code={`npx shadcn@latest add @sona-ui/magnetic-button`} language="bash" />
 
-The CLI places the component in your configured directory and installs the dependencies it declares.
+The CLI places the component in your configured directory and installs the dependencies it declares. To preview an install or check for updates later, read [how to install from a third-party shadcn registry](/blog/install-third-party-shadcn-registry).
 
 ## Shared foundations
 
@@ -47,6 +47,7 @@ Some components include small shared foundations. The CLI resolves them automati
 
 - sona-utils provides the shared class-name helper.
 - sona-motion provides shared motion transitions and easing values.
+- sona-reduced-motion provides the hook that follows the visitor's reduced motion setting.
 - sona-theme adds the small Sona-specific token set, including radius and danger-state values.
 
 You do not need to install every foundation manually. Simple components may use only sona-utils, while components with physical motion or dedicated tokens install the foundations they need.

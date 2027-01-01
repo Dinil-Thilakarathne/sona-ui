@@ -1,13 +1,7 @@
 "use client";
 
 import { Slider } from "@base-ui/react/slider";
-import {
-  animate,
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useTransform,
-} from "motion/react";
+import { animate, motion, useMotionValue, useTransform } from "motion/react";
 import {
   type ChangeEvent,
   type CSSProperties,
@@ -20,6 +14,7 @@ import {
   useState,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface FluidSliderProps {
@@ -84,11 +79,11 @@ export interface FluidSliderProps {
 }
 
 const tokenStyle = {
-  "--fluid-slider-track": "var(--background)",
+  "--fluid-slider-track": "var(--muted)",
   "--fluid-slider-surface":
-    "color-mix(in oklab, var(--primary) 16%, var(--background))",
+    "color-mix(in oklab, var(--primary) 16%, var(--muted))",
   "--fluid-slider-surface-active":
-    "color-mix(in oklab, var(--primary) 22%, var(--background))",
+    "color-mix(in oklab, var(--primary) 22%, var(--muted))",
   "--fluid-slider-handle": "var(--primary)",
   "--fluid-slider-label": "var(--foreground)",
   "--fluid-slider-value": "var(--muted-foreground)",

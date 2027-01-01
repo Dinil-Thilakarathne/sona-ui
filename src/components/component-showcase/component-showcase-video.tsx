@@ -1,8 +1,9 @@
 "use client";
 
-import { useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import type { ComponentShowcaseVideo } from "./types";
+
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 
 type ComponentShowcaseVideoProps = {
   video: ComponentShowcaseVideo;

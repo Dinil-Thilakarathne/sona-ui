@@ -55,10 +55,10 @@ export default function CommandPalettePreviewDemo({
   }, []);
 
   return (
-    <div className="flex min-h-72 w-full flex-col gap-4 items-center justify-center rounded-2xl bg-secondary/45 p-6">
+    <div className="flex min-h-72 w-full flex-col gap-4 items-center justify-center rounded-2xl bg-muted p-6">
       <button
         type="button"
-        className="flex items-center gap-3 rounded-xl border border-border bg-background px-4 py-3 text-left shadow-sm outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        className="flex items-center gap-3 rounded-xl border border-border bg-background px-4 py-3 text-left shadow-sm outline-none transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         onClick={() => setOpen(true)}
       >
         <Command className="size-4 text-muted-foreground" />

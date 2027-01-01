@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "name": "save-dock",
+  "title": "Save Dock",
+  "category": "components",
+  "status": "preview",
+  "summary": "A floating bar for explicit saving that appears with unsaved changes and stays one object through saving, saved and failed, with discard and retry.",
+  "docsSlug": "save-dock",
+  "keywords": [
+    "save",
+    "unsaved changes",
+    "form",
+    "settings",
+    "discard",
+    "retry"
+  ],
+  "useWhen": [
+    "A settings page, profile or editor has changes that are saved on purpose.",
+    "A failed save must be recoverable without losing edits."
+  ],
+  "avoidWhen": [
+    "Changes are saved automatically.",
+    "The form is short enough that its own submit button is always visible."
+  ],
+  "capabilities": [
+    "Unsaved, saving, saved and failed states",
+    "Optional discard",
+    "Retry after a failure",
+    "Fixed to the window or to a container"
+  ],
+  "accessibility": [
+    "Each state is announced politely.",
+    "The save button keeps focus while saving and ignores repeat presses.",
+    "When the dock leaves, focus returns to the field it came from."
+  ],
+  "motion": {
+    "purpose": "Keep one object on screen from the first edit to the result, so the outcome is clearly tied to the save.",
+    "reducedMotion": "The dock and its states appear and change immediately."
+  },
+  "related": [
+    "toast",
+    "stepper"
+  ],
+  "registry": {
+    "url": "https://sonaui.com/r/save-dock.json",
+    "type": "registry:ui",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@sona-ui/sona-utils",
+      "@sona-ui/sona-motion",
+      "@sona-ui/sona-reduced-motion"
+    ]
+  },
+  "docs": {
+    "url": "https://sonaui.com/docs/save-dock",
+    "rawUrl": "https://sonaui.com/docs/save-dock/raw.md",
+    "sourceTitle": "save-dock"
+  }
+}

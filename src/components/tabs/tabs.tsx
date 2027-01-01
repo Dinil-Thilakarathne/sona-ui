@@ -183,7 +183,7 @@ function TabsTrigger({ className, ...props }: BaseTabs.Tab.Props) {
         // Base styles
         "flex cursor-pointer items-center gap-1.5 whitespace-nowrap text-nowrap font-medium text-muted-foreground data-active:text-foreground",
         "transition-[outline-offset,color] duration-200 ease-out",
-        "focus-visible:outline-2 focus-visible:outline-ring/50 focus-visible:outline-offset-2",
+        "focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2",
         "hover:text-foreground/80",
         "data-disabled:pointer-events-none data-disabled:opacity-60",
         "[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",

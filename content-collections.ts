@@ -1,6 +1,7 @@
 import { defineCollection, defineConfig } from "@content-collections/core";
 import { compileMDX } from "@content-collections/mdx";
 import { type } from "arktype";
+import remarkGfm from "remark-gfm";
 
 type MdxTreeNode = {
   type: string;
@@ -60,7 +61,7 @@ function remarkDocumentationSections() {
 const docs = defineCollection({
   name: "docs",
   directory: "src/content/",
-  include: "**/*.mdx",
+  include: "docs/**/*.mdx",
   schema: type({
     title: "string",
     "description?": "string",
@@ -94,6 +95,31 @@ const docs = defineCollection({
   },
 });
 
+const posts = defineCollection({
+  name: "posts",
+  directory: "src/content/blog",
+  include: "*.mdx",
+  schema: type({
+    title: "string",
+    description: "string",
+    /** Publish date. Quote it in frontmatter so YAML keeps it a string. */
+    date: /^\d{4}-\d{2}-\d{2}$/,
+    "updated?": /^\d{4}-\d{2}-\d{2}$/,
+    tags: "string[]",
+    content: "string",
+  }),
+  transform: async (document, context) => ({
+    ...document,
+    slug: document._meta.path,
+    readingMinutes: Math.max(
+      1,
+      Math.round(document.content.split(/\s+/).length / 220),
+    ),
+    // GFM adds Markdown tables.
+    code: await compileMDX(context, document, { remarkPlugins: [remarkGfm] }),
+  }),
+});
+
 export default defineConfig({
-  collections: [docs],
+  collections: [docs, posts],
 });

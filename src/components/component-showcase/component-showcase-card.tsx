@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import {
   type FocusEvent,
   forwardRef,
@@ -12,6 +12,7 @@ import {
   useState,
 } from "react";
 import Link from "@/components/common/link";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import Chip from "@/registry/sonaui/chip/chip";
 import { ComponentShowcaseVideoPlayer } from "./component-showcase-video";
 import type { ComponentShowcaseItem } from "./types";
@@ -97,7 +98,7 @@ export const ComponentShowcaseCard = forwardRef<
       onFocusCapture={() => setIsActive(true)}
       onPointerEnter={activateOnPointerEnter}
       onMouseLeave={() => setIsActive(false)}
-      className="group relative flex min-w-0 flex-col overflow-hidden rounded-2xl bg-card p-2 smooth-shadow-ring-sm"
+      className="group relative flex min-w-0 flex-col overflow-hidden rounded-2xl bg-canvas p-2 smooth-shadow-ring-sm"
     >
       <div className="relative flex aspect-[5/3] items-center justify-center overflow-hidden rounded-xl">
         {isVideo && item.video ? (

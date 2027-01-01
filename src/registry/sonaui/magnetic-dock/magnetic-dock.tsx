@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  motion,
-  useMotionValue,
-  useReducedMotionConfig,
-  useSpring,
-  useTransform,
-} from "motion/react";
+import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import {
   type ComponentType,
   type HTMLAttributes,
@@ -15,6 +9,7 @@ import {
   useRef,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 type DockIcon = ComponentType<SVGProps<SVGSVGElement>>;
@@ -72,7 +67,7 @@ function MagneticDockItemButton({
   itemSize,
 }: MagneticDockItemButtonProps) {
   const itemRef = useRef<HTMLElement>(null);
-  const shouldReduceMotion = useReducedMotionConfig();
+  const shouldReduceMotion = useReducedMotion();
 
   const rawScale = useTransform(pointerX, (pointerPosition) => {
     const element = itemRef.current;
@@ -97,7 +92,7 @@ function MagneticDockItemButton({
   const sharedProps = {
     "aria-label": item.label,
     className:
-      "group relative grid shrink-0 place-items-center rounded-2xl bg-background text-muted-foreground smooth-shadow-ring-sm outline-none transition-colors motion-reduce:transition-none hover:bg-accent hover:text-foreground focus-visible:bg-accent focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-45",
+      "group relative grid shrink-0 place-items-center rounded-2xl bg-card text-muted-foreground smooth-shadow-ring-sm outline-none transition-colors motion-reduce:transition-none hover:bg-accent hover:text-foreground focus-visible:bg-accent focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-45",
     style: {
       width: itemSize,
       height: itemSize,
@@ -151,7 +146,7 @@ export default function MagneticDock({
   ...props
 }: MagneticDockProps) {
   const pointerX = useMotionValue(-10000);
-  const shouldReduceMotion = useReducedMotionConfig();
+  const shouldReduceMotion = useReducedMotion();
   const resolvedMagnification = Math.max(1, magnification);
   const resolvedDistance = Math.max(1, distance);
   const resolvedItemSize = Math.max(32, itemSize);

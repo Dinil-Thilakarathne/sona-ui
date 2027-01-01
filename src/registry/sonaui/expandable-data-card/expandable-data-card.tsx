@@ -1,12 +1,7 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
-import {
-  AnimatePresence,
-  motion,
-  useIsPresent,
-  useReducedMotionConfig,
-} from "motion/react";
+import { AnimatePresence, motion, useIsPresent } from "motion/react";
 import {
   type ReactNode,
   useId,
@@ -15,6 +10,7 @@ import {
   useState,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 function CardDetails({ children }: { children: ReactNode }) {
@@ -57,7 +53,7 @@ export default function ExpandableDataCard({
   const [inputModality, setInputModality] = useState<"pointer" | "keyboard">(
     "pointer",
   );
-  const shouldReduceMotion = useReducedMotionConfig();
+  const shouldReduceMotion = useReducedMotion();
   const generatedId = useId();
   const titleId = `${generatedId}-title`;
   const triggerId = `${generatedId}-trigger`;

@@ -1,0 +1,70 @@
+---
+title: Save Dock
+slug: save-dock
+component: save-dock
+tags: ["UI", "Form", "Feedback", "Component"]
+---
+
+Use Save Dock on settings pages, profiles and editors where changes are saved on purpose. It appears with the first edit and stays the same object while it saves, confirms or fails.
+
+You own the `status`. The dock never decides that a save succeeded, and it keeps the edits in view when one fails.
+
+## Preview
+
+<ComponentPreview component="save-dock" name="default" />
+
+## Playground
+
+<ComponentPlayground component="save-dock" />
+
+## Installation
+
+<ComponentInstallation component="save-dock" />
+
+## Basic usage
+
+<CodeBlockWrapper
+  language="tsx"
+  filename="settings-form.tsx"
+  code={`const [status, setStatus] = useState<SaveDockStatus>("clean");
+
+async function save() {
+  setStatus("saving");
+  try {
+    await updateSettings(draft);
+    setStatus("saved");
+  } catch {
+    setStatus("error");
+  }
+}
+
+<SaveDock status={status} onSave={save} onDiscard={reset} />`}
+/>
+
+Set `status` to `"dirty"` when a field changes. After `"saved"` the dock confirms and leaves by itself.
+
+## Position
+
+The dock floats at the bottom of the window. Use `position="absolute"` to float it at the bottom of the nearest positioned parent, such as a panel or dialog. Leave enough space at the end of the page for the last field to scroll clear of it.
+
+## Usage
+
+<ComponentUsage component="save-dock" />
+
+## API
+
+<PropTable component="save-dock" />
+
+## Accessibility
+
+Each state is announced politely. While saving, the buttons stay focusable and ignore presses, so focus is not lost. When the dock leaves, keyboard focus returns to the field it came from. Write an `errorMessage` that says what happened and what to do next.
+
+Under reduced motion: the dock and its states appear and change immediately.
+
+## Contact
+
+Found a bug or need help using this component? [Open an issue on GitHub](https://github.com/Dinil-Thilakarathne/sona-ui/issues).
+
+## License & Usage
+
+Sona UI is available under the MIT license. You may use, modify, and distribute this component in personal and commercial projects.

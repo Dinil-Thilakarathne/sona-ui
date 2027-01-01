@@ -1,15 +1,12 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
-import {
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  type Variants,
-} from "motion/react";
+import { motion, useMotionValue, type Variants } from "motion/react";
 import type { PointerEvent } from "react";
 import { LandingButtonLink } from "../button-link";
 import { InstallCommand } from "../install-command";
+
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 
 export function LandingHero() {
   const reduce = useReducedMotion();

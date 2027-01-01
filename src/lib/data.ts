@@ -5,4 +5,8 @@ export const navLinks: NavLinksPropsType[] = [
     name: "Components",
     href: "/components",
   },
+  {
+    name: "Blog",
+    href: "/blog",
+  },
 ];

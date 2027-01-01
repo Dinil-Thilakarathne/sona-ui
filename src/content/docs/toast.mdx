@@ -1,0 +1,91 @@
+---
+title: Toast
+slug: toast
+component: toast
+tags: ["UI", "Feedback", "Notification", "Component"]
+---
+
+Use Toast for a short message about something that just happened, such as an archived conversation or a finished export. Several toasts tuck behind the newest one, and the stack opens into a list when it is hovered or focused.
+
+It is built on Base UI Toast, so announcements, timers, focus and swiping are handled for you.
+
+## Preview
+
+<ComponentPreview component="toast" name="default" />
+
+## Playground
+
+<ComponentPlayground component="toast" />
+
+## Installation
+
+<ComponentInstallation component="toast" />
+
+## Basic usage
+
+Wrap your application once in `ToastProvider`, then call `useToast` anywhere inside it.
+
+<CodeBlockWrapper
+  language="tsx"
+  filename="archive-button.tsx"
+  code={`import { useToast } from "@/components/ui/toast";
+
+export function ArchiveButton() {
+  const toast = useToast();
+
+  return (
+    <button
+      onClick={() =>
+        toast.add({
+          title: "Conversation archived",
+          actionProps: { children: "Undo", onClick: restore },
+        })
+      }
+    >
+      Archive
+    </button>
+  );
+}`}
+/>
+
+## Types and promises
+
+Set `type` to `"success"`, `"error"` or `"loading"` to show a mark. `toast.promise` moves one toast through all three, so people follow a single message instead of reading several.
+
+<CodeBlockWrapper
+  language="tsx"
+  filename="export.tsx"
+  code={`toast.promise(exportReport(), {
+  loading: "Exporting report…",
+  success: { title: "Report ready", description: "march-revenue.pdf" },
+  error: "The export failed",
+});`}
+/>
+
+Adding a toast with an `id` that is already shown updates that toast. Use this to fold a burst of related updates into one message.
+
+## Outside React
+
+Create a manager with `createToastManager`, pass it to `ToastProvider` as `toastManager`, and call `manager.add` from any module.
+
+## Usage
+
+<ComponentUsage component="toast" />
+
+## API
+
+<PropTable component="toast" />
+
+## Accessibility
+
+Toasts are announced politely; pass `priority: "high"` for something urgent. F6 moves focus into the stack, and timers pause while it is hovered or focused. Do not put the only path to an action in a toast that closes by itself: keep it available elsewhere, or set `timeout` to `0`.
+
+Under reduced motion: toasts fade without sliding, and the stack changes state immediately.
+
+## Contact
+
+Found a bug or need help using this component? [Open an issue on GitHub](https://github.com/Dinil-Thilakarathne/sona-ui/issues).
+
+## License & Usage
+
+Sona UI is available under the MIT license. You may use, modify, and distribute this component in personal and commercial projects.
