@@ -75,7 +75,7 @@ export default function ActivityGraphDemo() {
   if (state.status === "loading") {
     return (
       <div
-        className="w-full max-w-4xl rounded-lg border border-border bg-muted/30 p-4 text-sm text-muted-foreground"
+        className="w-full max-w-4xl rounded-lg border border-border bg-muted p-4 text-sm text-muted-foreground"
         role="status"
       >
         Loading GitHub contribution activity…
@@ -85,7 +85,7 @@ export default function ActivityGraphDemo() {
 
   if (state.status === "error") {
     return (
-      <div className="w-full max-w-4xl rounded-lg border border-border bg-muted/30 p-4 text-sm">
+      <div className="w-full max-w-4xl rounded-lg border border-border bg-card p-4 text-sm">
         <p className="font-medium text-foreground">
           GitHub contribution data is unavailable
         </p>

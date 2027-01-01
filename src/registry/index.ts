@@ -8,6 +8,7 @@ import live_activity_live_activity_music from "@/registry/examples/live-activity
 import live_activity_live_activity_recording from "@/registry/examples/live-activity/live-activity-recording";
 import arc_carousel_arc_carousel_demo from "@/registry/examples/arc-carousel/arc-carousel-demo";
 import arc_carousel_arc_carousel_autoplay from "@/registry/examples/arc-carousel/arc-carousel-autoplay";
+import save_dock_save_dock_demo from "@/registry/examples/save-dock/save-dock-demo";
 import image_trail_image_trail_interactive from "@/registry/examples/image-trail/image-trail-interactive";
 import image_trail_image_trail_blur from "@/registry/examples/image-trail/image-trail-blur";
 import image_trail_image_trail_demo from "@/registry/examples/image-trail/image-trail-demo";
@@ -23,7 +24,9 @@ import code_block_code_block_focus from "@/registry/examples/code-block/code-blo
 import code_block_code_block_multiple_files from "@/registry/examples/code-block/code-block-multiple-files";
 import magnetic_button_magnetic_button_demo from "@/registry/examples/magnetic-button/magnetic-button-demo";
 import magnetic_dock_magnetic_dock_demo from "@/registry/examples/magnetic-dock/magnetic-dock-demo";
+import upload_surface_upload_surface_demo from "@/registry/examples/upload-surface/upload-surface-demo";
 import notification_stack_notification_stack_demo from "@/registry/examples/notification-stack/notification-stack-demo";
+import search_tokens_search_tokens_demo from "@/registry/examples/search-tokens/search-tokens-demo";
 import morph_surface_morph_surface_demo from "@/registry/examples/morph-surface/morph-surface-demo";
 import fluid_tabs_fluid_tabs_demo from "@/registry/examples/fluid-tabs/fluid-tabs-demo";
 import fluid_tabs_fluid_tabs_underline from "@/registry/examples/fluid-tabs/fluid-tabs-underline";
@@ -39,6 +42,7 @@ import accordion_accordion_outlined from "@/registry/examples/accordion/accordio
 import spinning_text_spinning_text_demo from "@/registry/examples/spinning-text/spinning-text-demo";
 import expandable_data_card_expandable_data_card_demo from "@/registry/examples/expandable-data-card/expandable-data-card-demo";
 import bubble_up_button_bubble_up_button_demo from "@/registry/examples/bubble-up-button/bubble-up-button-demo";
+import toast_toast_demo from "@/registry/examples/toast/toast-demo";
 import chip_chip_demo from "@/registry/examples/chip/chip-demo";
 import github_star_history_github_star_history_demo from "@/registry/examples/github-star-history/github-star-history-demo";
 import stepper_stepper_demo from "@/registry/examples/stepper/stepper-demo";
@@ -68,9 +72,11 @@ import animated_switch_animated_switch_disabled from "@/registry/examples/animat
 import animated_switch_animated_switch_controlled from "@/registry/examples/animated-switch/animated-switch-controlled";
 import animated_switch_animated_switch_sizes from "@/registry/examples/animated-switch/animated-switch-sizes";
 import animated_switch_animated_switch_disable from "@/registry/examples/animated-switch/animated-switch-disable";
+import rule_sentence_rule_sentence_demo from "@/registry/examples/rule-sentence/rule-sentence-demo";
 import activity_graph_activity_graph_demo from "@/registry/examples/activity-graph/activity-graph-demo";
 import smart_breadcrumbs_smart_breadcrumbs_demo from "@/registry/examples/smart-breadcrumbs/smart-breadcrumbs-demo";
 import expandable_tabs_expandable_tabs_demo from "@/registry/examples/expandable-tabs/expandable-tabs-demo";
+import snap_sheet_snap_sheet_demo from "@/registry/examples/snap-sheet/snap-sheet-demo";
 import expanding_action_expanding_action_demo from "@/registry/examples/expanding-action/expanding-action-demo";
 import fluid_tooltip_fluid_tooltip_demo from "@/registry/examples/fluid-tooltip/fluid-tooltip-demo";
 import mesh_gradient_shader_mesh_gradient_shader_ocean from "@/registry/examples/mesh-gradient-shader/mesh-gradient-shader-ocean";
@@ -85,8 +91,10 @@ import swipe_action_row_swipe_action_row_undo from "@/registry/examples/swipe-ac
 import stagger_text_stagger_text_demo from "@/registry/examples/stagger-text/stagger-text-demo";
 import avatar_showcase_avatar_showcase_demo from "@/registry/examples/avatar-showcase/avatar-showcase-demo";
 import floating_viewer_floating_viewer_demo from "@/registry/examples/floating-viewer/floating-viewer-demo";
+import reorder_list_reorder_list_demo from "@/registry/examples/reorder-list/reorder-list-demo";
 import hold_to_delete_button_hold_to_delete_button_demo from "@/registry/examples/hold-to-delete-button/hold-to-delete-button-demo";
 import cursor_hover_card_cursor_hover_card_demo from "@/registry/examples/cursor-hover-card/cursor-hover-card-demo";
+import selection_toolbar_selection_toolbar_demo from "@/registry/examples/selection-toolbar/selection-toolbar-demo";
 import animated_segmented_control_animated_segmented_control_demo from "@/registry/examples/animated-segmented-control/animated-segmented-control-demo";
 
 export type RegistryEntry = {
@@ -457,7 +465,7 @@ export function LiveActivityExample({
                 <span className="block text-sm font-semibold tabular-nums">
                   {copy.eta}
                 </span>
-                <span className="mt-0.5 block text-[0.625rem] font-medium uppercase tracking-[0.12em] text-zinc-500">
+                <span className="mt-0.5 block text-[0.625rem] font-medium uppercase tracking-[0.12em] text-zinc-400">
                   {delivered ? "status" : "away"}
                 </span>
               </LiveActivity.Shared>
@@ -490,11 +498,11 @@ export function LiveActivityExample({
                 <span className="block text-sm font-semibold tabular-nums">
                   {copy.eta}
                 </span>
-                <span className="mt-0.5 block text-[0.625rem] font-medium uppercase tracking-[0.12em] text-zinc-500">
+                <span className="mt-0.5 block text-[0.625rem] font-medium uppercase tracking-[0.12em] text-zinc-400">
                   {delivered ? "status" : "away"}
                 </span>
               </LiveActivity.Shared>
-              <LiveActivity.Close className="flex size-9 shrink-0 items-center justify-center rounded-full text-lg text-zinc-500 hover:bg-white/10 hover:text-white" />
+              <LiveActivity.Close className="flex size-9 shrink-0 items-center justify-center rounded-full text-lg text-zinc-400 hover:bg-white/10 hover:text-white" />
             </div>
 
             <div className="relative mt-4 overflow-hidden rounded-2xl bg-zinc-900 px-4 py-5">
@@ -544,7 +552,7 @@ export function LiveActivityExample({
                 Track order
               </button>
             </div>
-            <LiveActivity.Handle className="mt-1 text-zinc-500 hover:text-zinc-300" />
+            <LiveActivity.Handle className="mt-1 text-zinc-400 hover:text-zinc-300" />
           </LiveActivity.Expanded>
         </LiveActivity.Surface>
       </LiveActivity.Root>
@@ -553,7 +561,7 @@ export function LiveActivityExample({
         <button
           type="button"
           onClick={advanceDelivery}
-          className="rounded-full bg-muted px-4 py-2 text-xs font-medium text-foreground transition-colors hover:bg-muted/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          className="rounded-full bg-muted px-4 py-2 text-xs font-medium text-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           {delivered ? "Restart delivery" : "Advance delivery"}
         </button>
@@ -670,7 +678,7 @@ export function LiveActivityExample({
                 <span className="block text-sm font-semibold tabular-nums">
                   {copy.eta}
                 </span>
-                <span className="mt-0.5 block text-[0.625rem] font-medium uppercase tracking-[0.12em] text-zinc-500">
+                <span className="mt-0.5 block text-[0.625rem] font-medium uppercase tracking-[0.12em] text-zinc-400">
                   {delivered ? "status" : "away"}
                 </span>
               </LiveActivity.Shared>
@@ -703,11 +711,11 @@ export function LiveActivityExample({
                 <span className="block text-sm font-semibold tabular-nums">
                   {copy.eta}
                 </span>
-                <span className="mt-0.5 block text-[0.625rem] font-medium uppercase tracking-[0.12em] text-zinc-500">
+                <span className="mt-0.5 block text-[0.625rem] font-medium uppercase tracking-[0.12em] text-zinc-400">
                   {delivered ? "status" : "away"}
                 </span>
               </LiveActivity.Shared>
-              <LiveActivity.Close className="flex size-9 shrink-0 items-center justify-center rounded-full text-lg text-zinc-500 hover:bg-white/10 hover:text-white" />
+              <LiveActivity.Close className="flex size-9 shrink-0 items-center justify-center rounded-full text-lg text-zinc-400 hover:bg-white/10 hover:text-white" />
             </div>
 
             <div className="relative mt-4 overflow-hidden rounded-2xl bg-zinc-900 px-4 py-5">
@@ -757,7 +765,7 @@ export function LiveActivityExample({
                 Track order
               </button>
             </div>
-            <LiveActivity.Handle className="mt-1 text-zinc-500 hover:text-zinc-300" />
+            <LiveActivity.Handle className="mt-1 text-zinc-400 hover:text-zinc-300" />
           </LiveActivity.Expanded>
         </LiveActivity.Surface>
       </LiveActivity.Root>
@@ -766,7 +774,7 @@ export function LiveActivityExample({
         <button
           type="button"
           onClick={advanceDelivery}
-          className="rounded-full bg-muted px-4 py-2 text-xs font-medium text-foreground transition-colors hover:bg-muted/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          className="rounded-full bg-muted px-4 py-2 text-xs font-medium text-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           {delivered ? "Restart delivery" : "Advance delivery"}
         </button>
@@ -1235,7 +1243,7 @@ export default function LiveActivityRecording() {
                         current === "paused" ? "recording" : "paused",
                       )
                     }
-                    className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-muted text-sm font-medium hover:bg-muted/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.98] motion-reduce:transform-none"
+                    className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-muted text-sm font-medium hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.98] motion-reduce:transform-none"
                   >
                     {status === "paused" ? (
                       <Play
@@ -1435,7 +1443,7 @@ export default function LiveActivityRecording() {
                         current === "paused" ? "recording" : "paused",
                       )
                     }
-                    className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-muted text-sm font-medium hover:bg-muted/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.98] motion-reduce:transform-none"
+                    className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-muted text-sm font-medium hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.98] motion-reduce:transform-none"
                   >
                     {status === "paused" ? (
                       <Play
@@ -1608,6 +1616,166 @@ export default function ArcCarouselAutoplay() {
       items={items}
       label="Outdoor stories"
     />
+  );
+}`,
+    }
+  ],
+  "save-dock": [
+    {
+      name: "default",
+      component: save_dock_save_dock_demo,
+      code: `"use client";
+
+import { useId, useState } from "react";
+
+import {
+  SaveDock,
+  type SaveDockStatus,
+} from "@/components/ui/save-dock/save-dock";
+
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+export default function SaveDockDemo({
+  failFirst = true,
+  savedDuration,
+}: {
+  failFirst?: boolean;
+  savedDuration?: number;
+}) {
+  const id = useId();
+  const [saved, setSaved] = useState("Harbour Lamp");
+  const [draft, setDraft] = useState(saved);
+  const [phase, setPhase] = useState<Exclude<SaveDockStatus, "dirty">>("clean");
+  const [attempts, setAttempts] = useState(0);
+  const status =
+    phase === "clean" || phase === "saved"
+      ? draft === saved
+        ? phase
+        : "dirty"
+      : phase;
+
+  const save = async () => {
+    setPhase("saving");
+    await wait(1200);
+    // The first save fails, so the recovery path is visible.
+    if (failFirst && attempts === 0) {
+      setAttempts(1);
+      setPhase("error");
+      return;
+    }
+    setSaved(draft);
+    setPhase("saved");
+  };
+
+  return (
+    <div className="relative flex h-64 w-96 max-w-full flex-col gap-2 overflow-hidden rounded-2xl border border-border bg-card p-5">
+      <label htmlFor={id} className="text-muted-foreground text-xs">
+        Product name
+      </label>
+      <input
+        id={id}
+        value={draft}
+        readOnly={phase === "saving"}
+        onChange={(event) => {
+          setDraft(event.target.value);
+          setPhase("clean");
+        }}
+        className="h-10 rounded-lg border border-input bg-background px-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-sm"
+      />
+      <p className="text-muted-foreground text-xs">
+        {failFirst
+          ? "Edit the name, then save. The first attempt fails on purpose."
+          : "Edit the name, then save."}
+      </p>
+      <SaveDock
+        position="absolute"
+        status={status}
+        savedDuration={savedDuration}
+        onSave={save}
+        onDiscard={() => {
+          setDraft(saved);
+          setPhase("clean");
+        }}
+      />
+    </div>
+  );
+}
+`,
+      imports: ``,
+      anatomy: `"use client";
+
+import { useId, useState } from "react";
+
+import {
+  SaveDock,
+  type SaveDockStatus,
+} from "@/components/ui/save-dock/save-dock";
+
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+export default function SaveDockDemo({
+  failFirst = true,
+  savedDuration,
+}: {
+  failFirst?: boolean;
+  savedDuration?: number;
+}) {
+  const id = useId();
+  const [saved, setSaved] = useState("Harbour Lamp");
+  const [draft, setDraft] = useState(saved);
+  const [phase, setPhase] = useState<Exclude<SaveDockStatus, "dirty">>("clean");
+  const [attempts, setAttempts] = useState(0);
+  const status =
+    phase === "clean" || phase === "saved"
+      ? draft === saved
+        ? phase
+        : "dirty"
+      : phase;
+
+  const save = async () => {
+    setPhase("saving");
+    await wait(1200);
+    // The first save fails, so the recovery path is visible.
+    if (failFirst && attempts === 0) {
+      setAttempts(1);
+      setPhase("error");
+      return;
+    }
+    setSaved(draft);
+    setPhase("saved");
+  };
+
+  return (
+    <div className="relative flex h-64 w-96 max-w-full flex-col gap-2 overflow-hidden rounded-2xl border border-border bg-card p-5">
+      <label htmlFor={id} className="text-muted-foreground text-xs">
+        Product name
+      </label>
+      <input
+        id={id}
+        value={draft}
+        readOnly={phase === "saving"}
+        onChange={(event) => {
+          setDraft(event.target.value);
+          setPhase("clean");
+        }}
+        className="h-10 rounded-lg border border-input bg-background px-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-sm"
+      />
+      <p className="text-muted-foreground text-xs">
+        {failFirst
+          ? "Edit the name, then save. The first attempt fails on purpose."
+          : "Edit the name, then save."}
+      </p>
+      <SaveDock
+        position="absolute"
+        status={status}
+        savedDuration={savedDuration}
+        onSave={save}
+        onDiscard={() => {
+          setDraft(saved);
+          setPhase("clean");
+        }}
+      />
+    </div>
   );
 }`,
     }
@@ -2520,6 +2688,174 @@ export default function MagneticDockDemo({
 }`,
     }
   ],
+  "upload-surface": [
+    {
+      name: "default",
+      component: upload_surface_upload_surface_demo,
+      code: `"use client";
+
+import { useEffect, useRef, useState } from "react";
+
+import {
+  UploadSurface,
+  type UploadSurfaceFile,
+} from "@/components/ui/upload-surface/upload-surface";
+
+/** Simulates uploads. The second file of a batch fails once, then succeeds. */
+export default function UploadSurfaceDemo({
+  multiple,
+  disabled,
+}: {
+  multiple?: boolean;
+  disabled?: boolean;
+}) {
+  const [files, setFiles] = useState<UploadSurfaceFile[]>([]);
+  const timers = useRef(new Map<string, ReturnType<typeof setInterval>>());
+
+  useEffect(() => {
+    const running = timers.current;
+    return () => running.forEach((timer) => void clearInterval(timer));
+  }, []);
+
+  const stop = (id: string) => {
+    clearInterval(timers.current.get(id));
+    timers.current.delete(id);
+  };
+
+  const patch = (id: string, change: Partial<UploadSurfaceFile>) =>
+    setFiles((current) =>
+      current.map((file) => (file.id === id ? { ...file, ...change } : file)),
+    );
+
+  const upload = (id: string, failAt?: number) => {
+    let progress = 0;
+    patch(id, { status: "uploading", progress, error: undefined });
+    timers.current.set(
+      id,
+      setInterval(() => {
+        progress += 8;
+        if (failAt !== undefined && progress >= failAt) {
+          stop(id);
+          patch(id, { status: "error", error: "Connection lost" });
+        } else if (progress >= 100) {
+          stop(id);
+          patch(id, { status: "done", progress: 100 });
+        } else patch(id, { progress });
+      }, 160),
+    );
+  };
+
+  return (
+    <div className="w-88 max-w-full">
+      <UploadSurface
+        files={files}
+        multiple={multiple}
+        disabled={disabled}
+        onAdd={(added) => {
+          const next = added.map((file) => ({
+            id: crypto.randomUUID(),
+            name: file.name,
+            size: file.size,
+            status: "queued" as const,
+          }));
+          setFiles((current) => [...current, ...next]);
+          next.forEach((file, index) => {
+            upload(file.id, index === 1 ? 56 : undefined);
+          });
+        }}
+        onRemove={(id) => {
+          stop(id);
+          setFiles((current) => current.filter((file) => file.id !== id));
+        }}
+        onRetry={(id) => upload(id)}
+      />
+    </div>
+  );
+}
+`,
+      imports: ``,
+      anatomy: `"use client";
+
+import { useEffect, useRef, useState } from "react";
+
+import {
+  UploadSurface,
+  type UploadSurfaceFile,
+} from "@/components/ui/upload-surface/upload-surface";
+
+/** Simulates uploads. The second file of a batch fails once, then succeeds. */
+export default function UploadSurfaceDemo({
+  multiple,
+  disabled,
+}: {
+  multiple?: boolean;
+  disabled?: boolean;
+}) {
+  const [files, setFiles] = useState<UploadSurfaceFile[]>([]);
+  const timers = useRef(new Map<string, ReturnType<typeof setInterval>>());
+
+  useEffect(() => {
+    const running = timers.current;
+    return () => running.forEach((timer) => void clearInterval(timer));
+  }, []);
+
+  const stop = (id: string) => {
+    clearInterval(timers.current.get(id));
+    timers.current.delete(id);
+  };
+
+  const patch = (id: string, change: Partial<UploadSurfaceFile>) =>
+    setFiles((current) =>
+      current.map((file) => (file.id === id ? { ...file, ...change } : file)),
+    );
+
+  const upload = (id: string, failAt?: number) => {
+    let progress = 0;
+    patch(id, { status: "uploading", progress, error: undefined });
+    timers.current.set(
+      id,
+      setInterval(() => {
+        progress += 8;
+        if (failAt !== undefined && progress >= failAt) {
+          stop(id);
+          patch(id, { status: "error", error: "Connection lost" });
+        } else if (progress >= 100) {
+          stop(id);
+          patch(id, { status: "done", progress: 100 });
+        } else patch(id, { progress });
+      }, 160),
+    );
+  };
+
+  return (
+    <div className="w-88 max-w-full">
+      <UploadSurface
+        files={files}
+        multiple={multiple}
+        disabled={disabled}
+        onAdd={(added) => {
+          const next = added.map((file) => ({
+            id: crypto.randomUUID(),
+            name: file.name,
+            size: file.size,
+            status: "queued" as const,
+          }));
+          setFiles((current) => [...current, ...next]);
+          next.forEach((file, index) => {
+            upload(file.id, index === 1 ? 56 : undefined);
+          });
+        }}
+        onRemove={(id) => {
+          stop(id);
+          setFiles((current) => current.filter((file) => file.id !== id));
+        }}
+        onRetry={(id) => upload(id)}
+      />
+    </div>
+  );
+}`,
+    }
+  ],
   "notification-stack": [
     {
       name: "default",
@@ -2680,6 +3016,164 @@ export default function NotificationStackDemo({
 }`,
     }
   ],
+  "search-tokens": [
+    {
+      name: "default",
+      component: search_tokens_search_tokens_demo,
+      code: `"use client";
+
+import { useState } from "react";
+
+import {
+  type SearchToken,
+  SearchTokens,
+} from "@/components/ui/search-tokens/search-tokens";
+
+const fields = [
+  {
+    id: "status",
+    label: "Status",
+    options: [
+      { value: "open", label: "Open" },
+      { value: "review", label: "In review" },
+      { value: "done", label: "Done" },
+    ],
+  },
+  {
+    id: "assignee",
+    label: "Assignee",
+    options: [
+      { value: "maya", label: "Maya Chen" },
+      { value: "noah", label: "Noah Williams" },
+      { value: "ava", label: "Ava Patel" },
+    ],
+  },
+];
+
+const issues = [
+  { title: "Tab indicator jumps", status: "open", assignee: "maya" },
+  { title: "Sheet ignores safe area", status: "review", assignee: "noah" },
+  { title: "Tooltip delay is too long", status: "open", assignee: "ava" },
+  { title: "Slider loses focus", status: "done", assignee: "maya" },
+];
+
+export default function SearchTokensDemo({ disabled }: { disabled?: boolean }) {
+  const [tokens, setTokens] = useState<SearchToken[]>([
+    { field: "status", value: "open" },
+  ]);
+  const [query, setQuery] = useState("");
+  const results = issues.filter(
+    (issue) =>
+      tokens.every(
+        ({ field, value }) => issue[field as "status" | "assignee"] === value,
+      ) && issue.title.toLowerCase().includes(query.toLowerCase()),
+  );
+
+  return (
+    <div className="flex min-h-56 w-96 max-w-full flex-col gap-3">
+      <SearchTokens
+        fields={fields}
+        tokens={tokens}
+        onTokensChange={setTokens}
+        query={query}
+        onQueryChange={setQuery}
+        placeholder="Search issues"
+        disabled={disabled}
+      />
+      <ul className="flex flex-col text-sm">
+        {results.map((issue) => (
+          <li key={issue.title} className="rounded-lg px-3 py-2">
+            {issue.title}
+          </li>
+        ))}
+        {results.length === 0 ? (
+          <li className="px-3 py-2 text-muted-foreground">
+            No matching issues
+          </li>
+        ) : null}
+      </ul>
+    </div>
+  );
+}
+`,
+      imports: ``,
+      anatomy: `"use client";
+
+import { useState } from "react";
+
+import {
+  type SearchToken,
+  SearchTokens,
+} from "@/components/ui/search-tokens/search-tokens";
+
+const fields = [
+  {
+    id: "status",
+    label: "Status",
+    options: [
+      { value: "open", label: "Open" },
+      { value: "review", label: "In review" },
+      { value: "done", label: "Done" },
+    ],
+  },
+  {
+    id: "assignee",
+    label: "Assignee",
+    options: [
+      { value: "maya", label: "Maya Chen" },
+      { value: "noah", label: "Noah Williams" },
+      { value: "ava", label: "Ava Patel" },
+    ],
+  },
+];
+
+const issues = [
+  { title: "Tab indicator jumps", status: "open", assignee: "maya" },
+  { title: "Sheet ignores safe area", status: "review", assignee: "noah" },
+  { title: "Tooltip delay is too long", status: "open", assignee: "ava" },
+  { title: "Slider loses focus", status: "done", assignee: "maya" },
+];
+
+export default function SearchTokensDemo({ disabled }: { disabled?: boolean }) {
+  const [tokens, setTokens] = useState<SearchToken[]>([
+    { field: "status", value: "open" },
+  ]);
+  const [query, setQuery] = useState("");
+  const results = issues.filter(
+    (issue) =>
+      tokens.every(
+        ({ field, value }) => issue[field as "status" | "assignee"] === value,
+      ) && issue.title.toLowerCase().includes(query.toLowerCase()),
+  );
+
+  return (
+    <div className="flex min-h-56 w-96 max-w-full flex-col gap-3">
+      <SearchTokens
+        fields={fields}
+        tokens={tokens}
+        onTokensChange={setTokens}
+        query={query}
+        onQueryChange={setQuery}
+        placeholder="Search issues"
+        disabled={disabled}
+      />
+      <ul className="flex flex-col text-sm">
+        {results.map((issue) => (
+          <li key={issue.title} className="rounded-lg px-3 py-2">
+            {issue.title}
+          </li>
+        ))}
+        {results.length === 0 ? (
+          <li className="px-3 py-2 text-muted-foreground">
+            No matching issues
+          </li>
+        ) : null}
+      </ul>
+    </div>
+  );
+}`,
+    }
+  ],
   "morph-surface": [
     {
       name: "default",
@@ -2704,7 +3198,7 @@ export default function MorphSurfaceDemo() {
           <button
             type="button"
             onClick={() => setView("expanded")}
-            className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm outline-none transition-colors bg-secondary hover:bg-muted hover:cursor-pointer focus-visible:ring-2 focus-visible:ring-ring"
+            className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm outline-none transition-colors bg-secondary hover:bg-accent hover:cursor-pointer focus-visible:ring-2 focus-visible:ring-ring"
           >
             <span className="font-medium">Review changes</span>
             <ArrowRight
@@ -2759,7 +3253,7 @@ export default function MorphSurfaceDemo() {
           <button
             type="button"
             onClick={() => setView("expanded")}
-            className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm outline-none transition-colors bg-secondary hover:bg-muted hover:cursor-pointer focus-visible:ring-2 focus-visible:ring-ring"
+            className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm outline-none transition-colors bg-secondary hover:bg-accent hover:cursor-pointer focus-visible:ring-2 focus-visible:ring-ring"
           >
             <span className="font-medium">Review changes</span>
             <ArrowRight
@@ -3950,6 +4444,128 @@ export default function BubbleUpButtonExample() {
 }`,
     }
   ],
+  "toast": [
+    {
+      name: "default",
+      component: toast_toast_demo,
+      code: `"use client";
+
+import { ToastProvider, useToast } from "@/components/ui/toast/toast";
+
+const buttonClass =
+  "min-h-10 rounded-lg border border-border bg-secondary px-4 text-secondary-foreground text-sm hover:cursor-pointer hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+
+function Actions() {
+  const toast = useToast();
+
+  const archive = () => {
+    const id = toast.add({
+      title: "Conversation archived",
+      description: "Maya Chen · Reviewing the motion pass",
+      actionProps: {
+        children: "Undo",
+        onClick: () => {
+          toast.close(id);
+          toast.add({ title: "Conversation restored", type: "success" });
+        },
+      },
+    });
+  };
+
+  const exportReport = () => {
+    toast.promise(new Promise((resolve) => setTimeout(resolve, 1800)), {
+      loading: "Exporting report…",
+      success: { title: "Report ready", description: "march-revenue.pdf" },
+      error: "The export failed",
+    });
+  };
+
+  return (
+    <div className="flex flex-wrap justify-center gap-2">
+      <button type="button" className={buttonClass} onClick={archive}>
+        Archive
+      </button>
+      <button type="button" className={buttonClass} onClick={exportReport}>
+        Export report
+      </button>
+    </div>
+  );
+}
+
+export default function ToastDemo({
+  timeout,
+  limit,
+}: {
+  timeout?: number;
+  limit?: number;
+}) {
+  return (
+    <ToastProvider timeout={timeout} limit={limit}>
+      <Actions />
+    </ToastProvider>
+  );
+}
+`,
+      imports: ``,
+      anatomy: `"use client";
+
+import { ToastProvider, useToast } from "@/components/ui/toast/toast";
+
+const buttonClass =
+  "min-h-10 rounded-lg border border-border bg-secondary px-4 text-secondary-foreground text-sm hover:cursor-pointer hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+
+function Actions() {
+  const toast = useToast();
+
+  const archive = () => {
+    const id = toast.add({
+      title: "Conversation archived",
+      description: "Maya Chen · Reviewing the motion pass",
+      actionProps: {
+        children: "Undo",
+        onClick: () => {
+          toast.close(id);
+          toast.add({ title: "Conversation restored", type: "success" });
+        },
+      },
+    });
+  };
+
+  const exportReport = () => {
+    toast.promise(new Promise((resolve) => setTimeout(resolve, 1800)), {
+      loading: "Exporting report…",
+      success: { title: "Report ready", description: "march-revenue.pdf" },
+      error: "The export failed",
+    });
+  };
+
+  return (
+    <div className="flex flex-wrap justify-center gap-2">
+      <button type="button" className={buttonClass} onClick={archive}>
+        Archive
+      </button>
+      <button type="button" className={buttonClass} onClick={exportReport}>
+        Export report
+      </button>
+    </div>
+  );
+}
+
+export default function ToastDemo({
+  timeout,
+  limit,
+}: {
+  timeout?: number;
+  limit?: number;
+}) {
+  return (
+    <ToastProvider timeout={timeout} limit={limit}>
+      <Actions />
+    </ToastProvider>
+  );
+}`,
+    }
+  ],
   "chip": [
     {
       name: "default",
@@ -4072,7 +4688,7 @@ export default function GitHubStarHistoryDemo() {
   if (state.status === "loading") {
     return (
       <div
-        className="w-full max-w-3xl rounded-xl border border-border bg-muted/30 p-6 text-sm text-muted-foreground"
+        className="w-full max-w-3xl rounded-xl border border-border bg-muted p-6 text-sm text-muted-foreground"
         role="status"
       >
         Loading repository star history…
@@ -4082,7 +4698,7 @@ export default function GitHubStarHistoryDemo() {
 
   if (state.status === "error") {
     return (
-      <div className="w-full max-w-3xl rounded-xl border border-border bg-muted/30 p-6 text-sm">
+      <div className="w-full max-w-3xl rounded-xl border border-border bg-muted p-6 text-sm">
         <p className="font-medium text-foreground">
           GitHub star history is unavailable
         </p>
@@ -4165,7 +4781,7 @@ export default function GitHubStarHistoryDemo() {
   if (state.status === "loading") {
     return (
       <div
-        className="w-full max-w-3xl rounded-xl border border-border bg-muted/30 p-6 text-sm text-muted-foreground"
+        className="w-full max-w-3xl rounded-xl border border-border bg-muted p-6 text-sm text-muted-foreground"
         role="status"
       >
         Loading repository star history…
@@ -4175,7 +4791,7 @@ export default function GitHubStarHistoryDemo() {
 
   if (state.status === "error") {
     return (
-      <div className="w-full max-w-3xl rounded-xl border border-border bg-muted/30 p-6 text-sm">
+      <div className="w-full max-w-3xl rounded-xl border border-border bg-muted p-6 text-sm">
         <p className="font-medium text-foreground">
           GitHub star history is unavailable
         </p>
@@ -5109,7 +5725,7 @@ export default function SectionRailDemo() {
     <div className="flex w-full max-w-2xl items-stretch gap-6">
       <div
         ref={scrollRef}
-        className="h-80 flex-1 overflow-y-auto rounded-xl border border-border bg-secondary/40 p-6"
+        className="h-80 flex-1 overflow-y-auto rounded-xl border border-border bg-background p-6"
       >
         {sections.map((section) => (
           <section
@@ -5179,7 +5795,7 @@ export default function SectionRailDemo() {
     <div className="flex w-full max-w-2xl items-stretch gap-6">
       <div
         ref={scrollRef}
-        className="h-80 flex-1 overflow-y-auto rounded-xl border border-border bg-secondary/40 p-6"
+        className="h-80 flex-1 overflow-y-auto rounded-xl border border-border bg-background p-6"
       >
         {sections.map((section) => (
           <section
@@ -5426,7 +6042,7 @@ export default function SmartOverflowDemo({
         <span>Drag the handle to resize</span>
         <span className="shrink-0 tabular-nums">{shownWidth}px</span>
       </div>
-      <div className="flex items-stretch overflow-hidden rounded-2xl border border-border border-dashed bg-muted/40 p-2">
+      <div className="flex items-stretch overflow-hidden rounded-2xl border border-border border-dashed bg-muted p-2">
         <div
           ref={card}
           style={{ width, maxWidth: "calc(100% - 1.25rem)" }}
@@ -5577,7 +6193,7 @@ export default function SmartOverflowDemo({
         <span>Drag the handle to resize</span>
         <span className="shrink-0 tabular-nums">{shownWidth}px</span>
       </div>
-      <div className="flex items-stretch overflow-hidden rounded-2xl border border-border border-dashed bg-muted/40 p-2">
+      <div className="flex items-stretch overflow-hidden rounded-2xl border border-border border-dashed bg-muted p-2">
         <div
           ref={card}
           style={{ width, maxWidth: "calc(100% - 1.25rem)" }}
@@ -6217,10 +6833,10 @@ export default function CommandPalettePreviewDemo({
   }, []);
 
   return (
-    <div className="flex min-h-72 w-full flex-col gap-4 items-center justify-center rounded-2xl bg-secondary/45 p-6">
+    <div className="flex min-h-72 w-full flex-col gap-4 items-center justify-center rounded-2xl bg-muted p-6">
       <button
         type="button"
-        className="flex items-center gap-3 rounded-xl border border-border bg-background px-4 py-3 text-left shadow-sm outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        className="flex items-center gap-3 rounded-xl border border-border bg-background px-4 py-3 text-left shadow-sm outline-none transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         onClick={() => setOpen(true)}
       >
         <Command className="size-4 text-muted-foreground" />
@@ -6305,10 +6921,10 @@ export default function CommandPalettePreviewDemo({
   }, []);
 
   return (
-    <div className="flex min-h-72 w-full flex-col gap-4 items-center justify-center rounded-2xl bg-secondary/45 p-6">
+    <div className="flex min-h-72 w-full flex-col gap-4 items-center justify-center rounded-2xl bg-muted p-6">
       <button
         type="button"
-        className="flex items-center gap-3 rounded-xl border border-border bg-background px-4 py-3 text-left shadow-sm outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        className="flex items-center gap-3 rounded-xl border border-border bg-background px-4 py-3 text-left shadow-sm outline-none transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         onClick={() => setOpen(true)}
       >
         <Command className="size-4 text-muted-foreground" />
@@ -6656,6 +7272,144 @@ export default function AnimatedSwitchDemo() {
 }`,
     }
   ],
+  "rule-sentence": [
+    {
+      name: "default",
+      component: rule_sentence_rule_sentence_demo,
+      code: `"use client";
+
+import { useState } from "react";
+
+import {
+  RuleSentence,
+  RuleSentenceChoice,
+  RuleSentenceNumber,
+  type RuleSentenceValue,
+} from "@/components/ui/rule-sentence/rule-sentence";
+
+export default function RuleSentenceDemo({ disabled }: { disabled?: boolean }) {
+  const [rule, setRule] = useState<RuleSentenceValue>({
+    who: "me",
+    metric: "stock",
+    operator: "below",
+    threshold: 10,
+  });
+
+  return (
+    <RuleSentence
+      aria-label="Stock alert"
+      value={rule}
+      onValueChange={setRule}
+      disabled={disabled}
+      className="w-96 max-w-full"
+    >
+      Notify{" "}
+      <RuleSentenceChoice
+        name="who"
+        label="Recipient"
+        options={[
+          { value: "me", label: "me" },
+          { value: "team", label: "the warehouse team" },
+          { value: "everyone", label: "everyone" },
+        ]}
+      />{" "}
+      when{" "}
+      <RuleSentenceChoice
+        name="metric"
+        label="Measure"
+        options={[
+          { value: "stock", label: "stock" },
+          { value: "reserved", label: "reserved stock" },
+        ]}
+      />{" "}
+      <RuleSentenceChoice
+        name="operator"
+        label="Condition"
+        options={[
+          { value: "below", label: "falls below" },
+          { value: "above", label: "rises above" },
+        ]}
+      />{" "}
+      <RuleSentenceNumber
+        name="threshold"
+        label="Threshold"
+        min={1}
+        max={500}
+        format={(units) => \`\${units} \${units === 1 ? "unit" : "units"}\`}
+      />
+      .
+    </RuleSentence>
+  );
+}
+`,
+      imports: ``,
+      anatomy: `"use client";
+
+import { useState } from "react";
+
+import {
+  RuleSentence,
+  RuleSentenceChoice,
+  RuleSentenceNumber,
+  type RuleSentenceValue,
+} from "@/components/ui/rule-sentence/rule-sentence";
+
+export default function RuleSentenceDemo({ disabled }: { disabled?: boolean }) {
+  const [rule, setRule] = useState<RuleSentenceValue>({
+    who: "me",
+    metric: "stock",
+    operator: "below",
+    threshold: 10,
+  });
+
+  return (
+    <RuleSentence
+      aria-label="Stock alert"
+      value={rule}
+      onValueChange={setRule}
+      disabled={disabled}
+      className="w-96 max-w-full"
+    >
+      Notify{" "}
+      <RuleSentenceChoice
+        name="who"
+        label="Recipient"
+        options={[
+          { value: "me", label: "me" },
+          { value: "team", label: "the warehouse team" },
+          { value: "everyone", label: "everyone" },
+        ]}
+      />{" "}
+      when{" "}
+      <RuleSentenceChoice
+        name="metric"
+        label="Measure"
+        options={[
+          { value: "stock", label: "stock" },
+          { value: "reserved", label: "reserved stock" },
+        ]}
+      />{" "}
+      <RuleSentenceChoice
+        name="operator"
+        label="Condition"
+        options={[
+          { value: "below", label: "falls below" },
+          { value: "above", label: "rises above" },
+        ]}
+      />{" "}
+      <RuleSentenceNumber
+        name="threshold"
+        label="Threshold"
+        min={1}
+        max={500}
+        format={(units) => \`\${units} \${units === 1 ? "unit" : "units"}\`}
+      />
+      .
+    </RuleSentence>
+  );
+}`,
+    }
+  ],
   "activity-graph": [
     {
       name: "default",
@@ -6737,7 +7491,7 @@ export default function ActivityGraphDemo() {
   if (state.status === "loading") {
     return (
       <div
-        className="w-full max-w-4xl rounded-lg border border-border bg-muted/30 p-4 text-sm text-muted-foreground"
+        className="w-full max-w-4xl rounded-lg border border-border bg-muted p-4 text-sm text-muted-foreground"
         role="status"
       >
         Loading GitHub contribution activity…
@@ -6747,7 +7501,7 @@ export default function ActivityGraphDemo() {
 
   if (state.status === "error") {
     return (
-      <div className="w-full max-w-4xl rounded-lg border border-border bg-muted/30 p-4 text-sm">
+      <div className="w-full max-w-4xl rounded-lg border border-border bg-card p-4 text-sm">
         <p className="font-medium text-foreground">
           GitHub contribution data is unavailable
         </p>
@@ -6856,7 +7610,7 @@ export default function ActivityGraphDemo() {
   if (state.status === "loading") {
     return (
       <div
-        className="w-full max-w-4xl rounded-lg border border-border bg-muted/30 p-4 text-sm text-muted-foreground"
+        className="w-full max-w-4xl rounded-lg border border-border bg-muted p-4 text-sm text-muted-foreground"
         role="status"
       >
         Loading GitHub contribution activity…
@@ -6866,7 +7620,7 @@ export default function ActivityGraphDemo() {
 
   if (state.status === "error") {
     return (
-      <div className="w-full max-w-4xl rounded-lg border border-border bg-muted/30 p-4 text-sm">
+      <div className="w-full max-w-4xl rounded-lg border border-border bg-card p-4 text-sm">
         <p className="font-medium text-foreground">
           GitHub contribution data is unavailable
         </p>
@@ -7008,6 +7762,134 @@ export default function ExpandableTabsExample() {
 }`,
     }
   ],
+  "snap-sheet": [
+    {
+      name: "default",
+      component: snap_sheet_snap_sheet_demo,
+      code: `"use client";
+
+import {
+  SnapSheet,
+  SnapSheetClose,
+  SnapSheetContent,
+  SnapSheetTrigger,
+} from "@/components/ui/snap-sheet/snap-sheet";
+
+const hours = [
+  ["Monday", "Closed"],
+  ["Tuesday", "08:00 – 17:00"],
+  ["Wednesday", "08:00 – 17:00"],
+  ["Thursday", "08:00 – 17:00"],
+  ["Friday", "08:00 – 21:00"],
+  ["Saturday", "09:00 – 21:00"],
+  ["Sunday", "09:00 – 15:00"],
+];
+
+const notes = [
+  "Step-free entrance on Shore Street.",
+  "Dogs are welcome at the outside tables.",
+  "The kitchen closes an hour before the café.",
+  "Large groups can book the back room by phone.",
+];
+
+export default function SnapSheetDemo({ modal }: { modal?: boolean }) {
+  return (
+    <SnapSheet modal={modal}>
+      <SnapSheetTrigger>View place details</SnapSheetTrigger>
+      <SnapSheetContent
+        title="Harbour Café"
+        description="Open until 17:00 · 4 minutes away"
+      >
+        <div className="flex flex-col gap-6 text-sm">
+          <dl className="flex flex-col divide-y divide-border/60">
+            {hours.map(([day, time]) => (
+              <div key={day} className="flex justify-between py-2.5">
+                <dt>{day}</dt>
+                <dd className="text-muted-foreground tabular-nums">{time}</dd>
+              </div>
+            ))}
+          </dl>
+          <section className="flex flex-col gap-2">
+            <h3 className="font-medium">Good to know</h3>
+            {notes.map((note) => (
+              <p
+                key={note}
+                className="rounded-xl bg-secondary p-4 text-secondary-foreground"
+              >
+                {note}
+              </p>
+            ))}
+          </section>
+          <SnapSheetClose>Close</SnapSheetClose>
+        </div>
+      </SnapSheetContent>
+    </SnapSheet>
+  );
+}
+`,
+      imports: ``,
+      anatomy: `"use client";
+
+import {
+  SnapSheet,
+  SnapSheetClose,
+  SnapSheetContent,
+  SnapSheetTrigger,
+} from "@/components/ui/snap-sheet/snap-sheet";
+
+const hours = [
+  ["Monday", "Closed"],
+  ["Tuesday", "08:00 – 17:00"],
+  ["Wednesday", "08:00 – 17:00"],
+  ["Thursday", "08:00 – 17:00"],
+  ["Friday", "08:00 – 21:00"],
+  ["Saturday", "09:00 – 21:00"],
+  ["Sunday", "09:00 – 15:00"],
+];
+
+const notes = [
+  "Step-free entrance on Shore Street.",
+  "Dogs are welcome at the outside tables.",
+  "The kitchen closes an hour before the café.",
+  "Large groups can book the back room by phone.",
+];
+
+export default function SnapSheetDemo({ modal }: { modal?: boolean }) {
+  return (
+    <SnapSheet modal={modal}>
+      <SnapSheetTrigger>View place details</SnapSheetTrigger>
+      <SnapSheetContent
+        title="Harbour Café"
+        description="Open until 17:00 · 4 minutes away"
+      >
+        <div className="flex flex-col gap-6 text-sm">
+          <dl className="flex flex-col divide-y divide-border/60">
+            {hours.map(([day, time]) => (
+              <div key={day} className="flex justify-between py-2.5">
+                <dt>{day}</dt>
+                <dd className="text-muted-foreground tabular-nums">{time}</dd>
+              </div>
+            ))}
+          </dl>
+          <section className="flex flex-col gap-2">
+            <h3 className="font-medium">Good to know</h3>
+            {notes.map((note) => (
+              <p
+                key={note}
+                className="rounded-xl bg-secondary p-4 text-secondary-foreground"
+              >
+                {note}
+              </p>
+            ))}
+          </section>
+          <SnapSheetClose>Close</SnapSheetClose>
+        </div>
+      </SnapSheetContent>
+    </SnapSheet>
+  );
+}`,
+    }
+  ],
   "expanding-action": [
     {
       name: "default",
@@ -7076,14 +7958,14 @@ const items = [
 export default function FluidTooltipDemo() {
   return (
     <FluidTooltip.Group orientation="horizontal">
-      <div className="flex items-center gap-1 rounded-2xl border border-border bg-muted/60 p-1.5">
+      <div className="flex items-center gap-1 rounded-2xl border border-border bg-background p-1.5">
         {items.map((item) => (
           <FluidTooltip.Root key={item.id} id={item.id}>
             <FluidTooltip.Trigger asChild>
               <button
                 type="button"
                 aria-label={item.label}
-                className="grid size-10 place-items-center rounded-xl text-muted-foreground outline-none transition-colors duration-150 hover:bg-background hover:text-foreground focus-visible:bg-background focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                className="grid size-10 place-items-center rounded-xl text-muted-foreground outline-none transition-colors duration-150 hover:bg-accent hover:text-foreground focus-visible:bg-accent focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <item.icon aria-hidden="true" className="size-4" />
               </button>
@@ -7109,14 +7991,14 @@ import FluidTooltip from "@/components/ui/fluid-tooltip/fluid-tooltip";`,
 export default function FluidTooltipDemo() {
   return (
     <FluidTooltip.Group orientation="horizontal">
-      <div className="flex items-center gap-1 rounded-2xl border border-border bg-muted/60 p-1.5">
+      <div className="flex items-center gap-1 rounded-2xl border border-border bg-background p-1.5">
         {items.map((item) => (
           <FluidTooltip.Root key={item.id} id={item.id}>
             <FluidTooltip.Trigger asChild>
               <button
                 type="button"
                 aria-label={item.label}
-                className="grid size-10 place-items-center rounded-xl text-muted-foreground outline-none transition-colors duration-150 hover:bg-background hover:text-foreground focus-visible:bg-background focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                className="grid size-10 place-items-center rounded-xl text-muted-foreground outline-none transition-colors duration-150 hover:bg-accent hover:text-foreground focus-visible:bg-accent focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <item.icon aria-hidden="true" className="size-4" />
               </button>
@@ -7345,9 +8227,10 @@ export default function RadialCardSliderDemo() {
       code: `"use client";
 
 import { Archive, Flag, RotateCcw, Trash2 } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import SwipeActionRow from "@/components/ui/swipe-action-row/swipe-action-row";
 
 const initialMessages = [
@@ -7419,7 +8302,7 @@ export default function SwipeActionRowDemo({
               <SwipeActionRow.Actions side="left">
                 <SwipeActionRow.Action
                   fullSwipe
-                  className="bg-sky-600 text-white"
+                  className="bg-sky-700 text-white"
                   onClick={() => removeMessage(message.id)}
                 >
                   <Archive />
@@ -7429,7 +8312,7 @@ export default function SwipeActionRowDemo({
 
               <SwipeActionRow.Actions side="right">
                 <SwipeActionRow.Action
-                  className="bg-amber-500 text-white"
+                  className="bg-amber-500 text-amber-950"
                   onClick={() => toggleFlag(message.id)}
                 >
                   <Flag />
@@ -7490,9 +8373,10 @@ export default function SwipeActionRowDemo({
       anatomy: `"use client";
 
 import { Archive, Flag, RotateCcw, Trash2 } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import SwipeActionRow from "@/components/ui/swipe-action-row/swipe-action-row";
 
 const initialMessages = [
@@ -7564,7 +8448,7 @@ export default function SwipeActionRowDemo({
               <SwipeActionRow.Actions side="left">
                 <SwipeActionRow.Action
                   fullSwipe
-                  className="bg-sky-600 text-white"
+                  className="bg-sky-700 text-white"
                   onClick={() => removeMessage(message.id)}
                 >
                   <Archive />
@@ -7574,7 +8458,7 @@ export default function SwipeActionRowDemo({
 
               <SwipeActionRow.Actions side="right">
                 <SwipeActionRow.Action
-                  className="bg-amber-500 text-white"
+                  className="bg-amber-500 text-amber-950"
                   onClick={() => toggleFlag(message.id)}
                 >
                   <Flag />
@@ -7678,7 +8562,7 @@ export default function SwipeActionRowUndo() {
               <SwipeActionRow.Actions side="left">
                 <SwipeActionRow.Action
                   fullSwipe
-                  className="bg-sky-600 text-white"
+                  className="bg-sky-700 text-white"
                   onClick={() => archive(message.id)}
                 >
                   <Archive />
@@ -7764,7 +8648,7 @@ export default function SwipeActionRowUndo() {
               <SwipeActionRow.Actions side="left">
                 <SwipeActionRow.Action
                   fullSwipe
-                  className="bg-sky-600 text-white"
+                  className="bg-sky-700 text-white"
                   onClick={() => archive(message.id)}
                 >
                   <Archive />
@@ -7964,7 +8848,7 @@ export default function FloatingViewerDemo() {
       </div>
 
       <form
-        className="space-y-4 rounded-2xl bg-muted/45 p-5"
+        className="space-y-4 rounded-2xl bg-muted p-5"
         onSubmit={(event) => event.preventDefault()}
       >
         <div>
@@ -8018,7 +8902,7 @@ export default function FloatingViewerDemo() {
       </div>
 
       <form
-        className="space-y-4 rounded-2xl bg-muted/45 p-5"
+        className="space-y-4 rounded-2xl bg-muted p-5"
         onSubmit={(event) => event.preventDefault()}
       >
         <div>
@@ -8044,6 +8928,92 @@ export default function FloatingViewerDemo() {
         </label>
       </form>
     </div>
+  );
+}`,
+    }
+  ],
+  "reorder-list": [
+    {
+      name: "default",
+      component: reorder_list_reorder_list_demo,
+      code: `"use client";
+
+import { useState } from "react";
+
+import {
+  ReorderList,
+  ReorderListHandle,
+  ReorderListItem,
+} from "@/components/ui/reorder-list/reorder-list";
+
+const tasks: Record<string, { title: string; meta: string }> = {
+  brief: { title: "Agree the brief", meta: "Maya" },
+  prototype: { title: "Prototype the motion", meta: "Noah" },
+  review: { title: "Accessibility review", meta: "Ava" },
+  ship: { title: "Write release notes", meta: "Sam" },
+};
+
+export default function ReorderListDemo() {
+  const [order, setOrder] = useState(Object.keys(tasks));
+
+  return (
+    <ReorderList
+      aria-label="Task priority"
+      values={order}
+      onValuesChange={setOrder}
+      className="w-72 max-w-full"
+    >
+      {order.map((id) => (
+        <ReorderListItem key={id} value={id} label={tasks[id].title}>
+          <ReorderListHandle />
+          <span className="min-w-0 flex-1 truncate">{tasks[id].title}</span>
+          <span className="pr-2 text-muted-foreground text-xs">
+            {tasks[id].meta}
+          </span>
+        </ReorderListItem>
+      ))}
+    </ReorderList>
+  );
+}
+`,
+      imports: ``,
+      anatomy: `"use client";
+
+import { useState } from "react";
+
+import {
+  ReorderList,
+  ReorderListHandle,
+  ReorderListItem,
+} from "@/components/ui/reorder-list/reorder-list";
+
+const tasks: Record<string, { title: string; meta: string }> = {
+  brief: { title: "Agree the brief", meta: "Maya" },
+  prototype: { title: "Prototype the motion", meta: "Noah" },
+  review: { title: "Accessibility review", meta: "Ava" },
+  ship: { title: "Write release notes", meta: "Sam" },
+};
+
+export default function ReorderListDemo() {
+  const [order, setOrder] = useState(Object.keys(tasks));
+
+  return (
+    <ReorderList
+      aria-label="Task priority"
+      values={order}
+      onValuesChange={setOrder}
+      className="w-72 max-w-full"
+    >
+      {order.map((id) => (
+        <ReorderListItem key={id} value={id} label={tasks[id].title}>
+          <ReorderListHandle />
+          <span className="min-w-0 flex-1 truncate">{tasks[id].title}</span>
+          <span className="pr-2 text-muted-foreground text-xs">
+            {tasks[id].meta}
+          </span>
+        </ReorderListItem>
+      ))}
+    </ReorderList>
   );
 }`,
     }
@@ -8176,6 +9146,192 @@ import CursorHoverCard from "@/components/ui/cursor-hover-card/cursor-hover-card
         </p>
       </CursorHoverCard.Content>
     </CursorHoverCard.Root>
+  );
+}`,
+    }
+  ],
+  "selection-toolbar": [
+    {
+      name: "default",
+      component: selection_toolbar_selection_toolbar_demo,
+      code: `"use client";
+
+import { Download, FolderInput, Trash2, Upload } from "lucide-react";
+import { useState } from "react";
+
+import {
+  SelectionToolbar,
+  SelectionToolbarAction,
+  SelectionToolbarBatch,
+  SelectionToolbarBrowse,
+} from "@/components/ui/selection-toolbar/selection-toolbar";
+
+const initialFiles = [
+  { name: "Brand guidelines.pdf", size: "4.2 MB" },
+  { name: "Launch film.mp4", size: "86 MB" },
+  { name: "Icon set.svg", size: "120 KB" },
+  { name: "Release notes.md", size: "8 KB" },
+];
+
+export default function SelectionToolbarDemo() {
+  const [files, setFiles] = useState(initialFiles);
+  const [selected, setSelected] = useState<string[]>([]);
+
+  const toggle = (name: string) =>
+    setSelected((current) =>
+      current.includes(name)
+        ? current.filter((item) => item !== name)
+        : [...current, name],
+    );
+
+  return (
+    <div className="flex w-96 max-w-full flex-col gap-2">
+      <SelectionToolbar
+        count={selected.length}
+        onClear={() => setSelected([])}
+        aria-label="File actions"
+      >
+        <SelectionToolbarBrowse>
+          <span className="px-2 font-medium">Files</span>
+          <span className="ml-auto flex items-center gap-1">
+            <SelectionToolbarAction onClick={() => setFiles(initialFiles)}>
+              <Upload aria-hidden="true" />
+              Reset
+            </SelectionToolbarAction>
+            <SelectionToolbarAction sharedId="download" aria-label="Download">
+              <Download aria-hidden="true" />
+            </SelectionToolbarAction>
+          </span>
+        </SelectionToolbarBrowse>
+        <SelectionToolbarBatch>
+          <SelectionToolbarAction sharedId="download" aria-label="Download">
+            <Download aria-hidden="true" />
+          </SelectionToolbarAction>
+          <SelectionToolbarAction aria-label="Move">
+            <FolderInput aria-hidden="true" />
+          </SelectionToolbarAction>
+          <SelectionToolbarAction
+            aria-label="Delete"
+            variant="destructive"
+            onClick={() => {
+              setFiles((current) =>
+                current.filter((file) => !selected.includes(file.name)),
+              );
+              setSelected([]);
+            }}
+          >
+            <Trash2 aria-hidden="true" />
+          </SelectionToolbarAction>
+        </SelectionToolbarBatch>
+      </SelectionToolbar>
+      <ul className="flex flex-col">
+        {files.map((file) => (
+          <li key={file.name}>
+            <label className="flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm hover:cursor-pointer hover:bg-accent">
+              <input
+                type="checkbox"
+                checked={selected.includes(file.name)}
+                onChange={() => toggle(file.name)}
+                className="size-4 accent-primary"
+              />
+              <span className="min-w-0 flex-1 truncate">{file.name}</span>
+              <span className="text-muted-foreground text-xs">{file.size}</span>
+            </label>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+`,
+      imports: ``,
+      anatomy: `"use client";
+
+import { Download, FolderInput, Trash2, Upload } from "lucide-react";
+import { useState } from "react";
+
+import {
+  SelectionToolbar,
+  SelectionToolbarAction,
+  SelectionToolbarBatch,
+  SelectionToolbarBrowse,
+} from "@/components/ui/selection-toolbar/selection-toolbar";
+
+const initialFiles = [
+  { name: "Brand guidelines.pdf", size: "4.2 MB" },
+  { name: "Launch film.mp4", size: "86 MB" },
+  { name: "Icon set.svg", size: "120 KB" },
+  { name: "Release notes.md", size: "8 KB" },
+];
+
+export default function SelectionToolbarDemo() {
+  const [files, setFiles] = useState(initialFiles);
+  const [selected, setSelected] = useState<string[]>([]);
+
+  const toggle = (name: string) =>
+    setSelected((current) =>
+      current.includes(name)
+        ? current.filter((item) => item !== name)
+        : [...current, name],
+    );
+
+  return (
+    <div className="flex w-96 max-w-full flex-col gap-2">
+      <SelectionToolbar
+        count={selected.length}
+        onClear={() => setSelected([])}
+        aria-label="File actions"
+      >
+        <SelectionToolbarBrowse>
+          <span className="px-2 font-medium">Files</span>
+          <span className="ml-auto flex items-center gap-1">
+            <SelectionToolbarAction onClick={() => setFiles(initialFiles)}>
+              <Upload aria-hidden="true" />
+              Reset
+            </SelectionToolbarAction>
+            <SelectionToolbarAction sharedId="download" aria-label="Download">
+              <Download aria-hidden="true" />
+            </SelectionToolbarAction>
+          </span>
+        </SelectionToolbarBrowse>
+        <SelectionToolbarBatch>
+          <SelectionToolbarAction sharedId="download" aria-label="Download">
+            <Download aria-hidden="true" />
+          </SelectionToolbarAction>
+          <SelectionToolbarAction aria-label="Move">
+            <FolderInput aria-hidden="true" />
+          </SelectionToolbarAction>
+          <SelectionToolbarAction
+            aria-label="Delete"
+            variant="destructive"
+            onClick={() => {
+              setFiles((current) =>
+                current.filter((file) => !selected.includes(file.name)),
+              );
+              setSelected([]);
+            }}
+          >
+            <Trash2 aria-hidden="true" />
+          </SelectionToolbarAction>
+        </SelectionToolbarBatch>
+      </SelectionToolbar>
+      <ul className="flex flex-col">
+        {files.map((file) => (
+          <li key={file.name}>
+            <label className="flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm hover:cursor-pointer hover:bg-accent">
+              <input
+                type="checkbox"
+                checked={selected.includes(file.name)}
+                onChange={() => toggle(file.name)}
+                className="size-4 accent-primary"
+              />
+              <span className="min-w-0 flex-1 truncate">{file.name}</span>
+              <span className="text-muted-foreground text-xs">{file.size}</span>
+            </label>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }`,
     }
@@ -8336,12 +9492,7 @@ export const registry: Registry = {
       content: `"use client";
 
 import { Menu } from "@base-ui/react/menu";
-import {
-  AnimatePresence,
-  LayoutGroup,
-  motion,
-  useReducedMotion,
-} from "motion/react";
+import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import {
   createContext,
   type ReactNode,
@@ -8350,6 +9501,7 @@ import {
   useState,
 } from "react";
 import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 // ─── Context ─────────────────────────────────────────────────────────────────
@@ -8489,7 +9641,7 @@ export function AnimatedDropdownTrigger({
       className={cn(
         "group inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5",
         "bg-secondary text-secondary-foreground text-sm font-medium",
-        "hover:cursor-pointer hover:bg-popover transition-colors duration-[var(--sona-duration-exit,120ms)]",
+        "hover:cursor-pointer hover:bg-accent transition-colors duration-[var(--sona-duration-exit,120ms)]",
         "focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
         className,
       )}
@@ -8687,7 +9839,6 @@ import {
   type MotionValue,
   motion,
   useMotionValue,
-  useReducedMotion,
   useTransform,
 } from "motion/react";
 import {
@@ -8702,6 +9853,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 type View = "compact" | "expanded";
@@ -8748,6 +9900,7 @@ type ActivityContext = {
   sizes: Record<View, Size>;
   offsets: Record<string, Partial<Record<View, Point>>>;
   panelId: string;
+  setPanelId: (id: string | undefined) => void;
   rootRef: React.RefObject<HTMLDivElement | null>;
   views: React.RefObject<Record<View, HTMLDivElement | null>>;
   register: (id: string, view: View, node: HTMLSpanElement | null) => void;
@@ -8811,7 +9964,9 @@ export function LiveActivityRoot({
     expanded: emptySize,
   });
   const [offsets, setOffsets] = useState<ActivityContext["offsets"]>({});
-  const panelId = useId();
+  const generatedPanelId = useId();
+  const [customPanelId, setPanelId] = useState<string>();
+  const panelId = customPanelId ?? generatedPanelId;
   const immediate = useRef(false);
   const previous = useRef(expanded);
   const reservedHeight = useMotionValue(0);
@@ -8939,6 +10094,7 @@ export function LiveActivityRoot({
         sizes,
         offsets,
         panelId,
+        setPanelId,
         rootRef,
         views,
         register,
@@ -9087,12 +10243,20 @@ function ActivityView({
     [ctx.views, view],
   );
   useLayoutEffect(ctx.measure);
+  // Triggers point at the panel by id, so a consumer's id has to reach them.
+  const { setPanelId } = ctx;
+  const customId = view === "expanded" ? props.id : undefined;
+  useLayoutEffect(() => {
+    if (!customId) return;
+    setPanelId(customId);
+    return () => setPanelId(undefined);
+  }, [customId, setPanelId]);
   return (
     <ViewContext.Provider value={view}>
       <motion.div
         {...(props as ComponentPropsWithoutRef<typeof motion.div>)}
         ref={attach}
-        id={view === "expanded" ? ctx.panelId : props.id}
+        id={props.id ?? (view === "expanded" ? ctx.panelId : undefined)}
         data-slot={\`live-activity-\${view}\`}
         inert={!active}
         aria-hidden={!active}
@@ -9419,12 +10583,7 @@ export default LiveActivity;
       type: "registry:ui",
       content: `"use client";
 
-import {
-  motion,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-} from "motion/react";
+import { motion, useSpring, useTransform } from "motion/react";
 import {
   type KeyboardEvent,
   useCallback,
@@ -9433,6 +10592,7 @@ import {
   useState,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface ArcCarouselItem {
@@ -9742,6 +10902,285 @@ export default ArcCarousel;
       target: "components/sonaui/arc-carousel/arc-carousel.tsx"
     }
   ],
+  "save-dock": [
+    {
+      type: "registry:ui",
+      content: `"use client";
+
+import { AnimatePresence, motion } from "motion/react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
+
+import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
+import { cn } from "@/lib/sona-utils";
+
+export type SaveDockStatus = "clean" | "dirty" | "saving" | "saved" | "error";
+
+export interface SaveDockProps {
+  /**
+   * The state of the form. The consumer owns it: the dock never decides that a
+   * save succeeded. It is hidden while \`clean\`.
+   */
+  status: SaveDockStatus;
+  /** Called by the save button, and by the retry button after an error. */
+  onSave: () => void;
+  /** Called by the discard button. Leave it out to hide that button. */
+  onDiscard?: () => void;
+  /**
+   * Shown while there are unsaved changes.
+   * @default "Unsaved changes"
+   */
+  message?: ReactNode;
+  /**
+   * Shown after a failed save. Say what happened and that edits are kept.
+   * @default "Couldn't save. Your changes are still here."
+   */
+  errorMessage?: ReactNode;
+  /**
+   * Milliseconds the confirmation stays before the dock leaves.
+   * @default 1600
+   */
+  savedDuration?: number;
+  /**
+   * \`"fixed"\` floats at the bottom of the window. \`"absolute"\` floats at the
+   * bottom of the nearest positioned parent.
+   * @default "fixed"
+   */
+  position?: "fixed" | "absolute";
+  /** Button and progress text. */
+  labels?: Partial<
+    Record<"save" | "discard" | "saving" | "saved" | "retry", string>
+  >;
+  /** Additional classes for the floating surface. */
+  className?: string;
+}
+
+const defaultLabels = {
+  save: "Save",
+  discard: "Discard",
+  saving: "Saving…",
+  saved: "Saved",
+  retry: "Try again",
+};
+
+const buttonClass = cn(
+  "inline-flex h-8 shrink-0 items-center rounded-full px-3 font-medium text-sm pointer-coarse:h-11",
+  "hover:cursor-pointer aria-disabled:cursor-default",
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+);
+
+/**
+ * A floating bar that appears when there is something to save and stays one
+ * object through saving, saved and failed.
+ */
+export function SaveDock({
+  status,
+  onSave,
+  onDiscard,
+  message = "Unsaved changes",
+  errorMessage = "Couldn't save. Your changes are still here.",
+  savedDuration = 1600,
+  position = "fixed",
+  labels: labelOverrides,
+  className,
+}: SaveDockProps) {
+  const labels = { ...defaultLabels, ...labelOverrides };
+  const reduce = useReducedMotion();
+  const [expired, setExpired] = useState(false);
+  const surface = useRef<HTMLDivElement>(null);
+  const cameFrom = useRef<HTMLElement | null>(null);
+  const visible = status !== "clean" && !(status === "saved" && expired);
+
+  useEffect(() => {
+    setExpired(false);
+    if (status !== "saved") return;
+    const timer = setTimeout(() => setExpired(true), savedDuration);
+    return () => clearTimeout(timer);
+  }, [status, savedDuration]);
+
+  // The dock takes its buttons with it. Return keyboard focus to the field it
+  // came from so the next Tab continues from there.
+  useEffect(() => {
+    if (visible) return;
+    if (surface.current?.contains(document.activeElement))
+      cameFrom.current?.focus({ preventScroll: true });
+  }, [visible]);
+
+  const saving = status === "saving";
+  const saved = status === "saved";
+  const failed = status === "error";
+  const text = saving
+    ? labels.saving
+    : saved
+      ? labels.saved
+      : failed
+        ? errorMessage
+        : message;
+  const transition = reduce
+    ? motionTransition.instant
+    : motionTransition.spatial;
+
+  return (
+    <div
+      data-slot="save-dock"
+      className={cn(
+        "pointer-events-none inset-x-0 bottom-0 z-40 flex justify-center px-4 pb-[max(1rem,env(safe-area-inset-bottom))]",
+        position === "fixed" ? "fixed" : "absolute",
+      )}
+    >
+      <span role="status" className="sr-only">
+        {visible ? text : ""}
+      </span>
+      <AnimatePresence>
+        {visible ? (
+          <motion.div
+            key="dock"
+            ref={surface}
+            layout={!reduce}
+            data-status={status}
+            initial={reduce ? false : { opacity: 0, y: 24, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={
+              reduce
+                ? { opacity: 0, transition: motionTransition.instant }
+                : { opacity: 0, y: 24, scale: 0.96 }
+            }
+            transition={transition}
+            // Set inline so motion can keep the corners round while it resizes.
+            style={{ borderRadius: 24 }}
+            onFocus={(event) => {
+              const from = event.relatedTarget;
+              if (
+                from instanceof HTMLElement &&
+                !event.currentTarget.contains(from)
+              )
+                cameFrom.current = from;
+            }}
+            className={cn(
+              "pointer-events-auto flex min-h-12 max-w-full items-center gap-3 overflow-hidden border border-border/60 bg-popover py-2 pr-2 pl-4 text-popover-foreground text-sm shadow-lg",
+              saved && "pr-4",
+              className,
+            )}
+          >
+            <motion.span
+              layout={reduce ? false : "position"}
+              transition={transition}
+              className="flex min-w-0 items-center gap-2.5"
+            >
+              <StatusMark status={status} reduce={Boolean(reduce)} />
+              <AnimatePresence mode="popLayout" initial={false}>
+                <motion.span
+                  key={saving ? "saving" : saved ? "saved" : status}
+                  aria-hidden="true"
+                  initial={reduce ? false : { opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reduce ? undefined : { opacity: 0, y: -6 }}
+                  transition={
+                    reduce ? motionTransition.instant : motionTransition.enter
+                  }
+                  className="min-w-0"
+                >
+                  {text}
+                </motion.span>
+              </AnimatePresence>
+            </motion.span>
+            {saved ? null : (
+              <motion.span
+                layout={reduce ? false : "position"}
+                transition={transition}
+                className="flex shrink-0 items-center gap-1"
+              >
+                {onDiscard ? (
+                  <button
+                    type="button"
+                    // aria-disabled keeps focus on the button while saving.
+                    aria-disabled={saving || undefined}
+                    onClick={() => {
+                      if (!saving) onDiscard();
+                    }}
+                    className={cn(
+                      buttonClass,
+                      "text-muted-foreground hover:bg-accent hover:text-foreground aria-disabled:opacity-50",
+                    )}
+                  >
+                    {labels.discard}
+                  </button>
+                ) : null}
+                <button
+                  type="button"
+                  aria-disabled={saving || undefined}
+                  onClick={() => {
+                    if (!saving) onSave();
+                  }}
+                  className={cn(
+                    buttonClass,
+                    "bg-primary text-primary-foreground hover:bg-primary/90 aria-disabled:opacity-50",
+                  )}
+                >
+                  {failed ? labels.retry : labels.save}
+                </button>
+              </motion.span>
+            )}
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+/** One small mark that carries the state: dot, spinner, check or alert. */
+function StatusMark({
+  status,
+  reduce,
+}: {
+  status: SaveDockStatus;
+  reduce: boolean;
+}) {
+  return (
+    <span
+      aria-hidden="true"
+      className="grid size-4 shrink-0 place-items-center"
+    >
+      {status === "saving" ? (
+        <span className="size-4 animate-spin rounded-full border-2 border-border border-t-foreground motion-reduce:animate-pulse" />
+      ) : status === "saved" ? (
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 16 16"
+          fill="none"
+          className="size-4 text-primary"
+        >
+          <motion.path
+            d="M3 8.5l3.25 3.25L13 4.75"
+            stroke="currentColor"
+            strokeWidth={2}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            initial={reduce ? false : { pathLength: 0 }}
+            animate={{ pathLength: 1 }}
+            transition={
+              reduce ? motionTransition.instant : motionTransition.feedback
+            }
+          />
+        </svg>
+      ) : (
+        <span
+          className={cn(
+            "size-2 rounded-full",
+            status === "error" ? "bg-destructive" : "bg-primary",
+          )}
+        />
+      )}
+    </span>
+  );
+}
+
+export default SaveDock;
+`,
+      path: "save-dock/save-dock.tsx",
+      target: "components/sonaui/save-dock/save-dock.tsx"
+    }
+  ],
   "image-trail": [
     {
       type: "registry:ui",
@@ -9751,11 +11190,11 @@ import {
   AnimatePresence,
   motion,
   type TargetAndTransition,
-  useReducedMotion,
 } from "motion/react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 type ImageTrailVariant = "scale" | "fade" | "blur" | "rise" | "tilt";
@@ -9989,11 +11428,11 @@ import {
   motion,
   useMotionValue,
   useMotionTemplate,
-  useReducedMotion,
   useSpring,
 } from "motion/react";
 import { type HTMLAttributes, type ReactNode } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 const TILT_SPRING = { stiffness: 320, damping: 28, mass: 0.45 };
@@ -10174,7 +11613,7 @@ export default function TestimonialCard({
 
 import { Combobox } from "@base-ui/react/combobox";
 import { Drawer } from "@base-ui/react/drawer";
-import { LayoutGroup, motion, useReducedMotion } from "motion/react";
+import { LayoutGroup, motion } from "motion/react";
 import {
   createContext,
   type ReactNode,
@@ -10185,6 +11624,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -10454,7 +11894,7 @@ export function SearchSelectTrigger({
     className: cn(
       "group flex h-10 w-full items-center justify-between gap-2 rounded-lg",
       "border border-border/60 bg-secondary px-3 text-left text-sm text-secondary-foreground",
-      "hover:cursor-pointer hover:bg-popover",
+      "hover:cursor-pointer hover:bg-accent",
       "transition-colors duration-[var(--sona-duration-exit,120ms)]",
       "focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
       "data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
@@ -10734,10 +12174,11 @@ export function cn(...inputs: ClassValue[]) {
       type: "registry:ui",
       content: `"use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import type { ReactNode } from "react";
 
 import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 
 export interface CollapseProps {
   /** Whether the content is shown. */
@@ -10890,10 +12331,12 @@ export default Collapse;
       type: "registry:ui",
       content: `"use client";
 
-import { useInView, useReducedMotion } from "motion/react";
+import { useInView } from "motion/react";
 import { type ReactNode, useRef } from "react";
 
 import styles from "./text-highlight.module.css";
+
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 
 export type TextHighlightVariant = "marker" | "underline" | "block";
 export type TextHighlightTrigger = "immediate" | "in-view";
@@ -11323,7 +12766,7 @@ export default function CodeBlock({
           <button
             type="button"
             onClick={copyCode}
-            className="grid size-7 shrink-0 place-items-center rounded-md text-muted-foreground transition-[background-color,color,transform] duration-150 ease-out hover:bg-accent hover:text-foreground hover:cursor-pointer active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+            className="grid size-7 shrink-0 place-items-center rounded-md text-muted-foreground transition-[background-color,color,transform] duration-150 ease-out hover:bg-accent hover:text-foreground hover:cursor-pointer motion-safe:active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
             aria-label={copied ? "Code copied" : "Copy code"}
             title={copied ? "Copied" : "Copy code"}
           >
@@ -11375,10 +12818,10 @@ import {
   motion,
   type SpringOptions,
   useMotionValue,
-  useReducedMotion,
   useSpring,
 } from "motion/react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 const SPRING_CONFIG = { stiffness: 30, damping: 6, mass: 0.6 };
@@ -11552,13 +12995,7 @@ export default function Magnetic({
       type: "registry:ui",
       content: `"use client";
 
-import {
-  motion,
-  useMotionValue,
-  useReducedMotionConfig,
-  useSpring,
-  useTransform,
-} from "motion/react";
+import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import {
   type ComponentType,
   type HTMLAttributes,
@@ -11567,6 +13004,7 @@ import {
   useRef,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 type DockIcon = ComponentType<SVGProps<SVGSVGElement>>;
@@ -11624,7 +13062,7 @@ function MagneticDockItemButton({
   itemSize,
 }: MagneticDockItemButtonProps) {
   const itemRef = useRef<HTMLElement>(null);
-  const shouldReduceMotion = useReducedMotionConfig();
+  const shouldReduceMotion = useReducedMotion();
 
   const rawScale = useTransform(pointerX, (pointerPosition) => {
     const element = itemRef.current;
@@ -11649,7 +13087,7 @@ function MagneticDockItemButton({
   const sharedProps = {
     "aria-label": item.label,
     className:
-      "group relative grid shrink-0 place-items-center rounded-2xl bg-background text-muted-foreground smooth-shadow-ring-sm outline-none transition-colors motion-reduce:transition-none hover:bg-accent hover:text-foreground focus-visible:bg-accent focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-45",
+      "group relative grid shrink-0 place-items-center rounded-2xl bg-card text-muted-foreground smooth-shadow-ring-sm outline-none transition-colors motion-reduce:transition-none hover:bg-accent hover:text-foreground focus-visible:bg-accent focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-45",
     style: {
       width: itemSize,
       height: itemSize,
@@ -11703,7 +13141,7 @@ export default function MagneticDock({
   ...props
 }: MagneticDockProps) {
   const pointerX = useMotionValue(-10000);
-  const shouldReduceMotion = useReducedMotionConfig();
+  const shouldReduceMotion = useReducedMotion();
   const resolvedMagnification = Math.max(1, magnification);
   const resolvedDistance = Math.max(1, distance);
   const resolvedItemSize = Math.max(32, itemSize);
@@ -11754,17 +13192,487 @@ export default function MagneticDock({
       target: "components/sonaui/magnetic-dock/magnetic-dock.tsx"
     }
   ],
+  "upload-surface": [
+    {
+      type: "registry:ui",
+      content: `"use client";
+
+import { AnimatePresence, motion } from "motion/react";
+import {
+  type DragEvent,
+  type ReactNode,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from "react";
+
+import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
+import { cn } from "@/lib/sona-utils";
+
+export type UploadSurfaceStatus = "queued" | "uploading" | "done" | "error";
+
+export interface UploadSurfaceFile {
+  /** Stable id for this file. */
+  id: string;
+  /** File name shown in the row. */
+  name: string;
+  /** Size in bytes. */
+  size: number;
+  /** Where this file is in its upload. */
+  status: UploadSurfaceStatus;
+  /** Percentage from 0 to 100. Leave it out when progress is unknown. */
+  progress?: number;
+  /** What went wrong, shown in the row while \`status\` is \`"error"\`. */
+  error?: string;
+}
+
+export type UploadSurfaceRejection = {
+  file: File;
+  reason: "type" | "size" | "count";
+};
+
+export interface UploadSurfaceProps {
+  /** The files to show. The consumer owns uploading and this list. */
+  files: UploadSurfaceFile[];
+  /** Called with files that passed the checks, from the picker or a drop. */
+  onAdd: (files: File[]) => void;
+  /** Called when a file is removed or its upload is cancelled. */
+  onRemove: (id: string) => void;
+  /** Called when a failed file is retried. Leave it out to hide the button. */
+  onRetry?: (id: string) => void;
+  /** Called with files that did not pass \`accept\`, \`maxSize\` or \`multiple\`. */
+  onReject?: (rejections: UploadSurfaceRejection[]) => void;
+  /**
+   * Accepted types, as in an input's \`accept\`: \`"image/*,.pdf"\`. Also applied
+   * to dropped files, which browsers do not filter.
+   */
+  accept?: string;
+  /** Largest accepted file in bytes. */
+  maxSize?: number;
+  /**
+   * Whether more than one file can be added.
+   * @default true
+   */
+  multiple?: boolean;
+  /**
+   * Prevents adding, removing and retrying.
+   * @default false
+   */
+  disabled?: boolean;
+  /**
+   * Text of the empty surface.
+   * @default "Drop files here, or choose files"
+   */
+  label?: ReactNode;
+  /** A line under the label, such as the accepted types and size limit. */
+  hint?: ReactNode;
+  /**
+   * Text of the compact row once files have been added.
+   * @default "Add more files"
+   */
+  addMoreLabel?: ReactNode;
+  /** Additional classes for the surface. */
+  className?: string;
+}
+
+/** Whether a file matches an input-style \`accept\` list. */
+function matchesAccept(file: File, accept: string | undefined) {
+  const rules = (accept ?? "")
+    .split(",")
+    .map((rule) => rule.trim().toLowerCase())
+    .filter(Boolean);
+  if (rules.length === 0) return true;
+  const type = file.type.toLowerCase();
+  const name = file.name.toLowerCase();
+  return rules.some((rule) => {
+    if (rule === "*/*") return true;
+    if (rule.startsWith(".")) return name.endsWith(rule);
+    if (rule.endsWith("/*")) return type.startsWith(rule.slice(0, -1));
+    return type === rule;
+  });
+}
+
+function formatSize(bytes: number) {
+  const units = ["B", "KB", "MB", "GB"];
+  let value = bytes;
+  let unit = 0;
+  while (value >= 1000 && unit < units.length - 1) {
+    value /= 1000;
+    unit += 1;
+  }
+  return \`\${unit === 0 || value >= 10 ? Math.round(value) : value.toFixed(1)} \${units[unit]}\`;
+}
+
+/**
+ * One surface for choosing files and following their upload. The large drop
+ * area shrinks to a slim row once files are added, and the list grows beneath.
+ */
+export function UploadSurface({
+  files,
+  onAdd,
+  onRemove,
+  onRetry,
+  onReject,
+  accept,
+  maxSize,
+  multiple = true,
+  disabled = false,
+  label = "Drop files here, or choose files",
+  hint,
+  addMoreLabel = "Add more files",
+  className,
+}: UploadSurfaceProps) {
+  const reduce = useReducedMotion();
+  const hintId = useId();
+  const input = useRef<HTMLInputElement>(null);
+  const picker = useRef<HTMLButtonElement>(null);
+  const list = useRef<HTMLUListElement>(null);
+  // Entering a child fires a leave on its parent, so count instead of toggling.
+  const depth = useRef(0);
+  const [over, setOver] = useState(false);
+  const [message, setMessage] = useState("");
+  const known = useRef(new Map(files.map((file) => [file.id, file.status])));
+  const empty = files.length === 0;
+  const transition = reduce
+    ? motionTransition.instant
+    : motionTransition.spatial;
+
+  // Announce outcomes only. Percentages would talk over everything else.
+  useEffect(() => {
+    const news: string[] = [];
+    for (const file of files) {
+      const before = known.current.get(file.id);
+      if (before === file.status) continue;
+      if (file.status === "done") news.push(\`\${file.name} uploaded.\`);
+      if (file.status === "error")
+        news.push(\`\${file.name} failed. \${file.error ?? ""}\`.trim());
+    }
+    known.current = new Map(files.map((file) => [file.id, file.status]));
+    if (news.length > 0) setMessage(news.join(" "));
+  }, [files]);
+
+  const receive = (incoming: File[]) => {
+    if (disabled || incoming.length === 0) return;
+    const accepted: File[] = [];
+    const rejected: UploadSurfaceRejection[] = [];
+    for (const file of incoming) {
+      if (!matchesAccept(file, accept)) rejected.push({ file, reason: "type" });
+      else if (maxSize !== undefined && file.size > maxSize)
+        rejected.push({ file, reason: "size" });
+      else if (!multiple && accepted.length + files.length > 0)
+        rejected.push({ file, reason: "count" });
+      else accepted.push(file);
+    }
+    if (accepted.length > 0) onAdd(accepted);
+    if (rejected.length > 0) onReject?.(rejected);
+    setMessage(
+      [
+        accepted.length > 0 &&
+          \`\${accepted.length} \${accepted.length === 1 ? "file" : "files"} added.\`,
+        rejected.length > 0 &&
+          \`\${rejected.length} \${rejected.length === 1 ? "file" : "files"} not accepted.\`,
+      ]
+        .filter(Boolean)
+        .join(" "),
+    );
+  };
+
+  const remove = (file: UploadSurfaceFile, index: number) => {
+    const buttons = list.current?.querySelectorAll<HTMLElement>(
+      "[data-upload-remove]:not([inert] *)",
+    );
+    // Hand focus to a neighbour before this row leaves.
+    (buttons?.[index + 1] ?? buttons?.[index - 1] ?? picker.current)?.focus({
+      preventScroll: true,
+    });
+    setMessage(\`\${file.name} removed.\`);
+    onRemove(file.id);
+  };
+
+  const dragProps = {
+    onDragEnter: (event: DragEvent) => {
+      if (disabled || !event.dataTransfer.types.includes("Files")) return;
+      event.preventDefault();
+      depth.current += 1;
+      setOver(true);
+    },
+    onDragOver: (event: DragEvent) => {
+      if (!event.dataTransfer.types.includes("Files")) return;
+      // Without this the browser opens the dropped file.
+      event.preventDefault();
+      event.dataTransfer.dropEffect = disabled ? "none" : "copy";
+    },
+    onDragLeave: () => {
+      depth.current = Math.max(0, depth.current - 1);
+      if (depth.current === 0) setOver(false);
+    },
+    onDrop: (event: DragEvent) => {
+      if (!event.dataTransfer.types.includes("Files")) return;
+      event.preventDefault();
+      depth.current = 0;
+      setOver(false);
+      receive([...event.dataTransfer.files]);
+    },
+  };
+
+  return (
+    <div
+      {...dragProps}
+      data-slot="upload-surface"
+      data-over={over || undefined}
+      className={cn(
+        "w-full overflow-hidden rounded-2xl border border-border border-dashed bg-card text-card-foreground",
+        "transition-colors duration-[var(--sona-duration-enter,180ms)] motion-reduce:transition-none",
+        "data-over:border-primary data-over:bg-accent",
+        className,
+      )}
+    >
+      <input
+        ref={input}
+        type="file"
+        hidden
+        accept={accept}
+        multiple={multiple}
+        disabled={disabled}
+        data-slot="upload-surface-input"
+        onChange={(event) => {
+          receive([...(event.target.files ?? [])]);
+          // Lets the same file be chosen again after it was removed.
+          event.target.value = "";
+        }}
+      />
+      <motion.button
+        ref={picker}
+        type="button"
+        disabled={disabled}
+        aria-describedby={hint ? hintId : undefined}
+        onClick={() => input.current?.click()}
+        initial={false}
+        animate={{ height: empty ? 168 : 48 }}
+        transition={transition}
+        className={cn(
+          "relative block w-full overflow-hidden rounded-2xl text-sm",
+          "hover:cursor-pointer hover:bg-accent/60 disabled:cursor-not-allowed disabled:opacity-50",
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+        )}
+      >
+        <AnimatePresence initial={false}>
+          <motion.span
+            key={empty ? "empty" : "compact"}
+            initial={reduce ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={
+              reduce ? motionTransition.instant : motionTransition.enter
+            }
+            className={cn(
+              "absolute inset-0 flex items-center justify-center gap-2 px-4",
+              empty && "flex-col gap-3",
+            )}
+          >
+            <motion.svg
+              layoutId={reduce ? undefined : \`\${hintId}-mark\`}
+              transition={transition}
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className={cn(
+                "shrink-0 text-muted-foreground",
+                empty ? "size-6" : "size-4",
+              )}
+            >
+              <path d="M12 16V4m0 0L7 9m5-5 5 5M5 20h14" />
+            </motion.svg>
+            <span className="font-medium">{empty ? label : addMoreLabel}</span>
+          </motion.span>
+        </AnimatePresence>
+      </motion.button>
+      {hint ? (
+        <p
+          id={hintId}
+          className="px-4 pb-3 text-center text-muted-foreground text-xs"
+        >
+          {hint}
+        </p>
+      ) : null}
+      <ul ref={list} aria-label="Files" className="flex flex-col">
+        <AnimatePresence initial={false}>
+          {files.map((file, index) => (
+            <FileRow
+              key={file.id}
+              file={file}
+              disabled={disabled}
+              onRemove={() => remove(file, index)}
+              onRetry={onRetry ? () => onRetry(file.id) : undefined}
+            />
+          ))}
+        </AnimatePresence>
+      </ul>
+      <span role="status" className="sr-only">
+        {message}
+      </span>
+    </div>
+  );
+}
+
+const iconButtonClass = cn(
+  "grid size-8 shrink-0 place-items-center rounded-lg text-muted-foreground pointer-coarse:size-11",
+  "hover:cursor-pointer hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-50",
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+);
+
+function FileRow({
+  file,
+  disabled,
+  onRemove,
+  onRetry,
+}: {
+  file: UploadSurfaceFile;
+  disabled: boolean;
+  onRemove: () => void;
+  onRetry?: () => void;
+}) {
+  const reduce = useReducedMotion();
+  const uploading = file.status === "uploading";
+  const failed = file.status === "error";
+  const done = file.status === "done";
+  const progress = Math.min(100, Math.max(0, file.progress ?? 0));
+  const known = file.progress !== undefined;
+
+  return (
+    <motion.li
+      data-status={file.status}
+      initial={reduce ? false : { height: 0, opacity: 0 }}
+      animate={{ height: "auto", opacity: 1 }}
+      exit={{ height: 0, opacity: 0 }}
+      transition={reduce ? motionTransition.instant : motionTransition.spatial}
+      className="overflow-hidden"
+    >
+      <div className="relative flex min-h-14 items-center gap-1 border-border/60 border-t py-2 pr-2 pl-4 text-sm">
+        <div className="min-w-0 flex-1">
+          <p className="truncate font-medium">{file.name}</p>
+          <p
+            className={cn(
+              "truncate text-xs tabular-nums",
+              failed ? "text-destructive" : "text-muted-foreground",
+            )}
+          >
+            {failed
+              ? (file.error ?? "Upload failed")
+              : done
+                ? \`\${formatSize(file.size)} · Uploaded\`
+                : uploading && known
+                  ? \`\${formatSize(file.size)} · \${Math.round(progress)}%\`
+                  : uploading
+                    ? \`\${formatSize(file.size)} · Uploading\`
+                    : \`\${formatSize(file.size)} · Waiting\`}
+          </p>
+        </div>
+        {done ? (
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 16 16"
+            fill="none"
+            className="mx-2 size-4 shrink-0 text-primary"
+          >
+            <motion.path
+              d="M3 8.5l3.25 3.25L13 4.75"
+              stroke="currentColor"
+              strokeWidth={2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              initial={reduce ? false : { pathLength: 0 }}
+              animate={{ pathLength: 1 }}
+              transition={
+                reduce ? motionTransition.instant : motionTransition.feedback
+              }
+            />
+          </svg>
+        ) : null}
+        {failed && onRetry ? (
+          <button
+            type="button"
+            disabled={disabled}
+            aria-label={\`Retry \${file.name}\`}
+            onClick={onRetry}
+            className={iconButtonClass}
+          >
+            <RowIcon path="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5" />
+          </button>
+        ) : null}
+        <button
+          type="button"
+          disabled={disabled}
+          data-upload-remove=""
+          aria-label={uploading ? \`Cancel \${file.name}\` : \`Remove \${file.name}\`}
+          onClick={onRemove}
+          className={iconButtonClass}
+        >
+          <RowIcon path="M6 6l12 12M18 6 6 18" />
+        </button>
+        {uploading ? (
+          <span
+            role="progressbar"
+            aria-label={\`Uploading \${file.name}\`}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={known ? Math.round(progress) : undefined}
+            tabIndex={-1}
+            className="absolute inset-x-0 bottom-0 h-0.5 overflow-hidden bg-border/60"
+          >
+            <motion.span
+              className={cn(
+                "block h-full origin-left bg-primary",
+                !known && "animate-pulse",
+              )}
+              initial={false}
+              animate={{ scaleX: known ? progress / 100 : 1 }}
+              transition={
+                reduce ? motionTransition.instant : motionTransition.feedback
+              }
+            />
+          </span>
+        ) : null}
+      </div>
+    </motion.li>
+  );
+}
+
+function RowIcon({ path }: { path: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="size-4"
+    >
+      <path d={path} />
+    </svg>
+  );
+}
+
+export default UploadSurface;
+`,
+      path: "upload-surface/upload-surface.tsx",
+      target: "components/sonaui/upload-surface/upload-surface.tsx"
+    }
+  ],
   "notification-stack": [
     {
       type: "registry:ui",
       content: `"use client";
 
-import {
-  AnimatePresence,
-  motion,
-  useReducedMotionConfig,
-  useIsPresent,
-} from "motion/react";
+import { AnimatePresence, motion, useIsPresent } from "motion/react";
 import { type ReactNode, useRef } from "react";
 import {
   CheckCircle2,
@@ -11774,6 +13682,7 @@ import {
   X,
 } from "lucide-react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export type NotificationVariant = "default" | "success" | "warning" | "error";
@@ -11867,7 +13776,7 @@ export default function NotificationStack({
   maxVisible = 4,
   className,
 }: NotificationStackProps) {
-  const shouldReduceMotion = useReducedMotionConfig();
+  const shouldReduceMotion = useReducedMotion();
   const listRef = useRef<HTMLOListElement>(null);
   const visibleNotifications = notifications.slice(0, Math.max(0, maxVisible));
 
@@ -11963,7 +13872,7 @@ export default function NotificationStack({
                   <button
                     type="button"
                     aria-label={\`Dismiss \${notification.title}\`}
-                    className="grid size-7 place-items-center rounded-md text-muted-foreground outline-none transition-colors duration-150 hover:bg-muted hover:text-foreground focus-visible:bg-muted focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                    className="grid size-7 place-items-center rounded-md text-muted-foreground outline-none transition-colors duration-150 hover:bg-accent hover:text-foreground focus-visible:bg-accent focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
                     data-dismiss=""
                     onClick={(event) => {
                       if (document.activeElement === event.currentTarget) {
@@ -12004,6 +13913,373 @@ export default function NotificationStack({
       target: "components/sonaui/notification-stack/notification-stack.tsx"
     }
   ],
+  "search-tokens": [
+    {
+      type: "registry:ui",
+      content: `"use client";
+
+import { Combobox } from "@base-ui/react/combobox";
+import { Menu } from "@base-ui/react/menu";
+import { AnimatePresence, motion } from "motion/react";
+import { type KeyboardEvent, useMemo, useRef, useState } from "react";
+
+import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
+import { cn } from "@/lib/sona-utils";
+
+export interface SearchTokenOption {
+  /** Stable value reported in the token. */
+  value: string;
+  /** Text shown in suggestions and in the token. */
+  label: string;
+}
+
+export interface SearchTokenField {
+  /** Stable id reported in the token. */
+  id: string;
+  /** Name of the filter, such as "Status". */
+  label: string;
+  /** The values this filter accepts. */
+  options: SearchTokenOption[];
+}
+
+export interface SearchToken {
+  /** Id of the field this token filters by. */
+  field: string;
+  /** Value of the chosen option. */
+  value: string;
+}
+
+export interface SearchTokensProps {
+  /** The filters people can add. Each can be used once. */
+  fields: SearchTokenField[];
+  /** The active filters, in order. */
+  tokens: SearchToken[];
+  /** Called when a token is added, edited or removed. */
+  onTokensChange: (tokens: SearchToken[]) => void;
+  /** The free text next to the tokens. */
+  query: string;
+  /** Called when the free text changes. */
+  onQueryChange: (query: string) => void;
+  /**
+   * Placeholder and accessible name of the field.
+   * @default "Search"
+   */
+  placeholder?: string;
+  /**
+   * Most suggestions shown at once.
+   * @default 8
+   */
+  maxSuggestions?: number;
+  /**
+   * Whether the field ignores user interaction.
+   * @default false
+   */
+  disabled?: boolean;
+  /** Additional classes for the field. */
+  className?: string;
+}
+
+type Suggestion = {
+  field: string;
+  value: string;
+  fieldLabel: string;
+  label: string;
+};
+
+const popupClass = cn(
+  "max-h-(--available-height) min-w-44 origin-(--transform-origin) overflow-y-auto rounded-xl border border-border/60 bg-popover p-1 text-popover-foreground shadow-lg outline-none",
+  "transition-[opacity,transform] duration-[var(--sona-duration-enter,180ms)] ease-[var(--ease-sona-enter,cubic-bezier(0.23,1,0.32,1))]",
+  "data-ending-style:opacity-0 data-starting-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 motion-reduce:transition-none",
+);
+const itemClass = cn(
+  "flex min-h-9 cursor-pointer select-none items-center gap-2 rounded-lg px-2.5 py-2 text-sm outline-none pointer-coarse:min-h-11",
+  "data-highlighted:bg-accent data-highlighted:text-accent-foreground",
+);
+
+/**
+ * A search field that turns structured choices into tokens. Tokens stay
+ * editable in place, and editing one never touches the typed text.
+ */
+export function SearchTokens({
+  fields,
+  tokens,
+  onTokensChange,
+  query,
+  onQueryChange,
+  placeholder = "Search",
+  maxSuggestions = 8,
+  disabled = false,
+  className,
+}: SearchTokensProps) {
+  const reduce = useReducedMotion();
+  const field = useRef<HTMLDivElement>(null);
+  const input = useRef<HTMLInputElement>(null);
+  const [message, setMessage] = useState("");
+
+  const suggestions = useMemo<Suggestion[]>(() => {
+    const words = query
+      .toLowerCase()
+      .split(/[\s:]+/)
+      .filter(Boolean);
+    return fields
+      .filter(({ id }) => !tokens.some((token) => token.field === id))
+      .flatMap(({ id, label, options }) =>
+        options.map((option) => ({
+          field: id,
+          value: option.value,
+          fieldLabel: label,
+          label: option.label,
+        })),
+      )
+      .filter((item) => {
+        const text = \`\${item.fieldLabel} \${item.label}\`.toLowerCase();
+        return words.every((word) => text.includes(word));
+      })
+      .slice(0, maxSuggestions);
+  }, [fields, tokens, query, maxSuggestions]);
+
+  const describe = (token: SearchToken) => {
+    const source = fields.find(({ id }) => id === token.field);
+    return {
+      name: source?.label ?? token.field,
+      text:
+        source?.options.find(({ value }) => value === token.value)?.label ??
+        token.value,
+      options: source?.options ?? [],
+    };
+  };
+
+  const triggers = () => [
+    ...(field.current?.querySelectorAll<HTMLElement>(
+      "[data-search-token]:not([inert] *)",
+    ) ?? []),
+  ];
+
+  const remove = (index: number) => {
+    const token = tokens[index];
+    if (!token) return;
+    const { name, text } = describe(token);
+    const all = triggers();
+    // Focus moves first, so it is never on the element that leaves.
+    (all[index + 1] ?? all[index - 1] ?? input.current)?.focus();
+    onTokensChange(tokens.filter((_, position) => position !== index));
+    setMessage(\`\${name}: \${text} removed.\`);
+  };
+
+  const onTokenKeyDown = (event: KeyboardEvent<HTMLElement>, index: number) => {
+    const all = triggers();
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      all[index - 1]?.focus();
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      (all[index + 1] ?? input.current)?.focus();
+    } else if (event.key === "Backspace" || event.key === "Delete") {
+      event.preventDefault();
+      remove(index);
+    }
+  };
+
+  return (
+    <Combobox.Root
+      items={suggestions}
+      // Suggestions are already filtered, by field name as well as by value.
+      filter={null}
+      value={null}
+      onValueChange={(item: Suggestion | null) => {
+        if (!item) return;
+        onTokensChange([...tokens, { field: item.field, value: item.value }]);
+        // The text was typed to find this filter, so it is used up.
+        onQueryChange("");
+        setMessage(\`\${item.fieldLabel}: \${item.label} added.\`);
+      }}
+      itemToStringLabel={(item: Suggestion) =>
+        \`\${item.fieldLabel}: \${item.label}\`
+      }
+      inputValue={query}
+      onInputValueChange={(next, details) => {
+        // Base UI also resets the text on close and on choice. Only typing
+        // belongs to the consumer's query.
+        if (details.reason === "input-change") onQueryChange(next);
+      }}
+      disabled={disabled}
+    >
+      <div
+        ref={field}
+        data-slot="search-tokens"
+        data-disabled={disabled || undefined}
+        onPointerDown={(event) => {
+          if (event.target !== event.currentTarget) return;
+          event.preventDefault();
+          input.current?.focus();
+        }}
+        className={cn(
+          "flex min-h-11 w-full flex-wrap items-center gap-1.5 rounded-xl border border-border bg-background px-2 py-1.5 text-foreground",
+          "cursor-text focus-within:ring-2 focus-within:ring-ring data-disabled:pointer-events-none data-disabled:opacity-50",
+          className,
+        )}
+      >
+        <AnimatePresence initial={false} mode="popLayout">
+          {tokens.map((token, index) => {
+            const { name, text, options } = describe(token);
+            return (
+              <motion.span
+                key={token.field}
+                layout={!reduce}
+                initial={reduce ? false : { opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={
+                  reduce
+                    ? { opacity: 0, transition: motionTransition.instant }
+                    : { opacity: 0, scale: 0.9 }
+                }
+                transition={
+                  reduce ? motionTransition.instant : motionTransition.spatial
+                }
+                style={{ borderRadius: 8 }}
+                className="flex h-7 max-w-full items-center bg-secondary text-secondary-foreground text-sm pointer-coarse:h-9"
+              >
+                <Menu.Root>
+                  <Menu.Trigger
+                    data-search-token=""
+                    disabled={disabled}
+                    aria-label={\`\${name}: \${text}. Edit filter\`}
+                    onKeyDown={(event) => onTokenKeyDown(event, index)}
+                    className={cn(
+                      "flex h-full min-w-0 items-center gap-1 rounded-l-lg pr-1 pl-2",
+                      "hover:cursor-pointer hover:bg-foreground/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                    )}
+                  >
+                    <span className="text-muted-foreground">{name}</span>
+                    <span className="truncate font-medium">{text}</span>
+                  </Menu.Trigger>
+                  <Menu.Portal>
+                    <Menu.Positioner
+                      align="start"
+                      sideOffset={6}
+                      className="z-50"
+                    >
+                      <Menu.Popup className={popupClass}>
+                        <Menu.RadioGroup
+                          aria-label={name}
+                          value={token.value}
+                          onValueChange={(value: string) => {
+                            onTokensChange(
+                              tokens.map((item, position) =>
+                                position === index ? { ...item, value } : item,
+                              ),
+                            );
+                          }}
+                        >
+                          {options.map((option) => (
+                            <Menu.RadioItem
+                              key={option.value}
+                              value={option.value}
+                              closeOnClick
+                              className={cn(itemClass, "justify-between")}
+                            >
+                              {option.label}
+                              <Menu.RadioItemIndicator className="text-primary">
+                                <Glyph path="M20 6 9 17l-5-5" />
+                              </Menu.RadioItemIndicator>
+                            </Menu.RadioItem>
+                          ))}
+                        </Menu.RadioGroup>
+                      </Menu.Popup>
+                    </Menu.Positioner>
+                  </Menu.Portal>
+                </Menu.Root>
+                <button
+                  type="button"
+                  disabled={disabled}
+                  // Delete on the token does the same, so Tab skips this one.
+                  tabIndex={-1}
+                  aria-label={\`Remove \${name}: \${text}\`}
+                  onClick={() => remove(index)}
+                  className="grid h-full w-6 shrink-0 place-items-center rounded-r-lg text-muted-foreground hover:cursor-pointer hover:bg-foreground/8 hover:text-foreground pointer-coarse:w-9"
+                >
+                  <Glyph path="M6 6l12 12M18 6 6 18" small />
+                </button>
+              </motion.span>
+            );
+          })}
+        </AnimatePresence>
+        <Combobox.Input
+          ref={input}
+          aria-label={placeholder}
+          placeholder={tokens.length === 0 ? placeholder : undefined}
+          onKeyDown={(event) => {
+            const target = event.currentTarget;
+            const atStart =
+              target.selectionStart === 0 && target.selectionEnd === 0;
+            if (!atStart || tokens.length === 0) return;
+            // The first Backspace selects the last token; the next removes it.
+            if (event.key === "Backspace" || event.key === "ArrowLeft") {
+              event.preventDefault();
+              triggers().at(-1)?.focus();
+            }
+          }}
+          className="h-7 min-w-24 flex-1 bg-transparent px-1 text-base outline-none placeholder:text-muted-foreground sm:text-sm"
+        />
+      </div>
+      <Combobox.Portal>
+        <Combobox.Positioner
+          anchor={field}
+          align="start"
+          sideOffset={6}
+          className="z-50"
+        >
+          <Combobox.Popup
+            className={cn(popupClass, "w-(--anchor-width) data-empty:hidden")}
+          >
+            <Combobox.List>
+              {(item: Suggestion) => (
+                <Combobox.Item
+                  key={\`\${item.field}:\${item.value}\`}
+                  value={item}
+                  className={itemClass}
+                >
+                  <span className="text-muted-foreground">
+                    {item.fieldLabel}
+                  </span>
+                  <span className="truncate font-medium">{item.label}</span>
+                </Combobox.Item>
+              )}
+            </Combobox.List>
+          </Combobox.Popup>
+        </Combobox.Positioner>
+      </Combobox.Portal>
+      <span role="status" className="sr-only">
+        {message}
+      </span>
+    </Combobox.Root>
+  );
+}
+
+function Glyph({ path, small = false }: { path: string; small?: boolean }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={small ? "size-3.5" : "size-4"}
+    >
+      <path d={path} />
+    </svg>
+  );
+}
+
+export default SearchTokens;
+`,
+      path: "search-tokens/search-tokens.tsx",
+      target: "components/sonaui/search-tokens/search-tokens.tsx"
+    }
+  ],
   "morph-surface": [
     {
       type: "registry:ui",
@@ -12016,7 +14292,6 @@ import {
   type Transition,
   useAnimationControls,
   useMotionValue,
-  useReducedMotion,
   useTransform,
 } from "motion/react";
 import {
@@ -12030,6 +14305,7 @@ import {
 import useMeasure from "react-use-measure";
 
 import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export type MorphSurfaceReducedMotion = "user" | "always" | "never";
@@ -12287,7 +14563,7 @@ export default MorphSurface;
       content: `"use client";
 
 import { Tabs } from "@base-ui/react/tabs";
-import { LayoutGroup, motion, useReducedMotion } from "motion/react";
+import { LayoutGroup, motion } from "motion/react";
 import {
   type CSSProperties,
   type ReactNode,
@@ -12297,6 +14573,7 @@ import {
   useState,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface FluidTabItem {
@@ -12351,7 +14628,7 @@ const tokenStyle = {
     "var(--tabs-indicator-border, var(--border))",
   "--fluid-tabs-label": "var(--muted-foreground)",
   "--fluid-tabs-label-active": "var(--foreground)",
-  "--fluid-tabs-hover": "color-mix(in oklab, var(--accent) 35%, transparent)",
+  "--fluid-tabs-hover": "var(--accent)",
   "--fluid-tabs-focus-ring": "var(--ring)",
   "--fluid-tabs-border": "var(--border)",
   "--fluid-tabs-capsule-border-radius": "var(--radius-lg)",
@@ -12488,8 +14765,8 @@ export default function FluidTabs({
       content: `"use client";
 
 import { DotOrbit } from "@paper-design/shaders-react";
-import { useReducedMotion } from "motion/react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface DotOrbitShaderProps
@@ -12936,14 +15213,10 @@ export default function AnimatedPlusMinusButton({
       type: "registry:ui",
       content: `"use client";
 
-import {
-  motion,
-  type Transition,
-  useReducedMotion,
-  type Variants,
-} from "motion/react";
+import { motion, type Transition, type Variants } from "motion/react";
 import { type CSSProperties, useMemo } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export type SpinningTextProps = {
@@ -13042,6 +15315,9 @@ export default function SpinningText({
 
   return (
     <motion.div
+      // A running loop cannot be retargeted cleanly, so start over when the
+      // setting changes.
+      key={shouldReduceMotion ? "still" : "spinning"}
       className={cn("relative", className)}
       // Give the ring an intrinsic footprint so it doesn't collapse to 0x0.
       style={{
@@ -13093,12 +15369,7 @@ export default function SpinningText({
       content: `"use client";
 
 import { ChevronDown } from "lucide-react";
-import {
-  AnimatePresence,
-  motion,
-  useIsPresent,
-  useReducedMotionConfig,
-} from "motion/react";
+import { AnimatePresence, motion, useIsPresent } from "motion/react";
 import {
   type ReactNode,
   useId,
@@ -13107,6 +15378,7 @@ import {
   useState,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 function CardDetails({ children }: { children: ReactNode }) {
@@ -13149,7 +15421,7 @@ export default function ExpandableDataCard({
   const [inputModality, setInputModality] = useState<"pointer" | "keyboard">(
     "pointer",
   );
-  const shouldReduceMotion = useReducedMotionConfig();
+  const shouldReduceMotion = useReducedMotion();
   const generatedId = useId();
   const titleId = \`\${generatedId}-title\`;
   const triggerId = \`\${generatedId}-trigger\`;
@@ -13277,13 +15549,9 @@ export const motionTransition = {
       type: "registry:ui",
       content: `"use client";
 
-import {
-  type MotionConfigProps,
-  motion,
-  useAnimation,
-  useReducedMotion,
-} from "motion/react";
+import { type MotionConfigProps, motion, useAnimation } from "motion/react";
 import { type ReactNode, useRef } from "react";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface BubbleUpButtonProps
@@ -13355,7 +15623,7 @@ export default function BubbleUpButton({
       }}
       disabled={disabled}
       className={cn(
-        "relative isolate flex h-fit w-fit cursor-pointer overflow-clip rounded-2xl bg-background text-foreground px-16 py-2",
+        "relative isolate flex h-fit w-fit cursor-pointer overflow-clip rounded-2xl border border-border bg-background text-foreground px-16 py-2",
         "transition-opacity duration-[var(--sona-duration-feedback,220ms)]",
         "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus:outline-none",
         disabled && "cursor-not-allowed opacity-50",
@@ -13378,6 +15646,202 @@ export default function BubbleUpButton({
 `,
       path: "bubble-up-button/bubble-up-button.tsx",
       target: "components/sonaui/bubble-up-button/bubble-up-button.tsx"
+    }
+  ],
+  "toast": [
+    {
+      type: "registry:ui",
+      content: `"use client";
+
+import { Toast as ToastPrimitive } from "@base-ui/react/toast";
+import type { ReactNode } from "react";
+
+import { cn } from "@/lib/sona-utils";
+
+/** Adds, updates and closes toasts from any component inside \`ToastProvider\`. */
+export const useToast = ToastPrimitive.useToastManager;
+
+/**
+ * Creates a manager that can add toasts from outside React. Pass it to
+ * \`ToastProvider\` as \`toastManager\`.
+ */
+export const createToastManager = ToastPrimitive.createToastManager;
+
+export type ToastType = "success" | "error" | "loading";
+
+export interface ToastProviderProps {
+  /** Your application. Anything inside can call \`useToast\`. */
+  children: ReactNode;
+  /**
+   * Milliseconds before a toast closes itself. Pauses while the stack is
+   * hovered or focused. Use 0 to keep toasts until they are dismissed.
+   * @default 5000
+   */
+  timeout?: number;
+  /**
+   * How many toasts are visible at once. Older ones wait behind the stack.
+   * @default 3
+   */
+  limit?: number;
+  /** A manager from \`createToastManager\`, for adding toasts outside React. */
+  toastManager?: ReturnType<typeof ToastPrimitive.createToastManager>;
+  /**
+   * Accessible name of the button that closes a toast.
+   * @default "Dismiss"
+   */
+  closeLabel?: string;
+  /** Additional classes for the fixed area that holds the stack. */
+  className?: string;
+}
+
+/**
+ * Provides toasts and renders their stack. Older toasts tuck behind the
+ * newest one, and the stack opens into a list while it is hovered or focused.
+ */
+export function ToastProvider({
+  children,
+  timeout = 5000,
+  limit = 3,
+  toastManager,
+  closeLabel = "Dismiss",
+  className,
+}: ToastProviderProps) {
+  return (
+    <ToastPrimitive.Provider
+      timeout={timeout}
+      limit={limit}
+      toastManager={toastManager}
+    >
+      {children}
+      <ToastPrimitive.Portal>
+        <ToastPrimitive.Viewport
+          className={cn(
+            "fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-100 w-[calc(100vw-2rem)] outline-none",
+            "sm:right-6 sm:bottom-6 sm:w-90",
+            className,
+          )}
+        >
+          <ToastStack closeLabel={closeLabel} />
+        </ToastPrimitive.Viewport>
+      </ToastPrimitive.Portal>
+    </ToastPrimitive.Provider>
+  );
+}
+
+function ToastStack({ closeLabel }: { closeLabel: string }) {
+  const { toasts } = ToastPrimitive.useToastManager();
+  return toasts.map((toast) => (
+    <ToastPrimitive.Root
+      key={toast.id}
+      toast={toast}
+      className={cn(
+        "[--gap:0.625rem] [--peek:0.625rem]",
+        "[--scale:calc(max(0,1-(var(--toast-index,0)*0.06)))] [--shrink:calc(1-var(--scale,1))]",
+        "[--height:var(--toast-frontmost-height,var(--toast-height,auto))]",
+        "[--offset-y:calc(var(--toast-offset-y,0px)*-1-var(--toast-index,0)*var(--gap,0px)+var(--toast-swipe-movement-y,0px))]",
+        "absolute right-0 bottom-0 z-[calc(100-var(--toast-index,0))] w-full origin-bottom select-none",
+        "rounded-2xl border border-border/60 bg-popover text-popover-foreground shadow-lg",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        // Bridges the gap between expanded toasts so the pointer never leaves the stack.
+        "after:absolute after:top-full after:left-0 after:h-[calc(var(--gap,0px)+1px)] after:w-full after:content-['']",
+        // Collapsed: each older toast peeks out above the one in front.
+        "h-(--height) [transform:translateX(var(--toast-swipe-movement-x,0px))_translateY(calc(var(--toast-swipe-movement-y,0px)-var(--toast-index,0)*var(--peek,0px)-var(--shrink,0)*var(--height,0px)))_scale(var(--scale,1))]",
+        // Expanded: a plain list at natural heights.
+        "data-expanded:h-(--toast-height,auto) data-expanded:[transform:translateX(var(--toast-swipe-movement-x,0px))_translateY(var(--offset-y,0px))]",
+        "[transition:transform_var(--sona-duration-toast,420ms)_var(--ease-sona-enter,cubic-bezier(0.23,1,0.32,1)),opacity_var(--sona-duration-toast,420ms),height_150ms]",
+        "data-swiping:[transition:none] motion-reduce:[transition:opacity_120ms]",
+        "data-limited:opacity-0 data-ending-style:opacity-0 motion-reduce:data-starting-style:opacity-0",
+        // Enter and exit from below, unless the toast was swiped away.
+        "motion-safe:data-starting-style:[transform:translateY(150%)]",
+        "motion-safe:[&[data-ending-style]:not([data-limited]):not([data-swipe-direction])]:[transform:translateY(150%)]",
+        "data-ending-style:data-[swipe-direction=down]:[transform:translateY(calc(var(--toast-swipe-movement-y,0px)+150%))]",
+        "data-ending-style:data-[swipe-direction=right]:[transform:translateX(calc(var(--toast-swipe-movement-x,0px)+150%))_translateY(var(--offset-y,0px))]",
+      )}
+    >
+      <ToastPrimitive.Content
+        className={cn(
+          "flex items-start gap-3 overflow-hidden p-4",
+          "transition-opacity duration-[var(--sona-duration-enter,180ms)] motion-reduce:transition-none",
+          "data-behind:opacity-0 data-expanded:opacity-100",
+        )}
+      >
+        <ToastIcon type={toast.type} />
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <ToastPrimitive.Title className="font-medium text-sm leading-5" />
+          <ToastPrimitive.Description className="break-words text-muted-foreground text-sm leading-5" />
+          <ToastPrimitive.Action
+            className={cn(
+              "mt-2 min-h-8 self-start rounded-lg bg-secondary px-3 font-medium text-secondary-foreground text-xs",
+              "hover:cursor-pointer hover:bg-accent pointer-coarse:min-h-11",
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+            )}
+          />
+        </div>
+        <ToastPrimitive.Close
+          aria-label={closeLabel}
+          className={cn(
+            "relative -m-1 grid size-7 shrink-0 place-items-center rounded-lg text-muted-foreground",
+            "after:absolute after:-inset-2 after:content-['']",
+            "hover:cursor-pointer hover:bg-accent hover:text-foreground",
+            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+          )}
+        >
+          <Glyph path="M6 6l12 12M18 6 6 18" />
+        </ToastPrimitive.Close>
+      </ToastPrimitive.Content>
+    </ToastPrimitive.Root>
+  ));
+}
+
+function Glyph({ path }: { path: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="size-4"
+    >
+      <path d={path} />
+    </svg>
+  );
+}
+
+/** The mark for the built-in types. Other types show no mark. */
+function ToastIcon({ type }: { type: string | undefined }) {
+  if (type === "loading")
+    return (
+      <span
+        aria-hidden="true"
+        data-slot="toast-loading"
+        className="mt-0.5 size-4 shrink-0 animate-spin rounded-full border-2 border-border border-t-foreground motion-reduce:animate-pulse"
+      />
+    );
+  if (type === "success")
+    return (
+      <span data-slot="toast-success" className="mt-0.5 shrink-0 text-primary">
+        <Glyph path="M20 6 9 17l-5-5" />
+      </span>
+    );
+  if (type === "error")
+    return (
+      <span
+        data-slot="toast-error"
+        className="mt-0.5 shrink-0 text-destructive"
+      >
+        <Glyph path="M12 7v6M12 17h.01M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20" />
+      </span>
+    );
+  return null;
+}
+
+export default ToastProvider;
+`,
+      path: "toast/toast.tsx",
+      target: "components/sonaui/toast/toast.tsx"
     }
   ],
   "chip": [
@@ -13404,23 +15868,24 @@ const toneClasses: Record<ChipVariant, Record<ChipTone, string>> = {
   soft: {
     neutral: "border-border bg-muted text-foreground",
     success:
-      "border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
+      "border-emerald-500/25 bg-emerald-500/10 text-emerald-800 dark:text-emerald-400",
     warning:
-      "border-amber-500/25 bg-amber-500/10 text-amber-700 dark:text-amber-400",
+      "border-amber-500/25 bg-amber-500/10 text-amber-800 dark:text-amber-400",
     danger: "border-destructive/30 bg-destructive/10 text-destructive",
   },
   solid: {
     neutral: "border-foreground bg-foreground text-background",
-    success: "border-emerald-600 bg-emerald-600 text-white dark:bg-emerald-500",
+    success:
+      "border-emerald-600 bg-emerald-700 text-white dark:bg-emerald-500 dark:text-emerald-950",
     warning: "border-amber-500 bg-amber-500 text-amber-950",
     danger: "border-destructive bg-destructive text-destructive-foreground",
   },
   outline: {
     neutral: "border-border bg-transparent text-foreground",
     success:
-      "border-emerald-500/50 bg-transparent text-emerald-700 dark:text-emerald-400",
+      "border-emerald-500/50 bg-transparent text-emerald-800 dark:text-emerald-400",
     warning:
-      "border-amber-500/50 bg-transparent text-amber-700 dark:text-amber-400",
+      "border-amber-500/50 bg-transparent text-amber-800 dark:text-amber-400",
     danger: "border-destructive/60 bg-transparent text-destructive",
   },
 };
@@ -13504,7 +15969,7 @@ export default Chip;
       type: "registry:ui",
       content: `"use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import {
   type ComponentPropsWithoutRef,
   type CSSProperties,
@@ -13518,6 +15983,7 @@ import {
   useState,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface GitHubStarHistoryDatum {
@@ -13959,7 +16425,7 @@ export default function GitHubStarHistory({
       type: "registry:ui",
       content: `"use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import {
   createContext,
   type HTMLAttributes,
@@ -13972,6 +16438,7 @@ import {
 } from "react";
 import { Collapse } from "@/lib/sona-collapse";
 import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export type StepperStatus = "complete" | "active" | "upcoming" | "error";
@@ -14312,9 +16779,10 @@ export function StepperContent({
   const ref = useRef<HTMLDivElement>(null);
   const wasActive = useRef(active);
 
-  // When a step is handed off from inside another step's content (for example
-  // a "Continue" button), keyboard focus would be left on a collapsing element.
-  // Move it to the newly opened content. Focus that is on a trigger stays put.
+  // When a step is handed off from inside another step's content (a "Continue"
+  // button) or from its own summary (an "Edit" button), keyboard focus would be
+  // left on a collapsing element. Move it to the newly opened content. Focus
+  // that is on a trigger stays put.
   useEffect(() => {
     const becameActive = active && !wasActive.current;
     wasActive.current = active;
@@ -14323,7 +16791,7 @@ export function StepperContent({
     if (
       focused instanceof HTMLElement &&
       rootRef.current?.contains(focused) &&
-      focused.closest("[data-stepper-content]")
+      focused.closest('[data-stepper-content], [data-slot="stepper-summary"]')
     ) {
       ref.current?.focus({ preventScroll: true });
     }
@@ -14607,7 +17075,7 @@ export default function ScheduleChip({
         >
           <CalendarClock className="size-4 text-muted-foreground transition-colors group-hover:text-foreground" />
           <span className="whitespace-nowrap">{summary}</span>
-          <ChevronRight className="size-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+          <ChevronRight className="size-3.5 text-muted-foreground transition-transform motion-safe:group-hover:translate-x-0.5" />
         </button>
       ) : (
         <div
@@ -14739,7 +17207,9 @@ export default function ScheduleChip({
                 onClick={apply}
                 className="flex min-w-20 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-foreground px-3 py-2 text-xs font-medium text-background outline-none transition-opacity disabled:cursor-not-allowed disabled:opacity-60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
-                {pending && <LoaderCircle className="size-3.5 animate-spin" />}
+                {pending && (
+                  <LoaderCircle className="size-3.5 animate-spin motion-reduce:animate-pulse" />
+                )}
                 {pending ? "Saving" : "Apply"}
               </button>
             </div>
@@ -14760,14 +17230,10 @@ export default function ScheduleChip({
       content: `"use client";
 
 import { Dialog } from "@base-ui/react/dialog";
-import {
-  AnimatePresence,
-  LayoutGroup,
-  motion,
-  useReducedMotion,
-} from "motion/react";
+import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import { useId, useState } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface LightboxProps {
@@ -14846,7 +17312,7 @@ export default function Lightbox({
             transition={{ type: "spring", bounce: 0, duration: 0.38 }}
           />
           <span className="absolute inset-0 rounded-2xl bg-gradient-to-t from-black/28 via-transparent to-transparent opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100" />
-          <span className="absolute right-3 bottom-3 inline-flex size-9 translate-y-1 items-center justify-center rounded-full bg-black/52 text-white opacity-0 shadow-sm backdrop-blur-md transition-[opacity,transform] duration-200 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+          <span className="absolute right-3 bottom-3 inline-flex size-9 motion-safe:translate-y-1 items-center justify-center rounded-full bg-black/52 text-white opacity-0 shadow-sm backdrop-blur-md transition-[opacity,transform] duration-200 ease-out motion-safe:group-hover:translate-y-0 group-hover:opacity-100 motion-safe:group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
             <svg
               aria-hidden="true"
               className="size-4"
@@ -14969,12 +17435,7 @@ export default function Lightbox({
       type: "registry:ui",
       content: `"use client";
 
-import {
-  AnimatePresence,
-  MotionConfig,
-  type Transition,
-  useReducedMotion,
-} from "motion/react";
+import { AnimatePresence, MotionConfig, type Transition } from "motion/react";
 import * as m from "motion/react-m";
 import {
   type ComponentType,
@@ -14987,6 +17448,7 @@ import {
   useState,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface FanMenuItem {
@@ -15482,7 +17944,7 @@ export { FanMenu };
       type: "registry:ui",
       content: `"use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import {
   Children,
   cloneElement,
@@ -15499,6 +17961,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 type Point = { x: number; y: number };
@@ -15888,12 +18351,12 @@ import {
   motion,
   useAnimationFrame,
   useMotionValue,
-  useReducedMotion,
   useScroll,
   useSpring,
   useVelocity,
 } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface MarqueeProps {
@@ -16198,9 +18661,10 @@ function MotionTrack({
       type: "registry:ui",
       content: `"use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { type ReactNode, useCallback, useRef, useState } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface RippleButtonProps
@@ -16356,14 +18820,10 @@ export function RippleButtonText({ text, className }: RippleButtonTextProps) {
       type: "registry:ui",
       content: `"use client";
 
-import {
-  motion,
-  useMotionTemplate,
-  useMotionValue,
-  useReducedMotion,
-} from "motion/react";
+import { motion, useMotionTemplate, useMotionValue } from "motion/react";
 import { type ReactNode, useState } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface SpotlightCardProps
@@ -16471,6 +18931,7 @@ import {
   useState,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface SectionRailThumbnail {
@@ -16626,7 +19087,7 @@ export default function SectionRail({
 }: SectionRailProps) {
   const descriptionIdPrefix = useId();
   const coarsePointer = useMediaQuery("(pointer: coarse)");
-  const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const reducedMotion = useReducedMotion();
   const isVertical = orientation === "vertical";
 
   const [internalActiveId, setInternalActiveId] = useState(
@@ -16657,7 +19118,7 @@ export default function SectionRail({
   const activeIdRef = useRef(resolvedActiveId);
   activeIdRef.current = resolvedActiveId;
 
-  const itemsKey = items.map((item) => item.id).join(" ");
+  const itemsKey = items.map((item) => item.id).join("\0");
 
   const resolveElement = useCallback(
     (id: string) =>
@@ -17299,9 +19760,10 @@ function SectionRailPreview({
       content: `"use client";
 
 import { Dialog } from "@base-ui/react/dialog";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { createContext, type ReactNode, useContext, useState } from "react";
 import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 // ─── Context ─────────────────────────────────────────────────────────────────
@@ -17562,7 +20024,7 @@ export function AnimatedDialogClose({
       className={cn(
         "inline-flex items-center justify-center rounded-lg px-4 py-2",
         "bg-secondary text-secondary-foreground text-sm font-medium",
-        "hover:bg-muted transition-colors duration-[var(--sona-duration-exit,120ms)]",
+        "hover:bg-accent transition-colors duration-[var(--sona-duration-exit,120ms)]",
         "focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
         className,
       )}
@@ -17582,12 +20044,7 @@ export function AnimatedDialogClose({
 
 import { Menu } from "@base-ui/react/menu";
 import { Ellipsis } from "lucide-react";
-import {
-  AnimatePresence,
-  MotionConfig,
-  motion,
-  useReducedMotion,
-} from "motion/react";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import {
   Children,
   type CSSProperties,
@@ -17602,6 +20059,7 @@ import {
   useState,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface SmartOverflowActionProps {
@@ -17790,7 +20248,10 @@ export default function SmartOverflow({
   if (actions.length === 0) return null;
 
   return (
-    <MotionConfig reducedMotion="user" transition={motionTransition}>
+    <MotionConfig
+      reducedMotion={shouldReduceMotion ? "always" : "user"}
+      transition={motionTransition}
+    >
       <fieldset
         ref={rootRef}
         aria-label={ariaLabel}
@@ -17860,7 +20321,7 @@ export default function SmartOverflow({
                 onClick={action.onSelect}
                 className={cn(
                   "inline-flex h-9 min-w-0 shrink-0 items-center gap-2 rounded-lg px-3 text-sm font-medium text-foreground",
-                  "transition-[background-color,transform] duration-[var(--sona-duration-exit,120ms)] ease-out hover:bg-accent active:scale-[0.97]",
+                  "transition-[background-color,transform] duration-[var(--sona-duration-exit,120ms)] ease-out hover:bg-accent motion-safe:active:scale-[0.97]",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                   "disabled:pointer-events-none disabled:opacity-45 motion-reduce:transition-none",
                   actionClassName,
@@ -17888,7 +20349,7 @@ export default function SmartOverflow({
                     disabled={disabled}
                     className={cn(
                       "grid size-9 shrink-0 place-items-center rounded-lg text-muted-foreground",
-                      "transition-[background-color,transform] duration-[var(--sona-duration-exit,120ms)] ease-out hover:bg-accent hover:text-foreground active:scale-[0.97]",
+                      "transition-[background-color,transform] duration-[var(--sona-duration-exit,120ms)] ease-out hover:bg-accent hover:text-foreground motion-safe:active:scale-[0.97]",
                       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                       "data-[popup-open]:bg-accent data-[popup-open]:text-foreground disabled:pointer-events-none disabled:opacity-45 motion-reduce:transition-none",
                       moreButtonClassName,
@@ -17954,6 +20415,50 @@ export default function SmartOverflow({
 `,
       path: "smart-overflow/smart-overflow.tsx",
       target: "components/sonaui/smart-overflow/smart-overflow.tsx"
+    }
+  ],
+  "sona-reduced-motion": [
+    {
+      type: "registry:ui",
+      content: `"use client";
+
+import { MotionConfigContext } from "motion/react";
+import { useContext, useSyncExternalStore } from "react";
+
+const QUERY = "(prefers-reduced-motion: reduce)";
+
+function subscribe(onChange: () => void) {
+  const list = window.matchMedia(QUERY);
+  list.addEventListener("change", onChange);
+  return () => list.removeEventListener("change", onChange);
+}
+
+const getSnapshot = () => window.matchMedia(QUERY).matches;
+
+/** The server cannot know the setting, so hydration starts with motion on. */
+const getServerSnapshot = () => false;
+
+/**
+ * Whether to reduce motion. True when the visitor's system asks for it, or when
+ * a parent \`<MotionConfig reducedMotion="always">\` does.
+ *
+ * Unlike Motion's own \`useReducedMotion\`, it updates when the setting changes
+ * and renders the same markup on the server and during hydration.
+ *
+ * \`reducedMotion="never"\` does not turn motion back on: it is also Motion's
+ * default, so it cannot be told apart from having no \`MotionConfig\` at all.
+ */
+export function useReducedMotion() {
+  const system = useSyncExternalStore(
+    subscribe,
+    getSnapshot,
+    getServerSnapshot,
+  );
+  return useContext(MotionConfigContext).reducedMotion === "always" || system;
+}
+`,
+      path: "sona-reduced-motion/sona-reduced-motion.ts",
+      target: "components/sonaui/sona-reduced-motion/sona-reduced-motion.ts"
     }
   ],
   "split-text": [
@@ -18137,10 +20642,11 @@ export default function SplitText({
       content: `"use client";
 
 import { Tabs } from "@base-ui/react/tabs";
-import { LayoutGroup, motion, useReducedMotion } from "motion/react";
+import { LayoutGroup, motion } from "motion/react";
 import { type ReactNode, useId, useState } from "react";
 
 import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface AnimatedTabItem {
@@ -18230,7 +20736,9 @@ export default function AnimatedTabs({
               {activeValue === tab.value && (
                 <motion.span
                   aria-hidden="true"
-                  layoutId={\`\${layoutId}-active\`}
+                  layoutId={
+                    shouldReduceMotion ? undefined : \`\${layoutId}-active\`
+                  }
                   className={cn(
                     "pointer-events-none absolute inset-0 rounded-xl",
                     indicatorClassName,
@@ -18261,9 +20769,10 @@ export default function AnimatedTabs({
       content: `"use client";
 
 import { cva, type VariantProps } from "class-variance-authority";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { forwardRef } from "react";
 import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export const buttonVariants = cva(
@@ -18274,8 +20783,7 @@ export const buttonVariants = cva(
         default: "bg-foreground text-background hover:bg-foreground/90",
         outlined:
           "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
-        secondary:
-          "bg-secondary text-secondary-foreground hover:bg-secondary/80",
+        secondary: "bg-secondary text-secondary-foreground hover:bg-accent",
       },
       size: {
         sm: "h-9 px-4 text-xs",
@@ -18362,7 +20870,6 @@ import {
   motion,
   useAnimationFrame,
   useMotionValue,
-  useReducedMotion,
   useTransform,
 } from "motion/react";
 import {
@@ -18376,6 +20883,7 @@ import {
   useState,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface RadialCardMarqueeItem {
@@ -18560,10 +21068,14 @@ export function RadialCardMarquee({
   useAnimationFrame((_, delta) => {
     if (!mountedRef.current) return;
 
+    if (shouldReduceMotion) {
+      speedMultiplierRef.current = 0;
+      return;
+    }
+
     const interactionPaused =
       pauseOnHover && (pointerOverRef.current || pointerDownRef.current);
-    const targetMultiplier =
-      shouldReduceMotion || paused || interactionPaused ? 0 : 1;
+    const targetMultiplier = paused || interactionPaused ? 0 : 1;
 
     speedMultiplierRef.current +=
       (targetMultiplier - speedMultiplierRef.current) *
@@ -18673,12 +21185,7 @@ export default RadialCardMarquee;
       content: `"use client";
 
 import { Popover } from "@base-ui/react/popover";
-import {
-  AnimatePresence,
-  LayoutGroup,
-  motion,
-  useReducedMotion,
-} from "motion/react";
+import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import {
   useCallback,
   useEffect,
@@ -18687,6 +21194,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface AssignmentClusterItem {
@@ -18920,7 +21428,7 @@ export default function AssignmentCluster({
                     role="dialog"
                     aria-modal="false"
                     aria-label={\`Edit \${label.toLowerCase()}\`}
-                    className="w-80 rounded-xl border border-border bg-background p-3 shadow-lg"
+                    className="w-80 rounded-xl border border-border bg-popover p-3 text-popover-foreground shadow-lg"
                   >
                     <motion.div
                       layout="position"
@@ -18937,7 +21445,7 @@ export default function AssignmentCluster({
                       <button
                         type="button"
                         onClick={close}
-                        className="cursor-pointer rounded-md px-2 py-1 text-xs text-muted-foreground hover:bg-secondary"
+                        className="cursor-pointer rounded-md px-2 py-1 text-xs text-muted-foreground hover:bg-accent"
                       >
                         Cancel
                       </button>
@@ -19088,6 +21596,7 @@ import {
   useRef,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 type Point = { x: number; y: number };
@@ -19343,6 +21852,7 @@ function PhysicsScene({
   onClickCapture,
   ...props
 }: PhysicsSceneProps) {
+  const shouldReduceMotion = useReducedMotion();
   const rootRef = useRef<HTMLElement>(null);
   const recordsRef = useRef(new Map<HTMLDivElement, PhysicsBodyRecord>());
   const pausedRef = useRef(paused);
@@ -19358,12 +21868,8 @@ function PhysicsScene({
     const root = rootRef.current;
     if (!root) return;
 
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
     const start = (sceneRect: { width: number; height: number }) => {
-      if (reducedMotion) {
+      if (shouldReduceMotion) {
         positionStaticElements(root, sceneRect, referenceWidth);
         return () => {};
       }
@@ -19569,6 +22075,7 @@ function PhysicsScene({
     referenceWidth,
     resetKey,
     restitution,
+    shouldReduceMotion,
   ]);
 
   const finishDrag = (event: ReactPointerEvent<HTMLElement>) => {
@@ -19588,7 +22095,7 @@ function PhysicsScene({
       ref={rootRef}
       aria-label={ariaLabel}
       className={cn(
-        "relative isolate min-h-64 overflow-hidden rounded-3xl border border-border bg-secondary/40",
+        "relative isolate min-h-64 overflow-hidden rounded-3xl border border-border bg-muted",
         // Bodies block touch panning so they can be dragged. Without drag,
         // let the page scroll over them.
         !enableDrag && "[&_[data-physics-body]]:touch-auto",
@@ -20003,7 +22510,6 @@ import {
   type MotionValue,
   motion,
   useMotionValue,
-  useReducedMotion,
   useTransform,
 } from "motion/react";
 import {
@@ -20015,6 +22521,7 @@ import {
   useState,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface DepthTileItem {
@@ -20386,13 +22893,7 @@ export { DepthTiles };
       content: `"use client";
 
 import { Slider } from "@base-ui/react/slider";
-import {
-  animate,
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useTransform,
-} from "motion/react";
+import { animate, motion, useMotionValue, useTransform } from "motion/react";
 import {
   type ChangeEvent,
   type CSSProperties,
@@ -20405,6 +22906,7 @@ import {
   useState,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface FluidSliderProps {
@@ -20469,11 +22971,11 @@ export interface FluidSliderProps {
 }
 
 const tokenStyle = {
-  "--fluid-slider-track": "var(--background)",
+  "--fluid-slider-track": "var(--muted)",
   "--fluid-slider-surface":
-    "color-mix(in oklab, var(--primary) 16%, var(--background))",
+    "color-mix(in oklab, var(--primary) 16%, var(--muted))",
   "--fluid-slider-surface-active":
-    "color-mix(in oklab, var(--primary) 22%, var(--background))",
+    "color-mix(in oklab, var(--primary) 22%, var(--muted))",
   "--fluid-slider-handle": "var(--primary)",
   "--fluid-slider-label": "var(--foreground)",
   "--fluid-slider-value": "var(--muted-foreground)",
@@ -21063,15 +23565,11 @@ export default function FluidSlider({
       content: `"use client";
 
 import { Switch } from "@base-ui/react/switch";
-import {
-  animate,
-  motion,
-  useMotionValue,
-  useReducedMotion,
-} from "motion/react";
+import { animate, motion, useMotionValue } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
 import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface AnimatedSwitchProps
@@ -21229,7 +23727,7 @@ export default function AnimatedSwitch({
         {...props}
         checked={resolvedChecked}
         disabled={disabled}
-        aria-disabled={error || undefined}
+        aria-disabled={disabled || error || undefined}
         aria-invalid={error || undefined}
         aria-label={accessibleLabel}
         onCheckedChange={(nextChecked) => {
@@ -21411,13 +23909,601 @@ export default function AnimatedSwitch({
       target: "components/sonaui/animated-switch/animated-switch.tsx"
     }
   ],
+  "rule-sentence": [
+    {
+      type: "registry:ui",
+      content: `"use client";
+
+import { Select } from "@base-ui/react/select";
+import {
+  Children,
+  createContext,
+  type HTMLAttributes,
+  type ReactNode,
+  useCallback,
+  useContext,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
+
+import { motionEasing, motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
+import { cn } from "@/lib/sona-utils";
+
+export type RuleSentenceValue = Record<string, string | number>;
+
+export interface RuleSentenceProps
+  extends Omit<HTMLAttributes<HTMLDivElement>, "onChange"> {
+  /** The current value of every phrase, keyed by its \`name\`. */
+  value: RuleSentenceValue;
+  /** Called with the whole rule when one phrase changes. */
+  onValueChange: (value: RuleSentenceValue) => void;
+  /**
+   * Prevents every phrase from being edited.
+   * @default false
+   */
+  disabled?: boolean;
+  /**
+   * Plain text mixed with \`RuleSentenceChoice\` and \`RuleSentenceNumber\`. The
+   * order of the children is the sentence, so each language can have its own.
+   */
+  children: ReactNode;
+}
+
+type RuleContextValue = {
+  value: RuleSentenceValue;
+  disabled: boolean;
+  set: (name: string, next: string | number) => void;
+  /** Id of the shared error line, and the phrase it belongs to. */
+  errorId: string;
+  error: { name: string; message: string } | null;
+  setError: (error: { name: string; message: string } | null) => void;
+  /** Animates the sentence from where it was to where it is now. */
+  settle: () => void;
+};
+
+const RuleContext = createContext<RuleContextValue | null>(null);
+
+function useRule(component: string) {
+  const context = useContext(RuleContext);
+  if (!context)
+    throw new Error(\`\${component} must be used within RuleSentence.\`);
+  return context;
+}
+
+/** Where a word or phrase rests, measured from the start of the sentence. */
+type Spot = { left: number; top: number; width: number; text: string };
+
+const flowTiming = {
+  duration: motionTransition.spatial.duration * 1000,
+  easing: \`cubic-bezier(\${motionEasing.enter.join(",")})\`,
+};
+
+const pixels = (value: string) => Number.parseFloat(value) || 0;
+
+/**
+ * Moves the sentence as one piece. A phrase that changes length resizes its
+ * fill, and everything after it on the line slides by the same amount on the
+ * same clock, so nothing overlaps. Anything that wraps to another line fades in
+ * there once the words around it have moved.
+ */
+function useSentenceFlow() {
+  const reduce = useReducedMotion();
+  const root = useRef<HTMLDivElement>(null);
+  const spots = useRef(new Map<HTMLElement, Spot>());
+  const height = useRef(0);
+  const running = useRef<Animation[]>([]);
+
+  const stop = useCallback(() => {
+    for (const animation of running.current) animation.cancel();
+    running.current = [];
+  }, []);
+
+  /** Resting positions, ignoring any movement still in progress. */
+  const measure = useCallback(() => {
+    const next = new Map<HTMLElement, Spot>();
+    const node = root.current;
+    if (!node) return next;
+    const origin = node.getBoundingClientRect();
+    for (const item of node.querySelectorAll<HTMLElement>("[data-rule-item]")) {
+      const box = item.getBoundingClientRect();
+      next.set(item, {
+        left: box.left - origin.left - pixels(getComputedStyle(item).left),
+        top: box.top - origin.top,
+        width: box.width,
+        text: item.textContent ?? "",
+      });
+    }
+    return next;
+  }, []);
+
+  const settle = useCallback(() => {
+    const node = root.current;
+    if (!node) return;
+    const before = spots.current;
+    const after = measure();
+    spots.current = after;
+
+    const changed = [...after].some(([item, now]) => {
+      const was = before.get(item);
+      return (
+        !was ||
+        was.text !== now.text ||
+        Math.abs(was.left - now.left) > 0.5 ||
+        Math.abs(was.top - now.top) > 0.5 ||
+        Math.abs(was.width - now.width) > 0.5
+      );
+    });
+    if (before.size > 0 && !changed) return;
+
+    const rtl = getComputedStyle(node).direction === "rtl";
+    const animated =
+      before.size > 0 && !reduce && typeof node.animate === "function";
+    const fromHeight = running.current.length
+      ? node.getBoundingClientRect().height
+      : height.current;
+    // Read what is on screen now, so a change mid-way continues from there.
+    const moves = animated
+      ? [...after].flatMap(([item, now]) => {
+          const was = before.get(item);
+          if (!was) return [];
+          const fill = item.querySelector<HTMLElement>("[data-rule-fill]");
+          const inset = fill
+            ? pixels(getComputedStyle(fill).insetInlineEnd)
+            : 0;
+          return {
+            item,
+            fill,
+            wrapped: Math.abs(was.top - now.top) > 4,
+            retitled: was.text !== now.text,
+            // Phrases are anchored at their start, which is the right in RTL.
+            shift:
+              was.left +
+              (rtl ? was.width - now.width : 0) +
+              pixels(getComputedStyle(item).left) -
+              now.left,
+            grow: now.width - was.width + inset,
+          };
+        })
+      : [];
+
+    stop();
+    height.current = node.getBoundingClientRect().height;
+    if (!animated) return;
+
+    const play = (element: Element, frames: Keyframe[], timing = {}) =>
+      running.current.push(
+        element.animate(frames, { ...flowTiming, ...timing }),
+      );
+
+    for (const { item, fill, wrapped, retitled, shift, grow } of moves) {
+      if (wrapped) {
+        play(
+          item,
+          [{ opacity: 0 }, { opacity: 0, offset: 0.6 }, { opacity: 1 }],
+          { easing: "linear" },
+        );
+        continue;
+      }
+      if (Math.abs(shift) > 0.5)
+        play(item, [{ left: \`\${shift}px\` }, { left: "0px" }]);
+      if (!fill) continue;
+      if (Math.abs(grow) > 0.5)
+        play(fill, [
+          { insetInlineEnd: \`\${grow}px\` },
+          { insetInlineEnd: "0px" },
+        ]);
+      const label = item.querySelector("[data-rule-label]");
+      if (!label) continue;
+      if (retitled) play(label, [{ opacity: 0 }, { opacity: 1 }]);
+      if (grow > 0.5)
+        play(label, [
+          { clipPath: \`inset(0 \${rtl ? 0 : grow}px 0 \${rtl ? grow : 0}px)\` },
+          { clipPath: "inset(0 0px 0 0px)" },
+        ]);
+    }
+    if (Math.abs(fromHeight - height.current) > 0.5)
+      play(node, [
+        { height: \`\${fromHeight}px\` },
+        { height: \`\${height.current}px\` },
+      ]);
+  }, [measure, reduce, stop]);
+
+  // The words can change with any render, for example when the language does.
+  useLayoutEffect(settle);
+
+  useLayoutEffect(() => {
+    const node = root.current;
+    if (!node) return;
+    let width = node.offsetWidth;
+    const observer = new ResizeObserver(() => {
+      if (node.offsetWidth === width) return;
+      width = node.offsetWidth;
+      // A resized page rewraps at once: start again from the new positions.
+      stop();
+      spots.current = measure();
+      height.current = node.getBoundingClientRect().height;
+    });
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+      stop();
+    };
+  }, [measure, stop]);
+
+  return { root, settle };
+}
+
+/** Marks each word so it can slide. The spans stay inline, so wrapping is unchanged. */
+function splitWords(children: ReactNode) {
+  return Children.map(children, (child) =>
+    typeof child === "string" || typeof child === "number"
+      ? String(child)
+          .split(/(\s+)/)
+          .map((part, index) =>
+            part.trim() ? (
+              // biome-ignore lint/suspicious/noArrayIndexKey: words have no identity beyond their place
+              <span key={index} data-rule-item="" className="relative">
+                {part}
+              </span>
+            ) : (
+              part
+            ),
+          )
+      : child,
+  );
+}
+
+/** A rule that reads as a sentence, with phrases that open into editors. */
+export function RuleSentence({
+  value,
+  onValueChange,
+  disabled = false,
+  children,
+  className,
+  ...props
+}: RuleSentenceProps) {
+  const errorId = useId();
+  const [error, setError] = useState<RuleContextValue["error"]>(null);
+  const { root, settle } = useSentenceFlow();
+  return (
+    <RuleContext.Provider
+      value={{
+        value,
+        disabled,
+        set: (name, next) => onValueChange({ ...value, [name]: next }),
+        errorId,
+        error,
+        setError,
+        settle,
+      }}
+    >
+      {/* biome-ignore lint/a11y/useSemanticElements: a fieldset cannot flow as a sentence */}
+      <div
+        ref={root}
+        role="group"
+        aria-label="Rule"
+        data-slot="rule-sentence"
+        className={cn("text-foreground text-lg leading-10", className)}
+        {...props}
+      >
+        {splitWords(children)}
+        <p
+          id={errorId}
+          role="alert"
+          className="text-destructive text-sm leading-5 empty:hidden"
+        >
+          {error?.message}
+        </p>
+      </div>
+    </RuleContext.Provider>
+  );
+}
+
+const phraseClass =
+  "h-full max-w-full cursor-pointer whitespace-nowrap rounded-lg px-2 font-medium text-secondary-foreground outline-none disabled:cursor-not-allowed data-disabled:cursor-not-allowed";
+
+/** The box of a phrase. Its fill is a separate layer, so it can change width without squashing the text. */
+function Phrase({
+  editing = false,
+  invalid = false,
+  children,
+}: {
+  editing?: boolean;
+  invalid?: boolean;
+  children: ReactNode;
+}) {
+  const { disabled } = useRule("RuleSentence");
+  return (
+    <span
+      data-rule-item=""
+      className={cn(
+        "group/phrase relative isolate inline-flex h-8 max-w-full items-center align-middle leading-none pointer-coarse:h-10",
+        disabled && "pointer-events-none opacity-60",
+      )}
+    >
+      <span
+        aria-hidden="true"
+        data-rule-fill=""
+        className={cn(
+          "pointer-events-none absolute inset-0 -z-10 rounded-lg border border-transparent",
+          "transition-[background-color,border-color,box-shadow] duration-[var(--sona-duration-exit,120ms)] motion-reduce:transition-none",
+          "group-has-focus-visible/phrase:ring-2 group-has-focus-visible/phrase:ring-ring",
+          editing
+            ? "border-ring bg-background"
+            : "bg-secondary group-hover/phrase:bg-accent group-has-data-popup-open/phrase:bg-accent",
+          invalid &&
+            "border-destructive group-has-focus-visible/phrase:ring-destructive",
+        )}
+      />
+      {children}
+    </span>
+  );
+}
+
+export interface RuleSentenceOption {
+  /** Stable value stored in the rule. */
+  value: string;
+  /** Text shown in the sentence and in the list. */
+  label: string;
+}
+
+export interface RuleSentenceChoiceProps {
+  /** Key of this phrase in the rule's \`value\`. */
+  name: string;
+  /** What the phrase decides, for example "Condition". Read by screen readers. */
+  label: string;
+  /** The choices, phrased so that each one completes the sentence. */
+  options: RuleSentenceOption[];
+  /** Additional classes for the phrase. */
+  className?: string;
+}
+
+/** A phrase picked from a short list. */
+export function RuleSentenceChoice({
+  name,
+  label,
+  options,
+  className,
+}: RuleSentenceChoiceProps) {
+  const rule = useRule("RuleSentenceChoice");
+  const current = String(rule.value[name] ?? "");
+  const text = options.find((option) => option.value === current)?.label;
+
+  return (
+    <Phrase>
+      <Select.Root
+        items={options}
+        value={current}
+        disabled={rule.disabled}
+        onValueChange={(next) => {
+          if (next !== null) rule.set(name, next);
+        }}
+      >
+        <Select.Trigger
+          aria-label={\`\${label}: \${text ?? "not set"}\`}
+          className={cn(phraseClass, className)}
+        >
+          <span data-rule-label="" className="block">
+            {text ?? "…"}
+          </span>
+        </Select.Trigger>
+        <Select.Portal>
+          <Select.Positioner
+            align="start"
+            sideOffset={6}
+            alignItemWithTrigger={false}
+            className="z-50"
+          >
+            <Select.Popup
+              className={cn(
+                "max-h-(--available-height) min-w-[max(10rem,var(--anchor-width))] origin-(--transform-origin) overflow-y-auto rounded-xl border border-border/60 bg-popover p-1 text-popover-foreground text-sm shadow-lg outline-none",
+                "transition-[opacity,transform] duration-[var(--sona-duration-enter,180ms)] ease-[var(--ease-sona-enter,cubic-bezier(0.23,1,0.32,1))] motion-reduce:transition-none",
+                "data-ending-style:opacity-0 data-starting-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95",
+              )}
+            >
+              {options.map((option) => (
+                <Select.Item
+                  key={option.value}
+                  value={option.value}
+                  className="flex min-h-9 cursor-pointer select-none items-center justify-between gap-3 rounded-lg px-2.5 py-2 outline-none data-highlighted:bg-accent data-highlighted:text-accent-foreground pointer-coarse:min-h-11"
+                >
+                  <Select.ItemText>{option.label}</Select.ItemText>
+                  <Select.ItemIndicator className="text-primary">
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="size-4"
+                    >
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                  </Select.ItemIndicator>
+                </Select.Item>
+              ))}
+            </Select.Popup>
+          </Select.Positioner>
+        </Select.Portal>
+      </Select.Root>
+    </Phrase>
+  );
+}
+
+export interface RuleSentenceNumberProps {
+  /** Key of this phrase in the rule's \`value\`. */
+  name: string;
+  /** What the number means, for example "Threshold". Read by screen readers. */
+  label: string;
+  /** Smallest allowed number. */
+  min?: number;
+  /** Largest allowed number. */
+  max?: number;
+  /**
+   * How the number reads in the sentence, for example \`(n) => \`\${n} units\`\`.
+   * @default String
+   */
+  format?: (value: number) => string;
+  /**
+   * The message for a number outside the limits.
+   * @default "Enter a number from {min} to {max}."
+   */
+  invalidMessage?: string;
+  /** Additional classes for the phrase. */
+  className?: string;
+}
+
+/**
+ * A number edited in place. Enter or leaving the field keeps a valid number,
+ * and Escape restores the previous one.
+ */
+export function RuleSentenceNumber({
+  name,
+  label,
+  min,
+  max,
+  format = String,
+  invalidMessage,
+  className,
+}: RuleSentenceNumberProps) {
+  const rule = useRule("RuleSentenceNumber");
+  const current = Number(rule.value[name] ?? 0);
+  const [draft, setDraft] = useState<string | null>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const restoreFocus = useRef(false);
+  const restingWidth = useRef(0);
+  const editing = draft !== null;
+  const invalid = rule.error?.name === name;
+
+  useLayoutEffect(() => {
+    if (editing || !restoreFocus.current) return;
+    restoreFocus.current = false;
+    button.current?.focus({ preventScroll: true });
+  }, [editing]);
+
+  // Typing only renders this phrase, so the sentence has to be told.
+  const { settle } = rule;
+  // biome-ignore lint/correctness/useExhaustiveDependencies: runs when the draft changes the width
+  useLayoutEffect(settle, [draft, settle]);
+
+  const parse = (text: string) => {
+    const next = Number(text);
+    const valid =
+      text.trim() !== "" &&
+      Number.isFinite(next) &&
+      (min === undefined || next >= min) &&
+      (max === undefined || next <= max);
+    return valid ? next : null;
+  };
+  const close = () => {
+    setDraft(null);
+    if (invalid) rule.setError(null);
+  };
+  const limits =
+    min !== undefined && max !== undefined
+      ? \`Enter a number from \${min} to \${max}.\`
+      : min !== undefined
+        ? \`Enter \${min} or more.\`
+        : max !== undefined
+          ? \`Enter \${max} or less.\`
+          : "Enter a number.";
+
+  return (
+    <Phrase editing={editing} invalid={invalid}>
+      {editing ? (
+        <input
+          // The field replaces the phrase that was just pressed.
+          ref={(node) => {
+            if (node && document.activeElement !== node) {
+              node.focus({ preventScroll: true });
+              node.select();
+            }
+          }}
+          type="text"
+          inputMode="decimal"
+          autoComplete="off"
+          aria-label={label}
+          aria-invalid={invalid || undefined}
+          aria-describedby={invalid ? rule.errorId : undefined}
+          value={draft}
+          // Never narrower than the phrase, so opening it moves nothing.
+          style={{
+            width: \`\${Math.max(2, draft.length) + 2}ch\`,
+            minWidth: restingWidth.current || undefined,
+          }}
+          onChange={(event) => {
+            setDraft(event.target.value);
+            if (invalid) rule.setError(null);
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "Enter") {
+              event.preventDefault();
+              const next = parse(draft);
+              if (next === null) {
+                rule.setError({ name, message: invalidMessage ?? limits });
+                return;
+              }
+              restoreFocus.current = true;
+              if (next !== current) rule.set(name, next);
+              close();
+            } else if (event.key === "Escape") {
+              event.preventDefault();
+              event.stopPropagation();
+              restoreFocus.current = true;
+              close();
+            }
+          }}
+          onBlur={() => {
+            // Leaving with something invalid keeps the rule as it was.
+            const next = parse(draft);
+            if (!restoreFocus.current && next !== null && next !== current)
+              rule.set(name, next);
+            close();
+          }}
+          className={cn(
+            "h-full max-w-full rounded-lg bg-transparent px-2 text-center font-medium text-foreground tabular-nums outline-none",
+            className,
+          )}
+        />
+      ) : (
+        <button
+          ref={button}
+          type="button"
+          disabled={rule.disabled}
+          aria-label={\`\${label}: \${format(current)}. Edit\`}
+          onClick={(event) => {
+            restingWidth.current = event.currentTarget.offsetWidth;
+            setDraft(String(current));
+          }}
+          className={cn(phraseClass, "tabular-nums", className)}
+        >
+          <span data-rule-label="" className="block">
+            {format(current)}
+          </span>
+        </button>
+      )}
+    </Phrase>
+  );
+}
+
+export default RuleSentence;
+`,
+      path: "rule-sentence/rule-sentence.tsx",
+      target: "components/sonaui/rule-sentence/rule-sentence.tsx"
+    }
+  ],
   "activity-graph": [
     {
       type: "registry:ui",
       content: `"use client";
 
 import { Tooltip } from "@base-ui/react/tooltip";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import {
   type ComponentPropsWithoutRef,
   type CSSProperties,
@@ -21431,6 +24517,7 @@ import {
   useState,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface ActivityGraphDatum {
@@ -21608,8 +24695,7 @@ const levelClasses = [
 ] as const;
 
 const tokenStyle = {
-  "--activity-graph-empty":
-    "color-mix(in oklab, var(--muted) 76%, var(--background))",
+  "--activity-graph-empty": "var(--muted)",
   "--activity-graph-level-1":
     "color-mix(in oklab, var(--primary) 24%, var(--background))",
   "--activity-graph-level-2":
@@ -22292,7 +25378,7 @@ const ActivityGraph = forwardRef<HTMLDivElement, ActivityGraphProps>(
                             className={cn(
                               "relative isolate rounded-[var(--activity-graph-cell-radius)] outline-none transition-[filter,box-shadow] duration-[var(--sona-duration-exit,120ms)] before:absolute before:inset-[calc(var(--activity-graph-cell-gap)/-2)] before:content-[''] hover:brightness-110",
                               "focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-[var(--activity-graph-focus-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-                              "active:scale-[0.96]",
+                              "motion-safe:active:scale-[0.96]",
                               isSelected &&
                                 "z-[1] ring-1 ring-[var(--activity-graph-focus-ring)] ring-offset-1 ring-offset-background",
                               cell.level === 0
@@ -22576,12 +25662,12 @@ import {
   MotionConfig,
   type MotionConfigProps,
   motion,
-  useReducedMotion,
 } from "motion/react";
 import { useState } from "react";
 import type { IconType } from "react-icons";
 
 import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface ExpandableTabItem {
@@ -22714,13 +25800,266 @@ export default function ExpandableTabs({
       target: "components/sonaui/expandable-tabs/expandable-tabs.tsx"
     }
   ],
+  "snap-sheet": [
+    {
+      type: "registry:ui",
+      content: `"use client";
+
+import { Drawer } from "@base-ui/react/drawer";
+import { createContext, type ReactNode, useContext, useState } from "react";
+
+import { cn } from "@/lib/sona-utils";
+
+export type SnapSheetPoint = Drawer.Root.SnapPoint;
+
+export interface SnapSheetProps {
+  /**
+   * Resting heights from smallest to largest. Numbers up to 1 are fractions of
+   * the viewport, larger numbers are pixels, and strings use \`px\` or \`rem\`.
+   * @default [0.45, 1]
+   */
+  snapPoints?: SnapSheetPoint[];
+  /** The current resting height in controlled mode. */
+  snapPoint?: SnapSheetPoint | null;
+  /** The height the sheet first opens to. Defaults to the smallest. */
+  defaultSnapPoint?: SnapSheetPoint;
+  /** Called when the sheet settles at another height. */
+  onSnapPointChange?: (snapPoint: SnapSheetPoint | null) => void;
+  /** Controlled open state. */
+  open?: boolean;
+  /**
+   * Initial open state for uncontrolled usage.
+   * @default false
+   */
+  defaultOpen?: boolean;
+  /** Called when the sheet opens or closes. */
+  onOpenChange?: (open: boolean) => void;
+  /**
+   * Whether the page behind is blocked. Use \`false\` to keep a map or list
+   * behind the sheet usable.
+   * @default true
+   */
+  modal?: boolean;
+  /** A \`SnapSheetTrigger\` and a \`SnapSheetContent\`. */
+  children: ReactNode;
+}
+
+type SheetContextValue = {
+  expanded: boolean;
+  modal: boolean;
+  step: () => void;
+};
+
+const SheetContext = createContext<SheetContextValue | null>(null);
+
+/** A bottom sheet that rests at the heights you choose. */
+export function SnapSheet({
+  snapPoints = [0.45, 1],
+  snapPoint,
+  defaultSnapPoint,
+  onSnapPointChange,
+  open,
+  defaultOpen,
+  onOpenChange,
+  modal = true,
+  children,
+}: SnapSheetProps) {
+  const first = defaultSnapPoint ?? snapPoints[0] ?? 1;
+  const [inner, setInner] = useState<SnapSheetPoint | null>(first);
+  const current = snapPoint === undefined ? inner : snapPoint;
+  const index = current === null ? -1 : snapPoints.indexOf(current);
+  const expanded = index === snapPoints.length - 1;
+
+  const change = (next: SnapSheetPoint | null) => {
+    if (snapPoint === undefined) setInner(next);
+    onSnapPointChange?.(next);
+  };
+
+  return (
+    <SheetContext.Provider
+      value={{
+        expanded,
+        modal,
+        // One button for people who cannot drag: up a step at a time, then back.
+        step: () =>
+          change((expanded ? snapPoints[0] : snapPoints[index + 1]) ?? null),
+      }}
+    >
+      <Drawer.Root
+        open={open}
+        defaultOpen={defaultOpen}
+        onOpenChange={(next) => onOpenChange?.(next)}
+        onOpenChangeComplete={(next) => {
+          // Reopen at the starting height, not wherever it was dismissed from.
+          if (!next && snapPoint === undefined) setInner(first);
+        }}
+        modal={modal}
+        disablePointerDismissal={!modal}
+        snapPoints={snapPoints}
+        snapPoint={current}
+        onSnapPointChange={(next) => change(next)}
+        swipeDirection="down"
+      >
+        {children}
+      </Drawer.Root>
+    </SheetContext.Provider>
+  );
+}
+
+/** The button that opens the sheet. */
+export function SnapSheetTrigger({
+  className,
+  ...props
+}: Drawer.Trigger.Props) {
+  return (
+    <Drawer.Trigger
+      className={cn(
+        "inline-flex min-h-10 items-center justify-center rounded-lg border border-border bg-secondary px-4 text-secondary-foreground text-sm pointer-coarse:min-h-11",
+        "hover:cursor-pointer hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+/** A button inside the sheet that closes it. */
+export function SnapSheetClose({ className, ...props }: Drawer.Close.Props) {
+  return (
+    <Drawer.Close
+      className={cn(
+        "inline-flex min-h-10 items-center justify-center rounded-lg bg-secondary px-4 text-secondary-foreground text-sm pointer-coarse:min-h-11",
+        "hover:cursor-pointer hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+export interface SnapSheetContentProps {
+  /** Heading of the sheet and its accessible name. */
+  title: ReactNode;
+  /** A line under the title that stays visible at every height. */
+  description?: ReactNode;
+  /** Scrollable content. Put what matters first, so the smallest height shows it. */
+  children: ReactNode;
+  /**
+   * Accessible name of the handle while the sheet can grow.
+   * @default "Expand sheet"
+   */
+  expandLabel?: string;
+  /**
+   * Accessible name of the handle at full height.
+   * @default "Collapse sheet"
+   */
+  collapseLabel?: string;
+  /** Additional classes for the sheet surface. */
+  className?: string;
+}
+
+const settle =
+  "duration-[var(--sona-duration-sheet,450ms)] ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:duration-0";
+
+/** The sheet itself: a handle, a heading and a scrolling body. */
+export function SnapSheetContent({
+  title,
+  description,
+  children,
+  expandLabel = "Expand sheet",
+  collapseLabel = "Collapse sheet",
+  className,
+}: SnapSheetContentProps) {
+  const sheet = useContext(SheetContext);
+  if (!sheet)
+    throw new Error("SnapSheetContent must be used within SnapSheet.");
+
+  return (
+    <Drawer.VirtualKeyboardProvider>
+      <Drawer.Portal>
+        {sheet.modal ? (
+          <Drawer.Backdrop
+            className={cn(
+              "fixed inset-0 z-50 min-h-dvh bg-foreground/20 transition-opacity",
+              "opacity-[calc(1-var(--drawer-swipe-progress,0))]",
+              "data-ending-style:opacity-0 data-starting-style:opacity-0 data-swiping:duration-0",
+              "supports-[-webkit-touch-callout:none]:absolute",
+              settle,
+            )}
+          />
+        ) : null}
+        <Drawer.Viewport
+          className={cn(
+            "fixed inset-0 z-50 flex touch-none items-end justify-center",
+            !sheet.modal && "pointer-events-none",
+          )}
+        >
+          <Drawer.Popup
+            className={cn(
+              "pointer-events-auto relative flex max-h-[calc(100dvh-1rem)] min-h-0 w-full max-w-xl touch-none flex-col rounded-t-3xl border border-border/60 border-b-0",
+              "bg-popover text-popover-foreground shadow-lg outline-none",
+              // Fills the gap below while the sheet is pulled past its top.
+              "after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-12 after:bg-popover after:content-['']",
+              // The part below the fold becomes padding, so the end of the content is reachable at every height.
+              "[padding-bottom:max(0px,calc(var(--drawer-snap-point-offset,0px)+var(--drawer-swipe-movement-y,0px)))]",
+              "[transform:translateY(calc(var(--drawer-snap-point-offset,0px)+var(--drawer-swipe-movement-y,0px)))] transition-transform",
+              "data-swiping:select-none data-swiping:duration-0",
+              "data-starting-style:[padding-bottom:0] data-starting-style:[transform:translateY(calc(100%+2px))]",
+              "data-ending-style:[padding-bottom:0] data-ending-style:[transform:translateY(calc(100%+2px))]",
+              settle,
+              "motion-safe:data-ending-style:duration-[calc(var(--drawer-swipe-strength,1)*400ms)]",
+              className,
+            )}
+          >
+            <button
+              type="button"
+              aria-expanded={sheet.expanded}
+              aria-label={sheet.expanded ? collapseLabel : expandLabel}
+              onClick={sheet.step}
+              data-slot="snap-sheet-handle"
+              className={cn(
+                "group mx-auto grid h-7 w-20 shrink-0 cursor-grab place-items-center rounded-full active:cursor-grabbing pointer-coarse:h-11",
+                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+              )}
+            >
+              <span
+                aria-hidden="true"
+                className="h-1 w-9 rounded-full bg-border transition-colors group-hover:bg-muted-foreground motion-reduce:transition-none"
+              />
+            </button>
+            <div className="shrink-0 px-5 pb-3">
+              <Drawer.Title className="font-semibold text-base">
+                {title}
+              </Drawer.Title>
+              {description ? (
+                <Drawer.Description className="text-muted-foreground text-sm">
+                  {description}
+                </Drawer.Description>
+              ) : null}
+            </div>
+            <Drawer.Content className="min-h-0 flex-1 touch-auto overflow-y-auto overscroll-contain px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+              {children}
+            </Drawer.Content>
+          </Drawer.Popup>
+        </Drawer.Viewport>
+      </Drawer.Portal>
+    </Drawer.VirtualKeyboardProvider>
+  );
+}
+
+export default SnapSheet;
+`,
+      path: "snap-sheet/snap-sheet.tsx",
+      target: "components/sonaui/snap-sheet/snap-sheet.tsx"
+    }
+  ],
   "expanding-action": [
     {
       type: "registry:ui",
       content: `"use client";
 
 import { ChevronLeft } from "lucide-react";
-import { MotionConfig, motion, useReducedMotion } from "motion/react";
+import { MotionConfig, motion } from "motion/react";
 import {
   type CSSProperties,
   type KeyboardEvent,
@@ -22732,6 +26071,7 @@ import {
 } from "react";
 import useMeasure from "react-use-measure";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface ExpandingActionItem {
@@ -22843,7 +26183,7 @@ export default function ExpandingAction({
   };
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion={shouldReduceMotion ? "always" : "user"}>
       <motion.div
         initial={false}
         animate={
@@ -22875,7 +26215,7 @@ export default function ExpandingAction({
               disabled={disabled || !hasEnabledItem}
               onClick={() => setOpen(true)}
               className={cn(
-                "relative flex h-12 cursor-pointer items-center gap-2 rounded-full px-5 text-sm font-medium text-(--expanding-action-foreground) active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45",
+                "relative flex h-12 cursor-pointer items-center gap-2 rounded-full px-5 text-sm font-medium text-(--expanding-action-foreground) motion-safe:active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45",
                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--expanding-action-ring)",
                 triggerClassName,
               )}
@@ -22899,7 +26239,7 @@ export default function ExpandingAction({
                 onClick={() => setOpen(false)}
                 aria-label={backLabel}
                 className={cn(
-                  "grid size-10 shrink-0 cursor-pointer place-items-center rounded-full text-(--expanding-action-muted) transition-colors hover:bg-(--expanding-action-hover) hover:text-(--expanding-action-foreground) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--expanding-action-ring) active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45",
+                  "grid size-10 shrink-0 cursor-pointer place-items-center rounded-full text-(--expanding-action-muted) transition-colors hover:bg-(--expanding-action-hover) hover:text-(--expanding-action-foreground) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--expanding-action-ring) motion-safe:active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45",
                 )}
               >
                 <ChevronLeft
@@ -22922,7 +26262,7 @@ export default function ExpandingAction({
                     setOpen(false);
                   }}
                   className={cn(
-                    "h-10 shrink-0 cursor-pointer whitespace-nowrap rounded-full px-3 text-sm text-(--expanding-action-foreground) transition-colors hover:bg-(--expanding-action-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--expanding-action-ring) active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45",
+                    "h-10 shrink-0 cursor-pointer whitespace-nowrap rounded-full px-3 text-sm text-(--expanding-action-foreground) transition-colors hover:bg-(--expanding-action-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--expanding-action-ring) motion-safe:active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45",
                     optionClassName,
                   )}
                 >
@@ -22947,7 +26287,6 @@ export default function ExpandingAction({
       content: `"use client";
 
 import { Tooltip } from "@base-ui/react/tooltip";
-import { useReducedMotion } from "motion/react";
 import {
   type CSSProperties,
   createContext,
@@ -22966,6 +26305,7 @@ import {
   useState,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 type FluidTooltipOrientation = "horizontal" | "vertical" | "auto";
@@ -23330,8 +26670,8 @@ export default FluidTooltip;
       content: `"use client";
 
 import { MeshGradient } from "@paper-design/shaders-react";
-import { useReducedMotion } from "motion/react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface MeshGradientShaderProps
@@ -23410,11 +26750,12 @@ export default function MeshGradientShader({
       type: "registry:ui",
       content: `"use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useState, useSyncExternalStore } from "react";
 import { FaArrowUpRightFromSquare } from "react-icons/fa6";
 import useMeasure from "react-use-measure";
 import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 function useMediaQuery(query: string) {
@@ -23557,7 +26898,7 @@ export default function LinkPreview({
       type: "registry:ui",
       content: `"use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import {
   type PointerEvent,
   useEffect,
@@ -23566,6 +26907,7 @@ import {
   useState,
   type WheelEvent,
 } from "react";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface RadialCardSliderItem {
@@ -23929,7 +27271,8 @@ export function SwipeActionRowAction({
         "focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foreground",
         "data-armed:brightness-90 disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        variant === "destructive" && "bg-destructive text-white",
+        variant === "destructive" &&
+          "bg-destructive text-destructive-foreground",
         className,
       )}
       {...props}
@@ -24117,9 +27460,10 @@ export default SwipeActionRow;
       type: "registry:ui",
       content: `"use client";
 
-import { motion, useReducedMotion, type Variants } from "motion/react";
+import { motion, type Variants } from "motion/react";
 import { type ReactNode, useState } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 type StaggerTextEleType = "span" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
@@ -24296,9 +27640,10 @@ const variants: Variants = {
       type: "registry:ui",
       content: `"use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface AvatarShowcaseItem {
@@ -24448,8 +27793,10 @@ export default function AvatarShowcase({
     duration ?? clamp(8 + Math.log10(Math.max(1, resolvedCount)) * 1.2, 8, 12);
 
   useEffect(() => {
-    // Reconnect the observer when the rendered strip geometry changes.
+    // Reconnect the observer when the rendered strip geometry changes, or when
+    // the strip comes back after reduced motion is turned off.
     void measurementKey;
+    void shouldReduceMotion;
     const container = containerRef.current;
     const track = trackRef.current;
     if (!container || !track) return;
@@ -24472,7 +27819,7 @@ export default function AvatarShowcase({
     observer.observe(container);
     observer.observe(track);
     return () => observer.disconnect();
-  }, [measurementKey]);
+  }, [measurementKey, shouldReduceMotion]);
 
   if (visibleItems.length === 0) {
     return (
@@ -24583,12 +27930,7 @@ export default function AvatarShowcase({
       type: "registry:ui",
       content: `"use client";
 
-import {
-  animate,
-  motion,
-  useMotionValue,
-  useReducedMotion,
-} from "motion/react";
+import { animate, motion, useMotionValue } from "motion/react";
 import {
   type HTMLAttributes,
   type ReactNode,
@@ -24598,6 +27940,7 @@ import {
   useState,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export type FloatingViewerCorner =
@@ -24926,6 +28269,331 @@ function ViewerButton({
       target: "components/sonaui/floating-viewer/floating-viewer.tsx"
     }
   ],
+  "reorder-list": [
+    {
+      type: "registry:ui",
+      content: `"use client";
+
+import { type DragControls, Reorder, useDragControls } from "motion/react";
+import {
+  type ButtonHTMLAttributes,
+  createContext,
+  type ReactNode,
+  useContext,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
+
+import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
+import { cn } from "@/lib/sona-utils";
+
+export interface ReorderListProps {
+  /** Item ids in their current order. The consumer owns this state. */
+  values: string[];
+  /** Called with the new order while an item is moving. */
+  onValuesChange: (values: string[]) => void;
+  /**
+   * Called once when an item is dropped in a new place. Save the order here
+   * instead of on every movement.
+   */
+  onCommit?: (values: string[]) => void;
+  /** Accessible name of the list. */
+  "aria-label"?: string;
+  /** One \`ReorderListItem\` per value, rendered in the order of \`values\`. */
+  children: ReactNode;
+  /** Additional classes for the list. */
+  className?: string;
+}
+
+type ListContextValue = {
+  values: string[];
+  lifted: string | null;
+  instructionsId: string;
+  begin: () => void;
+  commit: () => void;
+  lift: (value: string, label: string) => void;
+  move: (value: string, label: string, to: number) => void;
+  drop: (label: string) => void;
+  cancel: (label: string) => void;
+};
+
+type ItemContextValue = {
+  value: string;
+  label: string;
+  disabled: boolean;
+  controls: DragControls;
+};
+
+const ListContext = createContext<ListContextValue | null>(null);
+const ItemContext = createContext<ItemContextValue | null>(null);
+
+function useList(component: string) {
+  const context = useContext(ListContext);
+  if (!context)
+    throw new Error(\`\${component} must be used within ReorderList.\`);
+  return context;
+}
+
+const sameOrder = (a: string[], b: string[]) =>
+  a.length === b.length && a.every((value, index) => value === b[index]);
+
+/**
+ * A vertical list whose items can be dragged, or moved with the keyboard, into
+ * a new order. Neighbours make room as the item passes them.
+ */
+export function ReorderList({
+  values,
+  onValuesChange,
+  onCommit,
+  children,
+  className,
+  ...props
+}: ReorderListProps) {
+  const instructionsId = useId();
+  const [lifted, setLifted] = useState<string | null>(null);
+  const [message, setMessage] = useState("");
+  const latest = useRef(values);
+  const origin = useRef(values);
+
+  useLayoutEffect(() => {
+    latest.current = values;
+  }, [values]);
+
+  const change = (next: string[]) => {
+    latest.current = next;
+    onValuesChange(next);
+  };
+  const place = (value: string) =>
+    \`position \${latest.current.indexOf(value) + 1} of \${latest.current.length}\`;
+  const begin = () => {
+    origin.current = latest.current;
+  };
+  const commit = () => {
+    if (!sameOrder(origin.current, latest.current)) onCommit?.(latest.current);
+    origin.current = latest.current;
+  };
+
+  return (
+    <ListContext.Provider
+      value={{
+        values,
+        lifted,
+        instructionsId,
+        begin,
+        commit,
+        lift(value, label) {
+          begin();
+          setLifted(value);
+          setMessage(\`\${label} lifted, \${place(value)}.\`);
+        },
+        move(value, label, to) {
+          const from = latest.current.indexOf(value);
+          const target = Math.min(latest.current.length - 1, Math.max(0, to));
+          if (from < 0 || target === from) return;
+          const next = [...latest.current];
+          next.splice(from, 1);
+          next.splice(target, 0, value);
+          change(next);
+          setMessage(\`\${label}, \${place(value)}.\`);
+        },
+        drop(label) {
+          if (lifted === null) return;
+          setMessage(\`\${label} dropped, \${place(lifted)}.\`);
+          setLifted(null);
+          commit();
+        },
+        cancel(label) {
+          if (lifted === null) return;
+          if (!sameOrder(origin.current, latest.current))
+            change(origin.current);
+          setLifted(null);
+          setMessage(\`Move cancelled. \${label} returned.\`);
+        },
+      }}
+    >
+      <Reorder.Group
+        as="ul"
+        axis="y"
+        values={values}
+        onReorder={change}
+        data-slot="reorder-list"
+        className={cn("relative flex flex-col gap-2", className)}
+        {...props}
+      >
+        {children}
+      </Reorder.Group>
+      <span id={instructionsId} className="sr-only">
+        Press Space to lift, the arrow keys to move, Space to drop, or Escape to
+        cancel.
+      </span>
+      <span aria-live="assertive" className="sr-only">
+        {message}
+      </span>
+    </ListContext.Provider>
+  );
+}
+
+export interface ReorderListItemProps {
+  /** The id of this item in the list's \`values\`. */
+  value: string;
+  /** Short name used in the handle's label and in announcements. */
+  label: string;
+  /**
+   * Prevents this item from being picked up. Others can still move past it.
+   * @default false
+   */
+  disabled?: boolean;
+  /** Item content, including a \`ReorderListHandle\`. */
+  children: ReactNode;
+  /** Additional classes for the item surface. */
+  className?: string;
+}
+
+/** One movable row. It must contain a \`ReorderListHandle\`. */
+export function ReorderListItem({
+  value,
+  label,
+  disabled = false,
+  children,
+  className,
+}: ReorderListItemProps) {
+  const list = useList("ReorderListItem");
+  const controls = useDragControls();
+  const reduce = useReducedMotion();
+  const [dragging, setDragging] = useState(false);
+  const raised = dragging || list.lifted === value;
+
+  return (
+    <ItemContext.Provider value={{ value, label, disabled, controls }}>
+      <Reorder.Item
+        as="li"
+        value={value}
+        // Only the handle starts a drag, so the row still scrolls and selects.
+        dragListener={false}
+        dragControls={controls}
+        dragElastic={0.08}
+        dragMomentum={false}
+        onDragStart={() => {
+          list.begin();
+          setDragging(true);
+        }}
+        onDragEnd={() => {
+          setDragging(false);
+          list.commit();
+        }}
+        transition={
+          reduce ? motionTransition.instant : motionTransition.spatial
+        }
+        data-slot="reorder-list-item"
+        data-raised={raised || undefined}
+        className={cn(
+          "relative flex min-h-12 items-center gap-2 rounded-xl border border-border bg-card px-2 text-card-foreground text-sm",
+          "transition-[box-shadow,border-color] duration-[var(--sona-duration-enter,180ms)] motion-reduce:transition-none",
+          "data-raised:z-10 data-raised:border-border data-raised:shadow-lg",
+          className,
+        )}
+      >
+        {children}
+      </Reorder.Item>
+    </ItemContext.Provider>
+  );
+}
+
+/**
+ * The grip that moves its item. Drag it, or press Space and use the arrow
+ * keys.
+ */
+export function ReorderListHandle({
+  children,
+  className,
+  ...props
+}: ButtonHTMLAttributes<HTMLButtonElement>) {
+  const list = useList("ReorderListHandle");
+  const item = useContext(ItemContext);
+  if (!item)
+    throw new Error("ReorderListHandle must be used within ReorderListItem.");
+  const { value, label, disabled, controls } = item;
+  const lifted = list.lifted === value;
+  const index = list.values.indexOf(value);
+
+  return (
+    <button
+      type="button"
+      aria-label={\`Reorder \${label}\`}
+      aria-describedby={list.instructionsId}
+      aria-pressed={lifted}
+      disabled={disabled}
+      data-slot="reorder-list-handle"
+      {...props}
+      onPointerDown={(event) => {
+        props.onPointerDown?.(event);
+        if (event.defaultPrevented || event.button !== 0) return;
+        if (lifted) list.drop(label);
+        controls.start(event);
+      }}
+      onKeyDown={(event) => {
+        props.onKeyDown?.(event);
+        if (event.defaultPrevented) return;
+        const { key } = event;
+        if (key === " " || key === "Enter") {
+          event.preventDefault();
+          if (event.repeat) return;
+          if (lifted) list.drop(label);
+          else list.lift(value, label);
+          return;
+        }
+        if (!lifted) return;
+        const target = {
+          ArrowUp: index - 1,
+          ArrowDown: index + 1,
+          Home: 0,
+          End: list.values.length - 1,
+        }[key];
+        if (target !== undefined) {
+          event.preventDefault();
+          list.move(value, label, target);
+        } else if (key === "Escape") {
+          event.preventDefault();
+          event.stopPropagation();
+          list.cancel(label);
+        }
+      }}
+      onBlur={(event) => {
+        props.onBlur?.(event);
+        // Leaving the handle keeps the item where it is.
+        if (lifted) list.drop(label);
+      }}
+      className={cn(
+        "grid size-8 shrink-0 touch-none place-items-center rounded-lg text-muted-foreground pointer-coarse:size-11",
+        "hover:cursor-grab hover:bg-accent hover:text-foreground active:cursor-grabbing",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "aria-pressed:bg-accent aria-pressed:text-foreground disabled:pointer-events-none disabled:opacity-40",
+        className,
+      )}
+    >
+      {children ?? (
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          className="size-4"
+        >
+          <path d="M9 4.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm6 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm-6 6a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm6 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm-6 6a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm6 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Z" />
+        </svg>
+      )}
+    </button>
+  );
+}
+
+export default ReorderList;
+`,
+      path: "reorder-list/reorder-list.tsx",
+      target: "components/sonaui/reorder-list/reorder-list.tsx"
+    }
+  ],
   "hold-to-delete-button": [
     {
       type: "registry:ui",
@@ -24937,11 +28605,11 @@ import {
   motion,
   useAnimationControls,
   useMotionValue,
-  useReducedMotion,
   useTransform,
 } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface HoldToDeleteButtonProps {
@@ -25134,9 +28802,9 @@ export default function HoldToDeleteButton({
     <motion.button
       type="button"
       className={cn(
-        "relative flex h-12 min-w-48 touch-none cursor-pointer select-none items-center justify-center gap-2 overflow-clip rounded-full bg-destructive/10 px-5 font-medium text-destructive shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--color-destructive)_40%,transparent),0_1px_2px_rgb(0_0_0/0.06)] outline-none transition-[background-color,color,box-shadow] duration-[var(--sona-duration-exit,120ms)] focus-visible:ring-2 focus-visible:ring-destructive/50 disabled:cursor-not-allowed disabled:opacity-50",
+        "relative flex h-12 min-w-48 touch-none cursor-pointer select-none items-center justify-center gap-2 overflow-clip rounded-full bg-[color-mix(in_oklab,var(--destructive)_10%,var(--background))] px-5 font-medium text-destructive shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--color-destructive)_40%,transparent),0_1px_2px_rgb(0_0_0/0.06)] outline-none transition-[background-color,color,box-shadow] duration-[var(--sona-duration-exit,120ms)] focus-visible:ring-2 focus-visible:ring-destructive/50 disabled:cursor-not-allowed disabled:opacity-50",
         isCompleted &&
-          "bg-green-600/10 text-green-600 shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--color-green-600)_40%,transparent),0_1px_2px_rgb(0_0_0/0.06)] focus-visible:ring-green-600/50",
+          "bg-[color-mix(in_oklab,var(--color-green-600)_10%,var(--background))] text-green-800 dark:text-green-400 shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--color-green-600)_40%,transparent),0_1px_2px_rgb(0_0_0/0.06)] focus-visible:ring-green-600/50",
         className,
       )}
       disabled={disabled}
@@ -25174,8 +28842,8 @@ export default function HoldToDeleteButton({
       <motion.span
         aria-hidden="true"
         className={cn(
-          "absolute inset-0 flex items-center justify-center gap-2 bg-destructive text-white",
-          isCompleted && "bg-green-600",
+          "absolute inset-0 flex items-center justify-center gap-2 bg-destructive text-destructive-foreground",
+          isCompleted && "bg-green-700 text-white",
         )}
         style={{ clipPath: progressClipPath }}
       >
@@ -25198,7 +28866,6 @@ export default function HoldToDeleteButton({
       content: `"use client";
 
 import { PreviewCard } from "@base-ui/react/preview-card";
-import { useReducedMotion } from "motion/react";
 import {
   createContext,
   type ReactElement,
@@ -25210,6 +28877,7 @@ import {
   useState,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 type CursorPoint = { x: number; y: number };
@@ -25478,13 +29146,335 @@ export default CursorHoverCard;
       target: "components/sonaui/cursor-hover-card/cursor-hover-card.tsx"
     }
   ],
+  "selection-toolbar": [
+    {
+      type: "registry:ui",
+      content: `"use client";
+
+import {
+  AnimatePresence,
+  LayoutGroup,
+  motion,
+  useIsPresent,
+} from "motion/react";
+import {
+  type ButtonHTMLAttributes,
+  createContext,
+  type HTMLAttributes,
+  type ReactNode,
+  useContext,
+  useEffect,
+  useId,
+  useRef,
+} from "react";
+
+import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
+import { cn } from "@/lib/sona-utils";
+
+type ToolbarContextValue = {
+  count: number;
+  selecting: boolean;
+  reduce: boolean;
+  clear: () => void;
+  formatCount: (count: number) => string;
+  clearLabel: string;
+};
+
+const ToolbarContext = createContext<ToolbarContextValue | null>(null);
+
+function useToolbar(component: string) {
+  const context = useContext(ToolbarContext);
+  if (!context)
+    throw new Error(\`\${component} must be used within SelectionToolbar.\`);
+  return context;
+}
+
+export interface SelectionToolbarProps extends HTMLAttributes<HTMLDivElement> {
+  /** How many items are selected. Above zero the batch controls are shown. */
+  count: number;
+  /** Clears the selection. Called by the clear button and by Escape. */
+  onClear: () => void;
+  /**
+   * Text shown and announced for the current count.
+   * @default (count) => \`\${count} selected\`
+   */
+  formatCount?: (count: number) => string;
+  /**
+   * Accessible name of the clear button.
+   * @default "Clear selection"
+   */
+  clearLabel?: string;
+  /** A \`SelectionToolbarBrowse\` and a \`SelectionToolbarBatch\`. */
+  children: ReactNode;
+}
+
+/**
+ * A toolbar that turns into batch controls while items are selected, in the
+ * same place and at the same height, so the list below never moves.
+ */
+export function SelectionToolbar({
+  count,
+  onClear,
+  formatCount = (value) => \`\${value} selected\`,
+  clearLabel = "Clear selection",
+  children,
+  className,
+  onKeyDown,
+  ...props
+}: SelectionToolbarProps) {
+  const id = useId();
+  const reduce = Boolean(useReducedMotion());
+  const ref = useRef<HTMLDivElement>(null);
+  const selecting = count > 0;
+  const wasSelecting = useRef(selecting);
+  const hadFocus = useRef(false);
+
+  // The control that ended the selection leaves with the batch controls. Keep
+  // keyboard focus in the toolbar instead of dropping it to the page.
+  useEffect(() => {
+    if (wasSelecting.current === selecting) return;
+    wasSelecting.current = selecting;
+    if (hadFocus.current) ref.current?.focus({ preventScroll: true });
+  }, [selecting]);
+
+  return (
+    <ToolbarContext.Provider
+      value={{
+        count,
+        selecting,
+        reduce,
+        clear: onClear,
+        formatCount,
+        clearLabel,
+      }}
+    >
+      <LayoutGroup id={id}>
+        {/* biome-ignore lint/a11y/useSemanticElements: a fieldset would add form semantics to a toolbar */}
+        <div
+          role="group"
+          aria-label="List actions"
+          {...props}
+          ref={ref}
+          tabIndex={-1}
+          data-slot="selection-toolbar"
+          data-selecting={selecting || undefined}
+          onFocus={(event) => {
+            hadFocus.current = true;
+            props.onFocus?.(event);
+          }}
+          onBlur={(event) => {
+            hadFocus.current = event.currentTarget.contains(
+              event.relatedTarget,
+            );
+            props.onBlur?.(event);
+          }}
+          onKeyDown={(event) => {
+            onKeyDown?.(event);
+            if (event.defaultPrevented || event.key !== "Escape" || !selecting)
+              return;
+            event.preventDefault();
+            event.stopPropagation();
+            onClear();
+          }}
+          className={cn(
+            "relative h-12 w-full overflow-hidden rounded-xl border border-border bg-card text-card-foreground text-sm outline-none",
+            "transition-colors duration-[var(--sona-duration-enter,180ms)] motion-reduce:transition-none",
+            "focus-visible:ring-2 focus-visible:ring-ring data-selecting:border-border data-selecting:bg-accent",
+            className,
+          )}
+        >
+          {children}
+          <span role="status" className="sr-only">
+            {selecting ? formatCount(count) : ""}
+          </span>
+        </div>
+      </LayoutGroup>
+    </ToolbarContext.Provider>
+  );
+}
+
+function Layer({
+  children,
+  className,
+  from,
+}: {
+  children: ReactNode;
+  className?: string;
+  from: number;
+}) {
+  const { reduce } = useToolbar("SelectionToolbar parts");
+  const present = useIsPresent();
+  return (
+    <motion.div
+      inert={!present}
+      initial={reduce ? false : { opacity: 0, y: from }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={reduce ? { opacity: 0 } : { opacity: 0, y: from }}
+      transition={reduce ? motionTransition.instant : motionTransition.spatial}
+      className={cn("absolute inset-0 flex items-center gap-1 px-2", className)}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export interface SelectionToolbarLayerProps {
+  /** Controls for this state of the toolbar. */
+  children: ReactNode;
+  /** Additional classes for the row of controls. */
+  className?: string;
+}
+
+/** The controls shown while nothing is selected, such as search and sort. */
+export function SelectionToolbarBrowse(props: SelectionToolbarLayerProps) {
+  const { selecting } = useToolbar("SelectionToolbarBrowse");
+  return (
+    <AnimatePresence initial={false}>
+      {selecting ? null : <Layer key="browse" from={-10} {...props} />}
+    </AnimatePresence>
+  );
+}
+
+/** The clear button, the count and the batch actions, shown while selecting. */
+export function SelectionToolbarBatch({
+  children,
+  className,
+}: SelectionToolbarLayerProps) {
+  const { selecting } = useToolbar("SelectionToolbarBatch");
+  return (
+    <AnimatePresence initial={false}>
+      {selecting ? (
+        <Layer key="batch" from={10} className={className}>
+          <Count />
+          <div className="ml-auto flex items-center gap-1">{children}</div>
+        </Layer>
+      ) : null}
+    </AnimatePresence>
+  );
+}
+
+function Count() {
+  const { count, clear, clearLabel, formatCount, reduce } = useToolbar("Count");
+  const present = useIsPresent();
+  // Hold the last real count while leaving, so "0 selected" never flashes.
+  const shown = useRef(count);
+  const previous = useRef(count);
+  if (present && count > 0 && count !== shown.current) {
+    previous.current = shown.current;
+    shown.current = count;
+  }
+  const up = shown.current >= previous.current;
+
+  return (
+    <>
+      <button
+        type="button"
+        aria-label={clearLabel}
+        onClick={clear}
+        className={cn(buttonClass, "w-8 px-0 pointer-coarse:w-11")}
+      >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          className="size-4"
+        >
+          <path d="M6 6l12 12M18 6 6 18" />
+        </svg>
+      </button>
+      <span
+        aria-hidden="true"
+        data-slot="selection-toolbar-count"
+        className="relative grid overflow-hidden whitespace-nowrap font-medium tabular-nums"
+      >
+        <AnimatePresence initial={false} mode="popLayout">
+          <motion.span
+            key={shown.current}
+            initial={reduce ? false : { opacity: 0, y: up ? 12 : -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduce ? undefined : { opacity: 0, y: up ? -12 : 12 }}
+            transition={
+              reduce ? motionTransition.instant : motionTransition.feedback
+            }
+          >
+            {formatCount(shown.current)}
+          </motion.span>
+        </AnimatePresence>
+      </span>
+    </>
+  );
+}
+
+const buttonClass = cn(
+  "inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg px-2.5 text-sm pointer-coarse:h-11",
+  "hover:cursor-pointer hover:bg-foreground/8 disabled:pointer-events-none disabled:opacity-50",
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+  "[&_svg]:size-4 [&_svg]:shrink-0",
+);
+
+export interface SelectionToolbarActionProps
+  extends ButtonHTMLAttributes<HTMLButtonElement> {
+  /**
+   * Give the same id to an action that exists in both states, and it glides
+   * from one place to the other instead of being replaced.
+   */
+  sharedId?: string;
+  /**
+   * \`"destructive"\` marks an action that removes items.
+   * @default "default"
+   */
+  variant?: "default" | "destructive";
+}
+
+/** A button for either state of the toolbar. */
+export function SelectionToolbarAction({
+  sharedId,
+  variant = "default",
+  className,
+  ...props
+}: SelectionToolbarActionProps) {
+  const { reduce } = useToolbar("SelectionToolbarAction");
+  const button = (
+    <button
+      type="button"
+      {...props}
+      className={cn(
+        buttonClass,
+        variant === "destructive" && "text-destructive",
+        className,
+      )}
+    />
+  );
+  if (!sharedId || reduce) return button;
+  return (
+    <motion.span
+      layoutId={sharedId}
+      transition={motionTransition.spatial}
+      className="inline-flex"
+    >
+      {button}
+    </motion.span>
+  );
+}
+
+export default SelectionToolbar;
+`,
+      path: "selection-toolbar/selection-toolbar.tsx",
+      target: "components/sonaui/selection-toolbar/selection-toolbar.tsx"
+    }
+  ],
   "animated-segmented-control": [
     {
       type: "registry:ui",
       content: `"use client";
 
-import { motion, useReducedMotionConfig } from "motion/react";
+import { motion } from "motion/react";
 import { useId, useState } from "react";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface AnimatedSegmentedControlItem {
@@ -25519,7 +29509,7 @@ export default function AnimatedSegmentedControl({
     (items.some((item) => item.value === internalValue && !item.disabled)
       ? internalValue
       : items.find((item) => !item.disabled)?.value);
-  const shouldReduceMotion = useReducedMotionConfig() || keyboard;
+  const shouldReduceMotion = useReducedMotion() || keyboard;
   const layoutId = useId();
   return (
     <fieldset
@@ -25620,6 +29610,22 @@ export const componentMetadata = {
         "path": "registry/sonaui/sona-motion/sona-motion.ts",
         "type": "registry:lib",
         "target": "@lib/sona-motion.ts"
+      }
+    ],
+    "dependencies": [
+      "motion"
+    ]
+  },
+  "sona-reduced-motion": {
+    "name": "sona-reduced-motion",
+    "type": "registry:lib",
+    "title": "Sona Reduced Motion",
+    "description": "A hook that follows the visitor's reduced motion setting as it changes, and a parent MotionConfig that always reduces motion.",
+    "files": [
+      {
+        "path": "registry/sonaui/sona-reduced-motion/sona-reduced-motion.ts",
+        "type": "registry:lib",
+        "target": "@lib/sona-reduced-motion.ts"
       }
     ],
     "dependencies": [
@@ -26299,6 +30305,161 @@ export const componentMetadata = {
       }
     ],
     "dependencies": [
+      "motion"
+    ]
+  },
+  "stepper": {
+    "name": "stepper",
+    "type": "registry:ui",
+    "title": "Stepper",
+    "description": "A composable stepper where a finished step collapses into an editable summary as the next opens, with status, an animated completion mark and progress connector, and deliberate focus handoff.",
+    "files": [
+      {
+        "path": "registry/sonaui/stepper/stepper.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@sona-ui/sona-utils"
+    ]
+  },
+  "live-activity": {
+    "name": "live-activity",
+    "type": "registry:ui",
+    "title": "Live Activity",
+    "description": "A composable activity surface with shared-element transitions, consumer-defined views, and touch expansion gestures.",
+    "files": [
+      {
+        "path": "registry/sonaui/live-activity/live-activity.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "dependencies": [
+      "motion"
+    ]
+  },
+  "toast": {
+    "name": "toast",
+    "type": "registry:ui",
+    "title": "Toast",
+    "description": "A notification stack built on Base UI Toast that tucks older messages behind the newest and opens into a list on hover or focus, with actions, promise states and swipe to dismiss.",
+    "files": [
+      {
+        "path": "registry/sonaui/toast/toast.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "dependencies": [
+      "@base-ui/react"
+    ]
+  },
+  "reorder-list": {
+    "name": "reorder-list",
+    "type": "registry:ui",
+    "title": "Reorder List",
+    "description": "A vertical list whose items can be dragged by a handle or moved with the keyboard into a new order, with neighbours making room and one commit when the item is dropped.",
+    "files": [
+      {
+        "path": "registry/sonaui/reorder-list/reorder-list.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "dependencies": [
+      "motion"
+    ]
+  },
+  "selection-toolbar": {
+    "name": "selection-toolbar",
+    "type": "registry:ui",
+    "title": "Selection Toolbar",
+    "description": "A list toolbar that turns into batch actions in the same place while items are selected, with a rolling count, shared actions that keep their identity, and Escape to clear.",
+    "files": [
+      {
+        "path": "registry/sonaui/selection-toolbar/selection-toolbar.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "dependencies": [
+      "motion"
+    ]
+  },
+  "save-dock": {
+    "name": "save-dock",
+    "type": "registry:ui",
+    "title": "Save Dock",
+    "description": "A floating bar for explicit saving that appears with unsaved changes and stays one object through saving, saved and failed, with discard and retry.",
+    "files": [
+      {
+        "path": "registry/sonaui/save-dock/save-dock.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "dependencies": [
+      "motion"
+    ]
+  },
+  "upload-surface": {
+    "name": "upload-surface",
+    "type": "registry:ui",
+    "title": "Upload Surface",
+    "description": "One surface for choosing, dropping and following files: the drop area shrinks to a slim row as the list grows, with progress, inline errors, retry and removal.",
+    "files": [
+      {
+        "path": "registry/sonaui/upload-surface/upload-surface.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "dependencies": [
+      "motion"
+    ]
+  },
+  "search-tokens": {
+    "name": "search-tokens",
+    "type": "registry:ui",
+    "title": "Search Tokens",
+    "description": "A search field that turns structured choices into tokens beside the free text, with suggestions while typing and tokens that can be edited in place without losing the query.",
+    "files": [
+      {
+        "path": "registry/sonaui/search-tokens/search-tokens.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "motion"
+    ]
+  },
+  "snap-sheet": {
+    "name": "snap-sheet",
+    "type": "registry:ui",
+    "title": "Snap Sheet",
+    "description": "A bottom sheet built on Base UI Drawer that rests at the heights you choose, follows the finger between them, and can be stepped through with a button.",
+    "files": [
+      {
+        "path": "registry/sonaui/snap-sheet/snap-sheet.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "dependencies": [
+      "@base-ui/react"
+    ]
+  },
+  "rule-sentence": {
+    "name": "rule-sentence",
+    "type": "registry:ui",
+    "title": "Rule Sentence",
+    "description": "A rule that reads as a plain sentence whose phrases open into editors in place, with choices, validated numbers and text that slides along as phrases change length.",
+    "files": [
+      {
+        "path": "registry/sonaui/rule-sentence/rule-sentence.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "dependencies": [
+      "@base-ui/react",
       "motion"
     ]
   }

@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronLeft } from "lucide-react";
-import { MotionConfig, motion, useReducedMotion } from "motion/react";
+import { MotionConfig, motion } from "motion/react";
 import {
   type CSSProperties,
   type KeyboardEvent,
@@ -13,6 +13,7 @@ import {
 } from "react";
 import useMeasure from "react-use-measure";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface ExpandingActionItem {
@@ -124,7 +125,7 @@ export default function ExpandingAction({
   };
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion={shouldReduceMotion ? "always" : "user"}>
       <motion.div
         initial={false}
         animate={
@@ -156,7 +157,7 @@ export default function ExpandingAction({
               disabled={disabled || !hasEnabledItem}
               onClick={() => setOpen(true)}
               className={cn(
-                "relative flex h-12 cursor-pointer items-center gap-2 rounded-full px-5 text-sm font-medium text-(--expanding-action-foreground) active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45",
+                "relative flex h-12 cursor-pointer items-center gap-2 rounded-full px-5 text-sm font-medium text-(--expanding-action-foreground) motion-safe:active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45",
                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--expanding-action-ring)",
                 triggerClassName,
               )}
@@ -180,7 +181,7 @@ export default function ExpandingAction({
                 onClick={() => setOpen(false)}
                 aria-label={backLabel}
                 className={cn(
-                  "grid size-10 shrink-0 cursor-pointer place-items-center rounded-full text-(--expanding-action-muted) transition-colors hover:bg-(--expanding-action-hover) hover:text-(--expanding-action-foreground) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--expanding-action-ring) active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45",
+                  "grid size-10 shrink-0 cursor-pointer place-items-center rounded-full text-(--expanding-action-muted) transition-colors hover:bg-(--expanding-action-hover) hover:text-(--expanding-action-foreground) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--expanding-action-ring) motion-safe:active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45",
                 )}
               >
                 <ChevronLeft
@@ -203,7 +204,7 @@ export default function ExpandingAction({
                     setOpen(false);
                   }}
                   className={cn(
-                    "h-10 shrink-0 cursor-pointer whitespace-nowrap rounded-full px-3 text-sm text-(--expanding-action-foreground) transition-colors hover:bg-(--expanding-action-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--expanding-action-ring) active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45",
+                    "h-10 shrink-0 cursor-pointer whitespace-nowrap rounded-full px-3 text-sm text-(--expanding-action-foreground) transition-colors hover:bg-(--expanding-action-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--expanding-action-ring) motion-safe:active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45",
                     optionClassName,
                   )}
                 >

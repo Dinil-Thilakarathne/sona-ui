@@ -1,10 +1,11 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { useEffect, useState } from "react";
 import useMeasure from "react-use-measure";
 import { TextMorph } from "torph/react";
 import { CopyButton } from "@/components/copy-button/copy-button";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 
 const commandPrefix = "npx shadcn@latest add @sona-ui/";
 const agentComponent = "agent-skill";

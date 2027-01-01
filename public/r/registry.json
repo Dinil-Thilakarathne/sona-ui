@@ -39,7 +39,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-motion"
+        "@sona-ui/sona-motion",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -53,6 +54,24 @@
           "path": "registry/sonaui/sona-motion/sona-motion.ts",
           "type": "registry:lib",
           "target": "@lib/sona-motion.ts"
+        }
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": []
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "sona-reduced-motion",
+      "type": "registry:lib",
+      "title": "Sona Reduced Motion",
+      "description": "A hook that follows the visitor's reduced motion setting as it changes, and a parent MotionConfig that always reduces motion.",
+      "files": [
+        {
+          "path": "registry/sonaui/sona-reduced-motion/sona-reduced-motion.ts",
+          "type": "registry:lib",
+          "target": "@lib/sona-reduced-motion.ts"
         }
       ],
       "dependencies": [
@@ -148,7 +167,8 @@
       ],
       "registryDependencies": [
         "@sona-ui/sona-utils",
-        "@sona-ui/sona-motion"
+        "@sona-ui/sona-motion",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -170,7 +190,8 @@
       ],
       "registryDependencies": [
         "@sona-ui/sona-utils",
-        "@sona-ui/sona-motion"
+        "@sona-ui/sona-motion",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -192,7 +213,8 @@
       ],
       "registryDependencies": [
         "@sona-ui/sona-motion",
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -214,7 +236,8 @@
       ],
       "registryDependencies": [
         "@sona-ui/sona-utils",
-        "@sona-ui/sona-motion"
+        "@sona-ui/sona-motion",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -236,7 +259,8 @@
       ],
       "registryDependencies": [
         "@sona-ui/sona-utils",
-        "@sona-ui/sona-motion"
+        "@sona-ui/sona-motion",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -258,7 +282,8 @@
       ],
       "registryDependencies": [
         "@sona-ui/sona-utils",
-        "@sona-ui/sona-motion"
+        "@sona-ui/sona-motion",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -279,7 +304,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -300,7 +326,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -320,7 +347,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -341,7 +369,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -362,7 +391,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -383,7 +413,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -405,7 +436,8 @@
       ],
       "registryDependencies": [
         "@sona-ui/sona-utils",
-        "@sona-ui/sona-motion"
+        "@sona-ui/sona-motion",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -427,7 +459,8 @@
         "react-use-measure"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -478,7 +511,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -498,7 +532,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -518,7 +553,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -538,7 +574,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -561,7 +598,8 @@
       ],
       "registryDependencies": [
         "@sona-ui/sona-utils",
-        "@sona-ui/sona-motion"
+        "@sona-ui/sona-motion",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -581,7 +619,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -604,7 +643,8 @@
       ],
       "registryDependencies": [
         "@sona-ui/sona-utils",
-        "@sona-ui/sona-motion"
+        "@sona-ui/sona-motion",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -646,7 +686,8 @@
       ],
       "registryDependencies": [
         "@sona-ui/sona-utils",
-        "@sona-ui/sona-motion"
+        "@sona-ui/sona-motion",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -667,7 +708,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -687,7 +729,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -707,7 +750,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -728,7 +772,8 @@
         "@types/matter-js"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -748,7 +793,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -792,7 +838,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -814,7 +861,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -834,7 +882,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -854,7 +903,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -896,7 +946,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -916,7 +967,226 @@
         "motion"
       ],
       "registryDependencies": [
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "Stepper",
+      "description": "A composable stepper where a finished step collapses into an editable summary as the next opens, with status, an animated completion mark and progress connector, and deliberate focus handoff.",
+      "files": [
+        {
+          "path": "registry/sonaui/stepper/stepper.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/stepper/stepper.tsx"
+        }
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-motion",
+        "@sona-ui/sona-collapse",
+        "@sona-ui/sona-reduced-motion"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "live-activity",
+      "type": "registry:ui",
+      "title": "Live Activity",
+      "description": "A composable activity surface with shared-element transitions, consumer-defined views, and touch expansion gestures.",
+      "files": [
+        {
+          "path": "registry/sonaui/live-activity/live-activity.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/live-activity/live-activity.tsx"
+        }
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "A notification stack built on Base UI Toast that tucks older messages behind the newest and opens into a list on hover or focus, with actions, promise states and swipe to dismiss.",
+      "files": [
+        {
+          "path": "registry/sonaui/toast/toast.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/toast/toast.tsx"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
         "@sona-ui/sona-utils"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "reorder-list",
+      "type": "registry:ui",
+      "title": "Reorder List",
+      "description": "A vertical list whose items can be dragged by a handle or moved with the keyboard into a new order, with neighbours making room and one commit when the item is dropped.",
+      "files": [
+        {
+          "path": "registry/sonaui/reorder-list/reorder-list.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/reorder-list/reorder-list.tsx"
+        }
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-motion",
+        "@sona-ui/sona-reduced-motion"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "selection-toolbar",
+      "type": "registry:ui",
+      "title": "Selection Toolbar",
+      "description": "A list toolbar that turns into batch actions in the same place while items are selected, with a rolling count, shared actions that keep their identity, and Escape to clear.",
+      "files": [
+        {
+          "path": "registry/sonaui/selection-toolbar/selection-toolbar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/selection-toolbar/selection-toolbar.tsx"
+        }
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-motion",
+        "@sona-ui/sona-reduced-motion"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "save-dock",
+      "type": "registry:ui",
+      "title": "Save Dock",
+      "description": "A floating bar for explicit saving that appears with unsaved changes and stays one object through saving, saved and failed, with discard and retry.",
+      "files": [
+        {
+          "path": "registry/sonaui/save-dock/save-dock.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/save-dock/save-dock.tsx"
+        }
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-motion",
+        "@sona-ui/sona-reduced-motion"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "upload-surface",
+      "type": "registry:ui",
+      "title": "Upload Surface",
+      "description": "One surface for choosing, dropping and following files: the drop area shrinks to a slim row as the list grows, with progress, inline errors, retry and removal.",
+      "files": [
+        {
+          "path": "registry/sonaui/upload-surface/upload-surface.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/upload-surface/upload-surface.tsx"
+        }
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-motion",
+        "@sona-ui/sona-reduced-motion"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "search-tokens",
+      "type": "registry:ui",
+      "title": "Search Tokens",
+      "description": "A search field that turns structured choices into tokens beside the free text, with suggestions while typing and tokens that can be edited in place without losing the query.",
+      "files": [
+        {
+          "path": "registry/sonaui/search-tokens/search-tokens.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/search-tokens/search-tokens.tsx"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-motion",
+        "@sona-ui/sona-reduced-motion"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "snap-sheet",
+      "type": "registry:ui",
+      "title": "Snap Sheet",
+      "description": "A bottom sheet built on Base UI Drawer that rests at the heights you choose, follows the finger between them, and can be stepped through with a button.",
+      "files": [
+        {
+          "path": "registry/sonaui/snap-sheet/snap-sheet.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/snap-sheet/snap-sheet.tsx"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@sona-ui/sona-utils"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "rule-sentence",
+      "type": "registry:ui",
+      "title": "Rule Sentence",
+      "description": "A rule that reads as a plain sentence whose phrases open into editors in place, with choices, validated numbers and text that slides along as phrases change length.",
+      "files": [
+        {
+          "path": "registry/sonaui/rule-sentence/rule-sentence.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/rule-sentence/rule-sentence.tsx"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-motion",
+        "@sona-ui/sona-reduced-motion"
       ]
     }
   ]

@@ -191,7 +191,7 @@ export default function ScheduleChip({
         >
           <CalendarClock className="size-4 text-muted-foreground transition-colors group-hover:text-foreground" />
           <span className="whitespace-nowrap">{summary}</span>
-          <ChevronRight className="size-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+          <ChevronRight className="size-3.5 text-muted-foreground transition-transform motion-safe:group-hover:translate-x-0.5" />
         </button>
       ) : (
         <div
@@ -323,7 +323,9 @@ export default function ScheduleChip({
                 onClick={apply}
                 className="flex min-w-20 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-foreground px-3 py-2 text-xs font-medium text-background outline-none transition-opacity disabled:cursor-not-allowed disabled:opacity-60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
-                {pending && <LoaderCircle className="size-3.5 animate-spin" />}
+                {pending && (
+                  <LoaderCircle className="size-3.5 animate-spin motion-reduce:animate-pulse" />
+                )}
                 {pending ? "Saving" : "Apply"}
               </button>
             </div>

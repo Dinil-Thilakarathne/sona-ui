@@ -19,23 +19,24 @@ const toneClasses: Record<ChipVariant, Record<ChipTone, string>> = {
   soft: {
     neutral: "border-border bg-muted text-foreground",
     success:
-      "border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
+      "border-emerald-500/25 bg-emerald-500/10 text-emerald-800 dark:text-emerald-400",
     warning:
-      "border-amber-500/25 bg-amber-500/10 text-amber-700 dark:text-amber-400",
+      "border-amber-500/25 bg-amber-500/10 text-amber-800 dark:text-amber-400",
     danger: "border-destructive/30 bg-destructive/10 text-destructive",
   },
   solid: {
     neutral: "border-foreground bg-foreground text-background",
-    success: "border-emerald-600 bg-emerald-600 text-white dark:bg-emerald-500",
+    success:
+      "border-emerald-600 bg-emerald-700 text-white dark:bg-emerald-500 dark:text-emerald-950",
     warning: "border-amber-500 bg-amber-500 text-amber-950",
     danger: "border-destructive bg-destructive text-destructive-foreground",
   },
   outline: {
     neutral: "border-border bg-transparent text-foreground",
     success:
-      "border-emerald-500/50 bg-transparent text-emerald-700 dark:text-emerald-400",
+      "border-emerald-500/50 bg-transparent text-emerald-800 dark:text-emerald-400",
     warning:
-      "border-amber-500/50 bg-transparent text-amber-700 dark:text-amber-400",
+      "border-amber-500/50 bg-transparent text-amber-800 dark:text-amber-400",
     danger: "border-destructive/60 bg-transparent text-destructive",
   },
 };

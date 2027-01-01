@@ -7,10 +7,11 @@ import {
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Share } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { useCopyToClipboard } from "@/components/copy-button/copy-button";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/utils";
 import {
   AnimatedDropdown,
@@ -273,7 +274,7 @@ export function DocsCopyPage({
       <AnimatedDropdown open={shareOpen} onOpenChange={setShareOpen}>
         <AnimatedDropdownTrigger
           aria-label="Share this page"
-          className="flex size-8 items-center justify-center rounded-lg bg-secondary text-muted-foreground transition-none hover:bg-secondary hover:text-foreground data-[popup-open]:bg-secondary p-2"
+          className="flex size-8 items-center justify-center rounded-lg bg-secondary text-muted-foreground transition-none hover:bg-accent hover:text-foreground data-[popup-open]:bg-accent p-2"
         >
           <Share className="" aria-hidden="true" />
         </AnimatedDropdownTrigger>

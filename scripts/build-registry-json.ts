@@ -31,6 +31,7 @@ const foundationImports = {
   "@/lib/sona-utils": "sona-utils",
   "@/lib/sona-motion": "sona-motion",
   "@/lib/sona-collapse": "sona-collapse",
+  "@/lib/sona-reduced-motion": "sona-reduced-motion",
 } as const;
 
 function ensureDir(dir: string) {

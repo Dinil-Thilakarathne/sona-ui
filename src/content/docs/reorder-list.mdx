@@ -1,0 +1,64 @@
+---
+title: Reorder List
+slug: reorder-list
+component: reorder-list
+tags: ["UI", "List", "Drag", "Sort", "Component"]
+---
+
+Use Reorder List when people decide the order of a short list, such as task priority, a playlist or navigation links. Neighbours make room as an item passes them, so its new place is clear before it is dropped.
+
+You own the order. `onValuesChange` reports it while an item moves, and `onCommit` reports it once when the item is dropped, which is the moment to save.
+
+## Preview
+
+<ComponentPreview component="reorder-list" name="default" />
+
+## Installation
+
+<ComponentInstallation component="reorder-list" />
+
+## Basic usage
+
+<CodeBlockWrapper
+  language="tsx"
+  filename="priorities.tsx"
+  code={`<ReorderList
+  aria-label="Task priority"
+  values={order}
+  onValuesChange={setOrder}
+  onCommit={saveOrder}
+>
+  {order.map((id) => (
+    <ReorderListItem key={id} value={id} label={tasks[id].title}>
+      <ReorderListHandle />
+      {tasks[id].title}
+    </ReorderListItem>
+  ))}
+</ReorderList>`}
+/>
+
+If saving fails, set `values` back to the last saved order and the items travel home.
+
+## Usage
+
+<ComponentUsage component="reorder-list" />
+
+## API
+
+<PropTable component="reorder-list" />
+
+## Accessibility
+
+Each handle is a button named after its item. Press Space or Enter to lift, the arrow keys, Home or End to move, Space to drop, and Escape to put the item back. Positions are announced as the item moves. Moving focus away drops the item where it is.
+
+Only the handle starts a drag, so text in the row stays selectable and the page still scrolls on touch.
+
+Under reduced motion: items change places immediately, without layout travel.
+
+## Contact
+
+Found a bug or need help using this component? [Open an issue on GitHub](https://github.com/Dinil-Thilakarathne/sona-ui/issues).
+
+## License & Usage
+
+Sona UI is available under the MIT license. You may use, modify, and distribute this component in personal and commercial projects.

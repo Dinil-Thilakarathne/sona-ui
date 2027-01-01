@@ -42,7 +42,7 @@ export default function SwipeActionRowUndo() {
               <SwipeActionRow.Actions side="left">
                 <SwipeActionRow.Action
                   fullSwipe
-                  className="bg-sky-600 text-white"
+                  className="bg-sky-700 text-white"
                   onClick={() => archive(message.id)}
                 >
                   <Archive />

@@ -50,7 +50,7 @@ const PropTable = ({ component, data }: PropTableProps) => {
             {rows.map((prop) => (
               <tr
                 key={prop.name}
-                className="hover:bg-secondary/50 border-border border-t"
+                className="hover:bg-accent border-border border-t"
               >
                 <td className="px-4 py-2 align-top">
                   <code className="px-1.5 py-0.5 font-mono text-foreground text-xs bg-muted rounded">

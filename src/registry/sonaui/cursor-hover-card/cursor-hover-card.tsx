@@ -1,7 +1,6 @@
 "use client";
 
 import { PreviewCard } from "@base-ui/react/preview-card";
-import { useReducedMotion } from "motion/react";
 import {
   createContext,
   type ReactElement,
@@ -13,6 +12,7 @@ import {
   useState,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 type CursorPoint = { x: number; y: number };

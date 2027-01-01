@@ -10,14 +10,14 @@ interface LogoProps {
 const Logo = ({ className, showVersion, version }: LogoProps) => {
   return (
     <div role="presentation" className="flex gap-2 items-center">
-      <h1
+      <span
         className={cn(
           "font-helvetica-neue text-sm md:text-lg font-bold",
           className,
         )}
       >
         Sona UI
-      </h1>
+      </span>
       {showVersion && version && (
         <Tag text={version} type="default" className="md:text-xs" />
       )}

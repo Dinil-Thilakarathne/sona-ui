@@ -18,6 +18,7 @@ const footerLinkGroups = [
       { label: "AI agents", href: "/docs/ai-agents" },
       { label: "Skills", href: "/docs/skills" },
       { label: "Changelog", href: "/docs/changelog" },
+      { label: "Blog", href: "/blog" },
       { label: "llms.txt", href: "/llms.txt" },
     ],
   },

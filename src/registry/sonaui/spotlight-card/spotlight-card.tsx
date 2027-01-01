@@ -1,13 +1,9 @@
 "use client";
 
-import {
-  motion,
-  useMotionTemplate,
-  useMotionValue,
-  useReducedMotion,
-} from "motion/react";
+import { motion, useMotionTemplate, useMotionValue } from "motion/react";
 import { type ReactNode, useState } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface SpotlightCardProps

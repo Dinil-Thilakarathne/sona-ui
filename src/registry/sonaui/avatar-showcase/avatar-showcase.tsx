@@ -1,8 +1,9 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface AvatarShowcaseItem {
@@ -152,8 +153,10 @@ export default function AvatarShowcase({
     duration ?? clamp(8 + Math.log10(Math.max(1, resolvedCount)) * 1.2, 8, 12);
 
   useEffect(() => {
-    // Reconnect the observer when the rendered strip geometry changes.
+    // Reconnect the observer when the rendered strip geometry changes, or when
+    // the strip comes back after reduced motion is turned off.
     void measurementKey;
+    void shouldReduceMotion;
     const container = containerRef.current;
     const track = trackRef.current;
     if (!container || !track) return;
@@ -176,7 +179,7 @@ export default function AvatarShowcase({
     observer.observe(container);
     observer.observe(track);
     return () => observer.disconnect();
-  }, [measurementKey]);
+  }, [measurementKey, shouldReduceMotion]);
 
   if (visibleItems.length === 0) {
     return (

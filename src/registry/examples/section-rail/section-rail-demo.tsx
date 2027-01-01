@@ -37,7 +37,7 @@ export default function SectionRailDemo() {
     <div className="flex w-full max-w-2xl items-stretch gap-6">
       <div
         ref={scrollRef}
-        className="h-80 flex-1 overflow-y-auto rounded-xl border border-border bg-secondary/40 p-6"
+        className="h-80 flex-1 overflow-y-auto rounded-xl border border-border bg-background p-6"
       >
         {sections.map((section) => (
           <section

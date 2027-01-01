@@ -61,7 +61,7 @@ export default function SectionRailPlayground({
       {side === "left" && rail}
       <div
         ref={scrollRef}
-        className="h-80 flex-1 overflow-y-auto rounded-xl border border-border bg-secondary/40 p-6"
+        className="h-80 flex-1 overflow-y-auto rounded-xl border border-border bg-background p-6"
       >
         {sectionRailItems.map((section) => (
           <section key={section.id} id={section.id} className="py-10">

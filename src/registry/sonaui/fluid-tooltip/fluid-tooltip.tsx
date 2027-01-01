@@ -1,7 +1,6 @@
 "use client";
 
 import { Tooltip } from "@base-ui/react/tooltip";
-import { useReducedMotion } from "motion/react";
 import {
   type CSSProperties,
   createContext,
@@ -20,6 +19,7 @@ import {
   useState,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 type FluidTooltipOrientation = "horizontal" | "vertical" | "auto";

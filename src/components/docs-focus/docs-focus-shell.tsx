@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { type ReactNode, useEffect, useState } from "react";
 import { Mdx } from "@/components/common/mdx-components";
 import { Sheet, SheetContent } from "@/components/common/sheet";
@@ -17,6 +17,7 @@ import { useDocsFocusPanelState } from "@/components/docs-layout-shell";
 import { componentShowcaseVideos } from "@/config/component-showcase";
 import { componentNavigationLinks } from "@/config/components";
 import { SITE_METADATA } from "@/config/site";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/utils";
 import { playgroundRegistry } from "@/registry/playground";
 import FluidTooltip from "@/registry/sonaui/fluid-tooltip/fluid-tooltip";

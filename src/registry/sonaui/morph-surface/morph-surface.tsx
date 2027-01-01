@@ -7,7 +7,6 @@ import {
   type Transition,
   useAnimationControls,
   useMotionValue,
-  useReducedMotion,
   useTransform,
 } from "motion/react";
 import {
@@ -21,6 +20,7 @@ import {
 import useMeasure from "react-use-measure";
 
 import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export type MorphSurfaceReducedMotion = "user" | "always" | "never";

@@ -1,0 +1,127 @@
+---
+title: "Reduced motion in React: what to remove, what to keep"
+description: "Respecting prefers-reduced-motion does not mean turning every animation off. A practical guide for React, with examples from five real components."
+date: "2026-12-31"
+tags: ["React", "Accessibility", "Motion"]
+---
+
+When someone turns on reduced motion, remove animation that moves, scales or shakes things, and keep animation that carries information, such as a progress fill or a short fade. In React, wrap your app in Motion's `MotionConfig` with `reducedMotion="user"`, then handle everything it does not cover yourself: CSS animations, canvas, autoplay and loops.
+
+## What the setting means
+
+`prefers-reduced-motion` is a CSS media feature that tells you the visitor has asked their device to [minimize non-essential motion](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion). The word that matters is "non-essential". The browser does not turn anything off for you.
+
+There is also a formal requirement. [WCAG 2.3.3](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html) says that motion triggered by interaction can be disabled unless it is essential. It is Level AAA, so many projects are not required to meet it, but it is cheap to do well.
+
+## Decide by purpose
+
+For each animation, ask what the visitor would lose without it.
+
+| The animation | With reduced motion |
+| --- | --- |
+| Moves, scales, rotates or shakes something | Remove it, and go straight to the end state |
+| Loops or plays by itself | Stop it, and show all the content |
+| Shows progress or time passing | Keep it |
+| Shows that something appeared or changed | Use a short fade, or change it at once |
+| Is decoration | Remove it |
+
+## What five components do
+
+These are the choices in Sona UI's own source:
+
+| Component | Removed | Kept |
+| --- | --- | --- |
+| [Hold to Delete](/docs/hold-to-delete-button) | The press scale, and the shake when you let go early | The fill that shows how long to keep holding |
+| [Marquee](/docs/marquee) | All scrolling | The content, as a still strip |
+| [Animated Dialog](/docs/animated-dialog) | The panel's movement | The backdrop fade, shortened to 0.12 seconds |
+| [Stagger Text](/docs/stagger-text) | The letter-by-letter effect | The text, as plain text |
+| [Rule Sentence](/docs/rule-sentence) | Words sliding as phrases change | The change itself, applied at once |
+
+Hold to Delete is the interesting one. Its fill is an animation, but it is also the only thing that tells you how much longer to hold. Removing it would make the button harder to use. The shake only adds personality, so it goes.
+
+<ComponentPreview component="hold-to-delete-button" name="default" />
+
+## Start with MotionConfig
+
+If you use Motion, one wrapper covers most of it:
+
+<CodeBlockWrapper
+  language="tsx"
+  filename="providers.tsx"
+  code={`"use client";
+
+import { MotionConfig } from "motion/react";
+import type { ReactNode } from "react";
+
+export function Providers({ children }: { children: ReactNode }) {
+  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+}`}
+/>
+
+According to [Motion's accessibility guide](https://motion.dev/docs/react-accessibility), this turns off transform and layout animations for visitors who ask for less motion, and keeps others, such as opacity and background color.
+
+It only applies to `motion` components. It does not touch CSS transitions and keyframes, animations started with `element.animate()`, canvas and WebGL, video, or timers that advance a carousel.
+
+## Handle the rest yourself
+
+For CSS, put the movement inside the media query, so that no motion is the default:
+
+<CodeBlockWrapper
+  language="css"
+  filename="card.css"
+  code={`.card {
+  transition: background-color 150ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    transition:
+      background-color 150ms ease,
+      transform 200ms ease;
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+  }
+}`}
+/>
+
+In Tailwind, `motion-safe:` and `motion-reduce:` do the same job:
+
+<CodeBlockWrapper
+  language="tsx"
+  code={`<div className="transition-colors motion-safe:transition motion-safe:hover:-translate-y-0.5" />`}
+/>
+
+When the behavior has to change, and not only the styling, use the hook:
+
+<CodeBlockWrapper
+  language="tsx"
+  filename="autoplay-video.tsx"
+  code={`"use client";
+
+import { useReducedMotion } from "motion/react";
+
+export function AutoplayVideo({ src }: { src: string }) {
+  const reduceMotion = useReducedMotion();
+
+  return (
+    <video src={src} muted loop playsInline controls autoPlay={!reduceMotion} />
+  );
+}`}
+/>
+
+## Mistakes to avoid
+
+- **Setting every duration to zero.** This also removes progress and feedback, which some visitors rely on.
+- **Leaving content hidden.** If text starts at `opacity: 0` and an animation reveals it, turning off the animation can hide the text for good. Render the final state instead.
+- **Stopping a carousel without another way through.** If you stop autoplay, make sure people can still reach every item.
+- **Slowing an animation down.** The movement is the problem, and a slower version lasts longer.
+
+## How to test it
+
+- **Chrome:** open DevTools, then the Rendering panel, and set "Emulate CSS media feature prefers-reduced-motion" to "reduce".
+- **macOS:** System Settings, Accessibility, then turn on Reduce Motion.
+- **Playwright:** call `page.emulateMedia({ reducedMotion: "reduce" })` before loading the page.
+
+Then use the product. You should be able to do and understand everything you could before, with nothing sliding, bouncing or looping.

@@ -34,6 +34,7 @@ type RegistryMetadata = {
 const foundationImports = {
   "@/lib/sona-utils": "sona-utils",
   "@/lib/sona-motion": "sona-motion",
+  "@/lib/sona-reduced-motion": "sona-reduced-motion",
 } as const;
 
 function languageFor(path: string) {

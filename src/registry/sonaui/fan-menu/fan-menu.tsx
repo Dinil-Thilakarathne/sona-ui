@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  AnimatePresence,
-  MotionConfig,
-  type Transition,
-  useReducedMotion,
-} from "motion/react";
+import { AnimatePresence, MotionConfig, type Transition } from "motion/react";
 import * as m from "motion/react-m";
 import {
   type ComponentType,
@@ -18,6 +13,7 @@ import {
   useState,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface FanMenuItem {

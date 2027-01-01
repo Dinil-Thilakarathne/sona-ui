@@ -1,12 +1,7 @@
 "use client";
 
 import { ChevronUp, ListTree } from "lucide-react";
-import {
-  AnimatePresence,
-  LayoutGroup,
-  motion,
-  useReducedMotion,
-} from "motion/react";
+import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import { useEffect, useId, useState } from "react";
 import {
   Drawer,
@@ -16,6 +11,7 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "@/components/common/drawer";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/utils";
 
 type Heading = {

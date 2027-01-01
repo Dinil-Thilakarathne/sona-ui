@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "name": "rule-sentence",
+  "title": "Rule Sentence",
+  "category": "components",
+  "status": "preview",
+  "summary": "A rule that reads as a plain sentence whose phrases open into editors in place, with choices, validated numbers and text that slides along as phrases change length.",
+  "docsSlug": "rule-sentence",
+  "keywords": [
+    "rule",
+    "automation",
+    "alert",
+    "sentence",
+    "inline edit",
+    "condition"
+  ],
+  "useWhen": [
+    "People set up an alert, automation or notification rule from a small, fixed set of parts.",
+    "The rule should be readable at a glance and editable without opening a form."
+  ],
+  "avoidWhen": [
+    "Rules need nesting, groups or an open-ended number of conditions; use a query builder.",
+    "People should write free text that is then interpreted."
+  ],
+  "capabilities": [
+    "Phrases chosen from a list",
+    "Numbers edited in place with limits",
+    "Sentence order controlled by the children, for translation",
+    "Values stored as a flat object"
+  ],
+  "accessibility": [
+    "Every phrase is a control named by what it decides and its current value.",
+    "Enter keeps a number, Escape restores it, and focus returns to the phrase.",
+    "An invalid number stays open and its message is announced."
+  ],
+  "motion": {
+    "purpose": "Open one phrase without losing the sentence around it, and let the words slide along as it changes length.",
+    "reducedMotion": "Phrases and the surrounding words change immediately."
+  },
+  "related": [
+    "search-tokens",
+    "stepper"
+  ],
+  "registry": {
+    "url": "https://sonaui.com/r/rule-sentence.json",
+    "type": "registry:ui",
+    "dependencies": [
+      "@base-ui/react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@sona-ui/sona-utils",
+      "@sona-ui/sona-motion",
+      "@sona-ui/sona-reduced-motion"
+    ]
+  },
+  "docs": {
+    "url": "https://sonaui.com/docs/rule-sentence",
+    "rawUrl": "https://sonaui.com/docs/rule-sentence/raw.md",
+    "sourceTitle": "rule-sentence"
+  }
+}

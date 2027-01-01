@@ -1,6 +1,7 @@
 import { allDocs, type Doc } from "content-collections";
 import type { MetadataRoute } from "next";
 import { retiredComponentSlugs } from "@/config/retired-components";
+import { blogPosts, isoDate } from "@/lib/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = "https://sonaui.com";
@@ -20,6 +21,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
     },
+    {
+      url: `${siteUrl}/2026`,
+      changeFrequency: "yearly",
+      priority: 0.7,
+    },
   ];
 
   const docPages = allDocs
@@ -32,5 +38,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: doc.searchable ? 0.8 : 0.6,
     }));
 
-  return [...staticPages, ...docPages];
+  const blogPages: MetadataRoute.Sitemap = [
+    {
+      url: `${siteUrl}/blog`,
+      changeFrequency: "weekly",
+      priority: 0.7,
+    },
+    ...blogPosts.map((post) => ({
+      url: `${siteUrl}/blog/${post.slug}`,
+      lastModified: isoDate(post.updated ?? post.date),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+  ];
+
+  return [...staticPages, ...blogPages, ...docPages];
 }
