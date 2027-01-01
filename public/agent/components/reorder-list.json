@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "name": "reorder-list",
+  "title": "Reorder List",
+  "category": "components",
+  "status": "preview",
+  "summary": "A vertical list whose items can be dragged by a handle or moved with the keyboard into a new order, with neighbours making room and one commit when the item is dropped.",
+  "docsSlug": "reorder-list",
+  "keywords": [
+    "reorder",
+    "sortable",
+    "drag and drop",
+    "list",
+    "priority",
+    "keyboard"
+  ],
+  "useWhen": [
+    "People decide the order of a short list, such as task priority, playlist order or navigation links.",
+    "The same reordering must work with a pointer, touch and a keyboard."
+  ],
+  "avoidWhen": [
+    "Items move between several lists or columns.",
+    "The list is long enough to need virtualization, or its order is computed by sorting."
+  ],
+  "capabilities": [
+    "Drag handle that leaves the row free to scroll and select",
+    "Keyboard lift, move, drop and cancel",
+    "One commit per completed move",
+    "Items that cannot be picked up"
+  ],
+  "accessibility": [
+    "The handle is a named button with instructions and a pressed state.",
+    "Space lifts and drops, arrow keys, Home and End move, and Escape puts the item back.",
+    "Every lift, move, drop and cancel is announced with the position."
+  ],
+  "motion": {
+    "purpose": "Lift the item and let its neighbours make room, so its destination is clear before it is dropped.",
+    "reducedMotion": "Items change places immediately, without layout travel."
+  },
+  "related": [
+    "swipe-action-row",
+    "selection-toolbar"
+  ],
+  "registry": {
+    "url": "https://sonaui.com/r/reorder-list.json",
+    "type": "registry:ui",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@sona-ui/sona-utils",
+      "@sona-ui/sona-motion"
+    ]
+  },
+  "docs": {
+    "url": "https://sonaui.com/docs/reorder-list",
+    "rawUrl": "https://sonaui.com/docs/reorder-list/raw.md",
+    "sourceTitle": "reorder-list"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "name": "selection-toolbar",
+  "title": "Selection Toolbar",
+  "category": "components",
+  "status": "preview",
+  "summary": "A list toolbar that turns into batch actions in the same place while items are selected, with a rolling count, shared actions that keep their identity, and Escape to clear.",
+  "docsSlug": "selection-toolbar",
+  "keywords": [
+    "selection",
+    "bulk actions",
+    "batch",
+    "toolbar",
+    "multi select",
+    "table"
+  ],
+  "useWhen": [
+    "A list, table or grid lets people select several items and act on them together.",
+    "The toolbar above the list has browsing controls that do not apply to a selection."
+  ],
+  "avoidWhen": [
+    "Only one item can be selected at a time.",
+    "There are too many batch actions to fit one row; combine it with Smart Overflow or a menu."
+  ],
+  "capabilities": [
+    "Browsing and batch controls in one fixed-height row",
+    "Count that rolls up and down",
+    "Shared actions that glide between states",
+    "Escape to clear"
+  ],
+  "accessibility": [
+    "The selected count is announced politely.",
+    "Selecting an item never moves focus away from the list.",
+    "Escape clears the selection and focus stays in the toolbar."
+  ],
+  "motion": {
+    "purpose": "Show that the same toolbar now acts on the selection, without moving the list below it.",
+    "reducedMotion": "The controls and the count switch immediately."
+  },
+  "related": [
+    "smart-overflow",
+    "reorder-list"
+  ],
+  "registry": {
+    "url": "https://sonaui.com/r/selection-toolbar.json",
+    "type": "registry:ui",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@sona-ui/sona-utils",
+      "@sona-ui/sona-motion"
+    ]
+  },
+  "docs": {
+    "url": "https://sonaui.com/docs/selection-toolbar",
+    "rawUrl": "https://sonaui.com/docs/selection-toolbar/raw.md",
+    "sourceTitle": "selection-toolbar"
+  }
+}

@@ -1,0 +1,61 @@
+---
+title: Selection Toolbar
+slug: selection-toolbar
+component: selection-toolbar
+tags: ["UI", "Toolbar", "Selection", "Component"]
+---
+
+Use Selection Toolbar above a list, table or grid where people can act on several items at once. While something is selected, the browsing controls make way for a count and batch actions in the same row, so the list below never moves.
+
+You own the selection. The toolbar needs only its `count` and a way to clear it.
+
+## Preview
+
+<ComponentPreview component="selection-toolbar" name="default" />
+
+## Installation
+
+<ComponentInstallation component="selection-toolbar" />
+
+## Basic usage
+
+<CodeBlockWrapper
+  language="tsx"
+  filename="file-toolbar.tsx"
+  code={`<SelectionToolbar count={selected.length} onClear={() => setSelected([])}>
+  <SelectionToolbarBrowse>
+    <SelectionToolbarAction>Sort</SelectionToolbarAction>
+    <SelectionToolbarAction sharedId="download">Download</SelectionToolbarAction>
+  </SelectionToolbarBrowse>
+  <SelectionToolbarBatch>
+    <SelectionToolbarAction sharedId="download">Download</SelectionToolbarAction>
+    <SelectionToolbarAction variant="destructive">Delete</SelectionToolbarAction>
+  </SelectionToolbarBatch>
+</SelectionToolbar>`}
+/>
+
+## Shared actions
+
+Give an action the same `sharedId` in both states and it glides from one place to the other, which shows that it is the same action with a different scope.
+
+## Usage
+
+<ComponentUsage component="selection-toolbar" />
+
+## API
+
+<PropTable component="selection-toolbar" />
+
+## Accessibility
+
+The count is announced politely when it changes. Selecting an item does not move focus, so people can keep working through the list. Escape clears the selection while focus is in the toolbar, and focus stays there afterwards. Give icon-only actions an `aria-label`.
+
+Under reduced motion: the controls and the count switch immediately.
+
+## Contact
+
+Found a bug or need help using this component? [Open an issue on GitHub](https://github.com/Dinil-Thilakarathne/sona-ui/issues).
+
+## License & Usage
+
+Sona UI is available under the MIT license. You may use, modify, and distribute this component in personal and commercial projects.

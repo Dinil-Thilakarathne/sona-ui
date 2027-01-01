@@ -21,8 +21,14 @@ import { LiveActivityExample } from "@/registry/examples/live-activity/live-acti
 import MagneticDockDemo from "@/registry/examples/magnetic-dock/magnetic-dock-demo";
 import NotificationStackDemo from "@/registry/examples/notification-stack/notification-stack-demo";
 import PhysicsSceneDemo from "@/registry/examples/physics-scene/physics-scene-demo";
+import RuleSentenceDemo from "@/registry/examples/rule-sentence/rule-sentence-demo";
+import SaveDockDemo from "@/registry/examples/save-dock/save-dock-demo";
+import SearchTokensDemo from "@/registry/examples/search-tokens/search-tokens-demo";
 import SmartOverflowDemo from "@/registry/examples/smart-overflow/smart-overflow-demo";
+import SnapSheetDemo from "@/registry/examples/snap-sheet/snap-sheet-demo";
 import SwipeActionRowDemo from "@/registry/examples/swipe-action-row/swipe-action-row-demo";
+import ToastDemo from "@/registry/examples/toast/toast-demo";
+import UploadSurfaceDemo from "@/registry/examples/upload-surface/upload-surface-demo";
 import FluidTabsPlayground from "@/registry/playground/fluid-tabs-playground";
 import ScheduleChipPlayground from "@/registry/playground/schedule-chip-playground";
 import SectionRailPlayground from "@/registry/playground/section-rail-playground";
@@ -2406,5 +2412,90 @@ export const playgroundRegistry: Record<string, PlaygroundEntry> = {
         disabled={v.disabled as boolean}
       />
     ),
+  },
+  toast: {
+    controls: [
+      {
+        type: "slider",
+        prop: "timeout",
+        label: "Timeout (ms)",
+        min: 0,
+        max: 10000,
+        step: 500,
+        default: 5000,
+      },
+      {
+        type: "slider",
+        prop: "limit",
+        label: "Visible toasts",
+        min: 1,
+        max: 5,
+        step: 1,
+        default: 3,
+      },
+    ],
+    render: (v) => (
+      <ToastDemo timeout={v.timeout as number} limit={v.limit as number} />
+    ),
+  },
+  "save-dock": {
+    controls: [
+      {
+        type: "toggle",
+        prop: "failFirst",
+        label: "Fail the first save",
+        default: true,
+      },
+      {
+        type: "slider",
+        prop: "savedDuration",
+        label: "Confirmation (ms)",
+        min: 600,
+        max: 4000,
+        step: 200,
+        default: 1600,
+      },
+    ],
+    render: (v) => (
+      <SaveDockDemo
+        failFirst={v.failFirst as boolean}
+        savedDuration={v.savedDuration as number}
+      />
+    ),
+  },
+  "upload-surface": {
+    controls: [
+      {
+        type: "toggle",
+        prop: "multiple",
+        label: "Multiple files",
+        default: true,
+      },
+      { type: "toggle", prop: "disabled", label: "Disabled", default: false },
+    ],
+    render: (v) => (
+      <UploadSurfaceDemo
+        multiple={v.multiple as boolean}
+        disabled={v.disabled as boolean}
+      />
+    ),
+  },
+  "search-tokens": {
+    controls: [
+      { type: "toggle", prop: "disabled", label: "Disabled", default: false },
+    ],
+    render: (v) => <SearchTokensDemo disabled={v.disabled as boolean} />,
+  },
+  "snap-sheet": {
+    controls: [
+      { type: "toggle", prop: "modal", label: "Modal", default: true },
+    ],
+    render: (v) => <SnapSheetDemo modal={v.modal as boolean} />,
+  },
+  "rule-sentence": {
+    controls: [
+      { type: "toggle", prop: "disabled", label: "Disabled", default: false },
+    ],
+    render: (v) => <RuleSentenceDemo disabled={v.disabled as boolean} />,
   },
 };

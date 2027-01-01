@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "name": "search-tokens",
+  "title": "Search Tokens",
+  "category": "components",
+  "status": "preview",
+  "summary": "A search field that turns structured choices into tokens beside the free text, with suggestions while typing and tokens that can be edited in place without losing the query.",
+  "docsSlug": "search-tokens",
+  "keywords": [
+    "search",
+    "filter",
+    "tokens",
+    "chips",
+    "combobox",
+    "query"
+  ],
+  "useWhen": [
+    "A list is searched by text and by a few known filters, such as status and assignee.",
+    "Active filters must stay visible and editable inside the search field."
+  ],
+  "avoidWhen": [
+    "There is only free text, or only one filter.",
+    "Filters need ranges, comparisons or nesting."
+  ],
+  "capabilities": [
+    "Suggestions by filter name or value",
+    "Editing a token in place",
+    "Free text kept apart from tokens",
+    "Keyboard movement and removal"
+  ],
+  "accessibility": [
+    "The input is a combobox with a listbox of suggestions, and each token opens a menu of radio items.",
+    "Backspace at the start selects the last token, and pressing it again removes it.",
+    "Added and removed filters are announced."
+  ],
+  "motion": {
+    "purpose": "Show typed text becoming a filter, and let the remaining tokens close the gap when one leaves.",
+    "reducedMotion": "Tokens and popups appear and move immediately."
+  },
+  "related": [
+    "search-select",
+    "selection-toolbar"
+  ],
+  "registry": {
+    "url": "https://sonaui.com/r/search-tokens.json",
+    "type": "registry:ui",
+    "dependencies": [
+      "@base-ui/react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@sona-ui/sona-utils",
+      "@sona-ui/sona-motion"
+    ]
+  },
+  "docs": {
+    "url": "https://sonaui.com/docs/search-tokens",
+    "rawUrl": "https://sonaui.com/docs/search-tokens/raw.md",
+    "sourceTitle": "search-tokens"
+  }
+}

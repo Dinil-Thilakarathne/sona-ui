@@ -66,6 +66,7 @@ type ActivityContext = {
   sizes: Record<View, Size>;
   offsets: Record<string, Partial<Record<View, Point>>>;
   panelId: string;
+  setPanelId: (id: string | undefined) => void;
   rootRef: React.RefObject<HTMLDivElement | null>;
   views: React.RefObject<Record<View, HTMLDivElement | null>>;
   register: (id: string, view: View, node: HTMLSpanElement | null) => void;
@@ -129,7 +130,9 @@ export function LiveActivityRoot({
     expanded: emptySize,
   });
   const [offsets, setOffsets] = useState<ActivityContext["offsets"]>({});
-  const panelId = useId();
+  const generatedPanelId = useId();
+  const [customPanelId, setPanelId] = useState<string>();
+  const panelId = customPanelId ?? generatedPanelId;
   const immediate = useRef(false);
   const previous = useRef(expanded);
   const reservedHeight = useMotionValue(0);
@@ -257,6 +260,7 @@ export function LiveActivityRoot({
         sizes,
         offsets,
         panelId,
+        setPanelId,
         rootRef,
         views,
         register,
@@ -405,12 +409,20 @@ function ActivityView({
     [ctx.views, view],
   );
   useLayoutEffect(ctx.measure);
+  // Triggers point at the panel by id, so a consumer's id has to reach them.
+  const { setPanelId } = ctx;
+  const customId = view === "expanded" ? props.id : undefined;
+  useLayoutEffect(() => {
+    if (!customId) return;
+    setPanelId(customId);
+    return () => setPanelId(undefined);
+  }, [customId, setPanelId]);
   return (
     <ViewContext.Provider value={view}>
       <motion.div
         {...(props as ComponentPropsWithoutRef<typeof motion.div>)}
         ref={attach}
-        id={view === "expanded" ? ctx.panelId : props.id}
+        id={props.id ?? (view === "expanded" ? ctx.panelId : undefined)}
         data-slot={`live-activity-${view}`}
         inert={!active}
         aria-hidden={!active}

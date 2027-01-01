@@ -353,9 +353,10 @@ export function StepperContent({
   const ref = useRef<HTMLDivElement>(null);
   const wasActive = useRef(active);
 
-  // When a step is handed off from inside another step's content (for example
-  // a "Continue" button), keyboard focus would be left on a collapsing element.
-  // Move it to the newly opened content. Focus that is on a trigger stays put.
+  // When a step is handed off from inside another step's content (a "Continue"
+  // button) or from its own summary (an "Edit" button), keyboard focus would be
+  // left on a collapsing element. Move it to the newly opened content. Focus
+  // that is on a trigger stays put.
   useEffect(() => {
     const becameActive = active && !wasActive.current;
     wasActive.current = active;
@@ -364,7 +365,7 @@ export function StepperContent({
     if (
       focused instanceof HTMLElement &&
       rootRef.current?.contains(focused) &&
-      focused.closest("[data-stepper-content]")
+      focused.closest('[data-stepper-content], [data-slot="stepper-summary"]')
     ) {
       ref.current?.focus({ preventScroll: true });
     }

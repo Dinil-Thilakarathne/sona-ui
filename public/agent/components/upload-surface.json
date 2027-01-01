@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "name": "upload-surface",
+  "title": "Upload Surface",
+  "category": "components",
+  "status": "preview",
+  "summary": "One surface for choosing, dropping and following files: the drop area shrinks to a slim row as the list grows, with progress, inline errors, retry and removal.",
+  "docsSlug": "upload-surface",
+  "keywords": [
+    "upload",
+    "file",
+    "dropzone",
+    "drag and drop",
+    "progress",
+    "retry",
+    "attachment"
+  ],
+  "useWhen": [
+    "People attach one or more files and need to see each upload succeed or fail.",
+    "A failed file should be retried without choosing the others again."
+  ],
+  "avoidWhen": [
+    "A plain file input inside a short form is enough.",
+    "Uploads continue in the background after leaving the page; use Live Activity for that."
+  ],
+  "capabilities": [
+    "File picker and drag and drop",
+    "Type, size and count checks that also apply to drops",
+    "Known and unknown progress",
+    "Retry and removal per file"
+  ],
+  "accessibility": [
+    "The drop area is also a button that opens the file picker.",
+    "Finished and failed files are announced; percentages are not.",
+    "Removing a file moves focus to a neighbour, or back to the picker."
+  ],
+  "motion": {
+    "purpose": "Shrink the drop area as the list grows, so choosing files and following them stay one task.",
+    "reducedMotion": "The drop area, rows and progress change size immediately."
+  },
+  "related": [
+    "live-activity",
+    "toast"
+  ],
+  "registry": {
+    "url": "https://sonaui.com/r/upload-surface.json",
+    "type": "registry:ui",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@sona-ui/sona-utils",
+      "@sona-ui/sona-motion"
+    ]
+  },
+  "docs": {
+    "url": "https://sonaui.com/docs/upload-surface",
+    "rawUrl": "https://sonaui.com/docs/upload-surface/raw.md",
+    "sourceTitle": "upload-surface"
+  }
+}

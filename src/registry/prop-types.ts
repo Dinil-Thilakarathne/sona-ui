@@ -2210,6 +2210,44 @@ export const componentProps: Record<string, PropMeta[]> = {
       "description": "Additional classes for the slider."
     }
   ],
+  "reorder-list": [
+    {
+      "name": "values",
+      "type": "string[]",
+      "default": "required",
+      "description": "Item ids in their current order. The consumer owns this state."
+    },
+    {
+      "name": "onValuesChange",
+      "type": "(values: string[]) => void",
+      "default": "required",
+      "description": "Called with the new order while an item is moving."
+    },
+    {
+      "name": "onCommit",
+      "type": "(values: string[]) => void",
+      "default": "—",
+      "description": "Called once when an item is dropped in a new place. Save the order here instead of on every movement."
+    },
+    {
+      "name": "\"aria-label\"",
+      "type": "string",
+      "default": "—",
+      "description": "Accessible name of the list."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": "required",
+      "description": "One `ReorderListItem` per value, rendered in the order of `values`."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "—",
+      "description": "Additional classes for the list."
+    }
+  ],
   "ripple-button": [
     {
       "name": "children",
@@ -2240,6 +2278,88 @@ export const componentProps: Record<string, PropMeta[]> = {
       "type": "string",
       "default": "—",
       "description": "Additional CSS classes for the ripple effect."
+    }
+  ],
+  "rule-sentence": [
+    {
+      "name": "value",
+      "type": "RuleSentenceValue",
+      "default": "required",
+      "description": "The current value of every phrase, keyed by its `name`."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: RuleSentenceValue) => void",
+      "default": "required",
+      "description": "Called with the whole rule when one phrase changes."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "description": "Prevents every phrase from being edited."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": "required",
+      "description": "Plain text mixed with `RuleSentenceChoice` and `RuleSentenceNumber`. The order of the children is the sentence, so each language can have its own."
+    }
+  ],
+  "save-dock": [
+    {
+      "name": "status",
+      "type": "SaveDockStatus",
+      "default": "required",
+      "description": "The state of the form. The consumer owns it: the dock never decides that a save succeeded. It is hidden while `clean`."
+    },
+    {
+      "name": "onSave",
+      "type": "() => void",
+      "default": "required",
+      "description": "Called by the save button, and by the retry button after an error."
+    },
+    {
+      "name": "onDiscard",
+      "type": "() => void",
+      "default": "—",
+      "description": "Called by the discard button. Leave it out to hide that button."
+    },
+    {
+      "name": "message",
+      "type": "ReactNode",
+      "default": "\"Unsaved changes\"",
+      "description": "Shown while there are unsaved changes."
+    },
+    {
+      "name": "errorMessage",
+      "type": "ReactNode",
+      "default": "\"Couldn't save. Your changes are still here.\"",
+      "description": "Shown after a failed save. Say what happened and that edits are kept."
+    },
+    {
+      "name": "savedDuration",
+      "type": "number",
+      "default": "1600",
+      "description": "Milliseconds the confirmation stays before the dock leaves."
+    },
+    {
+      "name": "position",
+      "type": "\"fixed\" | \"absolute\"",
+      "default": "\"fixed\"",
+      "description": "`\"fixed\"` floats at the bottom of the window. `\"absolute\"` floats at the bottom of the nearest positioned parent."
+    },
+    {
+      "name": "labels",
+      "type": "Partial< Record<\"save\" | \"discard\" | \"saving\" | \"saved\" | \"retry\", string> >",
+      "default": "—",
+      "description": "Button and progress text."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "—",
+      "description": "Additional classes for the floating surface."
     }
   ],
   "schedule-chip": [
@@ -2378,6 +2498,62 @@ export const componentProps: Record<string, PropMeta[]> = {
       "description": "Compose a `SearchSelectTrigger` and a `SearchSelectContent`."
     }
   ],
+  "search-tokens": [
+    {
+      "name": "fields",
+      "type": "SearchTokenField[]",
+      "default": "required",
+      "description": "The filters people can add. Each can be used once."
+    },
+    {
+      "name": "tokens",
+      "type": "SearchToken[]",
+      "default": "required",
+      "description": "The active filters, in order."
+    },
+    {
+      "name": "onTokensChange",
+      "type": "(tokens: SearchToken[]) => void",
+      "default": "required",
+      "description": "Called when a token is added, edited or removed."
+    },
+    {
+      "name": "query",
+      "type": "string",
+      "default": "required",
+      "description": "The free text next to the tokens."
+    },
+    {
+      "name": "onQueryChange",
+      "type": "(query: string) => void",
+      "default": "required",
+      "description": "Called when the free text changes."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "\"Search\"",
+      "description": "Placeholder and accessible name of the field."
+    },
+    {
+      "name": "maxSuggestions",
+      "type": "number",
+      "default": "8",
+      "description": "Most suggestions shown at once."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "description": "Whether the field ignores user interaction."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "—",
+      "description": "Additional classes for the field."
+    }
+  ],
   "section-rail": [
     {
       "name": "items",
@@ -2488,6 +2664,38 @@ export const componentProps: Record<string, PropMeta[]> = {
       "description": "Additional classes for the context card surface."
     }
   ],
+  "selection-toolbar": [
+    {
+      "name": "count",
+      "type": "number",
+      "default": "required",
+      "description": "How many items are selected. Above zero the batch controls are shown."
+    },
+    {
+      "name": "onClear",
+      "type": "() => void",
+      "default": "required",
+      "description": "Clears the selection. Called by the clear button and by Escape."
+    },
+    {
+      "name": "formatCount",
+      "type": "(count: number) => string",
+      "default": "(count) => `${count} selected`",
+      "description": "Text shown and announced for the current count."
+    },
+    {
+      "name": "clearLabel",
+      "type": "string",
+      "default": "\"Clear selection\"",
+      "description": "Accessible name of the clear button."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": "required",
+      "description": "A `SelectionToolbarBrowse` and a `SelectionToolbarBatch`."
+    }
+  ],
   "smart-breadcrumbs": [
     {
       "name": "items",
@@ -2568,6 +2776,62 @@ export const componentProps: Record<string, PropMeta[]> = {
       "type": "string",
       "default": "undefined",
       "description": "Additional CSS classes for the overflow menu."
+    }
+  ],
+  "snap-sheet": [
+    {
+      "name": "snapPoints",
+      "type": "SnapSheetPoint[]",
+      "default": "[0.45, 1]",
+      "description": "Resting heights from smallest to largest. Numbers up to 1 are fractions of the viewport, larger numbers are pixels, and strings use `px` or `rem`."
+    },
+    {
+      "name": "snapPoint",
+      "type": "SnapSheetPoint | null",
+      "default": "—",
+      "description": "The current resting height in controlled mode."
+    },
+    {
+      "name": "defaultSnapPoint",
+      "type": "SnapSheetPoint",
+      "default": "—",
+      "description": "The height the sheet first opens to. Defaults to the smallest."
+    },
+    {
+      "name": "onSnapPointChange",
+      "type": "(snapPoint: SnapSheetPoint | null) => void",
+      "default": "—",
+      "description": "Called when the sheet settles at another height."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": "—",
+      "description": "Controlled open state."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": "false",
+      "description": "Initial open state for uncontrolled usage."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "default": "—",
+      "description": "Called when the sheet opens or closes."
+    },
+    {
+      "name": "modal",
+      "type": "boolean",
+      "default": "true",
+      "description": "Whether the page behind is blocked. Use `false` to keep a map or list behind the sheet usable."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": "required",
+      "description": "A `SnapSheetTrigger` and a `SnapSheetContent`."
     }
   ],
   "sona-collapse": [
@@ -2928,6 +3192,124 @@ export const componentProps: Record<string, PropMeta[]> = {
       "type": "boolean",
       "default": "true",
       "description": "Whether an in-view highlight should play only once."
+    }
+  ],
+  "toast": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": "required",
+      "description": "Your application. Anything inside can call `useToast`."
+    },
+    {
+      "name": "timeout",
+      "type": "number",
+      "default": "5000",
+      "description": "Milliseconds before a toast closes itself. Pauses while the stack is hovered or focused. Use 0 to keep toasts until they are dismissed."
+    },
+    {
+      "name": "limit",
+      "type": "number",
+      "default": "3",
+      "description": "How many toasts are visible at once. Older ones wait behind the stack."
+    },
+    {
+      "name": "toastManager",
+      "type": "ReturnType<typeof ToastPrimitive.createToastManager>",
+      "default": "—",
+      "description": "A manager from `createToastManager`, for adding toasts outside React."
+    },
+    {
+      "name": "closeLabel",
+      "type": "string",
+      "default": "\"Dismiss\"",
+      "description": "Accessible name of the button that closes a toast."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "—",
+      "description": "Additional classes for the fixed area that holds the stack."
+    }
+  ],
+  "upload-surface": [
+    {
+      "name": "files",
+      "type": "UploadSurfaceFile[]",
+      "default": "required",
+      "description": "The files to show. The consumer owns uploading and this list."
+    },
+    {
+      "name": "onAdd",
+      "type": "(files: File[]) => void",
+      "default": "required",
+      "description": "Called with files that passed the checks, from the picker or a drop."
+    },
+    {
+      "name": "onRemove",
+      "type": "(id: string) => void",
+      "default": "required",
+      "description": "Called when a file is removed or its upload is cancelled."
+    },
+    {
+      "name": "onRetry",
+      "type": "(id: string) => void",
+      "default": "—",
+      "description": "Called when a failed file is retried. Leave it out to hide the button."
+    },
+    {
+      "name": "onReject",
+      "type": "(rejections: UploadSurfaceRejection[]) => void",
+      "default": "—",
+      "description": "Called with files that did not pass `accept`, `maxSize` or `multiple`."
+    },
+    {
+      "name": "accept",
+      "type": "string",
+      "default": "—",
+      "description": "Accepted types, as in an input's `accept`: `\"image/*,.pdf\"`. Also applied to dropped files, which browsers do not filter."
+    },
+    {
+      "name": "maxSize",
+      "type": "number",
+      "default": "—",
+      "description": "Largest accepted file in bytes."
+    },
+    {
+      "name": "multiple",
+      "type": "boolean",
+      "default": "true",
+      "description": "Whether more than one file can be added."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "description": "Prevents adding, removing and retrying."
+    },
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "default": "\"Drop files here, or choose files\"",
+      "description": "Text of the empty surface."
+    },
+    {
+      "name": "hint",
+      "type": "ReactNode",
+      "default": "—",
+      "description": "A line under the label, such as the accepted types and size limit."
+    },
+    {
+      "name": "addMoreLabel",
+      "type": "ReactNode",
+      "default": "\"Add more files\"",
+      "description": "Text of the compact row once files have been added."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "—",
+      "description": "Additional classes for the surface."
     }
   ]
 };

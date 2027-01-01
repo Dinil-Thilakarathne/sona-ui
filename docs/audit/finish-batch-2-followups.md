@@ -16,5 +16,5 @@ Components finished and listed in this batch: activity-graph, smart-overflow, li
 
 ## live-activity
 - Before the first measurement the surface is 0x0, so server-rendered markup shows nothing until hydration and layout.
-- `Expanded` overrides a consumer-supplied `id` with its generated panel id.
+- ~~`Expanded` overrides a consumer-supplied `id` with its generated panel id.~~ **Fixed.**
 - Views re-measure after every render (guarded so it does not loop). Acceptable now, worth a look if a view contains frequently updating content.

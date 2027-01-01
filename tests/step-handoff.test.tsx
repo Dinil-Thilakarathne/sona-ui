@@ -110,6 +110,18 @@ describe("step handoff", () => {
     });
   });
 
+  it("moves focus into the reopened step when Edit collapses its summary", async () => {
+    const user = userEvent.setup();
+    render(<Flow />);
+    await user.click(screen.getByRole("button", { name: "Continue 1" }));
+    await user.click(await screen.findByRole("button", { name: "Edit" }));
+    await waitFor(() => {
+      const active = document.activeElement as HTMLElement;
+      expect(active.hasAttribute("data-stepper-content")).toBe(true);
+      expect(active.textContent).toContain("Content 1");
+    });
+  });
+
   it("leaves focus on a trigger when a step is chosen from its trigger", async () => {
     const user = userEvent.setup();
     render(<Flow />);

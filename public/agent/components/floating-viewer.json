@@ -41,6 +41,7 @@
   },
   "related": [
     "lightbox",
+    "live-activity",
     "animated-dialog"
   ],
   "registry": {

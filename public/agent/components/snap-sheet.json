@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "name": "snap-sheet",
+  "title": "Snap Sheet",
+  "category": "components",
+  "status": "preview",
+  "summary": "A bottom sheet built on Base UI Drawer that rests at the heights you choose, follows the finger between them, and can be stepped through with a button.",
+  "docsSlug": "snap-sheet",
+  "keywords": [
+    "sheet",
+    "bottom sheet",
+    "drawer",
+    "snap points",
+    "mobile",
+    "details"
+  ],
+  "useWhen": [
+    "Secondary detail should be available in stages, such as a place summary that opens into full details.",
+    "A map or list behind the sheet should stay visible, or usable with modal off."
+  ],
+  "avoidWhen": [
+    "The content is a short decision; use Animated Dialog.",
+    "The content is the main task and deserves its own page."
+  ],
+  "capabilities": [
+    "Any number of resting heights",
+    "Dragging that respects scrolling content",
+    "Modal or non-modal",
+    "Controlled height and open state"
+  ],
+  "accessibility": [
+    "The sheet is a dialog named by its title.",
+    "The handle is a button that steps through the heights, so dragging is never required.",
+    "Escape closes the sheet and focus returns to the trigger."
+  ],
+  "motion": {
+    "purpose": "Let the sheet follow the finger and settle at a height, so the amount of detail feels chosen.",
+    "reducedMotion": "The sheet still follows the finger, then changes height and closes immediately."
+  },
+  "related": [
+    "search-select",
+    "animated-dialog"
+  ],
+  "registry": {
+    "url": "https://sonaui.com/r/snap-sheet.json",
+    "type": "registry:ui",
+    "dependencies": [
+      "@base-ui/react"
+    ],
+    "registryDependencies": [
+      "@sona-ui/sona-utils"
+    ]
+  },
+  "docs": {
+    "url": "https://sonaui.com/docs/snap-sheet",
+    "rawUrl": "https://sonaui.com/docs/snap-sheet/raw.md",
+    "sourceTitle": "snap-sheet"
+  }
+}

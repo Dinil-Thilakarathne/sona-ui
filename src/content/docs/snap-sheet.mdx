@@ -1,0 +1,66 @@
+---
+title: Snap Sheet
+slug: snap-sheet
+component: snap-sheet
+tags: ["UI", "Sheet", "Drawer", "Mobile", "Component"]
+---
+
+Use Snap Sheet to offer detail in stages. It opens at its smallest height with the essentials, and people pull it up for the rest. It follows the finger while dragging and settles at the nearest height.
+
+It is built on Base UI Drawer, which handles focus, scrolling and swiping.
+
+## Preview
+
+<ComponentPreview component="snap-sheet" name="default" />
+
+## Playground
+
+<ComponentPlayground component="snap-sheet" />
+
+## Installation
+
+<ComponentInstallation component="snap-sheet" />
+
+## Basic usage
+
+<CodeBlockWrapper
+  language="tsx"
+  filename="place-details.tsx"
+  code={`<SnapSheet snapPoints={["180px", 0.6, 1]}>
+  <SnapSheetTrigger>View place details</SnapSheetTrigger>
+  <SnapSheetContent title="Harbour Café" description="Open until 17:00">
+    <OpeningHours />
+    <SnapSheetClose>Close</SnapSheetClose>
+  </SnapSheetContent>
+</SnapSheet>`}
+/>
+
+## Heights
+
+`snapPoints` go from smallest to largest. A number up to 1 is a fraction of the viewport, a larger number is pixels, and a string can use `px` or `rem`. Put the most important content first so the smallest height shows it. Control the height with `snapPoint` and `onSnapPointChange`.
+
+## Keeping the page usable
+
+Set `modal={false}` to leave a map or list behind the sheet interactive. Pressing the page then no longer closes the sheet, so include a `SnapSheetClose`.
+
+## Usage
+
+<ComponentUsage component="snap-sheet" />
+
+## API
+
+<PropTable component="snap-sheet" />
+
+## Accessibility
+
+The sheet is a dialog named by its title. The handle is a button that steps up through the heights and then back to the smallest, so dragging is never required. Escape closes the sheet, and focus returns to the trigger.
+
+Under reduced motion: the sheet still follows the finger, then changes height and closes immediately.
+
+## Contact
+
+Found a bug or need help using this component? [Open an issue on GitHub](https://github.com/Dinil-Thilakarathne/sona-ui/issues).
+
+## License & Usage
+
+Sona UI is available under the MIT license. You may use, modify, and distribute this component in personal and commercial projects.

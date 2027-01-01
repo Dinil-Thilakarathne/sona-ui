@@ -47,6 +47,28 @@
       ]
     },
     {
+      "name": "live-activity",
+      "title": "Live Activity",
+      "category": "components",
+      "status": "preview",
+      "summary": "A composable ongoing activity surface with compact and expanded views, shared visual identities, and touch gestures.",
+      "keywords": [
+        "activity",
+        "progress",
+        "upload",
+        "export",
+        "recording",
+        "shared element",
+        "touch"
+      ],
+      "docs": "https://sonaui.com/docs/live-activity",
+      "registryItem": "https://sonaui.com/r/live-activity.json",
+      "detail": "https://sonaui.com/agent/components/live-activity.json",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
       "name": "fluid-tabs",
       "title": "Fluid Tabs",
       "category": "components",
@@ -729,6 +751,197 @@
       "registryItem": "https://sonaui.com/r/circular-context-menu.json",
       "detail": "https://sonaui.com/agent/components/circular-context-menu.json",
       "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "stepper",
+      "title": "Stepper",
+      "category": "components",
+      "status": "stable",
+      "summary": "A composable, accessible progression control for a small ordered workflow with linked step navigation and content panels.",
+      "keywords": [
+        "stepper",
+        "steps",
+        "workflow",
+        "progress",
+        "installation"
+      ],
+      "docs": "https://sonaui.com/docs/stepper",
+      "registryItem": "https://sonaui.com/r/stepper.json",
+      "detail": "https://sonaui.com/agent/components/stepper.json",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "toast",
+      "title": "Toast",
+      "category": "components",
+      "status": "preview",
+      "summary": "A notification stack built on Base UI Toast that tucks older messages behind the newest and opens into a list on hover or focus, with actions, promise states and swipe to dismiss.",
+      "keywords": [
+        "toast",
+        "notification",
+        "snackbar",
+        "feedback",
+        "undo",
+        "promise"
+      ],
+      "docs": "https://sonaui.com/docs/toast",
+      "registryItem": "https://sonaui.com/r/toast.json",
+      "detail": "https://sonaui.com/agent/components/toast.json",
+      "dependencies": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "reorder-list",
+      "title": "Reorder List",
+      "category": "components",
+      "status": "preview",
+      "summary": "A vertical list whose items can be dragged by a handle or moved with the keyboard into a new order, with neighbours making room and one commit when the item is dropped.",
+      "keywords": [
+        "reorder",
+        "sortable",
+        "drag and drop",
+        "list",
+        "priority",
+        "keyboard"
+      ],
+      "docs": "https://sonaui.com/docs/reorder-list",
+      "registryItem": "https://sonaui.com/r/reorder-list.json",
+      "detail": "https://sonaui.com/agent/components/reorder-list.json",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "selection-toolbar",
+      "title": "Selection Toolbar",
+      "category": "components",
+      "status": "preview",
+      "summary": "A list toolbar that turns into batch actions in the same place while items are selected, with a rolling count, shared actions that keep their identity, and Escape to clear.",
+      "keywords": [
+        "selection",
+        "bulk actions",
+        "batch",
+        "toolbar",
+        "multi select",
+        "table"
+      ],
+      "docs": "https://sonaui.com/docs/selection-toolbar",
+      "registryItem": "https://sonaui.com/r/selection-toolbar.json",
+      "detail": "https://sonaui.com/agent/components/selection-toolbar.json",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "save-dock",
+      "title": "Save Dock",
+      "category": "components",
+      "status": "preview",
+      "summary": "A floating bar for explicit saving that appears with unsaved changes and stays one object through saving, saved and failed, with discard and retry.",
+      "keywords": [
+        "save",
+        "unsaved changes",
+        "form",
+        "settings",
+        "discard",
+        "retry"
+      ],
+      "docs": "https://sonaui.com/docs/save-dock",
+      "registryItem": "https://sonaui.com/r/save-dock.json",
+      "detail": "https://sonaui.com/agent/components/save-dock.json",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "upload-surface",
+      "title": "Upload Surface",
+      "category": "components",
+      "status": "preview",
+      "summary": "One surface for choosing, dropping and following files: the drop area shrinks to a slim row as the list grows, with progress, inline errors, retry and removal.",
+      "keywords": [
+        "upload",
+        "file",
+        "dropzone",
+        "drag and drop",
+        "progress",
+        "retry",
+        "attachment"
+      ],
+      "docs": "https://sonaui.com/docs/upload-surface",
+      "registryItem": "https://sonaui.com/r/upload-surface.json",
+      "detail": "https://sonaui.com/agent/components/upload-surface.json",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "search-tokens",
+      "title": "Search Tokens",
+      "category": "components",
+      "status": "preview",
+      "summary": "A search field that turns structured choices into tokens beside the free text, with suggestions while typing and tokens that can be edited in place without losing the query.",
+      "keywords": [
+        "search",
+        "filter",
+        "tokens",
+        "chips",
+        "combobox",
+        "query"
+      ],
+      "docs": "https://sonaui.com/docs/search-tokens",
+      "registryItem": "https://sonaui.com/r/search-tokens.json",
+      "detail": "https://sonaui.com/agent/components/search-tokens.json",
+      "dependencies": [
+        "@base-ui/react",
+        "motion"
+      ]
+    },
+    {
+      "name": "snap-sheet",
+      "title": "Snap Sheet",
+      "category": "components",
+      "status": "preview",
+      "summary": "A bottom sheet built on Base UI Drawer that rests at the heights you choose, follows the finger between them, and can be stepped through with a button.",
+      "keywords": [
+        "sheet",
+        "bottom sheet",
+        "drawer",
+        "snap points",
+        "mobile",
+        "details"
+      ],
+      "docs": "https://sonaui.com/docs/snap-sheet",
+      "registryItem": "https://sonaui.com/r/snap-sheet.json",
+      "detail": "https://sonaui.com/agent/components/snap-sheet.json",
+      "dependencies": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "rule-sentence",
+      "title": "Rule Sentence",
+      "category": "components",
+      "status": "preview",
+      "summary": "A rule that reads as a plain sentence whose phrases open into editors in place, with choices, validated numbers and text that slides along as phrases change length.",
+      "keywords": [
+        "rule",
+        "automation",
+        "alert",
+        "sentence",
+        "inline edit",
+        "condition"
+      ],
+      "docs": "https://sonaui.com/docs/rule-sentence",
+      "registryItem": "https://sonaui.com/r/rule-sentence.json",
+      "detail": "https://sonaui.com/agent/components/rule-sentence.json",
+      "dependencies": [
+        "@base-ui/react",
         "motion"
       ]
     }

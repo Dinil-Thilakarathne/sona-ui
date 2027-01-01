@@ -1,0 +1,72 @@
+---
+title: Search Tokens
+slug: search-tokens
+component: search-tokens
+tags: ["UI", "Search", "Filter", "Combobox", "Component"]
+---
+
+Use Search Tokens when a list is searched by text and by a few known filters, such as status or assignee. Typing suggests filters, choosing one turns it into a token, and the free text stays separate.
+
+Tokens can be edited in place, and editing one never clears what was typed. You own the tokens, the query and the results.
+
+## Preview
+
+<ComponentPreview component="search-tokens" name="default" />
+
+## Playground
+
+<ComponentPlayground component="search-tokens" />
+
+## Installation
+
+<ComponentInstallation component="search-tokens" />
+
+## Basic usage
+
+<CodeBlockWrapper
+  language="tsx"
+  filename="issue-search.tsx"
+  code={`const fields = [
+  {
+    id: "status",
+    label: "Status",
+    options: [
+      { value: "open", label: "Open" },
+      { value: "done", label: "Done" },
+    ],
+  },
+];
+
+<SearchTokens
+  fields={fields}
+  tokens={tokens}
+  onTokensChange={setTokens}
+  query={query}
+  onQueryChange={setQuery}
+  placeholder="Search issues"
+/>`}
+/>
+
+Each token is `{ field, value }`, which is easy to store in the URL. Every field can be used once, and it leaves the suggestions while its token is active.
+
+## Usage
+
+<ComponentUsage component="search-tokens" />
+
+## API
+
+<PropTable component="search-tokens" />
+
+## Accessibility
+
+The input is a combobox: arrow keys move through the suggestions and Enter chooses. At the start of the input, Backspace or the left arrow moves to the last token. On a token, Enter opens its choices, the arrow keys move between tokens, and Backspace or Delete removes it. Added and removed filters are announced.
+
+Under reduced motion: tokens and popups appear and move immediately.
+
+## Contact
+
+Found a bug or need help using this component? [Open an issue on GitHub](https://github.com/Dinil-Thilakarathne/sona-ui/issues).
+
+## License & Usage
+
+Sona UI is available under the MIT license. You may use, modify, and distribute this component in personal and commercial projects.
