@@ -21,6 +21,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
     },
+    {
+      url: `${siteUrl}/2026`,
+      changeFrequency: "yearly",
+      priority: 0.7,
+    },
   ];
 
   const docPages = allDocs

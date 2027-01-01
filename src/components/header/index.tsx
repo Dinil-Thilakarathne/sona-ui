@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import Link from "@/components/common/link";
 import Logo from "@/components/common/logo";
 import SidebarLink from "@/components/common/sidebar-link";
@@ -12,6 +13,9 @@ import { navLinks } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
 const Header = () => {
+  // The year recap is a full-screen page with its own way back.
+  if (usePathname()?.startsWith("/2026")) return null;
+
   return (
     <header
       className={cn(
