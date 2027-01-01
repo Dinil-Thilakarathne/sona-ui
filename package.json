@@ -34,7 +34,8 @@
     "format": "biome format --write",
     "check": "biome check --write",
     "test": "vitest run",
-    "reel": "bun run scripts/render-reel.ts"
+    "reel": "bun run scripts/render-reel.ts",
+    "film": "bun run scripts/render-film.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",
