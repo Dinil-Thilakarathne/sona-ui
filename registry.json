@@ -39,7 +39,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-motion"
+        "@sona-ui/sona-motion",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -53,6 +54,24 @@
           "path": "registry/sonaui/sona-motion/sona-motion.ts",
           "type": "registry:lib",
           "target": "@lib/sona-motion.ts"
+        }
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": []
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "sona-reduced-motion",
+      "type": "registry:lib",
+      "title": "Sona Reduced Motion",
+      "description": "A hook that follows the visitor's reduced motion setting as it changes, and a parent MotionConfig that always reduces motion.",
+      "files": [
+        {
+          "path": "registry/sonaui/sona-reduced-motion/sona-reduced-motion.ts",
+          "type": "registry:lib",
+          "target": "@lib/sona-reduced-motion.ts"
         }
       ],
       "dependencies": [
@@ -148,7 +167,8 @@
       ],
       "registryDependencies": [
         "@sona-ui/sona-utils",
-        "@sona-ui/sona-motion"
+        "@sona-ui/sona-motion",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -170,7 +190,8 @@
       ],
       "registryDependencies": [
         "@sona-ui/sona-utils",
-        "@sona-ui/sona-motion"
+        "@sona-ui/sona-motion",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -192,7 +213,8 @@
       ],
       "registryDependencies": [
         "@sona-ui/sona-motion",
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -214,7 +236,8 @@
       ],
       "registryDependencies": [
         "@sona-ui/sona-utils",
-        "@sona-ui/sona-motion"
+        "@sona-ui/sona-motion",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -236,7 +259,8 @@
       ],
       "registryDependencies": [
         "@sona-ui/sona-utils",
-        "@sona-ui/sona-motion"
+        "@sona-ui/sona-motion",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -258,7 +282,8 @@
       ],
       "registryDependencies": [
         "@sona-ui/sona-utils",
-        "@sona-ui/sona-motion"
+        "@sona-ui/sona-motion",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -279,7 +304,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -300,7 +326,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -320,7 +347,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -341,7 +369,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -362,7 +391,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -383,7 +413,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -405,7 +436,8 @@
       ],
       "registryDependencies": [
         "@sona-ui/sona-utils",
-        "@sona-ui/sona-motion"
+        "@sona-ui/sona-motion",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -427,7 +459,8 @@
         "react-use-measure"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -478,7 +511,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -498,7 +532,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -518,7 +553,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -538,7 +574,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -561,7 +598,8 @@
       ],
       "registryDependencies": [
         "@sona-ui/sona-utils",
-        "@sona-ui/sona-motion"
+        "@sona-ui/sona-motion",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -581,7 +619,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -604,7 +643,8 @@
       ],
       "registryDependencies": [
         "@sona-ui/sona-utils",
-        "@sona-ui/sona-motion"
+        "@sona-ui/sona-motion",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -646,7 +686,8 @@
       ],
       "registryDependencies": [
         "@sona-ui/sona-utils",
-        "@sona-ui/sona-motion"
+        "@sona-ui/sona-motion",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -667,7 +708,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -687,7 +729,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -707,7 +750,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -728,7 +772,8 @@
         "@types/matter-js"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -748,7 +793,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -792,7 +838,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -814,7 +861,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -834,7 +882,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -854,7 +903,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -896,7 +946,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -916,7 +967,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -938,7 +990,8 @@
       "registryDependencies": [
         "@sona-ui/sona-utils",
         "@sona-ui/sona-motion",
-        "@sona-ui/sona-collapse"
+        "@sona-ui/sona-collapse",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -958,7 +1011,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "@sona-ui/sona-utils"
+        "@sona-ui/sona-utils",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -999,7 +1053,8 @@
       ],
       "registryDependencies": [
         "@sona-ui/sona-utils",
-        "@sona-ui/sona-motion"
+        "@sona-ui/sona-motion",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -1020,7 +1075,8 @@
       ],
       "registryDependencies": [
         "@sona-ui/sona-utils",
-        "@sona-ui/sona-motion"
+        "@sona-ui/sona-motion",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -1041,7 +1097,8 @@
       ],
       "registryDependencies": [
         "@sona-ui/sona-utils",
-        "@sona-ui/sona-motion"
+        "@sona-ui/sona-motion",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -1062,7 +1119,8 @@
       ],
       "registryDependencies": [
         "@sona-ui/sona-utils",
-        "@sona-ui/sona-motion"
+        "@sona-ui/sona-motion",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -1084,7 +1142,8 @@
       ],
       "registryDependencies": [
         "@sona-ui/sona-utils",
-        "@sona-ui/sona-motion"
+        "@sona-ui/sona-motion",
+        "@sona-ui/sona-reduced-motion"
       ]
     },
     {
@@ -1126,7 +1185,8 @@
       ],
       "registryDependencies": [
         "@sona-ui/sona-utils",
-        "@sona-ui/sona-motion"
+        "@sona-ui/sona-motion",
+        "@sona-ui/sona-reduced-motion"
       ]
     }
   ]

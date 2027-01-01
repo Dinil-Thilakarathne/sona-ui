@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import {
   type DragEvent,
   type ReactNode,
@@ -11,6 +11,7 @@ import {
 } from "react";
 
 import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export type UploadSurfaceStatus = "queued" | "uploading" | "done" | "error";
@@ -431,7 +432,7 @@ function FileRow({
             <motion.span
               className={cn(
                 "block h-full origin-left bg-primary",
-                !known && "animate-pulse motion-reduce:animate-none",
+                !known && "animate-pulse",
               )}
               initial={false}
               animate={{ scaleX: known ? progress / 100 : 1 }}

@@ -6,11 +6,11 @@ import {
   motion,
   useAnimationControls,
   useMotionValue,
-  useReducedMotion,
   useTransform,
 } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface HoldToDeleteButtonProps {

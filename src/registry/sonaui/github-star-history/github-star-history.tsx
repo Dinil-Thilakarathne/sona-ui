@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import {
   type ComponentPropsWithoutRef,
   type CSSProperties,
@@ -14,6 +14,7 @@ import {
   useState,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface GitHubStarHistoryDatum {

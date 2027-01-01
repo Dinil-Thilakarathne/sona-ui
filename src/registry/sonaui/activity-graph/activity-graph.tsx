@@ -1,7 +1,7 @@
 "use client";
 
 import { Tooltip } from "@base-ui/react/tooltip";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import {
   type ComponentPropsWithoutRef,
   type CSSProperties,
@@ -15,6 +15,7 @@ import {
   useState,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface ActivityGraphDatum {
@@ -875,7 +876,7 @@ const ActivityGraph = forwardRef<HTMLDivElement, ActivityGraphProps>(
                             className={cn(
                               "relative isolate rounded-[var(--activity-graph-cell-radius)] outline-none transition-[filter,box-shadow] duration-[var(--sona-duration-exit,120ms)] before:absolute before:inset-[calc(var(--activity-graph-cell-gap)/-2)] before:content-[''] hover:brightness-110",
                               "focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-[var(--activity-graph-focus-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-                              "active:scale-[0.96]",
+                              "motion-safe:active:scale-[0.96]",
                               isSelected &&
                                 "z-[1] ring-1 ring-[var(--activity-graph-focus-ring)] ring-offset-1 ring-offset-background",
                               cell.level === 0

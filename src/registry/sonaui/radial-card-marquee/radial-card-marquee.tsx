@@ -5,7 +5,6 @@ import {
   motion,
   useAnimationFrame,
   useMotionValue,
-  useReducedMotion,
   useTransform,
 } from "motion/react";
 import {
@@ -19,6 +18,7 @@ import {
   useState,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface RadialCardMarqueeItem {
@@ -203,10 +203,14 @@ export function RadialCardMarquee({
   useAnimationFrame((_, delta) => {
     if (!mountedRef.current) return;
 
+    if (shouldReduceMotion) {
+      speedMultiplierRef.current = 0;
+      return;
+    }
+
     const interactionPaused =
       pauseOnHover && (pointerOverRef.current || pointerDownRef.current);
-    const targetMultiplier =
-      shouldReduceMotion || paused || interactionPaused ? 0 : 1;
+    const targetMultiplier = paused || interactionPaused ? 0 : 1;
 
     speedMultiplierRef.current +=
       (targetMultiplier - speedMultiplierRef.current) *

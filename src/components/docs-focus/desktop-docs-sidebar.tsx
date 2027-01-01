@@ -1,16 +1,12 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
-import {
-  AnimatePresence,
-  LayoutGroup,
-  motion,
-  useReducedMotion,
-} from "motion/react";
+import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import { usePathname } from "next/navigation";
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import Link from "@/components/common/link";
 import { groupedComponentsForSidebar } from "@/config/components";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/utils";
 import Chip from "@/registry/sonaui/chip/chip";
 

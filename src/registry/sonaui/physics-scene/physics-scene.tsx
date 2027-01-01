@@ -9,6 +9,7 @@ import {
   useRef,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 type Point = { x: number; y: number };
@@ -264,6 +265,7 @@ function PhysicsScene({
   onClickCapture,
   ...props
 }: PhysicsSceneProps) {
+  const shouldReduceMotion = useReducedMotion();
   const rootRef = useRef<HTMLElement>(null);
   const recordsRef = useRef(new Map<HTMLDivElement, PhysicsBodyRecord>());
   const pausedRef = useRef(paused);
@@ -279,12 +281,8 @@ function PhysicsScene({
     const root = rootRef.current;
     if (!root) return;
 
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
     const start = (sceneRect: { width: number; height: number }) => {
-      if (reducedMotion) {
+      if (shouldReduceMotion) {
         positionStaticElements(root, sceneRect, referenceWidth);
         return () => {};
       }
@@ -490,6 +488,7 @@ function PhysicsScene({
     referenceWidth,
     resetKey,
     restitution,
+    shouldReduceMotion,
   ]);
 
   const finishDrag = (event: ReactPointerEvent<HTMLElement>) => {

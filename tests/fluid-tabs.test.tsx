@@ -45,9 +45,12 @@ vi.mock("motion/react", async () => {
       React.createElement(React.Fragment, null, children),
     AnimatePresence: ({ children }: { children: React.ReactNode }) =>
       React.createElement(React.Fragment, null, children),
-    useReducedMotion: () => motionMock.reduceMotion,
   };
 });
+
+vi.mock("@/lib/sona-reduced-motion", () => ({
+  useReducedMotion: () => motionMock.reduceMotion,
+}));
 
 import FluidTabs from "@/registry/sonaui/fluid-tabs/fluid-tabs";
 

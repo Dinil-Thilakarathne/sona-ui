@@ -1,9 +1,11 @@
 "use client";
 
-import { useInView, useReducedMotion } from "motion/react";
+import { useInView } from "motion/react";
 import { type ReactNode, useRef } from "react";
 
 import styles from "./text-highlight.module.css";
+
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 
 export type TextHighlightVariant = "marker" | "underline" | "block";
 export type TextHighlightTrigger = "immediate" | "in-view";

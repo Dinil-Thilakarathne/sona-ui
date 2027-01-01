@@ -343,7 +343,7 @@ export default function CodeBlock({
           <button
             type="button"
             onClick={copyCode}
-            className="grid size-7 shrink-0 place-items-center rounded-md text-muted-foreground transition-[background-color,color,transform] duration-150 ease-out hover:bg-accent hover:text-foreground hover:cursor-pointer active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+            className="grid size-7 shrink-0 place-items-center rounded-md text-muted-foreground transition-[background-color,color,transform] duration-150 ease-out hover:bg-accent hover:text-foreground hover:cursor-pointer motion-safe:active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
             aria-label={copied ? "Code copied" : "Copy code"}
             title={copied ? "Copied" : "Copy code"}
           >

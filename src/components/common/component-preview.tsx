@@ -20,10 +20,7 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/components/tabs/tabs";
-import {
-  type PreviewMotionMode,
-  PreviewMotionProvider,
-} from "@/lib/preview-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import AnimatedSwitch from "@/registry/sonaui/animated-switch/animated-switch";
 
 interface ComponentPreviewProps {
@@ -253,6 +250,23 @@ function PreviewRulers({
   );
 }
 
+/** Previews with the switch on. Dialogs, sheets and toasts render outside the
+ * preview, so CSS can only reach them through an attribute on the page. */
+let reducedPreviews = 0;
+
+function useReducedPreviewStyles(enabled: boolean) {
+  useEffect(() => {
+    if (!enabled) return;
+    const page = document.documentElement;
+    reducedPreviews += 1;
+    page.dataset.motionMode = "reduced";
+    return () => {
+      reducedPreviews -= 1;
+      if (reducedPreviews === 0) delete page.dataset.motionMode;
+    };
+  }, [enabled]);
+}
+
 const ComponentPreview: React.FC<ComponentPreviewProps> = ({
   component,
   code,
@@ -262,7 +276,10 @@ const ComponentPreview: React.FC<ComponentPreviewProps> = ({
 }) => {
   const previewRef = useRef<HTMLDivElement>(null);
   const inspectionRootRef = useRef<HTMLDivElement>(null);
-  const [motionMode, setMotionMode] = useState<PreviewMotionMode>("normal");
+  const systemReduced = useReducedMotion();
+  const [previewReduced, setPreviewReduced] = useState(false);
+  const reduced = systemReduced || previewReduced;
+  useReducedPreviewStyles(previewReduced);
   const [inspectionEnabled, setInspectionEnabled] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
 
@@ -299,15 +316,14 @@ const ComponentPreview: React.FC<ComponentPreviewProps> = ({
             >
               <div className="inline-flex items-center gap-1 text-muted-foreground">
                 Reduce motion:
-                <span className="min-w-[3ch]">
-                  {motionMode === "reduced" ? "On" : "Off"}
-                </span>
+                <span className="min-w-[3ch]">{reduced ? "On" : "Off"}</span>
                 <AnimatedSwitch
                   size="sm"
-                  checked={motionMode === "reduced"}
-                  onCheckedChange={(checked) =>
-                    setMotionMode(checked ? "reduced" : "normal")
-                  }
+                  checked={reduced}
+                  // Your system setting always wins, so there is nothing to
+                  // switch off here.
+                  disabled={systemReduced}
+                  onCheckedChange={setPreviewReduced}
                   aria-label="Toggle reduced motion"
                 />
               </div>
@@ -344,24 +360,19 @@ const ComponentPreview: React.FC<ComponentPreviewProps> = ({
             ref={(node) => {
               inspectionRootRef.current = node;
             }}
-            data-motion-mode={motionMode}
             className="relative"
           >
-            <PreviewMotionProvider mode={motionMode}>
-              <MotionConfig
-                reducedMotion={motionMode === "reduced" ? "always" : "never"}
-              >
-                <ComponentWrapper>
-                  {tunableComponent === "animated-dialog" ? (
-                    <TunableAnimatedDialogPreview fallback={component} />
-                  ) : tunableComponent ? (
-                    <GenericTunablePreview fallback={component} />
-                  ) : (
-                    component
-                  )}
-                </ComponentWrapper>
-              </MotionConfig>
-            </PreviewMotionProvider>
+            <MotionConfig reducedMotion={reduced ? "always" : "user"}>
+              <ComponentWrapper>
+                {tunableComponent === "animated-dialog" ? (
+                  <TunableAnimatedDialogPreview fallback={component} />
+                ) : tunableComponent ? (
+                  <GenericTunablePreview fallback={component} />
+                ) : (
+                  component
+                )}
+              </ComponentWrapper>
+            </MotionConfig>
             <PreviewInspector
               rootRef={inspectionRootRef}
               enabled={inspectionEnabled}

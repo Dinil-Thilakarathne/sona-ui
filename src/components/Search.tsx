@@ -10,15 +10,11 @@ import {
   CommandList,
 } from "cmdk";
 import { ArrowRight, SearchIcon } from "lucide-react";
-import {
-  AnimatePresence,
-  LayoutGroup,
-  motion,
-  useReducedMotion,
-} from "motion/react";
+import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import { useRouter } from "next/navigation";
 import * as React from "react";
 import { useSearch } from "@/hooks/useSearch";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/utils";
 
 export function Search({ compact = false }: { compact?: boolean }) {

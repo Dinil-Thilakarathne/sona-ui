@@ -53,7 +53,8 @@
     ],
     "registryDependencies": [
       "@sona-ui/sona-motion",
-      "@sona-ui/sona-utils"
+      "@sona-ui/sona-utils",
+      "@sona-ui/sona-reduced-motion"
     ]
   },
   "docs": {

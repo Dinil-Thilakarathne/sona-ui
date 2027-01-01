@@ -1,7 +1,6 @@
 "use client";
 
 import { Select } from "@base-ui/react/select";
-import { useReducedMotion } from "motion/react";
 import {
   Children,
   createContext,
@@ -16,6 +15,7 @@ import {
 } from "react";
 
 import { motionEasing, motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export type RuleSentenceValue = Record<string, string | number>;

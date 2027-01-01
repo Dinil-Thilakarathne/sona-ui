@@ -1,9 +1,10 @@
 "use client";
 
 import { Archive, Flag, RotateCcw, Trash2 } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import SwipeActionRow from "@/registry/sonaui/swipe-action-row/swipe-action-row";
 
 const initialMessages = [

@@ -1,9 +1,10 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export type SaveDockStatus = "clean" | "dirty" | "saving" | "saved" | "error";
@@ -234,7 +235,7 @@ function StatusMark({
       className="grid size-4 shrink-0 place-items-center"
     >
       {status === "saving" ? (
-        <span className="size-4 animate-spin rounded-full border-2 border-border border-t-foreground motion-reduce:animate-none" />
+        <span className="size-4 animate-spin rounded-full border-2 border-border border-t-foreground motion-reduce:animate-pulse" />
       ) : status === "saved" ? (
         <svg
           aria-hidden="true"

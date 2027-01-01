@@ -1,12 +1,7 @@
 "use client";
 
 import { Menu } from "@base-ui/react/menu";
-import {
-  AnimatePresence,
-  LayoutGroup,
-  motion,
-  useReducedMotion,
-} from "motion/react";
+import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import {
   createContext,
   type ReactNode,
@@ -15,6 +10,7 @@ import {
   useState,
 } from "react";
 import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 // ─── Context ─────────────────────────────────────────────────────────────────

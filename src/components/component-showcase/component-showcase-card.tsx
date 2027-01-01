@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import {
   type FocusEvent,
   forwardRef,
@@ -12,6 +12,7 @@ import {
   useState,
 } from "react";
 import Link from "@/components/common/link";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import Chip from "@/registry/sonaui/chip/chip";
 import { ComponentShowcaseVideoPlayer } from "./component-showcase-video";
 import type { ComponentShowcaseItem } from "./types";

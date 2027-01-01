@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  type DragControls,
-  Reorder,
-  useDragControls,
-  useReducedMotion,
-} from "motion/react";
+import { type DragControls, Reorder, useDragControls } from "motion/react";
 import {
   type ButtonHTMLAttributes,
   createContext,
@@ -18,6 +13,7 @@ import {
 } from "react";
 
 import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface ReorderListProps {

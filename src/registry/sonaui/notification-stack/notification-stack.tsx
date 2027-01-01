@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  AnimatePresence,
-  motion,
-  useReducedMotionConfig,
-  useIsPresent,
-} from "motion/react";
+import { AnimatePresence, motion, useIsPresent } from "motion/react";
 import { type ReactNode, useRef } from "react";
 import {
   CheckCircle2,
@@ -15,6 +10,7 @@ import {
   X,
 } from "lucide-react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export type NotificationVariant = "default" | "success" | "warning" | "error";
@@ -108,7 +104,7 @@ export default function NotificationStack({
   maxVisible = 4,
   className,
 }: NotificationStackProps) {
-  const shouldReduceMotion = useReducedMotionConfig();
+  const shouldReduceMotion = useReducedMotion();
   const listRef = useRef<HTMLOListElement>(null);
   const visibleNotifications = notifications.slice(0, Math.max(0, maxVisible));
 

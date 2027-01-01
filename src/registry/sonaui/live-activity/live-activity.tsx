@@ -5,7 +5,6 @@ import {
   type MotionValue,
   motion,
   useMotionValue,
-  useReducedMotion,
   useTransform,
 } from "motion/react";
 import {
@@ -20,6 +19,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 type View = "compact" | "expanded";

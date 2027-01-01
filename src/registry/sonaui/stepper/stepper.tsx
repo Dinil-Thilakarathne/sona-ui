@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import {
   createContext,
   type HTMLAttributes,
@@ -13,6 +13,7 @@ import {
 } from "react";
 import { Collapse } from "@/lib/sona-collapse";
 import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export type StepperStatus = "complete" | "active" | "upcoming" | "error";

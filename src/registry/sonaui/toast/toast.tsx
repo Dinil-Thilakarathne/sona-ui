@@ -164,7 +164,7 @@ function ToastIcon({ type }: { type: string | undefined }) {
       <span
         aria-hidden="true"
         data-slot="toast-loading"
-        className="mt-0.5 size-4 shrink-0 animate-spin rounded-full border-2 border-border border-t-foreground motion-reduce:animate-none"
+        className="mt-0.5 size-4 shrink-0 animate-spin rounded-full border-2 border-border border-t-foreground motion-reduce:animate-pulse"
       />
     );
   if (type === "success")

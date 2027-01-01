@@ -10,7 +10,7 @@ import {
   Share2,
   X,
 } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useTheme } from "next-themes";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import "dialkit/styles.css";
@@ -26,6 +26,7 @@ import {
   parseDialogMotionValues,
   toMotionTransition,
 } from "@/lib/motion-lab/dialog-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/utils";
 import {
   AnimatedDialog,

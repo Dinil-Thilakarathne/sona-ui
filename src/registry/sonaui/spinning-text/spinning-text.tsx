@@ -1,13 +1,9 @@
 "use client";
 
-import {
-  motion,
-  type Transition,
-  useReducedMotion,
-  type Variants,
-} from "motion/react";
+import { motion, type Transition, type Variants } from "motion/react";
 import { type CSSProperties, useMemo } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export type SpinningTextProps = {
@@ -106,6 +102,9 @@ export default function SpinningText({
 
   return (
     <motion.div
+      // A running loop cannot be retargeted cleanly, so start over when the
+      // setting changes.
+      key={shouldReduceMotion ? "still" : "spinning"}
       className={cn("relative", className)}
       // Give the ring an intrinsic footprint so it doesn't collapse to 0x0.
       style={{

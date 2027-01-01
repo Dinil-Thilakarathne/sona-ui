@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  motion,
-  useMotionValue,
-  useReducedMotionConfig,
-  useSpring,
-  useTransform,
-} from "motion/react";
+import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import {
   type ComponentType,
   type HTMLAttributes,
@@ -15,6 +9,7 @@ import {
   useRef,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 type DockIcon = ComponentType<SVGProps<SVGSVGElement>>;
@@ -72,7 +67,7 @@ function MagneticDockItemButton({
   itemSize,
 }: MagneticDockItemButtonProps) {
   const itemRef = useRef<HTMLElement>(null);
-  const shouldReduceMotion = useReducedMotionConfig();
+  const shouldReduceMotion = useReducedMotion();
 
   const rawScale = useTransform(pointerX, (pointerPosition) => {
     const element = itemRef.current;
@@ -151,7 +146,7 @@ export default function MagneticDock({
   ...props
 }: MagneticDockProps) {
   const pointerX = useMotionValue(-10000);
-  const shouldReduceMotion = useReducedMotionConfig();
+  const shouldReduceMotion = useReducedMotion();
   const resolvedMagnification = Math.max(1, magnification);
   const resolvedDistance = Math.max(1, distance);
   const resolvedItemSize = Math.max(32, itemSize);

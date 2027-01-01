@@ -1,13 +1,7 @@
 "use client";
 
 import { Slider } from "@base-ui/react/slider";
-import {
-  animate,
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useTransform,
-} from "motion/react";
+import { animate, motion, useMotionValue, useTransform } from "motion/react";
 import {
   type ChangeEvent,
   type CSSProperties,
@@ -20,6 +14,7 @@ import {
   useState,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface FluidSliderProps {

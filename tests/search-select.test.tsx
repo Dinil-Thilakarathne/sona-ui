@@ -9,8 +9,7 @@ import {
 
 const reduced = vi.hoisted(() => ({ value: false }));
 
-vi.mock("motion/react", async (original) => ({
-  ...(await original<typeof import("motion/react")>()),
+vi.mock("@/lib/sona-reduced-motion", () => ({
   useReducedMotion: () => reduced.value,
 }));
 

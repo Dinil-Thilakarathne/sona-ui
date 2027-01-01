@@ -8227,9 +8227,10 @@ export default function RadialCardSliderDemo() {
       code: `"use client";
 
 import { Archive, Flag, RotateCcw, Trash2 } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import SwipeActionRow from "@/components/ui/swipe-action-row/swipe-action-row";
 
 const initialMessages = [
@@ -8372,9 +8373,10 @@ export default function SwipeActionRowDemo({
       anatomy: `"use client";
 
 import { Archive, Flag, RotateCcw, Trash2 } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import SwipeActionRow from "@/components/ui/swipe-action-row/swipe-action-row";
 
 const initialMessages = [
@@ -9490,12 +9492,7 @@ export const registry: Registry = {
       content: `"use client";
 
 import { Menu } from "@base-ui/react/menu";
-import {
-  AnimatePresence,
-  LayoutGroup,
-  motion,
-  useReducedMotion,
-} from "motion/react";
+import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import {
   createContext,
   type ReactNode,
@@ -9504,6 +9501,7 @@ import {
   useState,
 } from "react";
 import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 // ─── Context ─────────────────────────────────────────────────────────────────
@@ -9841,7 +9839,6 @@ import {
   type MotionValue,
   motion,
   useMotionValue,
-  useReducedMotion,
   useTransform,
 } from "motion/react";
 import {
@@ -9856,6 +9853,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 type View = "compact" | "expanded";
@@ -10585,12 +10583,7 @@ export default LiveActivity;
       type: "registry:ui",
       content: `"use client";
 
-import {
-  motion,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-} from "motion/react";
+import { motion, useSpring, useTransform } from "motion/react";
 import {
   type KeyboardEvent,
   useCallback,
@@ -10599,6 +10592,7 @@ import {
   useState,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface ArcCarouselItem {
@@ -10913,10 +10907,11 @@ export default ArcCarousel;
       type: "registry:ui",
       content: `"use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export type SaveDockStatus = "clean" | "dirty" | "saving" | "saved" | "error";
@@ -11147,7 +11142,7 @@ function StatusMark({
       className="grid size-4 shrink-0 place-items-center"
     >
       {status === "saving" ? (
-        <span className="size-4 animate-spin rounded-full border-2 border-border border-t-foreground motion-reduce:animate-none" />
+        <span className="size-4 animate-spin rounded-full border-2 border-border border-t-foreground motion-reduce:animate-pulse" />
       ) : status === "saved" ? (
         <svg
           aria-hidden="true"
@@ -11195,11 +11190,11 @@ import {
   AnimatePresence,
   motion,
   type TargetAndTransition,
-  useReducedMotion,
 } from "motion/react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 type ImageTrailVariant = "scale" | "fade" | "blur" | "rise" | "tilt";
@@ -11433,11 +11428,11 @@ import {
   motion,
   useMotionValue,
   useMotionTemplate,
-  useReducedMotion,
   useSpring,
 } from "motion/react";
 import { type HTMLAttributes, type ReactNode } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 const TILT_SPRING = { stiffness: 320, damping: 28, mass: 0.45 };
@@ -11618,7 +11613,7 @@ export default function TestimonialCard({
 
 import { Combobox } from "@base-ui/react/combobox";
 import { Drawer } from "@base-ui/react/drawer";
-import { LayoutGroup, motion, useReducedMotion } from "motion/react";
+import { LayoutGroup, motion } from "motion/react";
 import {
   createContext,
   type ReactNode,
@@ -11629,6 +11624,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -12178,10 +12174,11 @@ export function cn(...inputs: ClassValue[]) {
       type: "registry:ui",
       content: `"use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import type { ReactNode } from "react";
 
 import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 
 export interface CollapseProps {
   /** Whether the content is shown. */
@@ -12334,10 +12331,12 @@ export default Collapse;
       type: "registry:ui",
       content: `"use client";
 
-import { useInView, useReducedMotion } from "motion/react";
+import { useInView } from "motion/react";
 import { type ReactNode, useRef } from "react";
 
 import styles from "./text-highlight.module.css";
+
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 
 export type TextHighlightVariant = "marker" | "underline" | "block";
 export type TextHighlightTrigger = "immediate" | "in-view";
@@ -12767,7 +12766,7 @@ export default function CodeBlock({
           <button
             type="button"
             onClick={copyCode}
-            className="grid size-7 shrink-0 place-items-center rounded-md text-muted-foreground transition-[background-color,color,transform] duration-150 ease-out hover:bg-accent hover:text-foreground hover:cursor-pointer active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+            className="grid size-7 shrink-0 place-items-center rounded-md text-muted-foreground transition-[background-color,color,transform] duration-150 ease-out hover:bg-accent hover:text-foreground hover:cursor-pointer motion-safe:active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
             aria-label={copied ? "Code copied" : "Copy code"}
             title={copied ? "Copied" : "Copy code"}
           >
@@ -12819,10 +12818,10 @@ import {
   motion,
   type SpringOptions,
   useMotionValue,
-  useReducedMotion,
   useSpring,
 } from "motion/react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 const SPRING_CONFIG = { stiffness: 30, damping: 6, mass: 0.6 };
@@ -12996,13 +12995,7 @@ export default function Magnetic({
       type: "registry:ui",
       content: `"use client";
 
-import {
-  motion,
-  useMotionValue,
-  useReducedMotionConfig,
-  useSpring,
-  useTransform,
-} from "motion/react";
+import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import {
   type ComponentType,
   type HTMLAttributes,
@@ -13011,6 +13004,7 @@ import {
   useRef,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 type DockIcon = ComponentType<SVGProps<SVGSVGElement>>;
@@ -13068,7 +13062,7 @@ function MagneticDockItemButton({
   itemSize,
 }: MagneticDockItemButtonProps) {
   const itemRef = useRef<HTMLElement>(null);
-  const shouldReduceMotion = useReducedMotionConfig();
+  const shouldReduceMotion = useReducedMotion();
 
   const rawScale = useTransform(pointerX, (pointerPosition) => {
     const element = itemRef.current;
@@ -13147,7 +13141,7 @@ export default function MagneticDock({
   ...props
 }: MagneticDockProps) {
   const pointerX = useMotionValue(-10000);
-  const shouldReduceMotion = useReducedMotionConfig();
+  const shouldReduceMotion = useReducedMotion();
   const resolvedMagnification = Math.max(1, magnification);
   const resolvedDistance = Math.max(1, distance);
   const resolvedItemSize = Math.max(32, itemSize);
@@ -13203,7 +13197,7 @@ export default function MagneticDock({
       type: "registry:ui",
       content: `"use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import {
   type DragEvent,
   type ReactNode,
@@ -13214,6 +13208,7 @@ import {
 } from "react";
 
 import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export type UploadSurfaceStatus = "queued" | "uploading" | "done" | "error";
@@ -13634,7 +13629,7 @@ function FileRow({
             <motion.span
               className={cn(
                 "block h-full origin-left bg-primary",
-                !known && "animate-pulse motion-reduce:animate-none",
+                !known && "animate-pulse",
               )}
               initial={false}
               animate={{ scaleX: known ? progress / 100 : 1 }}
@@ -13677,12 +13672,7 @@ export default UploadSurface;
       type: "registry:ui",
       content: `"use client";
 
-import {
-  AnimatePresence,
-  motion,
-  useReducedMotionConfig,
-  useIsPresent,
-} from "motion/react";
+import { AnimatePresence, motion, useIsPresent } from "motion/react";
 import { type ReactNode, useRef } from "react";
 import {
   CheckCircle2,
@@ -13692,6 +13682,7 @@ import {
   X,
 } from "lucide-react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export type NotificationVariant = "default" | "success" | "warning" | "error";
@@ -13785,7 +13776,7 @@ export default function NotificationStack({
   maxVisible = 4,
   className,
 }: NotificationStackProps) {
-  const shouldReduceMotion = useReducedMotionConfig();
+  const shouldReduceMotion = useReducedMotion();
   const listRef = useRef<HTMLOListElement>(null);
   const visibleNotifications = notifications.slice(0, Math.max(0, maxVisible));
 
@@ -13929,10 +13920,11 @@ export default function NotificationStack({
 
 import { Combobox } from "@base-ui/react/combobox";
 import { Menu } from "@base-ui/react/menu";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { type KeyboardEvent, useMemo, useRef, useState } from "react";
 
 import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface SearchTokenOption {
@@ -14300,7 +14292,6 @@ import {
   type Transition,
   useAnimationControls,
   useMotionValue,
-  useReducedMotion,
   useTransform,
 } from "motion/react";
 import {
@@ -14314,6 +14305,7 @@ import {
 import useMeasure from "react-use-measure";
 
 import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export type MorphSurfaceReducedMotion = "user" | "always" | "never";
@@ -14571,7 +14563,7 @@ export default MorphSurface;
       content: `"use client";
 
 import { Tabs } from "@base-ui/react/tabs";
-import { LayoutGroup, motion, useReducedMotion } from "motion/react";
+import { LayoutGroup, motion } from "motion/react";
 import {
   type CSSProperties,
   type ReactNode,
@@ -14581,6 +14573,7 @@ import {
   useState,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface FluidTabItem {
@@ -14772,8 +14765,8 @@ export default function FluidTabs({
       content: `"use client";
 
 import { DotOrbit } from "@paper-design/shaders-react";
-import { useReducedMotion } from "motion/react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface DotOrbitShaderProps
@@ -15220,14 +15213,10 @@ export default function AnimatedPlusMinusButton({
       type: "registry:ui",
       content: `"use client";
 
-import {
-  motion,
-  type Transition,
-  useReducedMotion,
-  type Variants,
-} from "motion/react";
+import { motion, type Transition, type Variants } from "motion/react";
 import { type CSSProperties, useMemo } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export type SpinningTextProps = {
@@ -15326,6 +15315,9 @@ export default function SpinningText({
 
   return (
     <motion.div
+      // A running loop cannot be retargeted cleanly, so start over when the
+      // setting changes.
+      key={shouldReduceMotion ? "still" : "spinning"}
       className={cn("relative", className)}
       // Give the ring an intrinsic footprint so it doesn't collapse to 0x0.
       style={{
@@ -15377,12 +15369,7 @@ export default function SpinningText({
       content: `"use client";
 
 import { ChevronDown } from "lucide-react";
-import {
-  AnimatePresence,
-  motion,
-  useIsPresent,
-  useReducedMotionConfig,
-} from "motion/react";
+import { AnimatePresence, motion, useIsPresent } from "motion/react";
 import {
   type ReactNode,
   useId,
@@ -15391,6 +15378,7 @@ import {
   useState,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 function CardDetails({ children }: { children: ReactNode }) {
@@ -15433,7 +15421,7 @@ export default function ExpandableDataCard({
   const [inputModality, setInputModality] = useState<"pointer" | "keyboard">(
     "pointer",
   );
-  const shouldReduceMotion = useReducedMotionConfig();
+  const shouldReduceMotion = useReducedMotion();
   const generatedId = useId();
   const titleId = \`\${generatedId}-title\`;
   const triggerId = \`\${generatedId}-trigger\`;
@@ -15561,13 +15549,9 @@ export const motionTransition = {
       type: "registry:ui",
       content: `"use client";
 
-import {
-  type MotionConfigProps,
-  motion,
-  useAnimation,
-  useReducedMotion,
-} from "motion/react";
+import { type MotionConfigProps, motion, useAnimation } from "motion/react";
 import { type ReactNode, useRef } from "react";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface BubbleUpButtonProps
@@ -15833,7 +15817,7 @@ function ToastIcon({ type }: { type: string | undefined }) {
       <span
         aria-hidden="true"
         data-slot="toast-loading"
-        className="mt-0.5 size-4 shrink-0 animate-spin rounded-full border-2 border-border border-t-foreground motion-reduce:animate-none"
+        className="mt-0.5 size-4 shrink-0 animate-spin rounded-full border-2 border-border border-t-foreground motion-reduce:animate-pulse"
       />
     );
   if (type === "success")
@@ -15985,7 +15969,7 @@ export default Chip;
       type: "registry:ui",
       content: `"use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import {
   type ComponentPropsWithoutRef,
   type CSSProperties,
@@ -15999,6 +15983,7 @@ import {
   useState,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface GitHubStarHistoryDatum {
@@ -16440,7 +16425,7 @@ export default function GitHubStarHistory({
       type: "registry:ui",
       content: `"use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import {
   createContext,
   type HTMLAttributes,
@@ -16453,6 +16438,7 @@ import {
 } from "react";
 import { Collapse } from "@/lib/sona-collapse";
 import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export type StepperStatus = "complete" | "active" | "upcoming" | "error";
@@ -17089,7 +17075,7 @@ export default function ScheduleChip({
         >
           <CalendarClock className="size-4 text-muted-foreground transition-colors group-hover:text-foreground" />
           <span className="whitespace-nowrap">{summary}</span>
-          <ChevronRight className="size-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+          <ChevronRight className="size-3.5 text-muted-foreground transition-transform motion-safe:group-hover:translate-x-0.5" />
         </button>
       ) : (
         <div
@@ -17221,7 +17207,9 @@ export default function ScheduleChip({
                 onClick={apply}
                 className="flex min-w-20 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-foreground px-3 py-2 text-xs font-medium text-background outline-none transition-opacity disabled:cursor-not-allowed disabled:opacity-60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
-                {pending && <LoaderCircle className="size-3.5 animate-spin" />}
+                {pending && (
+                  <LoaderCircle className="size-3.5 animate-spin motion-reduce:animate-pulse" />
+                )}
                 {pending ? "Saving" : "Apply"}
               </button>
             </div>
@@ -17242,14 +17230,10 @@ export default function ScheduleChip({
       content: `"use client";
 
 import { Dialog } from "@base-ui/react/dialog";
-import {
-  AnimatePresence,
-  LayoutGroup,
-  motion,
-  useReducedMotion,
-} from "motion/react";
+import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import { useId, useState } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface LightboxProps {
@@ -17328,7 +17312,7 @@ export default function Lightbox({
             transition={{ type: "spring", bounce: 0, duration: 0.38 }}
           />
           <span className="absolute inset-0 rounded-2xl bg-gradient-to-t from-black/28 via-transparent to-transparent opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100" />
-          <span className="absolute right-3 bottom-3 inline-flex size-9 translate-y-1 items-center justify-center rounded-full bg-black/52 text-white opacity-0 shadow-sm backdrop-blur-md transition-[opacity,transform] duration-200 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+          <span className="absolute right-3 bottom-3 inline-flex size-9 motion-safe:translate-y-1 items-center justify-center rounded-full bg-black/52 text-white opacity-0 shadow-sm backdrop-blur-md transition-[opacity,transform] duration-200 ease-out motion-safe:group-hover:translate-y-0 group-hover:opacity-100 motion-safe:group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
             <svg
               aria-hidden="true"
               className="size-4"
@@ -17451,12 +17435,7 @@ export default function Lightbox({
       type: "registry:ui",
       content: `"use client";
 
-import {
-  AnimatePresence,
-  MotionConfig,
-  type Transition,
-  useReducedMotion,
-} from "motion/react";
+import { AnimatePresence, MotionConfig, type Transition } from "motion/react";
 import * as m from "motion/react-m";
 import {
   type ComponentType,
@@ -17469,6 +17448,7 @@ import {
   useState,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface FanMenuItem {
@@ -17964,7 +17944,7 @@ export { FanMenu };
       type: "registry:ui",
       content: `"use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import {
   Children,
   cloneElement,
@@ -17981,6 +17961,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 type Point = { x: number; y: number };
@@ -18370,12 +18351,12 @@ import {
   motion,
   useAnimationFrame,
   useMotionValue,
-  useReducedMotion,
   useScroll,
   useSpring,
   useVelocity,
 } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface MarqueeProps {
@@ -18680,9 +18661,10 @@ function MotionTrack({
       type: "registry:ui",
       content: `"use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { type ReactNode, useCallback, useRef, useState } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface RippleButtonProps
@@ -18838,14 +18820,10 @@ export function RippleButtonText({ text, className }: RippleButtonTextProps) {
       type: "registry:ui",
       content: `"use client";
 
-import {
-  motion,
-  useMotionTemplate,
-  useMotionValue,
-  useReducedMotion,
-} from "motion/react";
+import { motion, useMotionTemplate, useMotionValue } from "motion/react";
 import { type ReactNode, useState } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface SpotlightCardProps
@@ -18953,6 +18931,7 @@ import {
   useState,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface SectionRailThumbnail {
@@ -19108,7 +19087,7 @@ export default function SectionRail({
 }: SectionRailProps) {
   const descriptionIdPrefix = useId();
   const coarsePointer = useMediaQuery("(pointer: coarse)");
-  const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const reducedMotion = useReducedMotion();
   const isVertical = orientation === "vertical";
 
   const [internalActiveId, setInternalActiveId] = useState(
@@ -19139,7 +19118,7 @@ export default function SectionRail({
   const activeIdRef = useRef(resolvedActiveId);
   activeIdRef.current = resolvedActiveId;
 
-  const itemsKey = items.map((item) => item.id).join(" ");
+  const itemsKey = items.map((item) => item.id).join("\0");
 
   const resolveElement = useCallback(
     (id: string) =>
@@ -19781,9 +19760,10 @@ function SectionRailPreview({
       content: `"use client";
 
 import { Dialog } from "@base-ui/react/dialog";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { createContext, type ReactNode, useContext, useState } from "react";
 import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 // ─── Context ─────────────────────────────────────────────────────────────────
@@ -20064,12 +20044,7 @@ export function AnimatedDialogClose({
 
 import { Menu } from "@base-ui/react/menu";
 import { Ellipsis } from "lucide-react";
-import {
-  AnimatePresence,
-  MotionConfig,
-  motion,
-  useReducedMotion,
-} from "motion/react";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import {
   Children,
   type CSSProperties,
@@ -20084,6 +20059,7 @@ import {
   useState,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface SmartOverflowActionProps {
@@ -20272,7 +20248,10 @@ export default function SmartOverflow({
   if (actions.length === 0) return null;
 
   return (
-    <MotionConfig reducedMotion="user" transition={motionTransition}>
+    <MotionConfig
+      reducedMotion={shouldReduceMotion ? "always" : "user"}
+      transition={motionTransition}
+    >
       <fieldset
         ref={rootRef}
         aria-label={ariaLabel}
@@ -20342,7 +20321,7 @@ export default function SmartOverflow({
                 onClick={action.onSelect}
                 className={cn(
                   "inline-flex h-9 min-w-0 shrink-0 items-center gap-2 rounded-lg px-3 text-sm font-medium text-foreground",
-                  "transition-[background-color,transform] duration-[var(--sona-duration-exit,120ms)] ease-out hover:bg-accent active:scale-[0.97]",
+                  "transition-[background-color,transform] duration-[var(--sona-duration-exit,120ms)] ease-out hover:bg-accent motion-safe:active:scale-[0.97]",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                   "disabled:pointer-events-none disabled:opacity-45 motion-reduce:transition-none",
                   actionClassName,
@@ -20370,7 +20349,7 @@ export default function SmartOverflow({
                     disabled={disabled}
                     className={cn(
                       "grid size-9 shrink-0 place-items-center rounded-lg text-muted-foreground",
-                      "transition-[background-color,transform] duration-[var(--sona-duration-exit,120ms)] ease-out hover:bg-accent hover:text-foreground active:scale-[0.97]",
+                      "transition-[background-color,transform] duration-[var(--sona-duration-exit,120ms)] ease-out hover:bg-accent hover:text-foreground motion-safe:active:scale-[0.97]",
                       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                       "data-[popup-open]:bg-accent data-[popup-open]:text-foreground disabled:pointer-events-none disabled:opacity-45 motion-reduce:transition-none",
                       moreButtonClassName,
@@ -20436,6 +20415,50 @@ export default function SmartOverflow({
 `,
       path: "smart-overflow/smart-overflow.tsx",
       target: "components/sonaui/smart-overflow/smart-overflow.tsx"
+    }
+  ],
+  "sona-reduced-motion": [
+    {
+      type: "registry:ui",
+      content: `"use client";
+
+import { MotionConfigContext } from "motion/react";
+import { useContext, useSyncExternalStore } from "react";
+
+const QUERY = "(prefers-reduced-motion: reduce)";
+
+function subscribe(onChange: () => void) {
+  const list = window.matchMedia(QUERY);
+  list.addEventListener("change", onChange);
+  return () => list.removeEventListener("change", onChange);
+}
+
+const getSnapshot = () => window.matchMedia(QUERY).matches;
+
+/** The server cannot know the setting, so hydration starts with motion on. */
+const getServerSnapshot = () => false;
+
+/**
+ * Whether to reduce motion. True when the visitor's system asks for it, or when
+ * a parent \`<MotionConfig reducedMotion="always">\` does.
+ *
+ * Unlike Motion's own \`useReducedMotion\`, it updates when the setting changes
+ * and renders the same markup on the server and during hydration.
+ *
+ * \`reducedMotion="never"\` does not turn motion back on: it is also Motion's
+ * default, so it cannot be told apart from having no \`MotionConfig\` at all.
+ */
+export function useReducedMotion() {
+  const system = useSyncExternalStore(
+    subscribe,
+    getSnapshot,
+    getServerSnapshot,
+  );
+  return useContext(MotionConfigContext).reducedMotion === "always" || system;
+}
+`,
+      path: "sona-reduced-motion/sona-reduced-motion.ts",
+      target: "components/sonaui/sona-reduced-motion/sona-reduced-motion.ts"
     }
   ],
   "split-text": [
@@ -20619,10 +20642,11 @@ export default function SplitText({
       content: `"use client";
 
 import { Tabs } from "@base-ui/react/tabs";
-import { LayoutGroup, motion, useReducedMotion } from "motion/react";
+import { LayoutGroup, motion } from "motion/react";
 import { type ReactNode, useId, useState } from "react";
 
 import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface AnimatedTabItem {
@@ -20712,7 +20736,9 @@ export default function AnimatedTabs({
               {activeValue === tab.value && (
                 <motion.span
                   aria-hidden="true"
-                  layoutId={\`\${layoutId}-active\`}
+                  layoutId={
+                    shouldReduceMotion ? undefined : \`\${layoutId}-active\`
+                  }
                   className={cn(
                     "pointer-events-none absolute inset-0 rounded-xl",
                     indicatorClassName,
@@ -20743,9 +20769,10 @@ export default function AnimatedTabs({
       content: `"use client";
 
 import { cva, type VariantProps } from "class-variance-authority";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { forwardRef } from "react";
 import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export const buttonVariants = cva(
@@ -20843,7 +20870,6 @@ import {
   motion,
   useAnimationFrame,
   useMotionValue,
-  useReducedMotion,
   useTransform,
 } from "motion/react";
 import {
@@ -20857,6 +20883,7 @@ import {
   useState,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface RadialCardMarqueeItem {
@@ -21041,10 +21068,14 @@ export function RadialCardMarquee({
   useAnimationFrame((_, delta) => {
     if (!mountedRef.current) return;
 
+    if (shouldReduceMotion) {
+      speedMultiplierRef.current = 0;
+      return;
+    }
+
     const interactionPaused =
       pauseOnHover && (pointerOverRef.current || pointerDownRef.current);
-    const targetMultiplier =
-      shouldReduceMotion || paused || interactionPaused ? 0 : 1;
+    const targetMultiplier = paused || interactionPaused ? 0 : 1;
 
     speedMultiplierRef.current +=
       (targetMultiplier - speedMultiplierRef.current) *
@@ -21154,12 +21185,7 @@ export default RadialCardMarquee;
       content: `"use client";
 
 import { Popover } from "@base-ui/react/popover";
-import {
-  AnimatePresence,
-  LayoutGroup,
-  motion,
-  useReducedMotion,
-} from "motion/react";
+import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import {
   useCallback,
   useEffect,
@@ -21168,6 +21194,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface AssignmentClusterItem {
@@ -21569,6 +21596,7 @@ import {
   useRef,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 type Point = { x: number; y: number };
@@ -21824,6 +21852,7 @@ function PhysicsScene({
   onClickCapture,
   ...props
 }: PhysicsSceneProps) {
+  const shouldReduceMotion = useReducedMotion();
   const rootRef = useRef<HTMLElement>(null);
   const recordsRef = useRef(new Map<HTMLDivElement, PhysicsBodyRecord>());
   const pausedRef = useRef(paused);
@@ -21839,12 +21868,8 @@ function PhysicsScene({
     const root = rootRef.current;
     if (!root) return;
 
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
     const start = (sceneRect: { width: number; height: number }) => {
-      if (reducedMotion) {
+      if (shouldReduceMotion) {
         positionStaticElements(root, sceneRect, referenceWidth);
         return () => {};
       }
@@ -22050,6 +22075,7 @@ function PhysicsScene({
     referenceWidth,
     resetKey,
     restitution,
+    shouldReduceMotion,
   ]);
 
   const finishDrag = (event: ReactPointerEvent<HTMLElement>) => {
@@ -22484,7 +22510,6 @@ import {
   type MotionValue,
   motion,
   useMotionValue,
-  useReducedMotion,
   useTransform,
 } from "motion/react";
 import {
@@ -22496,6 +22521,7 @@ import {
   useState,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface DepthTileItem {
@@ -22867,13 +22893,7 @@ export { DepthTiles };
       content: `"use client";
 
 import { Slider } from "@base-ui/react/slider";
-import {
-  animate,
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useTransform,
-} from "motion/react";
+import { animate, motion, useMotionValue, useTransform } from "motion/react";
 import {
   type ChangeEvent,
   type CSSProperties,
@@ -22886,6 +22906,7 @@ import {
   useState,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface FluidSliderProps {
@@ -23544,15 +23565,11 @@ export default function FluidSlider({
       content: `"use client";
 
 import { Switch } from "@base-ui/react/switch";
-import {
-  animate,
-  motion,
-  useMotionValue,
-  useReducedMotion,
-} from "motion/react";
+import { animate, motion, useMotionValue } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
 import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface AnimatedSwitchProps
@@ -23710,7 +23727,7 @@ export default function AnimatedSwitch({
         {...props}
         checked={resolvedChecked}
         disabled={disabled}
-        aria-disabled={error || undefined}
+        aria-disabled={disabled || error || undefined}
         aria-invalid={error || undefined}
         aria-label={accessibleLabel}
         onCheckedChange={(nextChecked) => {
@@ -23898,7 +23915,6 @@ export default function AnimatedSwitch({
       content: `"use client";
 
 import { Select } from "@base-ui/react/select";
-import { useReducedMotion } from "motion/react";
 import {
   Children,
   createContext,
@@ -23913,6 +23929,7 @@ import {
 } from "react";
 
 import { motionEasing, motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export type RuleSentenceValue = Record<string, string | number>;
@@ -24486,7 +24503,7 @@ export default RuleSentence;
       content: `"use client";
 
 import { Tooltip } from "@base-ui/react/tooltip";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import {
   type ComponentPropsWithoutRef,
   type CSSProperties,
@@ -24500,6 +24517,7 @@ import {
   useState,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface ActivityGraphDatum {
@@ -25360,7 +25378,7 @@ const ActivityGraph = forwardRef<HTMLDivElement, ActivityGraphProps>(
                             className={cn(
                               "relative isolate rounded-[var(--activity-graph-cell-radius)] outline-none transition-[filter,box-shadow] duration-[var(--sona-duration-exit,120ms)] before:absolute before:inset-[calc(var(--activity-graph-cell-gap)/-2)] before:content-[''] hover:brightness-110",
                               "focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-[var(--activity-graph-focus-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-                              "active:scale-[0.96]",
+                              "motion-safe:active:scale-[0.96]",
                               isSelected &&
                                 "z-[1] ring-1 ring-[var(--activity-graph-focus-ring)] ring-offset-1 ring-offset-background",
                               cell.level === 0
@@ -25644,12 +25662,12 @@ import {
   MotionConfig,
   type MotionConfigProps,
   motion,
-  useReducedMotion,
 } from "motion/react";
 import { useState } from "react";
 import type { IconType } from "react-icons";
 
 import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface ExpandableTabItem {
@@ -26041,7 +26059,7 @@ export default SnapSheet;
       content: `"use client";
 
 import { ChevronLeft } from "lucide-react";
-import { MotionConfig, motion, useReducedMotion } from "motion/react";
+import { MotionConfig, motion } from "motion/react";
 import {
   type CSSProperties,
   type KeyboardEvent,
@@ -26053,6 +26071,7 @@ import {
 } from "react";
 import useMeasure from "react-use-measure";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface ExpandingActionItem {
@@ -26164,7 +26183,7 @@ export default function ExpandingAction({
   };
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion={shouldReduceMotion ? "always" : "user"}>
       <motion.div
         initial={false}
         animate={
@@ -26196,7 +26215,7 @@ export default function ExpandingAction({
               disabled={disabled || !hasEnabledItem}
               onClick={() => setOpen(true)}
               className={cn(
-                "relative flex h-12 cursor-pointer items-center gap-2 rounded-full px-5 text-sm font-medium text-(--expanding-action-foreground) active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45",
+                "relative flex h-12 cursor-pointer items-center gap-2 rounded-full px-5 text-sm font-medium text-(--expanding-action-foreground) motion-safe:active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45",
                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--expanding-action-ring)",
                 triggerClassName,
               )}
@@ -26220,7 +26239,7 @@ export default function ExpandingAction({
                 onClick={() => setOpen(false)}
                 aria-label={backLabel}
                 className={cn(
-                  "grid size-10 shrink-0 cursor-pointer place-items-center rounded-full text-(--expanding-action-muted) transition-colors hover:bg-(--expanding-action-hover) hover:text-(--expanding-action-foreground) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--expanding-action-ring) active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45",
+                  "grid size-10 shrink-0 cursor-pointer place-items-center rounded-full text-(--expanding-action-muted) transition-colors hover:bg-(--expanding-action-hover) hover:text-(--expanding-action-foreground) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--expanding-action-ring) motion-safe:active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45",
                 )}
               >
                 <ChevronLeft
@@ -26243,7 +26262,7 @@ export default function ExpandingAction({
                     setOpen(false);
                   }}
                   className={cn(
-                    "h-10 shrink-0 cursor-pointer whitespace-nowrap rounded-full px-3 text-sm text-(--expanding-action-foreground) transition-colors hover:bg-(--expanding-action-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--expanding-action-ring) active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45",
+                    "h-10 shrink-0 cursor-pointer whitespace-nowrap rounded-full px-3 text-sm text-(--expanding-action-foreground) transition-colors hover:bg-(--expanding-action-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--expanding-action-ring) motion-safe:active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45",
                     optionClassName,
                   )}
                 >
@@ -26268,7 +26287,6 @@ export default function ExpandingAction({
       content: `"use client";
 
 import { Tooltip } from "@base-ui/react/tooltip";
-import { useReducedMotion } from "motion/react";
 import {
   type CSSProperties,
   createContext,
@@ -26287,6 +26305,7 @@ import {
   useState,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 type FluidTooltipOrientation = "horizontal" | "vertical" | "auto";
@@ -26651,8 +26670,8 @@ export default FluidTooltip;
       content: `"use client";
 
 import { MeshGradient } from "@paper-design/shaders-react";
-import { useReducedMotion } from "motion/react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface MeshGradientShaderProps
@@ -26731,11 +26750,12 @@ export default function MeshGradientShader({
       type: "registry:ui",
       content: `"use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useState, useSyncExternalStore } from "react";
 import { FaArrowUpRightFromSquare } from "react-icons/fa6";
 import useMeasure from "react-use-measure";
 import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 function useMediaQuery(query: string) {
@@ -26878,7 +26898,7 @@ export default function LinkPreview({
       type: "registry:ui",
       content: `"use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import {
   type PointerEvent,
   useEffect,
@@ -26887,6 +26907,7 @@ import {
   useState,
   type WheelEvent,
 } from "react";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface RadialCardSliderItem {
@@ -27439,9 +27460,10 @@ export default SwipeActionRow;
       type: "registry:ui",
       content: `"use client";
 
-import { motion, useReducedMotion, type Variants } from "motion/react";
+import { motion, type Variants } from "motion/react";
 import { type ReactNode, useState } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 type StaggerTextEleType = "span" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
@@ -27618,9 +27640,10 @@ const variants: Variants = {
       type: "registry:ui",
       content: `"use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface AvatarShowcaseItem {
@@ -27770,8 +27793,10 @@ export default function AvatarShowcase({
     duration ?? clamp(8 + Math.log10(Math.max(1, resolvedCount)) * 1.2, 8, 12);
 
   useEffect(() => {
-    // Reconnect the observer when the rendered strip geometry changes.
+    // Reconnect the observer when the rendered strip geometry changes, or when
+    // the strip comes back after reduced motion is turned off.
     void measurementKey;
+    void shouldReduceMotion;
     const container = containerRef.current;
     const track = trackRef.current;
     if (!container || !track) return;
@@ -27794,7 +27819,7 @@ export default function AvatarShowcase({
     observer.observe(container);
     observer.observe(track);
     return () => observer.disconnect();
-  }, [measurementKey]);
+  }, [measurementKey, shouldReduceMotion]);
 
   if (visibleItems.length === 0) {
     return (
@@ -27905,12 +27930,7 @@ export default function AvatarShowcase({
       type: "registry:ui",
       content: `"use client";
 
-import {
-  animate,
-  motion,
-  useMotionValue,
-  useReducedMotion,
-} from "motion/react";
+import { animate, motion, useMotionValue } from "motion/react";
 import {
   type HTMLAttributes,
   type ReactNode,
@@ -27920,6 +27940,7 @@ import {
   useState,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export type FloatingViewerCorner =
@@ -28253,12 +28274,7 @@ function ViewerButton({
       type: "registry:ui",
       content: `"use client";
 
-import {
-  type DragControls,
-  Reorder,
-  useDragControls,
-  useReducedMotion,
-} from "motion/react";
+import { type DragControls, Reorder, useDragControls } from "motion/react";
 import {
   type ButtonHTMLAttributes,
   createContext,
@@ -28271,6 +28287,7 @@ import {
 } from "react";
 
 import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface ReorderListProps {
@@ -28588,11 +28605,11 @@ import {
   motion,
   useAnimationControls,
   useMotionValue,
-  useReducedMotion,
   useTransform,
 } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface HoldToDeleteButtonProps {
@@ -28849,7 +28866,6 @@ export default function HoldToDeleteButton({
       content: `"use client";
 
 import { PreviewCard } from "@base-ui/react/preview-card";
-import { useReducedMotion } from "motion/react";
 import {
   createContext,
   type ReactElement,
@@ -28861,6 +28877,7 @@ import {
   useState,
 } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 type CursorPoint = { x: number; y: number };
@@ -29139,7 +29156,6 @@ import {
   LayoutGroup,
   motion,
   useIsPresent,
-  useReducedMotion,
 } from "motion/react";
 import {
   type ButtonHTMLAttributes,
@@ -29153,6 +29169,7 @@ import {
 } from "react";
 
 import { motionTransition } from "@/lib/sona-motion";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 type ToolbarContextValue = {
@@ -29455,8 +29472,9 @@ export default SelectionToolbar;
       type: "registry:ui",
       content: `"use client";
 
-import { motion, useReducedMotionConfig } from "motion/react";
+import { motion } from "motion/react";
 import { useId, useState } from "react";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface AnimatedSegmentedControlItem {
@@ -29491,7 +29509,7 @@ export default function AnimatedSegmentedControl({
     (items.some((item) => item.value === internalValue && !item.disabled)
       ? internalValue
       : items.find((item) => !item.disabled)?.value);
-  const shouldReduceMotion = useReducedMotionConfig() || keyboard;
+  const shouldReduceMotion = useReducedMotion() || keyboard;
   const layoutId = useId();
   return (
     <fieldset
@@ -29592,6 +29610,22 @@ export const componentMetadata = {
         "path": "registry/sonaui/sona-motion/sona-motion.ts",
         "type": "registry:lib",
         "target": "@lib/sona-motion.ts"
+      }
+    ],
+    "dependencies": [
+      "motion"
+    ]
+  },
+  "sona-reduced-motion": {
+    "name": "sona-reduced-motion",
+    "type": "registry:lib",
+    "title": "Sona Reduced Motion",
+    "description": "A hook that follows the visitor's reduced motion setting as it changes, and a parent MotionConfig that always reduces motion.",
+    "files": [
+      {
+        "path": "registry/sonaui/sona-reduced-motion/sona-reduced-motion.ts",
+        "type": "registry:lib",
+        "target": "@lib/sona-reduced-motion.ts"
       }
     ],
     "dependencies": [

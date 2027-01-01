@@ -1,12 +1,7 @@
 "use client";
 
 import { Popover } from "@base-ui/react/popover";
-import {
-  AnimatePresence,
-  LayoutGroup,
-  motion,
-  useReducedMotion,
-} from "motion/react";
+import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import {
   useCallback,
   useEffect,
@@ -15,6 +10,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface AssignmentClusterItem {

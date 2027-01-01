@@ -1,12 +1,8 @@
 "use client";
 
-import {
-  type MotionConfigProps,
-  motion,
-  useAnimation,
-  useReducedMotion,
-} from "motion/react";
+import { type MotionConfigProps, motion, useAnimation } from "motion/react";
 import { type ReactNode, useRef } from "react";
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 export interface BubbleUpButtonProps

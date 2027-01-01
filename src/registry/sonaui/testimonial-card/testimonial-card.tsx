@@ -5,11 +5,11 @@ import {
   motion,
   useMotionValue,
   useMotionTemplate,
-  useReducedMotion,
   useSpring,
 } from "motion/react";
 import { type HTMLAttributes, type ReactNode } from "react";
 
+import { useReducedMotion } from "@/lib/sona-reduced-motion";
 import { cn } from "@/lib/sona-utils";
 
 const TILT_SPRING = { stiffness: 320, damping: 28, mass: 0.45 };
