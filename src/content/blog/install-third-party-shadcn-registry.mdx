@@ -1,0 +1,122 @@
+---
+title: "Install components from a third-party shadcn registry"
+description: "How to add components from a third-party shadcn registry: preview the files first, install them, check for updates later, and avoid common mistakes."
+date: "2026-12-31"
+tags: ["shadcn/ui", "Registry", "CLI"]
+---
+
+To install a component from a third-party shadcn registry, run `npx shadcn@latest add @namespace/component`. If the registry is in shadcn's public index, that is all you need. If it is not, add its URL to `components.json` first. Before you install, run the same command with `--dry-run` to see which files and packages it will add.
+
+The examples use Sona UI's own registry. We ran every command that names it with shadcn CLI 4.24.1.
+
+## What a registry is
+
+A shadcn registry is a set of JSON files served over HTTP. Each one describes a component: its source files, the npm packages it needs and any other registry items it depends on. The CLI reads that file and copies the source into your project.
+
+| | npm package | shadcn registry |
+| --- | --- | --- |
+| Where the code lives | `node_modules` | Your repository |
+| How you change it | Props, or a fork | Edit the file |
+| How you update it | Bump the version | Compare and merge the diff |
+| Who maintains it after install | The author | You |
+
+The last row is the real trade. You can change anything, and nobody will patch your copy for you.
+
+## Step 1: Preview the install
+
+Start with a dry run. It writes nothing.
+
+<CodeBlockWrapper code={`npx shadcn@latest add @sona-ui/accordion --dry-run`} language="bash" />
+
+For this component it reports four new files and four packages:
+
+<CodeBlockWrapper
+  language="bash"
+  filename="output"
+  code={`Files (4) +4 new
++ src/lib/sona-utils.ts                                       create
++ src/components/ui/accordion/accordion.tsx                   create
++ src/components/ui/accordion/animated-plus-minus-button.tsx  create
++ src/components/ui/accordion/styles.module.css               create
+
+Dependencies (4)
++ clsx
++ tailwind-merge
++ @base-ui/react
++ class-variance-authority`}
+/>
+
+Check two things here: whether any file says it will overwrite one of yours, and whether you want those packages. The extra `sona-utils.ts` file is a dependency from the same registry, and the CLI adds those for you.
+
+To read the source before it reaches your project, use `view`:
+
+<CodeBlockWrapper code={`npx shadcn@latest view @sona-ui/accordion`} language="bash" />
+
+## Step 2: Install it
+
+<CodeBlockWrapper code={`npx shadcn@latest add @sona-ui/accordion`} language="bash" />
+
+You do not have to configure a registry that is in [shadcn's index](https://ui.shadcn.com/docs/registry/registry-index). We tested this with a `components.json` that had no `registries` entry. The CLI found `@sona-ui`, installed the component and wrote the entry itself.
+
+## When the registry is not in the index
+
+Add it by hand. The URL needs a `{name}` placeholder, which the CLI replaces with the component's name.
+
+<CodeBlockWrapper
+  language="json"
+  filename="components.json"
+  code={`{
+  "registries": {
+    "@acme": "https://registry.acme.com/r/{name}.json"
+  }
+}`}
+/>
+
+A private registry can send headers. Keep the token in an environment variable, never in this file:
+
+<CodeBlockWrapper
+  language="json"
+  filename="components.json"
+  code={`{
+  "registries": {
+    "@acme": {
+      "url": "https://registry.acme.com/r/{name}.json",
+      "headers": {
+        "Authorization": "Bearer \${REGISTRY_TOKEN}"
+      }
+    }
+  }
+}`}
+/>
+
+## Find a component
+
+Search by keyword, inside one registry:
+
+<CodeBlockWrapper code={`npx shadcn@latest search @sona-ui --query dialog`} language="bash" />
+
+The search also looks through descriptions, so expect some loose matches.
+
+## Check for updates later
+
+There is no version number to bump, but you can compare your copy with the current one:
+
+<CodeBlockWrapper code={`npx shadcn@latest add @sona-ui/accordion --diff accordion.tsx`} language="bash" />
+
+The diff shows what installing again would do to your file. If you have edited it, your own changes appear as lines that would be removed. Copy over the parts you want by hand, and commit before you let the CLI overwrite anything.
+
+## Is it safe?
+
+You are adding someone else's code to your repository, so treat it like a pull request from a stranger. The [shadcn docs](https://ui.shadcn.com/docs/registry/namespace) recommend using only registries you trust, and only over HTTPS.
+
+- Read the source with `view`, or in your own diff after installing.
+- Look up any npm package you do not recognize.
+- Check whether the item depends on other registries. Those files are installed too.
+
+## Common problems
+
+- **The colors look wrong.** The component expects shadcn/ui tokens such as `--accent` and `--ring`. If yours are missing or too similar, see [why components blend into the background](/blog/shadcn-colors-blend-into-background).
+- **Files land in the wrong folder.** The CLI follows the `aliases` in `components.json`. Check that they match the paths in your `tsconfig.json`.
+- **The item is not found.** Check the spelling after the slash, then open the registry URL with the name filled in. It should return JSON.
+
+For Sona UI in particular, the [installation guide](/docs/installation) covers setup, and [every component](/components) has its own install command.

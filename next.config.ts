@@ -47,6 +47,15 @@ const nextConfig = {
         ],
       },
       {
+        source: "/blog/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: STATIC_PAGE_CACHE_CONTROL,
+          },
+        ],
+      },
+      {
         source: "/docs/:path*",
         headers: [
           {

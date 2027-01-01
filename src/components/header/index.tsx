@@ -37,7 +37,11 @@ const Header = () => {
           >
             {navLinks.map((link) => (
               <SidebarLink
-                className="rounded-md px-2 py-2 transition-colors duration-150 hover:bg-secondary motion-reduce:transition-none sm:px-3"
+                className={cn(
+                  "rounded-md px-2 py-2 transition-colors duration-150 hover:bg-secondary motion-reduce:transition-none sm:px-3",
+                  // Phones only have room for one link; the footer has the rest.
+                  link.name !== "Components" && "max-sm:hidden",
+                )}
                 key={link.name}
                 name={link.name}
                 href={link.href}

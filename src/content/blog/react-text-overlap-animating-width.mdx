@@ -1,0 +1,190 @@
+---
+title: "Fix text overlap when animating width in React"
+description: "Text overlaps when a box resizes and its neighbours move at different speeds. Here is why it happens and a small React hook that moves them together."
+date: "2026-12-31"
+tags: ["React", "Animation", "Layout"]
+---
+
+Text overlaps during a width animation because the box and the words after it are moving on different clocks. The fix is to let the new layout apply at once, measure how far each word moved, then animate every word and the edge of the box from the old position to the new one with the same duration and easing.
+
+We hit this while building [Rule Sentence](/docs/rule-sentence), a component where phrases inside a sentence change length. Open a phrase below and pick a longer option. The words after it should slide without touching it.
+
+<ComponentPreview component="rule-sentence" name="default" />
+
+## Why the text overlaps
+
+Our first version put each phrase inside an invisible slot and animated the width of the slot. The colored box inside it was not animated, so it jumped to its final width on the first frame.
+
+For the next third of a second, the box was already wide while the slot, which positions the rest of the sentence, was still growing. The box covered the next words until the slot caught up.
+
+The same bug appears in other forms:
+
+- The text swaps at once, but its container eases to the new width.
+- The container uses a spring and the siblings use a CSS transition.
+- One element is animated and its neighbours are left to the browser.
+
+In each case, two things that share an edge are not reading the same clock.
+
+## Three ways to animate it
+
+| Approach | What happens to the words after it | Use it when |
+| --- | --- | --- |
+| Animate `width` on the box | They follow, because layout runs on every frame. Text can still spill out while the box is narrower than its content. | One box, with nothing complex around it |
+| Motion's `layout` prop | They only animate if they also have `layout`, and they cannot be inline | Cards, lists and tabs |
+| Measure, then animate the difference | They slide by the exact distance they moved | Text that flows and wraps |
+
+Motion's [layout animation docs](https://motion.dev/docs/react-layout-animations) explain the limit that matters here: `layout` works through CSS transforms, and browsers do not apply transforms to inline elements. The words of a sentence are inline, so that a line can break between them.
+
+## A hook that keeps everything together
+
+This hook runs after React updates the page and before the browser paints. It compares each marked element with where it was last time.
+
+<CodeBlockWrapper
+  language="tsx"
+  filename="use-sentence-flow.ts"
+  code={`import { useLayoutEffect, useRef } from "react";
+
+type Spot = { left: number; top: number; width: number };
+
+const timing = { duration: 350, easing: "cubic-bezier(0.23, 1, 0.32, 1)" };
+
+/** Pass the text that can change. The hook animates when it does. */
+export function useSentenceFlow<T extends HTMLElement>(text: string) {
+  const root = useRef<T>(null);
+  const spots = useRef(new Map<HTMLElement, Spot>());
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: text is the trigger
+  useLayoutEffect(() => {
+    const node = root.current;
+    if (!node) return;
+
+    // Stop anything still moving, so we measure resting positions.
+    for (const animation of node.getAnimations({ subtree: true })) {
+      animation.cancel();
+    }
+
+    const origin = node.getBoundingClientRect();
+    const before = spots.current;
+    const after = new Map<HTMLElement, Spot>();
+    for (const item of node.querySelectorAll<HTMLElement>("[data-flow]")) {
+      const box = item.getBoundingClientRect();
+      after.set(item, {
+        left: box.left - origin.left,
+        top: box.top - origin.top,
+        width: box.width,
+      });
+    }
+    spots.current = after;
+
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    for (const [item, now] of after) {
+      const was = before.get(item);
+      if (!was) continue;
+
+      // Wrapped to another line: fade in there instead of flying across.
+      if (Math.abs(was.top - now.top) > 4) {
+        item.animate(
+          [{ opacity: 0 }, { opacity: 0, offset: 0.6 }, { opacity: 1 }],
+          timing.duration,
+        );
+        continue;
+      }
+
+      const shift = was.left - now.left;
+      if (shift !== 0) {
+        item.animate([{ left: \`\${shift}px\` }, { left: "0px" }], timing);
+      }
+
+      const grow = now.width - was.width;
+      if (grow === 0) continue;
+      item
+        .querySelector("[data-fill]")
+        ?.animate([{ right: \`\${grow}px\` }, { right: "0px" }], timing);
+      if (grow > 0) {
+        item
+          .querySelector("[data-label]")
+          ?.animate(
+            [
+              { clipPath: \`inset(0 \${grow}px 0 0)\` },
+              { clipPath: "inset(0 0px 0 0)" },
+            ],
+            timing,
+          );
+      }
+    }
+  }, [text]);
+
+  return root;
+}`}
+/>
+
+Three details do most of the work:
+
+- **The fill is its own layer.** The background is an absolutely positioned element behind the text. Its right edge can move without squashing or reflowing the label.
+- **Words move with `left`, not `transform`.** A relatively positioned inline element can be offset with `left`, and the offset does not push anything else around. It is not as cheap as a transform, so keep this to a sentence, not a page of text.
+- **The label is clipped while the box grows.** The new text is at full width from the first frame. Without the clip, it would run past the edge of the box.
+
+## Using it
+
+Mark every word with `data-flow`, and give each one `position: relative`.
+
+<CodeBlockWrapper
+  language="tsx"
+  filename="stock-alert.tsx"
+  code={`import { Fragment, useState } from "react";
+import { useSentenceFlow } from "./use-sentence-flow";
+
+function Words({ children }: { children: string }) {
+  return children.split(" ").map((word, index) => (
+    <Fragment key={index}>
+      <span data-flow="" className="relative">
+        {word}
+      </span>{" "}
+    </Fragment>
+  ));
+}
+
+export function StockAlert() {
+  const [team, setTeam] = useState("me");
+  const sentence = useSentenceFlow<HTMLParagraphElement>(team);
+
+  return (
+    <div>
+      <p ref={sentence} className="text-lg leading-10">
+        <Words>When stock runs low, notify</Words>
+        <span data-flow="" className="relative inline-block px-2">
+          <span
+            data-fill=""
+            className="absolute inset-0 rounded-lg bg-secondary"
+          />
+          <span data-label="" className="relative inline-block">
+            {team}
+          </span>
+        </span>{" "}
+        <Words>by email before the end of the day.</Words>
+      </p>
+      <button
+        type="button"
+        onClick={() => setTeam(team === "me" ? "the warehouse team" : "me")}
+      >
+        Change recipient
+      </button>
+    </div>
+  );
+}`}
+/>
+
+## What this version leaves out
+
+If the text changes again halfway through, this hook starts from the last resting position, so there is a small jump. The version in Rule Sentence reads what is on screen at that moment and continues from there. It also handles right-to-left text, page resizing and the height of the sentence when a line is added.
+
+You can read the [full source](/docs/rule-sentence) or install it and change it:
+
+<CodeBlockWrapper code={`npx shadcn@latest add @sona-ui/rule-sentence`} language="bash" />
+
+## How to check it
+
+This overlap lasts a few frames, so it is easy to miss by eye. We checked it in a real browser by recording the box of every word on each frame and comparing neighbours on the same line. Across 11 changes, including changes made in the middle of another one, the largest overlap was 0px.
+
+An early version of the fix failed that test. Words that wrapped to a new line faded in too soon and overlapped by up to 5.5px, which is why the hook keeps them hidden for the first 60% of the animation.

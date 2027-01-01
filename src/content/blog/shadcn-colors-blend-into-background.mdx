@@ -1,0 +1,117 @@
+---
+title: "Why shadcn/ui components blend into the background"
+description: "Several shadcn/ui color tokens share the same value by default, so cards, hovers and focus rings can disappear. Here is how to find and fix them."
+date: "2026-12-31"
+tags: ["shadcn/ui", "Theming", "Design tokens"]
+---
+
+shadcn/ui components blend into the background when two color tokens that touch each other have the same value. In the default neutral light theme, `background`, `card` and `popover` are all pure white, and `secondary`, `muted` and `accent` are all the same light gray. To fix it, give each token its own lightness and make `accent` the one that stands apart from all the others.
+
+We found this in our own library. A check of every Sona UI component turned up cards, sliders, menus and hover states that were the same color as whatever they sat on.
+
+## Which default tokens are identical
+
+These are the values from the [shadcn/ui theming docs](https://ui.shadcn.com/docs/theming) for the neutral base color. The number is the OKLCH lightness, from 0 (black) to 1 (white).
+
+| Token | Light | Dark |
+| --- | --- | --- |
+| `background` | 1 | 0.145 |
+| `card` | 1 | 0.205 |
+| `popover` | 1 | 0.205 |
+| `secondary` | 0.97 | 0.269 |
+| `muted` | 0.97 | 0.269 |
+| `accent` | 0.97 | 0.269 |
+
+This is not a mistake in shadcn/ui. Its cards and popovers are separated by a border or a shadow, not by their fill. The problem starts when you combine tokens in ways the defaults do not expect:
+
+- `hover:bg-accent` on a `bg-secondary` button changes nothing.
+- `hover:bg-accent` on a row inside a `bg-muted` panel changes nothing.
+- A `bg-card` tile without a border disappears on a light page.
+- In dark mode, a popover opened over a card has the same fill as the card.
+
+## Find the matching pairs in your theme
+
+Paste this into the browser console on a page that uses your theme. It lists every pair of surface tokens that are too close to tell apart. It expects `oklch()` values, which is what current shadcn/ui themes use.
+
+<CodeBlockWrapper
+  language="js"
+  filename="console"
+  code={`const style = getComputedStyle(document.documentElement);
+const names = ["background", "card", "popover", "secondary", "muted", "accent"];
+
+const lightness = (name) => {
+  const value = style.getPropertyValue("--" + name);
+  const [, number, percent] = value.match(/oklch\\(\\s*([\\d.]+)(%?)/) ?? [];
+  return percent ? number / 100 : Number(number);
+};
+
+const pairs = names.flatMap((a, i) =>
+  names.slice(i + 1).map((b) => ({
+    pair: a + " / " + b,
+    difference: Math.abs(lightness(a) - lightness(b)).toFixed(3),
+  })),
+);
+
+console.table(pairs.filter((row) => row.difference < 0.02));`}
+/>
+
+Run it in both themes. Not every pair it lists is a bug. `secondary` and `muted` can match if you never put one on the other. The pairs to care about are the ones that touch in your interface.
+
+## Values that keep surfaces apart
+
+These are the values Sona UI uses now:
+
+<CodeBlockWrapper
+  language="css"
+  filename="globals.css"
+  code={`:root {
+  --background: oklch(0.98 0 0);
+  --card: oklch(1 0 0);
+  --popover: oklch(1 0 0);
+  --secondary: oklch(0.95 0 0);
+  --muted: oklch(0.95 0 0);
+  --accent: oklch(0.915 0 0);
+  --ring: oklch(0.55 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --card: oklch(0.22 0 0);
+  --popover: oklch(0.31 0 0);
+  --secondary: oklch(0.275 0 0);
+  --muted: oklch(0.265 0 0);
+  --accent: oklch(0.35 0 0);
+  --ring: oklch(0.65 0 0);
+}`}
+/>
+
+The page is slightly gray in light mode, so a white card is faintly visible even without a border. In dark mode, surfaces get lighter as they get closer to the reader: page, card, popover.
+
+`accent` sits at least 0.035 away from every other surface, because it is the color of hover and selection and can land on any of them.
+
+## Hover should always move the same way
+
+Our first attempt made `accent` a little too dark. It ended up darker than the preview area behind our components, so buttons looked like they sank when you hovered them. Two other components used `hover:bg-popover`, which made them lighter while everything else got darker.
+
+Two rules fixed it:
+
+1. In light mode, hover is darker than the control. In dark mode, it is lighter.
+2. The area behind your components is never between the resting color and the hover color.
+
+We then hovered 186 controls in both themes and compared the fill before and after. A few still do not change, on purpose: they are already selected, sit over video or are meant to stay transparent.
+
+## Check the focus ring too
+
+Our theme had mapped `--color-ring` to the border color. Every `ring-ring` focus style was in place, but the outline was as faint as a divider, so keyboard users could barely see where they were.
+
+Give `ring` its own solid value, and be careful with opacity. A `ring-ring/50` style halves whatever contrast the token had.
+
+## Checklist
+
+- Each surface differs from the one it sits on, by fill or by border.
+- `accent` differs from `background`, `card`, `popover`, `secondary` and `muted`.
+- Hover moves in one direction across the whole product.
+- `ring` is not the same color as `border`.
+- You have checked both themes, because they fail in different places.
+
+The [theming guide](/docs/theming) lists every token Sona UI components read. They are the standard shadcn/ui names, so these values work in any shadcn/ui project.

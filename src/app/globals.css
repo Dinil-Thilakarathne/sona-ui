@@ -1130,6 +1130,20 @@ html::-webkit-scrollbar-thumb:hover {
     }
 }
 
+/* Blog posts: the guide style, opened up for longer reading. */
+[data-context="component-article"].blog-prose {
+    --_fs: 1rem;
+    --docs-body-leading: 1.7;
+    --docs-h2-size: 1.375rem;
+    --docs-h2-space-before: 3rem;
+    --docs-h2-space-after: 0.75rem;
+    --docs-heading-leading: 1.35;
+
+    & .docs-list-item::marker {
+        color: var(--muted-foreground);
+    }
+}
+
 /* Generated release notes, presented as an editorial timeline. */
 [data-context="component-article"].docs-changelog-prose {
     --changelog-rail: color-mix(in oklch, var(--foreground) 14%, transparent);
