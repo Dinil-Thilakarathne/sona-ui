@@ -264,7 +264,7 @@ export function AnimatedDialogClose({
       className={cn(
         "inline-flex items-center justify-center rounded-lg px-4 py-2",
         "bg-secondary text-secondary-foreground text-sm font-medium",
-        "hover:bg-muted transition-colors duration-[var(--sona-duration-exit,120ms)]",
+        "hover:bg-accent transition-colors duration-[var(--sona-duration-exit,120ms)]",
         "focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
         className,
       )}

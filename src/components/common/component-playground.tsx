@@ -235,7 +235,7 @@ function ControlField({ control, value, onChange }: ControlFieldProps) {
           type="text"
           value={value as string}
           onChange={(e) => onChange(e.target.value)}
-          className="px-2.5 py-1.5 text-foreground text-sm bg-background border border-border outline-none rounded-md focus:ring-2 focus:ring-ring/40"
+          className="px-2.5 py-1.5 text-foreground text-sm bg-background border border-border outline-none rounded-md focus:ring-2 focus:ring-ring"
         />
       )}
 
@@ -258,7 +258,7 @@ function ControlField({ control, value, onChange }: ControlFieldProps) {
             aria-invalid={!colorIsValid}
             onChange={(e) => onChange(e.target.value)}
             spellCheck={false}
-            className="w-full rounded-md border border-border bg-background px-2.5 py-1.5 font-mono text-xs text-foreground outline-none focus:ring-2 focus:ring-ring/40 aria-[invalid=true]:border-destructive"
+            className="w-full rounded-md border border-border bg-background px-2.5 py-1.5 font-mono text-xs text-foreground outline-none focus:ring-2 focus:ring-ring aria-[invalid=true]:border-destructive"
           />
         </div>
       )}
@@ -276,7 +276,7 @@ function ControlField({ control, value, onChange }: ControlFieldProps) {
         <AnimatedDropdown modal={false}>
           <AnimatedDropdownTrigger
             aria-labelledby={labelId}
-            className="w-full justify-between rounded-md border border-border bg-background px-2.5 py-1.5 text-foreground hover:bg-background data-[popup-open]:bg-background"
+            className="w-full justify-between rounded-md border border-border bg-background px-2.5 py-1.5 text-foreground hover:bg-accent data-[popup-open]:bg-accent"
           >
             {control.options.find((option) => option.value === value)?.label ??
               String(value)}

@@ -204,7 +204,7 @@ export default function NotificationStack({
                   <button
                     type="button"
                     aria-label={`Dismiss ${notification.title}`}
-                    className="grid size-7 place-items-center rounded-md text-muted-foreground outline-none transition-colors duration-150 hover:bg-muted hover:text-foreground focus-visible:bg-muted focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                    className="grid size-7 place-items-center rounded-md text-muted-foreground outline-none transition-colors duration-150 hover:bg-accent hover:text-foreground focus-visible:bg-accent focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
                     data-dismiss=""
                     onClick={(event) => {
                       if (document.activeElement === event.currentTarget) {

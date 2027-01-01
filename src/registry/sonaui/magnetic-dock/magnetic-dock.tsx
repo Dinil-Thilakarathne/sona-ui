@@ -97,7 +97,7 @@ function MagneticDockItemButton({
   const sharedProps = {
     "aria-label": item.label,
     className:
-      "group relative grid shrink-0 place-items-center rounded-2xl bg-background text-muted-foreground smooth-shadow-ring-sm outline-none transition-colors motion-reduce:transition-none hover:bg-accent hover:text-foreground focus-visible:bg-accent focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-45",
+      "group relative grid shrink-0 place-items-center rounded-2xl bg-card text-muted-foreground smooth-shadow-ring-sm outline-none transition-colors motion-reduce:transition-none hover:bg-accent hover:text-foreground focus-visible:bg-accent focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-45",
     style: {
       width: itemSize,
       height: itemSize,

@@ -214,14 +214,21 @@ html::-webkit-scrollbar-thumb:hover {
 
     /* Colors using light-dark() */
 
-    /* Background colors */
+    /* Surfaces. Neighbouring steps stay at least 0.03 lightness apart in both
+       modes. The exceptions are background/card in light mode, which pair with
+       a border or shadow, and secondary/muted, which never stack. */
     --background: light-dark(oklch(0.98 0 0), oklch(14.5% 0 0));
     --foreground: light-dark(oklch(0.18 0 0), oklch(0.94 0 0));
 
-    --card: light-dark(oklch(0.9 0 0), oklch(0.24 0 0));
+    --card: light-dark(oklch(1 0 0), oklch(0.22 0 0));
     --card-foreground: light-dark(oklch(0.27 0 0), oklch(0.94 0 0));
-    --popover: light-dark(oklch(1 0 0), oklch(0.32 0 0));
+    --popover: light-dark(oklch(1 0 0), oklch(0.31 0 0));
     --popover-foreground: light-dark(oklch(0.27 0 0), oklch(0.94 0 0));
+
+    /* Site-only stage behind component previews. Never reuse a component surface
+       here, or components using that surface disappear into it. In light mode it
+       is the darkest step, so a control that darkens on hover stays above it. */
+    --canvas: light-dark(oklch(0.88 0 0), oklch(0.18 0 0));
 
     --primary: light-dark(oklch(0.18 0 0), oklch(0.94 0 0));
     --primary-foreground: light-dark(oklch(0.98 0 0), oklch(0.19 0 0));
@@ -230,14 +237,15 @@ html::-webkit-scrollbar-thumb:hover {
     --site-brand-foreground: oklch(91.6% 0 0);
     --neutral: light-dark(oklch(0.22 0 0), oklch(0.95 0 0));
     --neutral-foreground: light-dark(oklch(0.98 0 0), oklch(0.13 0 0));
-    --secondary: light-dark(oklch(0.95 0 0), oklch(0.28 0 0));
+    --secondary: light-dark(oklch(0.95 0 0), oklch(0.275 0 0));
     --secondary-foreground: light-dark(oklch(0.32 0 0), oklch(0.98 0 0));
-    --muted: light-dark(oklch(0.95 0 0), oklch(0.26 0 0));
-    --muted-foreground: light-dark(oklch(0.5 0 0), oklch(0.73 0 0));
-    --accent: light-dark(oklch(0.91 0 0), oklch(0.38 0 0));
+    --muted: light-dark(oklch(0.95 0 0), oklch(0.265 0 0));
+    --muted-foreground: light-dark(oklch(0.47 0 0), oklch(0.73 0 0));
+    --accent: light-dark(oklch(0.915 0 0), oklch(0.35 0 0));
     --accent-foreground: light-dark(oklch(0.22 0 0), oklch(0.95 0 0));
     --border: light-dark(oklch(0 0 0 / 8%), oklch(1 0 0 / 10%));
-    --input: light-dark(oklch(0.95 0 0), oklch(1 0 0 / 15%));
+    --input: light-dark(oklch(0 0 0 / 14%), oklch(1 0 0 / 18%));
+    --ring: light-dark(oklch(0.55 0 0), oklch(0.65 0 0));
     --scrollbar: light-dark(oklch(0.87 0 0), oklch(0.7 0 0));
     --site-grid-line: color-mix(in oklab, var(--border) 88%, transparent);
 
@@ -248,11 +256,11 @@ html::-webkit-scrollbar-thumb:hover {
     --focus-overlay: light-dark(oklch(1 0 0), oklch(0.24 0 0));
 
     /* Tab colors */
-    --tabs-surface: light-dark(oklch(0.92 0 250), oklch(0.28 0 0));
-    --tabs-indicator: light-dark(oklch(1 0 0), oklch(0.24 0 240));
+    --tabs-surface: var(--muted);
+    --tabs-indicator: light-dark(oklch(1 0 0), oklch(0.36 0 0));
     --tabs-indicator-border: light-dark(
         oklch(0.86 0.01 250),
-        oklch(0.38 0.01 250)
+        oklch(0.44 0.01 250)
     );
 
     /* Sidebar colors */
@@ -260,17 +268,17 @@ html::-webkit-scrollbar-thumb:hover {
     --sidebar-foreground: light-dark(oklch(0.22 0 0), oklch(0.88 0 0));
     --sidebar-primary: light-dark(oklch(0.28 0 0), oklch(0.95 0 0));
     --sidebar-primary-foreground: light-dark(oklch(0.97 0 0), oklch(0.13 0 0));
-    --sidebar-accent: light-dark(oklch(0.92 0 0), oklch(0.19 0 0));
+    --sidebar-accent: light-dark(oklch(0.92 0 0), oklch(0.26 0 0));
     --sidebar-accent-foreground: light-dark(oklch(0.28 0 0), oklch(0.95 0 0));
     --sidebar-border: light-dark(oklch(0.9 0 0), oklch(0.28 0 0));
     --sidebar-ring: light-dark(oklch(0.65 0 0), oklch(0.83 0 0));
 
     /* Status colors */
     --destructive: light-dark(
-        oklch(0.6532 0.2328 25.89),
-        oklch(0.6623 0.2243 25.06)
+        oklch(0.53 0.215 27.3),
+        oklch(0.704 0.191 22.2)
     );
-    --destructive-foreground: light-dark(oklch(0.98 0 0), oklch(0.98 0 0));
+    --destructive-foreground: light-dark(oklch(0.98 0 0), oklch(0.145 0 0));
     --danger: var(--destructive);
     --danger-foreground: var(--destructive-foreground);
     --danger-border: light-dark(oklch(0.49 0.17 28.97), oklch(0.7 0.14 28.13));
@@ -323,8 +331,8 @@ html::-webkit-scrollbar-thumb:hover {
 
 @theme inline {
     /* Fonts */
-    --font-sans: var(--font-sans);
-    --font-mono: var(--font-mono);
+    --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
     --font-rubik: var(--font-rubik);
 
     --text-tiny: 0.525rem;
@@ -332,7 +340,7 @@ html::-webkit-scrollbar-thumb:hover {
     /* Colors */
     --color-background: var(--background);
     --color-foreground: var(--foreground);
-    --color-ring: var(--border);
+    --color-ring: var(--ring);
     --color-input: var(--input);
     --color-border: var(--border);
     --color-destructive: var(--destructive);
@@ -352,6 +360,7 @@ html::-webkit-scrollbar-thumb:hover {
     --color-popover: var(--popover);
     --color-card-foreground: var(--card-foreground);
     --color-card: var(--card);
+    --color-canvas: var(--canvas);
     --color-scrollbar: var(--scrollbar);
     --color-focus-canvas: var(--focus-canvas);
     --color-focus-panel: var(--focus-panel);
@@ -1171,7 +1180,7 @@ html::-webkit-scrollbar-thumb:hover {
         inset-inline-start: 0;
         width: 0.875rem;
         height: 0.875rem;
-        border: 3px solid var(--card);
+        border: 3px solid var(--background);
         border-radius: 999px;
         background: var(--changelog-dot);
         box-shadow: 0 0 0 1px var(--changelog-rail);

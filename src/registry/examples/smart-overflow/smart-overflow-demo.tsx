@@ -42,7 +42,7 @@ export default function SmartOverflowDemo({
         <span>Drag the handle to resize</span>
         <span className="shrink-0 tabular-nums">{shownWidth}px</span>
       </div>
-      <div className="flex items-stretch overflow-hidden rounded-2xl border border-border border-dashed bg-muted/40 p-2">
+      <div className="flex items-stretch overflow-hidden rounded-2xl border border-border border-dashed bg-muted p-2">
         <div
           ref={card}
           style={{ width, maxWidth: "calc(100% - 1.25rem)" }}

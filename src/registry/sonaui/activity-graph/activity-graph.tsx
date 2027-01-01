@@ -192,8 +192,7 @@ const levelClasses = [
 ] as const;
 
 const tokenStyle = {
-  "--activity-graph-empty":
-    "color-mix(in oklab, var(--muted) 76%, var(--background))",
+  "--activity-graph-empty": "var(--muted)",
   "--activity-graph-level-1":
     "color-mix(in oklab, var(--primary) 24%, var(--background))",
   "--activity-graph-level-2":

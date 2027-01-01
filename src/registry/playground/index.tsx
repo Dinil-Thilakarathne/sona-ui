@@ -485,7 +485,7 @@ export const playgroundRegistry: Record<string, PlaygroundEntry> = {
       },
     ],
     render: (v) => (
-      <div className="flex min-h-64 items-center justify-center rounded-2xl border border-border bg-muted/35 p-8">
+      <div className="flex min-h-64 items-center justify-center rounded-2xl border border-border bg-muted p-8">
         <CircularContextMenu.Root>
           <CircularContextMenu.Anchor className="rounded-xl border border-border bg-background px-4 py-3 font-medium text-sm shadow-sm">
             Selected layer
@@ -908,7 +908,7 @@ export const playgroundRegistry: Record<string, PlaygroundEntry> = {
           disabled={v.disabled as boolean}
         >
           <div
-            className={`flex items-center gap-1 rounded-2xl border border-border bg-muted/60 p-1.5 ${
+            className={`flex items-center gap-1 rounded-2xl border border-border bg-background p-1.5 ${
               orientation === "vertical" ? "flex-col" : ""
             }`}
           >
@@ -918,7 +918,7 @@ export const playgroundRegistry: Record<string, PlaygroundEntry> = {
                   <button
                     type="button"
                     aria-label={item.label}
-                    className="grid size-10 place-items-center rounded-xl text-muted-foreground outline-none transition-colors duration-150 hover:bg-background hover:text-foreground focus-visible:bg-background focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                    className="grid size-10 place-items-center rounded-xl text-muted-foreground outline-none transition-colors duration-150 hover:bg-accent hover:text-foreground focus-visible:bg-accent focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <item.icon aria-hidden="true" className="size-4" />
                   </button>

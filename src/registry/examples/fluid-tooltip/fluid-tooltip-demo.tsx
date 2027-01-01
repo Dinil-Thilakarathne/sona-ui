@@ -12,14 +12,14 @@ const items = [
 export default function FluidTooltipDemo() {
   return (
     <FluidTooltip.Group orientation="horizontal">
-      <div className="flex items-center gap-1 rounded-2xl border border-border bg-muted/60 p-1.5">
+      <div className="flex items-center gap-1 rounded-2xl border border-border bg-background p-1.5">
         {items.map((item) => (
           <FluidTooltip.Root key={item.id} id={item.id}>
             <FluidTooltip.Trigger asChild>
               <button
                 type="button"
                 aria-label={item.label}
-                className="grid size-10 place-items-center rounded-xl text-muted-foreground outline-none transition-colors duration-150 hover:bg-background hover:text-foreground focus-visible:bg-background focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                className="grid size-10 place-items-center rounded-xl text-muted-foreground outline-none transition-colors duration-150 hover:bg-accent hover:text-foreground focus-visible:bg-accent focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <item.icon aria-hidden="true" className="size-4" />
               </button>

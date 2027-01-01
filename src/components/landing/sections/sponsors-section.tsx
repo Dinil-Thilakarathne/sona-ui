@@ -49,7 +49,7 @@ export function SponsorsSection() {
               }}
               target="_blank"
               rel="noreferrer"
-              className="group flex min-h-40 flex-col items-center justify-center gap-3 px-5 py-8 text-center transition-colors hover:bg-muted/40 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-foreground"
+              className="group flex min-h-40 flex-col items-center justify-center gap-3 px-5 py-8 text-center transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-foreground"
             >
               <span className="flex size-10 items-center justify-center rounded-full border border-dashed border-muted-foreground/60 text-muted-foreground transition-transform duration-200 group-hover:scale-105 motion-reduce:transition-none">
                 <Plus className="size-5" aria-hidden="true" />
@@ -77,7 +77,7 @@ export function SponsorsSection() {
             target="_blank"
             rel="noreferrer"
             aria-label="Visit Tracwell"
-            className="group flex min-h-36 items-center justify-center gap-4 text-center transition-colors hover:bg-muted/40 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-foreground"
+            className="group flex min-h-36 items-center justify-center gap-4 text-center transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-foreground"
           >
             <Image
               src="/sponsors/tracwell.svg"
@@ -102,7 +102,7 @@ export function SponsorsSection() {
               target="_blank"
               rel="noreferrer"
               aria-label="Visit the Vercel Open Source Program"
-              className="group flex min-h-36 items-center justify-center gap-4 text-center transition-colors hover:bg-muted/40 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-foreground"
+              className="group flex min-h-36 items-center justify-center gap-4 text-center transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-foreground"
             >
               <svg
                 className="text-foreground"

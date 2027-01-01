@@ -117,7 +117,8 @@ export function SwipeActionRowAction({
         "focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foreground",
         "data-armed:brightness-90 disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        variant === "destructive" && "bg-destructive text-white",
+        variant === "destructive" &&
+          "bg-destructive text-destructive-foreground",
         className,
       )}
       {...props}

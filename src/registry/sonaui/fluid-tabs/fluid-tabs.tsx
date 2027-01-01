@@ -65,7 +65,7 @@ const tokenStyle = {
     "var(--tabs-indicator-border, var(--border))",
   "--fluid-tabs-label": "var(--muted-foreground)",
   "--fluid-tabs-label-active": "var(--foreground)",
-  "--fluid-tabs-hover": "color-mix(in oklab, var(--accent) 35%, transparent)",
+  "--fluid-tabs-hover": "var(--accent)",
   "--fluid-tabs-focus-ring": "var(--ring)",
   "--fluid-tabs-border": "var(--border)",
   "--fluid-tabs-capsule-border-radius": "var(--radius-lg)",

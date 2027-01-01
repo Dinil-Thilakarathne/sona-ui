@@ -248,7 +248,7 @@ export default function AssignmentCluster({
                     role="dialog"
                     aria-modal="false"
                     aria-label={`Edit ${label.toLowerCase()}`}
-                    className="w-80 rounded-xl border border-border bg-background p-3 shadow-lg"
+                    className="w-80 rounded-xl border border-border bg-popover p-3 text-popover-foreground shadow-lg"
                   >
                     <motion.div
                       layout="position"
@@ -265,7 +265,7 @@ export default function AssignmentCluster({
                       <button
                         type="button"
                         onClick={close}
-                        className="cursor-pointer rounded-md px-2 py-1 text-xs text-muted-foreground hover:bg-secondary"
+                        className="cursor-pointer rounded-md px-2 py-1 text-xs text-muted-foreground hover:bg-accent"
                       >
                         Cancel
                       </button>

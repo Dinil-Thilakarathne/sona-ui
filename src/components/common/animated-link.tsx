@@ -21,7 +21,7 @@ export default function AnimatedLink({
 
   const variantClasses = {
     default: "bg-primary text-primary-foreground hover:bg-primary/80",
-    outline: "border border-gray-300 text-black hover:bg-secondary/20",
+    outline: "border border-gray-300 text-black hover:bg-accent",
     filled: "bg-blue-500 text-white hover:bg-blue-600",
   };
 

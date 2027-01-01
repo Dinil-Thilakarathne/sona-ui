@@ -84,11 +84,11 @@ export interface FluidSliderProps {
 }
 
 const tokenStyle = {
-  "--fluid-slider-track": "var(--background)",
+  "--fluid-slider-track": "var(--muted)",
   "--fluid-slider-surface":
-    "color-mix(in oklab, var(--primary) 16%, var(--background))",
+    "color-mix(in oklab, var(--primary) 16%, var(--muted))",
   "--fluid-slider-surface-active":
-    "color-mix(in oklab, var(--primary) 22%, var(--background))",
+    "color-mix(in oklab, var(--primary) 22%, var(--muted))",
   "--fluid-slider-handle": "var(--primary)",
   "--fluid-slider-label": "var(--foreground)",
   "--fluid-slider-value": "var(--muted-foreground)",

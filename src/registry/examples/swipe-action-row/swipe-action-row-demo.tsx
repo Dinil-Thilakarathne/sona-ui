@@ -75,7 +75,7 @@ export default function SwipeActionRowDemo({
               <SwipeActionRow.Actions side="left">
                 <SwipeActionRow.Action
                   fullSwipe
-                  className="bg-sky-600 text-white"
+                  className="bg-sky-700 text-white"
                   onClick={() => removeMessage(message.id)}
                 >
                   <Archive />
@@ -85,7 +85,7 @@ export default function SwipeActionRowDemo({
 
               <SwipeActionRow.Actions side="right">
                 <SwipeActionRow.Action
-                  className="bg-amber-500 text-white"
+                  className="bg-amber-500 text-amber-950"
                   onClick={() => toggleFlag(message.id)}
                 >
                   <Flag />

@@ -509,7 +509,7 @@ function PhysicsScene({
       ref={rootRef}
       aria-label={ariaLabel}
       className={cn(
-        "relative isolate min-h-64 overflow-hidden rounded-3xl border border-border bg-secondary/40",
+        "relative isolate min-h-64 overflow-hidden rounded-3xl border border-border bg-muted",
         // Bodies block touch panning so they can be dragged. Without drag,
         // let the page scroll over them.
         !enableDrag && "[&_[data-physics-body]]:touch-auto",

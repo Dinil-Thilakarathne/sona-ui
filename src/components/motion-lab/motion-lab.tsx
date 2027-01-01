@@ -506,7 +506,7 @@ function DialogPreview({
                 <button
                   type="button"
                   onClick={() => onOpenChange(false)}
-                  className="h-9 rounded-lg bg-secondary px-3 text-sm font-medium transition-colors duration-150 hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground motion-reduce:transition-none"
+                  className="h-9 rounded-lg bg-secondary px-3 text-sm font-medium transition-colors duration-150 hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground motion-reduce:transition-none"
                 >
                   Cancel
                 </button>

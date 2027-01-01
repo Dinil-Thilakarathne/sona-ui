@@ -78,7 +78,7 @@ export default function BubbleUpButton({
       }}
       disabled={disabled}
       className={cn(
-        "relative isolate flex h-fit w-fit cursor-pointer overflow-clip rounded-2xl bg-background text-foreground px-16 py-2",
+        "relative isolate flex h-fit w-fit cursor-pointer overflow-clip rounded-2xl border border-border bg-background text-foreground px-16 py-2",
         "transition-opacity duration-[var(--sona-duration-feedback,220ms)]",
         "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus:outline-none",
         disabled && "cursor-not-allowed opacity-50",

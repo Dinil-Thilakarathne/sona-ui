@@ -48,10 +48,10 @@ export function SwipeActionRowCardPreview() {
       </div>
       <div className="relative h-12 overflow-clip border-border border-y">
         <div className="absolute inset-y-0 right-0 flex">
-          <span className="flex w-16 items-center justify-center bg-amber-500 font-medium text-white text-xs">
+          <span className="flex w-16 items-center justify-center bg-amber-500 font-medium text-amber-950 text-xs">
             Flag
           </span>
-          <span className="flex w-16 items-center justify-center bg-destructive font-medium text-white text-xs">
+          <span className="flex w-16 items-center justify-center bg-destructive font-medium text-destructive-foreground text-xs">
             Delete
           </span>
         </div>

@@ -273,7 +273,7 @@ export function DocsCopyPage({
       <AnimatedDropdown open={shareOpen} onOpenChange={setShareOpen}>
         <AnimatedDropdownTrigger
           aria-label="Share this page"
-          className="flex size-8 items-center justify-center rounded-lg bg-secondary text-muted-foreground transition-none hover:bg-secondary hover:text-foreground data-[popup-open]:bg-secondary p-2"
+          className="flex size-8 items-center justify-center rounded-lg bg-secondary text-muted-foreground transition-none hover:bg-accent hover:text-foreground data-[popup-open]:bg-accent p-2"
         >
           <Share className="" aria-hidden="true" />
         </AnimatedDropdownTrigger>

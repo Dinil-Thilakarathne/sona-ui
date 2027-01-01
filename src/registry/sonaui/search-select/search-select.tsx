@@ -282,7 +282,7 @@ export function SearchSelectTrigger({
     className: cn(
       "group flex h-10 w-full items-center justify-between gap-2 rounded-lg",
       "border border-border/60 bg-secondary px-3 text-left text-sm text-secondary-foreground",
-      "hover:cursor-pointer hover:bg-popover",
+      "hover:cursor-pointer hover:bg-accent",
       "transition-colors duration-[var(--sona-duration-exit,120ms)]",
       "focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
       "data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
